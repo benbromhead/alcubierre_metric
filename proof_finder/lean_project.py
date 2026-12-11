@@ -1,10 +1,12 @@
-"""Lean 4 workspace initialization, axiom-checked lemma submission, and async lake comparator gate."""
+"""Lean 4 workspace initialization, axiom-audited lemma submission, and async lake comparator gate."""
 
 from __future__ import annotations
 
 import json
 import logging
+import os
 import re
+import secrets
 import threading
 import time
 from pathlib import Path
@@ -17,9 +19,10 @@ from . import store
 
 logger = logging.getLogger(__name__)
 
-_AXIOMS_LIST_RE = re.compile(r"depends on axioms:\s*\[([^\]]*)\]")
-_AXIOMS_NONE_RE = re.compile(r"does not depend on any axioms")
-_SAFE_LEAN_IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_'.]*$")
+# omp-port: Lean identifiers: unicode letters, subscripts, primes, `!`/`?`, dotted and «quoted» components.
+_LEAN_IDENT_PART = r"(?:«[^»\n]+»|[^\W\d][\w'!?]*)"
+_LEAN_IDENT = rf"{_LEAN_IDENT_PART}(?:\.{_LEAN_IDENT_PART})*"
+_SAFE_LEAN_IDENT_RE = re.compile(rf"^{_LEAN_IDENT}$")
 _KERNEL_PATTERNS = [
     ("nanoda", re.compile(r"nanoda kernel accepts", re.IGNORECASE)),
     ("lean-default", re.compile(r"Lean default kernel accepts", re.IGNORECASE)),
@@ -77,11 +80,14 @@ def _extract_qualified_theorems(challenge_code: str) -> dict[str, str]:
     cleaned = re.sub(r"/-[\s\S]*?-/", "", challenge_code)
     cleaned = re.sub(r"--[^\n]*", "", cleaned)
 
+    # omp-port: full Lean identifiers, indented declarations, stacked attributes, `nonrec`/`unsafe`/`partial`,
+    # and a `foo.{u}` universe binder that stays in the statement but not in the name.
     token_re = re.compile(
-        r"^(?:"
-        r"namespace\s+([A-Za-z_][A-Za-z0-9_'.]*)\s*$"
-        r"|end(?:\s+([A-Za-z_][A-Za-z0-9_'.]*))?\s*$"
-        r"|(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*(?:theorem|lemma)\s+([A-Za-z_][A-Za-z0-9_'.]*)(?![A-Za-z0-9_'.])(.*?)(?::=|\bwhere\b|$)"
+        r"^[ \t]*(?:"
+        rf"namespace\s+({_LEAN_IDENT})\s*$"
+        rf"|end(?:\s+({_LEAN_IDENT}))?\s*$"
+        r"|(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|nonrec|noncomputable|unsafe|partial)\s+)*(?:theorem|lemma)\s+"
+        rf"({_LEAN_IDENT}(?:\.\{{[^}}\n]*\}})?)(?![\w'!?«])(.*?)(?::=|\bwhere\b|$)"
         r")",
         re.MULTILINE | re.DOTALL,
     )
@@ -101,9 +107,13 @@ def _extract_qualified_theorems(challenge_code: str) -> dict[str, str]:
                     # Plain `end` closes a `section` or `noncomputable section`, not a named namespace unless matched.
                     pass
         elif decl_name:
+            decl_name, dot, universes = decl_name.partition(".{")
             prefix = ".".join(p for frame in ns_stack for p in frame)
             fq = f"{prefix}.{decl_name}" if prefix and not decl_name.startswith("_root_.") else decl_name.removeprefix("_root_.")
-            sig = re.sub(r"\s+", " ", f"theorem {fq}{decl_rest or ''}").strip()
+            sig = re.sub(r"\s+", " ", f"theorem {fq}{dot}{universes}{decl_rest or ''}").strip()
+            if fq in found:
+                # omp-port: a dropped duplicate would be a target the comparator is never asked about.
+                raise ValueError(f"Challenge.lean declares theorem {fq!r} more than once.")
             found[fq] = sig
     return found
 
@@ -200,10 +210,23 @@ def init_project(
         raise ValueError("challenge_code must be non-empty Lean code.")
     root_lemmas = parse_theorems_from_challenge(challenge_code, theorem_names)
     resolved_names = [item["name"] for item in root_lemmas]
+    # omp-port: everything that can refuse does so before the first file is written.
+    lemma_ids: dict[str, str] = {}
+    for name in resolved_names:
+        lemma_id = store.make_lemma_id(pid, name)
+        store.check_lemma_id_owner(lemma_id, lemma_ids.setdefault(lemma_id, name), name)
 
     r = runner or LeanRunner(load_runner_config())
     ws_root = r.expand_path(r.config.workspaces_root).rstrip("/")
     workspace = f"{ws_root}/{pid}"
+    # omp-port: a second create used to overwrite the live project's files before the ledger refused it.
+    if store.get_project(pid, db_path=db_path):
+        raise ValueError(f"Project {pid!r} already exists.")
+    if r.path_exists(workspace):
+        raise ValueError(
+            f"Workspace directory {workspace} already exists (another install's project, or a create that failed "
+            "half-way); choose another project id or remove that directory."
+        )
     template = r.detect_mathlib_template()
     if not template:
         raise RuntimeError(
@@ -258,16 +281,7 @@ done
 
     lakefile_toml = _build_lakefile(pid, mathlib_rev)
     solution_code = initial_solution if initial_solution is not None else challenge_code
-    comparator_cfg = json.dumps(
-        {
-            "challenge_module": "Challenge",
-            "solution_module": "Main",
-            "theorem_names": resolved_names,
-            "permitted_axioms": sorted(store.STANDARD_AXIOMS),
-            "enable_nanoda": True,
-        },
-        indent=2,
-    ) + "\n"
+    comparator_cfg = _comparator_config(resolved_names)
 
     r.write_text(f"{workspace}/lakefile.toml", lakefile_toml)
     r.write_text(f"{workspace}/Challenge.lean", challenge_code.rstrip() + "\n")
@@ -275,6 +289,8 @@ done
     r.write_text(f"{workspace}/src/Lemmas/Init.lean", "-- Shared helper lemmas live under src/Lemmas/.\n")
     r.write_text(f"{workspace}/src/Main.lean", solution_code.rstrip() + "\n")
     r.write_text(f"{workspace}/comparator.json", comparator_cfg)
+    # omp-port: hashes of the build files go next to the ledger, for start_comparator to check.
+    check_build_integrity({"id": pid, "workspace_path": workspace}, runner=r, db_path=db_path, record=True)
 
     challenge_sha = r.file_sha256(f"{workspace}/Challenge.lean")
     for item in root_lemmas:
@@ -315,23 +331,254 @@ def check_challenge_integrity(project: dict[str, Any], runner: Optional[LeanRunn
         }
 
 
-def parse_print_axioms(output: str) -> tuple[bool, list[str]]:
-    """Parse Lean's ``#print axioms`` output. Returns (recognized, axioms)."""
-    if _AXIOMS_NONE_RE.search(output):
-        return True, []
-    m = _AXIOMS_LIST_RE.search(output)
-    if not m:
-        return False, []
-    raw = m.group(1).strip()
-    if not raw:
-        return True, []
-    return True, [tok.strip() for tok in raw.split(",") if tok.strip()]
+_BUILD_FILES = ("lakefile.toml", "lean-toolchain", "lake-manifest.json")
+
+
+def _comparator_config(theorem_names: list[str]) -> str:
+    return json.dumps(
+        {
+            "challenge_module": "Challenge",
+            "solution_module": "Main",
+            "theorem_names": theorem_names,
+            "permitted_axioms": sorted(store.STANDARD_AXIOMS),
+            "enable_nanoda": True,
+        },
+        indent=2,
+    ) + "\n"
+
+
+def check_build_integrity(
+    project: dict[str, Any],
+    runner: Optional[LeanRunner] = None,
+    db_path: Optional[Path] = None,
+    *,
+    record: bool = False,
+) -> str:
+    """omp-port: compare the workspace's build files with the SHA-256s recorded at project creation.
+
+    The record lives next to the ledger DB, outside the workspace that worker-written Lean code runs in.
+    Returns ``"ok"``, or ``"recorded now"`` for a project created before records existed; raises on a mismatch.
+    """
+    r = runner or LeanRunner(load_runner_config())
+    ws = project["workspace_path"].rstrip("/")
+    current = {name: r.file_sha256(f"{ws}/{name}") for name in _BUILD_FILES}
+    ledger = db_path or os.environ.get("PROOF_FINDER_DB_PATH")
+    if not ledger:
+        raise RuntimeError("PROOF_FINDER_DB_PATH is not set; cannot locate the build-file integrity records.")
+    sidecar = Path(ledger).parent / "integrity" / f"{project['id']}.json"
+    if record or not sidecar.exists():
+        sidecar.parent.mkdir(parents=True, exist_ok=True)
+        sidecar.write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
+        return "recorded now"
+    recorded = json.loads(sidecar.read_text(encoding="utf-8"))
+    changed = [name for name in _BUILD_FILES if recorded.get(name) != current[name]]
+    if changed:
+        raise ValueError(
+            f"{', '.join(changed)} changed since project creation: refusing to run the comparator on a modified "
+            f"build configuration. Restore the original file(s) in {ws} (hashes recorded in {sidecar})."
+        )
+    return "ok"
+
+
+# omp-port: the declaration audit. A constant script, so nothing a worker writes can change what it checks:
+# it maps the built .olean files with `importModules` (no `initialize` code runs, no user macro is in scope),
+# replays every constant of this workspace's modules in the kernel on top of the trusted packages (the same
+# `Kernel.Environment.replay` that `leanchecker` uses), and reports the named declaration's axioms as JSON.
+_AUDIT_LEAN = r"""
+import Lean
+import Lean.Replay
+open Lean
+
+/-- `A.«b c».d'` as a `Name`; guillemets quote one component verbatim. -/
+def parseName (s : String) : Name := Id.run do
+  let mut n := Name.anonymous
+  let mut cur := ""
+  let mut quoted := false
+  for c in s.toList do
+    if c == '«' then quoted := true
+    else if c == '»' then quoted := false
+    else if c == '.' && !quoted then
+      n := .str n cur
+      cur := ""
+    else cur := cur.push c
+  return .str n cur
+
+def coreCtx : Core.Context := { fileName := "<audit>", fileMap := default }
+
+/-- Does `d t : False` hold? `Meta` only picks the universe levels; the verdict is the kernel's. -/
+def bridge (env : Environment) (d t : ConstantInfo) : IO Bool := do
+  let act : MetaM (Option Expr) := do
+    let ld ← Meta.mkFreshLevelMVars d.levelParams.length
+    let lt ← Meta.mkFreshLevelMVars t.levelParams.length
+    let dTy := d.type.instantiateLevelParams d.levelParams ld
+    let tTy := t.type.instantiateLevelParams t.levelParams lt
+    unless ← Meta.isDefEq dTy (.forallE `h tTy (mkConst ``False) .default) do return none
+    let ground (ls : List Level) : MetaM (List Level) :=
+      ls.mapM fun l => do
+        let l ← instantiateLevelMVars l
+        return if l.hasMVar then Level.zero else l
+    return some (mkApp (mkConst d.name (← ground ld)) (mkConst t.name (← ground lt)))
+  let (e?, _) ← (act.run' : CoreM _).toIO coreCtx { env }
+  let some e := e? | return false
+  match Kernel.check env {} e with
+  | .error _ => return false
+  | .ok ty => return (Kernel.isDefEq env {} ty (mkConst ``False)).toOption.getD false
+
+def main (args : List String) : IO UInt32 := do
+  let nonce :: modStr :: declStr :: rest := args
+    | IO.eprintln "usage: <nonce> <module> <decl> [<challenge-module> <target>]"; return 2
+  let emit (fields : List (String × Json)) : IO UInt32 := do
+    IO.println (Json.mkObj (("nonce", Json.str nonce) :: fields)).compress
+    return 0
+  initSearchPath (← findSysroot)
+  let imports := (modStr :: rest.take 1).toArray.map fun m => ({ module := m.toName } : Import)
+  let env ← importModules imports {}
+  let some ci := env.find? (parseName declStr) | emit [("found", false)]
+  -- A library theorem of the same name, reached through an import, is not this module's proof.
+  let declHome := (env.getModuleIdxFor? ci.name).bind (env.header.moduleNames[·.toNat]?)
+  unless declHome == some modStr.toName do return ← emit [("found", false)]
+  -- Modules built in this workspace are untrusted; the toolchain and the packages are the base.
+  let buildDir := ((← IO.currentDir) / ".lake" / "build").toString
+  let mut isLocal : Array Bool := #[]
+  let mut replayed : Array String := #[]
+  let mut trusted : Array Import := #[]
+  for m in env.header.moduleNames do
+    let l := (← findOLean m).toString.startsWith buildDir
+    isLocal := isLocal.push l
+    if l then replayed := replayed.push m.toString else trusted := trusted.push { module := m }
+  unless replayed.contains modStr do
+    return ← emit [("found", true), ("replay_error", s!"module {modStr} was not loaded from {buildDir}")]
+  let untrusted := env.constants.map₁.fold (init := ({} : Std.HashMap Name ConstantInfo)) fun acc n c =>
+    if ((env.getModuleIdxFor? n).bind (isLocal[·.toNat]?)).getD true then acc.insert n c else acc
+  let replayError ← try
+      discard <| (← importModules trusted {}).toKernelEnv.replay untrusted
+      pure none
+    catch e => pure (some (toString e))
+  let (axioms, _) ← (collectAxioms ci.name : CoreM _).toIO coreCtx { env }
+  let kind := match ci with
+    | .thmInfo _ => "theorem" | .defnInfo _ => "def" | .opaqueInfo _ => "opaque"
+    | .axiomInfo _ => "axiom" | _ => "other"
+  let mut fields : List (String × Json) :=
+    [("found", true), ("kind", kind), ("unsafe", ci.isUnsafe || ci.isPartial),
+     ("axioms", toJson (axioms.map toString)), ("replay_error", toJson replayError)]
+  if let [challenge, target] := rest then
+    let ok ← match env.find? (parseName target) with
+      | some t =>
+        let home := (env.getModuleIdxFor? t.name).bind (env.header.moduleNames[·.toNat]?)
+        if home == some challenge.toName then bridge env ci t else pure false
+      | none => pure false
+    fields := fields ++ [("bridge", Json.bool ok)]
+  emit fields
+"""
+
+# The script goes in on stdin and lives in a temp dir of the runner, outside the workspace.
+_AUDIT_RUNNER = r"""
+export PATH="$(lean --print-prefix 2>/dev/null)/bin:$PATH"
+dir="$(mktemp -d)" || exit 125
+trap 'rm -rf "$dir"' EXIT
+cat > "$dir/Audit.lean"
+lake env lean --run "$dir/Audit.lean" "$@"
+"""
+
+
+def _run_audit(
+    r: LeanRunner,
+    ws: str,
+    module_name: str,
+    decl_name: str,
+    *,
+    target: str = "",
+    timeout: int,
+) -> dict[str, Any]:
+    """Audit a built declaration; ``problem`` is empty only when every check passed (anything else fails closed).
+
+    With ``target`` (a ``Challenge`` theorem) it also requires ``<decl_name> <target> : False`` to type-check.
+    """
+    nonce = secrets.token_hex(16)
+    args = [nonce, module_name, decl_name] + (["Challenge", target] if target else [])
+    rc, out, err = r.run_bash(_AUDIT_RUNNER, args=args, cwd=ws, stdin_text=_AUDIT_LEAN, timeout=timeout)
+    verdicts = []
+    for line in out.splitlines():
+        try:
+            parsed = json.loads(line)
+        except ValueError:
+            continue
+        # Only the line carrying this run's random nonce is the script's; nothing else on stdout counts.
+        if isinstance(parsed, dict) and parsed.get("nonce") == nonce:
+            verdicts.append(parsed)
+    res: dict[str, Any] = {"stage": "axiom_audit", "problem": "", "axioms": [], "disallowed": []}
+    if rc != 0 or len(verdicts) != 1:
+        res["problem"] = f"Declaration audit did not complete (rc={rc}): {(err.strip() or out.strip())[-600:]}"
+        return res
+    verdict = verdicts[0]
+    res["axioms"] = [str(a) for a in verdict.get("axioms") or []]
+    res["disallowed"] = [a for a in res["axioms"] if a not in store.STANDARD_AXIOMS]
+    if verdict.get("found") is not True:
+        res["problem"] = (
+            f"No declaration named {decl_name!r} in module {module_name}: it must be public and carry exactly "
+            "that fully-qualified name."
+        )
+    elif verdict.get("replay_error") is not None:
+        res["stage"] = "kernel_replay"
+        res["problem"] = f"Kernel replay of this workspace's modules failed: {verdict['replay_error']}"
+    elif verdict.get("unsafe") is not False or verdict.get("kind") not in ("theorem", "def", "opaque"):
+        res["problem"] = f"{decl_name!r} is an unsafe/partial or non-proof declaration ({verdict.get('kind')})."
+    elif res["disallowed"]:
+        res["problem"] = f"Disallowed axioms: {res['disallowed']}"
+    elif target and verdict.get("bridge") is not True:
+        res["stage"] = "contradiction_bridge"
+        res["problem"] = (
+            f"`{decl_name} {target}` does not type-check as a proof of False: {decl_name!r} must have type "
+            f"`¬ <statement of Challenge's {target}>`."
+        )
+    return res
 
 
 def _default_sublemma_module_path(name: str) -> str:
     parts = [p for p in re.split(r"[^A-Za-z0-9]+", name.strip()) if p]
     stem = "".join(p[:1].upper() + p[1:] for p in parts) or "Helper"
     return f"src/Lemmas/{stem}.lean"
+
+
+def assign_module_paths(project_id: str, items: list[dict[str, Any]], db_path: Optional[Path] = None) -> None:
+    """omp-port: set each item's ``module_path``; refuse a lemma id or path that belongs to another lemma.
+
+    Default paths drop case and separators (``foo_bar`` / ``fooBar``), so two names can map to one file and the
+    second would silently share or overwrite the first. Root theorems always stay in their registered module.
+    """
+    lemmas = store.get_project_detail(project_id, attempts_limit=1, db_path=db_path)["lemmas"]
+    registered = {lem["name"]: lem["module_path"] for lem in lemmas}
+    roots = {lem["name"] for lem in lemmas if lem["is_root"]}
+    ids = {lem["id"]: lem["name"] for lem in lemmas}
+    owners: dict[str, set[str]] = {}
+    for lem in lemmas:
+        owners.setdefault(lem["module_path"], set()).add(lem["name"])
+    for item in items:
+        name = str(item.get("name") or "").strip()
+        if not name:
+            continue
+        lemma_id = store.make_lemma_id(project_id, name)
+        store.check_lemma_id_owner(lemma_id, ids.setdefault(lemma_id, name), name)
+        asked = "" if name in roots else str(item.get("module_path") or "").strip()
+        rel_path = _validate_src_rel_path(asked or registered.get(name) or _default_sublemma_module_path(name))
+        taken = owners.setdefault(rel_path, set())
+        if taken and name not in taken:
+            raise ValueError(
+                f"Module path {rel_path} already belongs to lemma {sorted(taken)[0]!r}; "
+                f"give {name!r} its own module_path."
+            )
+        taken.add(name)
+        item["module_path"] = rel_path
+
+
+def refuse_proved_overwrite(project_id: str, rel_path: str, db_path: Optional[Path] = None) -> None:
+    """omp-port: a proved/verified lemma's module changes only through an accepted ``submit_lemma``."""
+    for lem in store.get_project_detail(project_id, attempts_limit=1, db_path=db_path)["lemmas"]:
+        if lem["module_path"] == rel_path and lem["status"] in ("proved", "verified"):
+            raise ValueError(
+                f"{rel_path} holds the accepted proof of {lem['name']!r} ({lem['status']}); resubmit that lemma "
+                "with proof_submit_lemma instead of overwriting its module."
+            )
 
 
 def _format_stub_source(name: str, statement: str, stub_imports: str = "import Mathlib") -> str:
@@ -427,6 +674,13 @@ def compile_blueprint(
     r = runner or LeanRunner(load_runner_config())
     ws = proj["workspace_path"].rstrip("/")
 
+    # omp-port: roots stay in src/Main.lean, distinct names never share a module, proved work is not overwritten.
+    modules = [dict(m) for m in modules]
+    assign_module_paths(project_id, modules, db_path=db_path)
+    root_names = {lem["name"] for lem in proj["lemmas"] if lem["is_root"]}
+    if main_code is not None and main_code.strip():
+        refuse_proved_overwrite(project_id, "src/Main.lean", db_path=db_path)
+
     proved_paths = {
         lem["module_path"]
         for lem in (proj.get("lemmas") or [])
@@ -446,8 +700,8 @@ def compile_blueprint(
             rel_path = _validate_src_rel_path(raw_path)
             m["module_path"] = rel_path
 
-            # Never overwrite an already-proved module.
-            if rel_path not in proved_paths:
+            # Never overwrite an already-proved module; a root's module is written from main_code only.
+            if rel_path not in proved_paths and name not in root_names:
                 code_str = str(m.get("code") or "").strip()
                 if not code_str:
                     imports = m.get("imports") or ["import Mathlib"]
@@ -520,7 +774,7 @@ def submit_lemma(
     runner: Optional[LeanRunner] = None,
     db_path: Optional[Path] = None,
 ) -> dict[str, Any]:
-    """Write a lemma under src/, run ``lake build`` and ``#print axioms``, and promote only if clean."""
+    """Write a lemma under src/, run ``lake build`` and the declaration audit, and promote only if clean."""
     proj = store.get_project(project_id, db_path=db_path)
     if not proj:
         raise KeyError(f"Project {project_id!r} not found.")
@@ -531,86 +785,81 @@ def submit_lemma(
     if not _SAFE_LEAN_IDENT_RE.fullmatch(decl_name):
         raise ValueError(f"Unsafe declaration name: {decl_name!r}")
 
+    # omp-port: never write into another lemma's module, and keep what is already proved in this one.
+    sharing = [
+        lem
+        for lem in store.get_project_detail(project_id, attempts_limit=1, db_path=db_path)["lemmas"]
+        if lem["module_path"] == rel_path and lem["id"] != lemma["id"]
+    ]
+    if sharing and rel_path != lemma["module_path"]:
+        raise ValueError(
+            f"{rel_path} is the module of lemma {sharing[0]['name']!r}; submit {decl_name!r} to its own module "
+            f"({lemma['module_path']})."
+        )
+    proved_here = [lem for lem in (lemma, *sharing) if lem["status"] in ("proved", "verified")]
+
     r = runner or LeanRunner(load_runner_config())
     ws = proj["workspace_path"].rstrip("/")
     full_path = f"{ws}/{rel_path}"
+    build_timeout = max(r.config.default_timeout_seconds, 180)
+    previous = r.read_text(full_path) if proved_here and r.path_exists(full_path) else None
     # Build the module under the workspace flock so parallel workers never collide on .lake/.
     t0 = time.monotonic()
     with _workspace_build_lock(ws):
         r.write_text(full_path, code.rstrip() + "\n")
-        rc_build, out_build, err_build = _run_locked_lake_build(
-            r,
-            ws,
-            [module_name],
-            timeout=max(r.config.default_timeout_seconds, 180),
-        )
+        rc_build, out_build, err_build = _run_locked_lake_build(r, ws, [module_name], timeout=build_timeout)
     elapsed_ms = int((time.monotonic() - t0) * 1000)
     combined_build = (out_build + "\n" + err_build).strip()
+
+    def rejected(stage: str, lesson: str, **detail: Any) -> dict[str, Any]:
+        if previous is not None:
+            # A rejected resubmission leaves the proved module, and the .olean its dependants import, as it was.
+            r.write_text(full_path, previous)
+            _run_locked_lake_build(r, ws, [module_name], timeout=build_timeout)
+        store.record_attempt(
+            project_id=project_id,
+            lemma_ref=lemma["id"],
+            strategy=f"submit_lemma ({stage.replace('_', ' ')} failed)",
+            outcome="failed",
+            lesson=lesson,
+            worker_id=worker_id,
+            sorry_count=1 if "sorryAx" in detail.get("disallowed_axioms", ()) else 0,
+            error_count=1,
+            duration_ms=elapsed_ms,
+            code=code,
+            db_path=db_path,
+        )
+        emit_event("lemma.updated", {"project_id": project_id, "lemma_id": lemma["id"]})
+        return {
+            "accepted": False,
+            "stage": stage,
+            "lemma_id": lemma["id"],
+            "module": module_name,
+            **detail,
+            "elapsed_ms": elapsed_ms,
+        }
+
     if rc_build != 0:
-        store.record_attempt(
-            project_id=project_id,
-            lemma_ref=lemma["id"],
-            strategy="submit_lemma (lake build failed)",
-            outcome="failed",
-            lesson=combined_build[-600:],
-            worker_id=worker_id,
-            error_count=1,
-            duration_ms=elapsed_ms,
-            code=code,
-            db_path=db_path,
-        )
-        emit_event("lemma.updated", {"project_id": project_id, "lemma_id": lemma["id"]})
-        return {
-            "accepted": False,
-            "stage": "lake_build",
-            "lemma_id": lemma["id"],
-            "module": module_name,
-            "output": combined_build[-3000:],
-            "elapsed_ms": elapsed_ms,
-        }
+        return rejected("lake_build", combined_build[-600:], output=combined_build[-3000:])
 
-    # Check exact axioms via a fresh Lean invocation importing the built module.
-    audit_src = f"import {module_name}\n#print axioms {decl_name}\n"
-    rc_ax, out_ax, err_ax = r.run_bash(
-        'export PATH="$(lean --print-prefix 2>/dev/null)/bin:$PATH"\nlake env lean --stdin',
-        cwd=ws,
-        stdin_text=audit_src,
-        timeout=max(r.config.default_timeout_seconds, 120),
-    )
-    combined_ax = (out_ax + "\n" + err_ax).strip()
-    recognized, axioms = parse_print_axioms(combined_ax)
-    disallowed = [a for a in axioms if a not in store.STANDARD_AXIOMS]
-
-    if rc_ax != 0 or not recognized or disallowed:
-        reason = (
-            f"Disallowed axioms: {disallowed}"
-            if disallowed
-            else f"Axiom check failed (rc={rc_ax}): {combined_ax[-400:]}"
+    audit_timeout = max(r.config.default_timeout_seconds, 300)
+    audit = _run_audit(r, ws, module_name, decl_name, timeout=audit_timeout)
+    for lem in proved_here:
+        # Several lemmas in one module (the roots in src/Main.lean): the ones already proved must stay proved.
+        if lem["id"] != lemma["id"] and not audit["problem"]:
+            other = _run_audit(r, ws, module_name, lem["name"], timeout=audit_timeout)
+            if other["problem"]:
+                still = f"{lem['name']!r}, already proved in this module, would no longer pass"
+                audit = {**other, "problem": f"{still}: {other['problem']}"}
+    axioms = audit["axioms"]
+    if audit["problem"]:
+        return rejected(
+            audit["stage"],
+            audit["problem"],
+            axioms=axioms,
+            disallowed_axioms=audit["disallowed"],
+            output=audit["problem"][-2000:],
         )
-        store.record_attempt(
-            project_id=project_id,
-            lemma_ref=lemma["id"],
-            strategy="submit_lemma (axiom audit failed)",
-            outcome="failed",
-            lesson=reason,
-            worker_id=worker_id,
-            sorry_count=1 if "sorryAx" in disallowed else 0,
-            error_count=1,
-            duration_ms=elapsed_ms,
-            code=code,
-            db_path=db_path,
-        )
-        emit_event("lemma.updated", {"project_id": project_id, "lemma_id": lemma["id"]})
-        return {
-            "accepted": False,
-            "stage": "axiom_audit",
-            "lemma_id": lemma["id"],
-            "module": module_name,
-            "axioms": axioms,
-            "disallowed_axioms": disallowed,
-            "output": combined_ax[-2000:],
-            "elapsed_ms": elapsed_ms,
-        }
 
     # Refresh warm LSP cache if a session exists for this workspace so sibling modules see new oleans.
     if rel_path != "src/Main.lean":
@@ -659,12 +908,12 @@ def submit_disproof(
 ) -> dict[str, Any]:
     """Verify a Lean 4 disproof (negation) of frozen ``Challenge.lean`` via kernel contradiction bridge + axiom audit.
 
-    Verification is zero-trust against the worker:
+    Verification is zero-trust against the worker's Lean source (it is built, never asked for a verdict):
       1. Confirms frozen ``Challenge.lean`` SHA-256 is unchanged.
       2. Builds ``src/Lemmas/Disproof.lean`` under workspace build lock.
-      3. Runs a Lean kernel contradiction bridge checking ``(_root_.<disproof_theorem>) (_root_.<target_theorem>) : False``
-         together with ``#print axioms _root_.<disproof_theorem>`` (requiring ONLY ``STANDARD_AXIOMS``, zero ``sorryAx``,
-         zero ``native_decide`` / ``Lean.ofReduceBool``).
+      3. Runs the declaration audit (``_run_audit``): kernel replay of the workspace's modules, the contradiction
+         bridge ``<disproof_theorem> <target_theorem> : False`` against ``Challenge``'s own theorem, and axioms
+         restricted to ``STANDARD_AXIOMS`` (zero ``sorryAx``, zero ``native_decide``).
       4. On acceptance, marks the project ``disproved``, closes active campaigns, and emits ``project.disproved``.
     """
     proj = store.get_project(project_id, db_path=db_path)
@@ -686,6 +935,7 @@ def submit_disproof(
     if rel_path == "src/Main.lean":
         raise ValueError("Disproof must live in a dedicated module (default src/Lemmas/Disproof.lean), not src/Main.lean.")
     module_name = _src_rel_to_module(rel_path)
+    refuse_proved_overwrite(project_id, rel_path, db_path=db_path)  # omp-port
 
     r = runner or LeanRunner(load_runner_config())
     integrity = check_challenge_integrity(proj, runner=r)
@@ -729,33 +979,22 @@ def submit_disproof(
             "elapsed_ms": elapsed_ms,
         }
 
-    # Kernel contradiction bridge + strict axiom audit on the disproof theorem itself.
-    bridge_code = (
-        f"import Challenge\n"
-        f"import {module_name}\n"
-        f"example : False := (_root_.{disproof_ident}) (_root_.{target_ident})\n"
-        f"#print axioms _root_.{disproof_ident}\n"
+    # omp-port: replay, axioms and bridge come from the fixed audit script, not from text the module can print.
+    audit = _run_audit(
+        r, ws, module_name, disproof_ident, target=target_ident, timeout=max(r.config.default_timeout_seconds, 300)
     )
-    rc_ax, out_ax, err_ax = r.run_bash(
-        'printf "%s" "$1" | lake env lean --stdin',
-        args=[bridge_code],
-        cwd=ws,
-        timeout=max(r.config.default_timeout_seconds, 120),
-    )
-    combined_ax = (out_ax + "\n" + err_ax).strip()
-    recognized, axioms = parse_print_axioms(combined_ax)
-    disallowed = [a for a in axioms if a not in store.STANDARD_AXIOMS]
+    axioms = audit["axioms"]
 
-    if rc_ax != 0 or not recognized or disallowed:
+    if audit["problem"]:
         return {
             "accepted": False,
-            "stage": "contradiction_bridge",
+            "stage": audit["stage"],
             "module": module_name,
             "disproof_theorem": disproof_ident,
             "target_theorem": target_ident,
             "axioms": axioms,
-            "disallowed_axioms": disallowed,
-            "output": combined_ax[-3000:],
+            "disallowed_axioms": audit["disallowed"],
+            "output": audit["problem"][-3000:],
             "elapsed_ms": elapsed_ms,
         }
 
@@ -884,9 +1123,9 @@ def reconcile_running_verification(
 ) -> Optional[dict[str, Any]]:
     """Recover a ``status='running'`` verification whose owning CLI worker exited while WSL finished.
 
-    Inspects the comparator's ``.exit`` sentinel and log file in the workspace; if ``lake comparator``
-    already finished (e.g. ``Your solution is okay!``) or the process died cleanly, finalizes the
-    SQLite verification row and promotes the project to ``verified`` when accepted.
+    Inspects the comparator's ``.exit`` sentinel next to its log file; if ``lake comparator`` already
+    finished, finalizes the SQLite verification row from its exit code and promotes the project to
+    ``verified`` when accepted.
     """
     running = store.get_running_verification(project_id, db_path=db_path)
     if not running:
@@ -918,23 +1157,12 @@ def reconcile_running_verification(
     except Exception:
         log_text = ""
 
-    solution_ok = "Your solution is okay!" in log_text
-    if solution_ok and (exit_code is None or exit_code == 0):
-        kernels = _parse_accepted_kernels(log_text)
-        finished = store.finish_verification(
-            verification_id=running["id"],
-            status="accepted",
-            exit_code=0,
-            kernels=kernels,
-            output_tail=log_text[-6000:],
-            db_path=db_path,
-        )
-        emit_event("verification.finished", {"project_id": project_id, "verification_id": running["id"]})
-        return finished
-
+    # omp-port: the verdict is the comparator's exit code (0 accepted, 1 rejected, anything else: it could not
+    # run). The log also carries the solution's own build output, so its text decides nothing, and a run
+    # without an exit file is still running.
     if has_exit_file:
         kernels = _parse_accepted_kernels(log_text)
-        status = "accepted" if (exit_code == 0 and solution_ok) else "rejected"
+        status = "accepted" if exit_code == 0 else "rejected" if exit_code == 1 else "error"
         finished = store.finish_verification(
             verification_id=running["id"],
             status=status,
@@ -992,7 +1220,9 @@ def start_comparator(
     ws = proj["workspace_path"].rstrip("/")
 
     # Guard against spawning a duplicate comparator if a prior detached process is still live in this workspace.
-    if _is_comparator_alive(r, f"{ws}/logs/comparator-") is True:
+    # omp-port: config, log, pid and exit files live outside the workspace the solution's Lean code runs in.
+    run_dir = f"{ws.rsplit('/', 1)[0]}/.verify/{project_id}"
+    if _is_comparator_alive(r, f"{run_dir}/comparator-") is True:
         detail = store.get_project_detail(project_id, db_path=db_path) or {}
         for v in detail.get("verifications") or []:
             if str(v.get("status") or "") in ("accepted", "rejected"):
@@ -1007,10 +1237,13 @@ def start_comparator(
             "Challenge.lean hash mismatch: the statement file changed since project creation "
             f"(expected {integrity['expected_sha256'][:12]}, got {integrity.get('current_sha256', '')[:12]})."
         )
+    # omp-port: the build files must be the ones recorded at creation, and the comparator config is written
+    # from the ledger for every run instead of being read from the workspace.
+    build_integrity = check_build_integrity(proj, runner=r, db_path=db_path)
 
     solution_sha = r.file_sha256(f"{ws}/src/Main.lean") if r.path_exists(f"{ws}/src/Main.lean") else ""
-    ts = int(time.time())
-    log_path = f"{ws}/logs/comparator-{mode}-{ts}.log"
+    log_path = f"{run_dir}/comparator-{mode}-{int(time.time())}-{secrets.token_hex(4)}.log"
+    r.write_text(f"{log_path}.json", _comparator_config(proj["theorem_names"]))
 
     verif = store.create_verification(
         project_id=project_id,
@@ -1033,15 +1266,14 @@ set -o pipefail
 export PATH="$(lean --print-prefix 2>/dev/null)/bin:$PATH"
 export RUST_MIN_STACK=134217728
 ulimit -s unlimited 2>/dev/null || true
-mkdir -p logs
 log="$1"
 flag="$2"
 echo "$$" > "${log}.pid"
 rc=0
 if [ -n "$flag" ]; then
-  lake comparator "$flag" > "$log" 2>&1 || rc=$?
+  lake comparator --config "${log}.json" "$flag" > "$log" 2>&1 || rc=$?
 else
-  lake comparator > "$log" 2>&1 || rc=$?
+  lake comparator --config "${log}.json" > "$log" 2>&1 || rc=$?
 fi
 echo "$rc" > "${log}.exit"
 exit "$rc"
@@ -1059,7 +1291,7 @@ exit "$rc"
         )
         emit_event("verification.finished", {"project_id": project_id, "verification_id": vid})
         latest = store.get_verification(vid, db_path=db_path) or verif
-        return {"verification": latest, "already_running": False}
+        return {"verification": latest, "already_running": False, "integrity": build_integrity}
 
     base_timeout = max(60, int(r.config.comparator_timeout_seconds))
     effective_timeout = max(base_timeout, 14400) if mode == "paranoid" else base_timeout
@@ -1109,4 +1341,4 @@ exit "$rc"
         done_evt.wait(timeout=clamped_wait)
 
     latest = store.get_verification(vid, db_path=db_path) or verif
-    return {"verification": latest, "already_running": False}
+    return {"verification": latest, "already_running": False, "integrity": build_integrity}

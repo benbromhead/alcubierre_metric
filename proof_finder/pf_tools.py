@@ -11,11 +11,13 @@ from .events import emit_event
 from .lean_lsp import get_lsp_pool
 from .lean_project import (
     _validate_src_rel_path,
+    assign_module_paths,
     check_challenge_integrity,
     compile_blueprint,
     init_project,
     parse_theorems_from_challenge,
     prepare_decomposition_stubs,
+    refuse_proved_overwrite,
     start_comparator,
     submit_disproof,
     submit_lemma,
@@ -346,6 +348,7 @@ def _handle_lean_check(args: dict[str, Any], **kwargs: Any) -> str:
         elif args.get("save", False):
             if is_scratch:
                 return _err("save=true is not allowed in scratch mode (omit save or pass a project_id).")
+            refuse_proved_overwrite(str(args["project_id"]).strip(), rel_path)  # omp-port
             runner.write_text(f"{ws}/{rel_path}", str(code).rstrip() + "\n")
 
         timeout = float(args.get("timeout_seconds") or runner.config.default_timeout_seconds)
@@ -479,6 +482,10 @@ def _handle_decompose(args: dict[str, Any], **kwargs: Any) -> str:
 
         runner = LeanRunner(load_runner_config())
         sub_copies = [dict(s) for s in sublemmas]
+        # omp-port: refuse before any stub is written or built.
+        assign_module_paths(pid, sub_copies)
+        if args.get("parent_code") is not None:
+            refuse_proved_overwrite(pid, rel_path)
         stubs_info = None
         if args.get("create_stubs", True):
             stubs_info = prepare_decomposition_stubs(proj, sub_copies, runner=runner)

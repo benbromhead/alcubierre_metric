@@ -9,6 +9,7 @@ import hashlib
 import os
 import platform
 import shutil
+import signal
 import subprocess
 import threading
 import time
@@ -31,6 +32,9 @@ _MATHLIB_SEED_PACKAGES = frozenset(
         "plausible",
     }
 )
+
+# omp-port: a template counts only once `lake exe cache get` delivered Mathlib's compiled files.
+MATHLIB_OLEAN = ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean"
 
 _SETUP_LOCK = threading.Lock()
 _SETUP_STATE: dict[str, Any] = {
@@ -135,6 +139,7 @@ class LeanRunner:
         cwd: Optional[str] = None,
         stdin_text: Optional[str] = None,
         timeout: int = 120,
+        kill_group: bool = False,
     ) -> tuple[int, str, str]:
         """Run a fixed bash snippet with positional args ($1, $2, ...) and optional cwd."""
         preamble = 'export PATH="$HOME/.elan/bin:$PATH"\n'
@@ -147,17 +152,33 @@ class LeanRunner:
         env = dict(os.environ)
         if self.mode == "wsl":
             env["MSYS_NO_PATHCONV"] = "1"
-        proc = subprocess.run(
+        # omp-port: Popen instead of subprocess.run so a timeout can kill the whole process group
+        # (kill_group), and stdin never falls through to the MCP server's JSON-RPC pipe.
+        own_group = kill_group and os.name == "posix"
+        proc = subprocess.Popen(
             cmd,
-            input=stdin_text.encode("utf-8") if stdin_text is not None else None,
+            stdin=subprocess.PIPE if stdin_text is not None else subprocess.DEVNULL,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            timeout=timeout,
             env=env,
             creationflags=_NO_WINDOW if platform.system().lower() == "windows" else 0,
+            start_new_session=own_group,
         )
-        out = proc.stdout.replace(b"\x00", b"").decode("utf-8", errors="replace")
-        err = proc.stderr.replace(b"\x00", b"").decode("utf-8", errors="replace")
+        try:
+            raw_out, raw_err = proc.communicate(
+                stdin_text.encode("utf-8") if stdin_text is not None else None, timeout=timeout
+            )
+        except subprocess.TimeoutExpired:
+            if own_group:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            proc.kill()
+            raw_out, raw_err = proc.communicate()
+            raise subprocess.TimeoutExpired(cmd, timeout, output=raw_out, stderr=raw_err) from None
+        out = raw_out.replace(b"\x00", b"").decode("utf-8", errors="replace")
+        err = raw_err.replace(b"\x00", b"").decode("utf-8", errors="replace")
         return proc.returncode, out, err
 
     def spawn_detached_bash(
@@ -288,11 +309,12 @@ class LeanRunner:
                 resolved = self.expand_path(cand)
             except Exception:
                 continue
+            # omp-port: MATHLIB_OLEAN instead of the bare packages/mathlib directory.
             rc, _, _ = self.run_bash(
                 'test -f "$1/lean-toolchain" && test -f "$1/lake-manifest.json" && '
                 '(test -f "$1/lakefile.toml" || test -f "$1/lakefile.lean") && '
-                'test -d "$1/.lake/packages/mathlib"',
-                args=[resolved],
+                'test -f "$1/$2"',
+                args=[resolved, MATHLIB_OLEAN],
                 timeout=15,
             )
             if rc == 0:
@@ -540,16 +562,25 @@ printf 'lean=%s\nlake=%s\nbwrap=%s\nrg=%s\nnanoda=%s\nhome=%s\n' "$lean_v" "$lak
         timeout: float = 30.0,
         max_output_chars: int = 16384,
     ) -> dict[str, Any]:
-        """Run a pure-Python math experiment inside a read-only, networkless bwrap sandbox."""
+        """Run a pure-Python math experiment inside a read-only, networkless bwrap sandbox.
+
+        omp-port: fails closed when bwrap is missing or cannot create a sandbox, unless the user set
+        ``PROOF_FINDER_UNSANDBOXED_PYTHON=1`` (then ``sandbox`` is ``"none"``). The sandbox unshares every
+        namespace and hides ``$HOME`` and ``/run`` (venv and interpreter are re-bound read-only).
+        """
         t0 = time.monotonic()
         clamped_timeout = max(1.0, min(float(timeout or 30.0), 120.0))
         ws_root = self.config.workspaces_root.rstrip("/")
+        unsandboxed = "1" if os.environ.get("PROOF_FINDER_UNSANDBOXED_PYTHON") == "1" else "0"
         # Expand leading ~/ inside bash so it works cleanly in WSL and Linux/macOS.
         script = r"""
 set -u
+unset PYTHONPATH PYTHONHOME
 ws_root="$1"
+unsandboxed="$2"
+home="${HOME:-/nonexistent}"
 case "$ws_root" in
-  "~"*) ws_root="$HOME${ws_root#\~}" ;;
+  "~"*) ws_root="$home${ws_root#\~}" ;;
 esac
 py="$ws_root/.pyvenv/bin/python"
 if [ ! -x "$py" ]; then
@@ -559,33 +590,48 @@ if [ -z "$py" ]; then
   echo "python3 not found in runner environment" >&2
   exit 127
 fi
-if command -v bwrap >/dev/null 2>&1; then
+if command -v bwrap >/dev/null 2>&1 && probe="$(bwrap --unshare-all --ro-bind / / true 2>&1)"; then
   printf '__PF_SANDBOX=bwrap\n' >&2
+  binds=()
+  [ -d "$ws_root/.pyvenv" ] && binds+=(--ro-bind "$ws_root/.pyvenv" "$ws_root/.pyvenv")
+  prefix="$(dirname "$(dirname "$(readlink -f "$py")")")"
+  case "$prefix" in
+    "$home"/*) binds+=(--ro-bind "$prefix" "$prefix") ;;
+  esac
   exec bwrap \
+    --unshare-all \
+    --die-with-parent \
+    --new-session \
     --ro-bind / / \
     --dev /dev \
     --proc /proc \
     --tmpfs /tmp \
-    --unshare-net \
-    --die-with-parent \
+    --tmpfs /run \
+    --tmpfs "$home" \
+    ${binds[@]+"${binds[@]}"} \
     --chdir /tmp \
     --setenv HOME /tmp \
     --setenv PYTHONDONTWRITEBYTECODE 1 \
     -- "$py" -
-else
-  printf '__PF_SANDBOX=subprocess\n' >&2
+elif [ "$unsandboxed" = "1" ]; then
+  printf '__PF_SANDBOX=none\n' >&2
   tmpd="$(mktemp -d)"
   trap 'rm -rf "$tmpd"' EXIT
   cd "$tmpd"
   HOME="$tmpd" PYTHONDONTWRITEBYTECODE=1 "$py" -
+else
+  printf '__PF_SANDBOX=unavailable\n' >&2
+  printf '%s\n' "${probe:-bwrap not found on PATH}" >&2
+  exit 126
 fi
 """
         try:
             rc, out, err = self.run_bash(
                 script,
-                args=[ws_root],
+                args=[ws_root, unsandboxed],
                 timeout=clamped_timeout,
                 stdin_text=code,
+                kill_group=True,
             )
             timed_out = False
         except subprocess.TimeoutExpired as exc:
@@ -610,6 +656,23 @@ fi
         if len(clean_err) > max_output_chars // 2:
             clean_err = clean_err[: max_output_chars // 2] + "\n... [stderr truncated]"
             truncated = True
+
+        if sandbox_mode == "unavailable":
+            return {
+                "ok": False,
+                "exit_code": rc,
+                "timed_out": False,
+                "stdout": "",
+                "stderr": clean_err,
+                "elapsed_ms": int((time.monotonic() - t0) * 1000),
+                "sandbox": sandbox_mode,
+                "truncated": False,
+                "error": (
+                    f"math_python refuses to run without a sandbox: {clean_err.strip() or 'bwrap is unusable'}. "
+                    "Install bubblewrap and allow it to create user namespaces (README: bwrap AppArmor profile), "
+                    "or set PROOF_FINDER_UNSANDBOXED_PYTHON=1 in the environment that starts omp to run without one."
+                ),
+            }
 
         return {
             "ok": rc == 0 and not timed_out,

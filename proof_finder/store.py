@@ -243,6 +243,15 @@ def make_lemma_id(project_id: str, name: str) -> str:
     return f"{project_id}:{clean}"
 
 
+def check_lemma_id_owner(lemma_id: str, owner: str, name: str) -> None:
+    """omp-port: ``make_lemma_id`` folds every non-ASCII character to ``_``; never merge two different names."""
+    if owner != name:
+        raise ValueError(
+            f"Lemma id {lemma_id!r} is already used by lemma {owner!r}; rename {name!r} so the two names differ "
+            "in their ASCII letters, digits, `_`, `.` or `-`."
+        )
+
+
 def _open_connection(db_path: Optional[Path] = None) -> tuple[sqlite3.Connection, str]:
     override = os.environ.get("PROOF_FINDER_DB_PATH")
     if db_path is not None:
@@ -651,6 +660,7 @@ def add_decomposition(
             child_id = make_lemma_id(project_id, name)
             existing = conn.execute("SELECT * FROM lemmas WHERE id = ?", (child_id,)).fetchone()
             if existing:
+                check_lemma_id_owner(child_id, existing["name"], name)
                 if _would_create_cycle(conn, parent_id, child_id):
                     raise ValueError(f"Adding dependency {parent_id} -> {child_id} would create a cycle.")
             else:
@@ -751,6 +761,7 @@ def record_attempt(
         if not last_err and outcome in ("failed", "error") and lesson:
             last_err = lesson.strip()[:500]
 
+        # omp-port: an attempt's sketch never replaces the stored source of a proved/verified lemma.
         conn.execute(
             """
             UPDATE lemmas
@@ -758,7 +769,7 @@ def record_attempt(
                 status = ?,
                 assigned_worker = CASE WHEN ? != '' THEN ? ELSE assigned_worker END,
                 last_error = ?,
-                code = COALESCE(?, code),
+                code = CASE WHEN status IN ('proved', 'verified') THEN code ELSE COALESCE(?, code) END,
                 updated_at = ?
             WHERE id = ?
             """,
@@ -1595,7 +1606,9 @@ def bulk_register_blueprint(
             rel_path = str(mod.get("module_path") or "").strip()
             stmt = str(mod.get("statement") or "").strip()
             code = str(mod.get("code") or "")
-            existing = conn.execute("SELECT id, status FROM lemmas WHERE id = ?", (lid,)).fetchone()
+            existing = conn.execute("SELECT id, name, status, is_root FROM lemmas WHERE id = ?", (lid,)).fetchone()
+            if existing:
+                check_lemma_id_owner(lid, existing["name"], name)
             if not existing:
                 conn.execute(
                     """
@@ -1606,7 +1619,8 @@ def bulk_register_blueprint(
                     """,
                     (lid, project_id, name, rel_path, stmt, code, now, now),
                 )
-            elif existing["status"] not in ("proved", "verified"):
+            # omp-port: a root's statement and module stay tied to Challenge.lean / src/Main.lean.
+            elif existing["status"] not in ("proved", "verified") and not existing["is_root"]:
                 conn.execute(
                     "UPDATE lemmas SET module_path = ?, statement = ?, code = ?, updated_at = ? WHERE id = ?",
                     (rel_path or "", stmt, code, now, lid),

@@ -24,8 +24,10 @@ export interface Db {
 export const LEASE_MS = 15 * 60_000;
 /** A member reported as working but silent this long shows as stale. */
 export const STALE_MS = 10 * 60_000;
+/** A task whose lease lapsed under this many holders is blocked for the coordinator instead of handed on. */
+export const MAX_ATTEMPTS = 3;
 
-export const POST_KINDS = ["note", "directive", "report", "question", "alert"] as const;
+export const POST_KINDS = ["note", "directive", "report", "question", "alert", "decision"] as const;
 export const TASK_STATUSES = ["open", "claimed", "done", "failed", "blocked", "cancelled"] as const;
 export const UPDATE_STATUSES = ["done", "failed", "blocked", "open", "cancelled"] as const;
 export type PostKind = (typeof POST_KINDS)[number];
@@ -33,6 +35,19 @@ export type TaskStatus = (typeof TASK_STATUSES)[number];
 
 /** Roles that may change any task, not only ones they hold. */
 const MANAGERS: Record<string, true> = { coordinator: true, lead: true, operator: true };
+/** Roles that do no task work: never woken for claimable tasks. */
+const SUPERVISORS: Record<string, true> = { coordinator: true, lead: true, monitor: true, operator: true };
+/** Names posts are addressed to or sent from by the board itself; no member may take them. */
+const RESERVED_HANDLES: Record<string, true> = {
+	user: true,
+	operator: true,
+	swarm: true,
+	system: true,
+	all: true,
+	everyone: true,
+	coordinator: true,
+};
+const RESERVED_ROLES: Record<string, true> = { operator: true, system: true };
 const SYSTEM: Sender = { handle: "swarm", role: "system" };
 
 export interface Swarm {
@@ -41,6 +56,8 @@ export interface Swarm {
 	cwd: string;
 	coordinator: string | null;
 	created_at: number;
+	/** Set once the coordinator or operator closed the swarm: no more claims. */
+	ended_at: number | null;
 }
 
 export interface Member {
@@ -57,7 +74,7 @@ export interface Member {
 	ctx_pct: number | null;
 	/** 1 while the member blocks in `swarm_read` waiting for mail. */
 	waiting: number;
-	/** Highest post id when the member first joined: its inbox starts after it. */
+	/** Posts up to this id are not for this member: set on first join and on a role change. */
 	since: number;
 	joined_at: number;
 	last_seen: number;
@@ -139,21 +156,35 @@ export interface MemberStatus extends Member {
 	task?: Task;
 }
 
+export interface TaskUpdate {
+	task: Task;
+	/** The status report posted to the coordinator (absent when the coordinator made the change). */
+	report?: Post;
+	/** Wake-ups for workers this unblocked, and alerts about dependents it stranded. */
+	notices: Post[];
+	/** Open tasks that depended on this one and can no longer run. */
+	stranded: Task[];
+}
+
 export interface SwarmStatus {
 	swarm: Swarm;
+	closed: boolean;
 	members: MemberStatus[];
 	tasks: Task[];
 	counts: Record<TaskStatus, number>;
 	/** Claimed tasks whose lease ran out: claimable by anyone. */
 	expired: Task[];
-	/** Work remains but no member is working. */
+	/** Open tasks that can never run: a dependency failed or was cancelled. */
+	stranded: Task[];
+	/** Work remains but nobody (other than the viewer and monitors) is working. */
 	stalled: boolean;
 	posts: number;
 }
 
 const SCHEMA = [
 	`CREATE TABLE IF NOT EXISTS swarms (
-		id TEXT PRIMARY KEY, goal TEXT NOT NULL, cwd TEXT NOT NULL, coordinator TEXT, created_at INTEGER NOT NULL)`,
+		id TEXT PRIMARY KEY, goal TEXT NOT NULL, cwd TEXT NOT NULL, coordinator TEXT, created_at INTEGER NOT NULL,
+		ended_at INTEGER)`,
 	`CREATE TABLE IF NOT EXISTS members (
 		swarm TEXT NOT NULL, handle TEXT NOT NULL, role TEXT NOT NULL, model TEXT, agent_id TEXT, session_id TEXT,
 		pid INTEGER, state TEXT NOT NULL DEFAULT 'idle', activity TEXT, ctx_pct INTEGER, waiting INTEGER NOT NULL DEFAULT 0,
@@ -192,6 +223,8 @@ export function depIds(task: Task): number[] {
 	return ids;
 }
 
+const refs = (ids: number[]) => ids.map(id => `#${id}`).join(", ");
+
 export class Store {
 	#db: Db;
 	#now: () => number;
@@ -200,9 +233,13 @@ export class Store {
 	constructor(db: Db, now: () => number = Date.now) {
 		this.#db = db;
 		this.#now = now;
-		db.exec("PRAGMA journal_mode = WAL");
+		// Timeout first: switching a fresh file to WAL needs a lock another process may hold.
 		db.exec("PRAGMA busy_timeout = 5000");
+		db.exec("PRAGMA journal_mode = WAL");
 		for (const sql of SCHEMA) db.exec(sql);
+		// Boards created before swarms could be closed.
+		const columns = db.prepare("SELECT name FROM pragma_table_info('swarms')").all() as { name: string }[];
+		if (!columns.some(c => c.name === "ended_at")) db.exec("ALTER TABLE swarms ADD COLUMN ended_at INTEGER");
 	}
 
 	now(): number {
@@ -243,6 +280,8 @@ export class Store {
 		return swarm;
 	}
 
+	// ------------------------------------------------------------ swarms and members
+
 	createSwarm(goal: string, cwd: string): Swarm {
 		const id = `s-${crypto.randomUUID().slice(0, 6)}`;
 		this.#q("INSERT INTO swarms (id, goal, cwd, created_at) VALUES (?, ?, ?, ?)").run(id, goal, cwd, this.#now());
@@ -253,54 +292,72 @@ export class Store {
 		return (this.#q("SELECT * FROM swarms WHERE id = ?").get(id) as Swarm | null) ?? undefined;
 	}
 
-	/** Newest first; `cwd` limits to one project. */
-	swarms(cwd?: string): Swarm[] {
-		return this.#q("SELECT * FROM swarms WHERE ?1 IS NULL OR cwd = ?1 ORDER BY created_at DESC LIMIT 20").all(
-			cwd ?? null,
-		) as Swarm[];
+	/** Newest first. */
+	swarms(): Swarm[] {
+		return this.#q("SELECT * FROM swarms ORDER BY created_at DESC LIMIT 30").all() as Swarm[];
 	}
 
 	/**
 	 * Join (or rejoin, same session) a swarm. A handle held by another session gets a `-2`, `-3`… suffix.
-	 * Joining as coordinator hands coordination over: the previous coordinator becomes `lead`.
+	 * Joining as coordinator hands coordination over: the previous coordinator becomes `lead`. The current
+	 * coordinator stays coordinator whatever role it rejoins with; only a takeover changes that.
 	 */
 	join(swarmId: string, input: JoinInput): Member {
-		const swarm = this.#need(swarmId);
-		let handle = input.handle;
-		for (let n = 2; ; n++) {
-			const taken = this.member(swarmId, handle);
-			if (!taken || taken.session_id === (input.sessionId ?? null)) break;
-			handle = `${input.handle}-${n}`;
+		const base = input.handle.trim();
+		if (!base || RESERVED_HANDLES[base.toLowerCase()]) throw new Error(`handle "${base}" is reserved by the board`);
+		const asked = input.role.trim().replace(/^@/, "").toLowerCase();
+		if (!/^[a-z][a-z0-9_-]*$/.test(asked) || RESERVED_ROLES[asked]) {
+			throw new Error(`role "${input.role}" is not allowed: use a lowercase word such as worker, verifier, monitor`);
 		}
-		const now = this.#now();
-		const since = this.#scalar("SELECT coalesce(max(id), 0) AS n FROM posts WHERE swarm = ?", swarmId);
-		this.#q(
-			`INSERT INTO members (swarm, handle, role, model, agent_id, session_id, pid, since, joined_at, last_seen)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-			ON CONFLICT (swarm, handle) DO UPDATE SET role = excluded.role, model = coalesce(excluded.model, model),
-				agent_id = excluded.agent_id, pid = excluded.pid, state = 'idle', last_seen = excluded.last_seen`,
-		).run(
-			swarmId,
-			handle,
-			input.role,
-			input.model ?? null,
-			input.agentId ?? null,
-			input.sessionId ?? null,
-			input.pid ?? null,
-			since,
-			now,
-			now,
-		);
-		if (input.role === "coordinator" && swarm.coordinator !== handle) {
-			if (swarm.coordinator) {
-				this.#q("UPDATE members SET role = 'lead' WHERE swarm = ? AND handle = ? AND role = 'coordinator'").run(
-					swarmId,
-					swarm.coordinator,
-				);
+		return this.#tx(() => {
+			const swarm = this.#need(swarmId);
+			let handle = base;
+			let existing = this.member(swarmId, handle);
+			for (let n = 2; existing && existing.session_id !== (input.sessionId ?? null); n++) {
+				handle = `${base}-${n}`;
+				existing = this.member(swarmId, handle);
 			}
-			this.#q("UPDATE swarms SET coordinator = ? WHERE id = ?").run(handle, swarmId);
-		}
-		return this.member(swarmId, handle)!;
+			const role = existing && swarm.coordinator === handle ? "coordinator" : asked;
+			const now = this.#now();
+			const head = this.#scalar("SELECT coalesce(max(id), 0) AS n FROM posts WHERE swarm = ?", swarmId);
+			this.#q(
+				`INSERT INTO members (swarm, handle, role, model, agent_id, session_id, pid, since, joined_at, last_seen)
+				VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9)
+				ON CONFLICT (swarm, handle) DO UPDATE SET
+					since = CASE WHEN role != excluded.role THEN excluded.since ELSE since END,
+					role = excluded.role, model = coalesce(excluded.model, model), agent_id = excluded.agent_id,
+					pid = excluded.pid, state = 'idle', waiting = 0, last_seen = excluded.last_seen`,
+			).run(
+				swarmId,
+				handle,
+				role,
+				input.model ?? null,
+				input.agentId ?? null,
+				input.sessionId ?? null,
+				input.pid ?? null,
+				head,
+				now,
+			);
+			if (role === "coordinator" && swarm.coordinator !== handle) {
+				if (swarm.coordinator) {
+					this.#q(
+						"UPDATE members SET role = 'lead', since = ? WHERE swarm = ? AND handle = ? AND role = 'coordinator'",
+					).run(head, swarmId, swarm.coordinator);
+				}
+				this.#q("UPDATE swarms SET coordinator = ? WHERE id = ?").run(handle, swarmId);
+			}
+			const joined = this.member(swarmId, handle);
+			if (!joined) throw new Error(`join of ${handle} to ${swarmId} was not stored`);
+			return joined;
+		});
+	}
+
+	/** Point a membership at the session, process and agent that now runs it (resume, fork, restart). */
+	rebind(swarmId: string, handle: string, to: { sessionId: string; agentId: string; pid: number; model?: string }): void {
+		this.#q(
+			`UPDATE members SET session_id = ?, agent_id = ?, pid = ?, model = coalesce(?, model), state = 'idle',
+			waiting = 0, last_seen = ? WHERE swarm = ? AND handle = ?`,
+		).run(to.sessionId, to.agentId, to.pid, to.model ?? null, this.#now(), swarmId, handle);
 	}
 
 	member(swarmId: string, handle: string): Member | undefined {
@@ -311,24 +368,30 @@ export class Store {
 		return this.#q("SELECT * FROM members WHERE swarm = ? ORDER BY joined_at, rowid").all(swarmId) as Member[];
 	}
 
+	/** The membership a session used last (a session can have joined several swarms). */
 	memberBySession(sessionId: string): Member | undefined {
 		const row = this.#q(
-			"SELECT * FROM members WHERE session_id = ? AND state != 'left' ORDER BY joined_at DESC, rowid DESC LIMIT 1",
-		).get(
-			sessionId,
-		);
+			"SELECT * FROM members WHERE session_id = ? AND state != 'left' ORDER BY last_seen DESC, rowid DESC LIMIT 1",
+		).get(sessionId);
 		return (row as Member | null) ?? undefined;
 	}
 
-	/** The live membership of an in-process agent (by registry id), e.g. a spawner whose children auto-join. */
+	/**
+	 * The live membership of an in-process agent (by registry id), e.g. a spawner whose children auto-join.
+	 * ponytail: (agent id, pid) is not unique across an omp restart that reuses the pid after a crash; callers
+	 * mark memberships offline on shutdown and session switches, which covers every orderly path.
+	 */
 	memberByAgent(agentId: string, pid: number): Member | undefined {
 		const row = this.#q(
-			"SELECT * FROM members WHERE agent_id = ? AND pid = ? AND state NOT IN ('offline', 'left') ORDER BY joined_at DESC, rowid DESC LIMIT 1",
+			"SELECT * FROM members WHERE agent_id = ? AND pid = ? AND state NOT IN ('offline', 'left') ORDER BY last_seen DESC, rowid DESC LIMIT 1",
 		).get(agentId, pid);
 		return (row as Member | null) ?? undefined;
 	}
 
-	/** Record liveness and activity; any activity also renews the member's task leases. */
+	/**
+	 * Record liveness and activity. Activity renews the member's task leases; going `offline` or `left` ends
+	 * them at once so others can pick the work up. A state change also clears a stuck `waiting` flag.
+	 */
 	touch(
 		swarmId: string,
 		handle: string,
@@ -336,9 +399,9 @@ export class Store {
 	): void {
 		const now = this.#now();
 		this.#q(
-			`UPDATE members SET last_seen = ?, state = coalesce(?, state), activity = coalesce(?, activity),
-			ctx_pct = coalesce(?, ctx_pct), waiting = coalesce(?, waiting), model = coalesce(?, model)
-			WHERE swarm = ? AND handle = ?`,
+			`UPDATE members SET last_seen = ?1, state = coalesce(?2, state), activity = coalesce(?3, activity),
+			ctx_pct = coalesce(?4, ctx_pct), waiting = coalesce(?5, CASE WHEN ?2 IS NULL THEN waiting ELSE 0 END),
+			model = coalesce(?6, model) WHERE swarm = ?7 AND handle = ?8`,
 		).run(
 			now,
 			patch.state ?? null,
@@ -349,32 +412,34 @@ export class Store {
 			swarmId,
 			handle,
 		);
-		if (patch.state === undefined || patch.state === "working" || patch.state === "idle") {
-			this.#q("UPDATE tasks SET lease_until = ? WHERE swarm = ? AND claimed_by = ? AND status = 'claimed'").run(
-				now + LEASE_MS,
-				swarmId,
-				handle,
-			);
-		}
+		const gone = patch.state === "offline" || patch.state === "left";
+		this.#q("UPDATE tasks SET lease_until = ? WHERE swarm = ? AND claimed_by = ? AND status = 'claimed'").run(
+			gone ? now - 1 : now + LEASE_MS,
+			swarmId,
+			handle,
+		);
 	}
 
-	#recipient(swarm: Swarm, from: Sender, to: string | undefined): string {
-		const raw = to?.trim().replace(/^@/, "") ?? "";
-		if (!raw) return from.role === "coordinator" ? "*" : (swarm.coordinator ?? "*");
+	// ------------------------------------------------------------ posts
+
+	/**
+	 * The stored recipient for `to` (`*`, `user`, a handle, or `@role`), or undefined when it names nothing.
+	 * `@name` prefers a role, a bare name prefers a handle; exact handles beat case-insensitive ones.
+	 */
+	resolveRecipient(swarmId: string, to: string): string | undefined {
+		const text = to.trim();
+		const raw = text.replace(/^@/, "");
 		const lower = raw.toLowerCase();
-		if (lower === "*" || lower === "all") return "*";
-		if (lower === "coordinator" && swarm.coordinator) return swarm.coordinator;
+		if (!raw) return undefined;
+		if (lower === "*" || lower === "all" || lower === "everyone") return "*";
 		if (lower === "user" || lower === "operator") return "user";
-		const members = this.members(swarm.id);
-		const byHandle = members.find(m => m.handle.toLowerCase() === lower);
-		if (byHandle) return byHandle.handle;
+		if (lower === "coordinator") return this.swarm(swarmId)?.coordinator ?? undefined;
+		const members = this.members(swarmId);
 		const roles = new Set(members.map(m => m.role));
 		const role = [lower, lower.replace(/s$/, "")].find(r => roles.has(r));
-		if (role) return `@${role}`;
-		throw new Error(
-			`unknown recipient "${to}"; members: ${members.map(m => m.handle).join(", ") || "none"}; ` +
-				`roles: ${[...roles].map(r => `@${r}`).join(", ") || "none"}; or "all", "coordinator", "user"`,
-		);
+		const handle = (members.find(m => m.handle === raw) ?? members.find(m => m.handle.toLowerCase() === lower))?.handle;
+		const [first, second] = text.startsWith("@") ? [role && `@${role}`, handle] : [handle, role && `@${role}`];
+		return first ?? second;
 	}
 
 	#insertPost(
@@ -401,15 +466,28 @@ export class Store {
 		const kind = (input.kind ?? "note") as PostKind;
 		if (!POST_KINDS.includes(kind)) throw new Error(`kind must be one of: ${POST_KINDS.join(", ")}`);
 		if (!input.body.trim()) throw new Error("body is empty");
-		const recipient = this.#recipient(swarm, from, input.to);
+		let recipient: string | undefined;
+		if (input.to?.trim()) {
+			recipient = this.resolveRecipient(swarmId, input.to);
+			if (!recipient) {
+				const members = this.members(swarmId);
+				throw new Error(
+					`unknown recipient "${input.to}"; members: ${members.map(m => m.handle).join(", ") || "none"}; ` +
+						`roles: ${[...new Set(members.map(m => `@${m.role}`))].join(", ") || "none"}; or all, coordinator, user`,
+				);
+			}
+		} else {
+			recipient = from.handle === swarm.coordinator ? "*" : (swarm.coordinator ?? "*");
+		}
 		return this.#insertPost(swarmId, from, recipient, kind, input.task ?? null, input.body, input.origin ?? null);
 	}
 
-	/** Members a post is addressed to (never its sender). */
+	/** Members a post is addressed to: never its sender, never members who left. */
 	recipients(post: Post): Member[] {
 		return this.members(post.swarm).filter(
 			m =>
 				m.handle !== post.sender &&
+				m.state !== "left" &&
 				(post.recipient === m.handle ||
 					post.recipient === `@${m.role}` ||
 					(post.recipient === "*" && m.role !== "lead")),
@@ -424,9 +502,21 @@ export class Store {
 		return this.#scalar(`SELECT count(*) AS n ${INBOX_WHERE}`, swarmId, handle);
 	}
 
+	/** Take a post for delivery to `handle`; false when it was already delivered or taken (push vs. pull). */
+	claimDelivery(handle: string, postId: number): boolean {
+		return Number(this.#q("INSERT OR IGNORE INTO deliveries (post, handle) VALUES (?, ?)").run(postId, handle).changes) > 0;
+	}
+
+	/** Put a post back in the inbox after a delivery that was claimed but failed. */
+	releaseDelivery(handle: string, postId: number): void {
+		this.#q("DELETE FROM deliveries WHERE post = ? AND handle = ?").run(postId, handle);
+	}
+
 	markDelivered(handle: string, ids: number[]): void {
-		const stmt = this.#q("INSERT OR IGNORE INTO deliveries (post, handle) VALUES (?, ?)");
-		for (const id of ids) stmt.run(id, handle);
+		if (ids.length === 0) return;
+		this.#tx(() => {
+			for (const id of ids) this.claimDelivery(handle, id);
+		});
 	}
 
 	/** Recent posts, oldest first. */
@@ -443,9 +533,20 @@ export class Store {
 		return (rows as Post[]).reverse();
 	}
 
+	/** The swarm's standing decisions (interfaces, conventions), oldest first. */
+	decisions(swarmId: string, limit = 20): Post[] {
+		const rows = this.#q("SELECT * FROM posts WHERE swarm = ? AND kind = 'decision' ORDER BY id DESC LIMIT ?").all(
+			swarmId,
+			limit,
+		);
+		return (rows as Post[]).reverse();
+	}
+
 	postCount(swarmId: string): number {
 		return this.#scalar("SELECT count(*) AS n FROM posts WHERE swarm = ?", swarmId);
 	}
+
+	// ------------------------------------------------------------ tasks
 
 	task(swarmId: string, id: number): Task | undefined {
 		return (this.#q("SELECT * FROM tasks WHERE swarm = ? AND id = ?").get(swarmId, id) as Task | null) ?? undefined;
@@ -455,7 +556,8 @@ export class Store {
 		return this.#q("SELECT * FROM tasks WHERE swarm = ? ORDER BY id").all(swarmId) as Task[];
 	}
 
-	addTasks(swarmId: string, from: Sender, items: TaskInput[]): Task[] {
+	/** Add tasks; `notices` are wake-ups for idle workers that can start one right away. */
+	addTasks(swarmId: string, from: Sender, items: TaskInput[]): { tasks: Task[]; notices: Post[] } {
 		this.#need(swarmId);
 		return this.#tx(() => {
 			const keys = new Map<string, number>();
@@ -473,6 +575,9 @@ export class Store {
 					if (id === undefined) throw new Error(`dependency "${dep}" must be a task id or the key of an earlier item`);
 					return id;
 				});
+				// Pins are compared with member roles and handles: store them the way those are written.
+				const role = item.role?.trim().replace(/^@/, "").toLowerCase() || null;
+				const assignee = item.assignee?.trim().replace(/^@/, "") || null;
 				const { lastInsertRowid } = this.#q(
 					`INSERT INTO tasks (swarm, title, spec, role, assignee, deps, priority, created_by, created_at, updated_at)
 					VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -480,8 +585,8 @@ export class Store {
 					swarmId,
 					item.title.trim(),
 					item.spec ?? null,
-					item.role ?? null,
-					item.assignee ?? null,
+					role,
+					assignee,
 					JSON.stringify(deps),
 					item.priority ?? 0,
 					from.handle,
@@ -490,80 +595,180 @@ export class Store {
 				);
 				const id = Number(lastInsertRowid);
 				if (item.key) keys.set(item.key, id);
-				created.push(this.task(swarmId, id)!);
+				const task = this.task(swarmId, id);
+				if (task) created.push(task);
 			}
-			return created;
+			return { tasks: created, notices: this.#nudge(swarmId) };
 		});
 	}
 
+	/** Dependencies not done yet (including ones that never will be). */
 	pendingDeps(task: Task): number[] {
 		return depIds(task).filter(id => this.task(task.swarm, id)?.status !== "done");
 	}
 
+	/** Dependencies that ended without being done, so the task can never run as planned. */
+	deadDeps(task: Task): Task[] {
+		return depIds(task)
+			.map(id => this.task(task.swarm, id))
+			.filter(dep => dep !== undefined)
+			.filter(dep => dep.status === "failed" || dep.status === "cancelled");
+	}
+
+	/** Why `me` cannot take `task` right now; undefined when it can. */
 	#blocked(task: Task, me: Sender, now: number): string | undefined {
 		if (task.status === "claimed" && (task.lease_until ?? 0) >= now) {
-			return task.claimed_by === me.handle
-				? "is already yours"
-				: `is claimed by ${task.claimed_by} until ${clockTime(task.lease_until!)}`;
+			return `is claimed by ${task.claimed_by} until ${clockTime(task.lease_until ?? now)}`;
 		}
 		if (task.status !== "open" && task.status !== "claimed") return `is ${task.status}`;
-		if (task.assignee && task.assignee !== me.handle) return `is assigned to ${task.assignee}`;
-		if (task.role && task.role !== me.role) return `is reserved for role ${task.role}`;
+		if (task.assignee && task.assignee.toLowerCase() !== me.handle.toLowerCase()) return `is assigned to ${task.assignee}`;
+		// Unpinned tasks are implementation work: a verifier or monitor asking for "the next task" must not get one.
+		const role = task.role ?? (task.assignee ? me.role : "worker");
+		if (role !== me.role && role !== `${me.role}s`) return `is for role ${role}`;
+		const dead = this.deadDeps(task);
+		if (dead.length) return `depends on ${dead.map(d => `#${d.id} (${d.status})`).join(", ")} and can never run as planned`;
 		const pending = this.pendingDeps(task);
-		if (pending.length) return `is waiting on ${pending.map(id => `#${id}`).join(", ")}`;
+		if (pending.length) return `is waiting on ${refs(pending)}`;
 		return undefined;
 	}
 
 	/**
-	 * Claim task `id`, or the best claimable one (priority, then age). Taking over an expired lease posts an
-	 * alert to the coordinator. Returns `reason` when nothing could be claimed.
+	 * Offer each open task to one member that could start it now and holds no task. Each task is announced
+	 * once per time it becomes open. Members whose turn ended come first (they need the wake); members still
+	 * mid-turn or waiting in `swarm_read` are told too, because a turn that already saw "nothing claimable" would
+	 * otherwise end without ever hearing of the task; parked members come last (the post revives them).
 	 */
-	claim(swarmId: string, me: Sender, id?: number): { task?: Task; reclaimed?: Post; reason?: string } {
+	#nudge(swarmId: string, except?: string): Post[] {
+		const now = this.#now();
+		const tasks = this.tasks(swarmId);
+		const holding = new Set(tasks.filter(t => t.status === "claimed").map(t => t.claimed_by));
+		const order: Record<Member["state"], number> = { idle: 0, working: 1, offline: 2, left: 3 };
+		const free = this.members(swarmId)
+			.filter(m => m.state !== "left" && !SUPERVISORS[m.role] && !holding.has(m.handle) && m.handle !== except)
+			.sort((a, b) => order[a.state] - order[b.state]);
+		const notices: Post[] = [];
+		for (const task of tasks.filter(t => t.status === "open").sort((a, b) => b.priority - a.priority || a.id - b.id)) {
+			const announced = this.#scalar(
+				"SELECT count(*) AS n FROM posts WHERE swarm = ? AND task = ? AND sender = 'swarm' AND kind = 'directive' AND ts >= ?",
+				swarmId,
+				task.id,
+				task.updated_at,
+			);
+			if (announced) continue;
+			const at = free.findIndex(m => this.#blocked(task, m, now) === undefined);
+			if (at < 0) continue;
+			const [member] = free.splice(at, 1);
+			notices.push(
+				this.#insertPost(
+					swarmId,
+					SYSTEM,
+					member.handle,
+					"directive",
+					task.id,
+					`#${task.id} "${task.title}" is ready and you are free: swarm_claim(task: ${task.id}).`,
+					null,
+				),
+			);
+		}
+		return notices;
+	}
+
+	/** A board-generated alert to the coordinator (or everyone, while there is none). */
+	alert(swarmId: string, body: string): Post {
+		return this.#insertPost(swarmId, SYSTEM, this.#need(swarmId).coordinator ?? "*", "alert", null, body, null);
+	}
+
+	/**
+	 * Claim task `id`, or the best claimable one (priority, then age). A member holds one claim at a time:
+	 * while it holds one, `claim()` returns that task. Taking over someone else's lapsed lease alerts the
+	 * coordinator; after {@link MAX_ATTEMPTS} lapses the task is blocked for the coordinator instead.
+	 */
+	claim(swarmId: string, me: Sender, id?: number): { task?: Task; held?: boolean; notices: Post[]; reason?: string } {
 		const swarm = this.#need(swarmId);
 		return this.#tx(() => {
 			const now = this.#now();
-			const candidates =
-				id === undefined
-					? (this.#q("SELECT * FROM tasks WHERE swarm = ? AND status IN ('open', 'claimed') ORDER BY priority DESC, id").all(
-							swarmId,
-						) as Task[])
-					: [this.task(swarmId, id)].filter(t => t !== undefined);
-			if (id !== undefined && candidates.length === 0) return { reason: `#${id} is not a task in this swarm` };
+			const notices: Post[] = [];
+			if (swarm.ended_at) return { notices, reason: "the swarm is closed: finish your turn" };
+			const all = this.tasks(swarmId);
+			const mine = all.find(t => t.status === "claimed" && t.claimed_by === me.handle && (id === undefined || t.id === id));
+			if (mine) {
+				this.#q("UPDATE tasks SET lease_until = ? WHERE id = ?").run(now + LEASE_MS, mine.id);
+				return { task: this.task(swarmId, mine.id), held: true, notices };
+			}
+			const wanted = id === undefined ? undefined : all.find(t => t.id === id);
+			if (id !== undefined && !wanted) return { notices, reason: `#${id} is not a task in this swarm` };
+			const candidates = wanted
+				? [wanted]
+				: all
+						.filter(t => t.status === "open" || t.status === "claimed")
+						.sort((a, b) => b.priority - a.priority || a.id - b.id);
+			const coordinator = swarm.coordinator ?? "*";
 			let reason: string | undefined;
 			for (const task of candidates) {
 				reason = this.#blocked(task, me, now);
-				if (reason === "is already yours" && id !== undefined) return { task };
 				if (reason) continue;
+				const takeover = task.status === "claimed";
+				if (takeover && task.attempts >= MAX_ATTEMPTS) {
+					reason = `was blocked: its lease lapsed ${task.attempts} times`;
+					this.#q(
+						"UPDATE tasks SET status = 'blocked', lease_until = NULL, result = ?, updated_at = ? WHERE id = ?",
+					).run(`Lease lapsed ${task.attempts} times (last holder ${task.claimed_by}).`, now, task.id);
+					notices.push(
+						this.#insertPost(
+							swarmId,
+							SYSTEM,
+							coordinator,
+							"alert",
+							task.id,
+							`#${task.id} "${task.title}" is blocked: ${task.attempts} holders in a row went silent (last: ${task.claimed_by}). Split it, respecify it, or reopen it.`,
+							null,
+						),
+					);
+					continue;
+				}
 				this.#q(
-					"UPDATE tasks SET status = 'claimed', claimed_by = ?, lease_until = ?, attempts = attempts + 1, updated_at = ? WHERE id = ?",
+					`UPDATE tasks SET status = 'claimed', claimed_by = ?, lease_until = ?, attempts = attempts + 1,
+					result = NULL, updated_at = ? WHERE id = ?`,
 				).run(me.handle, now + LEASE_MS, now, task.id);
-				const reclaimed =
-					task.status === "claimed"
-						? this.#insertPost(
-								swarmId,
-								SYSTEM,
-								swarm.coordinator ?? "*",
-								"alert",
-								task.id,
-								`Lease on #${task.id} "${task.title}" held by ${task.claimed_by} expired; reclaimed by ${me.handle} (attempt ${task.attempts + 1}).`,
-								null,
-							)
-						: undefined;
-				return { task: this.task(swarmId, task.id), reclaimed };
+				if (takeover) {
+					notices.push(
+						this.#insertPost(
+							swarmId,
+							SYSTEM,
+							coordinator,
+							"alert",
+							task.id,
+							`Lease on #${task.id} "${task.title}" held by ${task.claimed_by} expired; reclaimed by ${me.handle} (attempt ${task.attempts + 1}).`,
+							null,
+						),
+					);
+				}
+				return { task: this.task(swarmId, task.id), notices };
 			}
-			if (id !== undefined) return { reason: `#${id} ${reason}` };
+			if (wanted) return { notices, reason: `#${wanted.id} ${reason}` };
 			const counts = this.#counts(this.tasks(swarmId));
+			const waiting = all.filter(t => t.status === "open").map(t => `#${t.id} ${this.#blocked(t, me, now)}`);
 			return {
-				reason: `nothing claimable: ${counts.open} open (waiting on deps, role, or assignee), ${counts.claimed} claimed, ${counts.blocked} blocked, ${counts.done} done`,
+				notices,
+				reason:
+					`${counts.open} open, ${counts.claimed} claimed, ${counts.blocked} blocked, ${counts.done} done, ${counts.failed} failed` +
+					(waiting.length ? `. Not for you yet: ${waiting.slice(0, 6).join("; ")}` : ""),
 			};
 		});
 	}
 
 	/**
-	 * Move a task to `status` (`open` releases it). Only its claimant or a coordinator/lead/operator may.
-	 * Anyone but the coordinator also reports the change to the coordinator.
+	 * Move a task to `status` (`open` releases it). The claimant may do this while it holds the claim; a
+	 * coordinator, lead or operator always may. Anyone but the coordinator also reports to the coordinator.
+	 * `notices` wake idle workers for tasks this unblocked and warn about dependents it stranded.
 	 */
-	updateTask(swarmId: string, actor: Sender, id: number, status: string, note?: string): { task: Task; report?: Post } {
+	updateTask(
+		swarmId: string,
+		actor: Sender,
+		id: number,
+		status: string,
+		note?: string,
+	): TaskUpdate {
 		if (!(UPDATE_STATUSES as readonly string[]).includes(status)) {
 			throw new Error(`status must be one of: ${UPDATE_STATUSES.join(", ")}`);
 		}
@@ -572,28 +777,70 @@ export class Store {
 			const task = this.task(swarmId, id);
 			if (!task) throw new Error(`#${id} is not a task in this swarm`);
 			const role = this.member(swarmId, actor.handle)?.role ?? actor.role;
-			if (task.claimed_by !== actor.handle && MANAGERS[role] !== true) {
+			if (MANAGERS[role] !== true && !(task.status === "claimed" && task.claimed_by === actor.handle)) {
 				throw new Error(
-					`#${id} is ${task.claimed_by ? `claimed by ${task.claimed_by}` : "not claimed by you"}; only its claimant or the coordinator can change it`,
+					task.status === "claimed"
+						? `#${id} is claimed by ${task.claimed_by}; only its claimant or the coordinator can change it`
+						: `#${id} is ${task.status} and not claimed by you; only the coordinator can change it now`,
 				);
 			}
 			this.#q(
 				`UPDATE tasks SET status = ?1, result = coalesce(?2, result), lease_until = NULL,
 				claimed_by = CASE WHEN ?1 = 'open' THEN NULL ELSE claimed_by END, updated_at = ?3 WHERE id = ?4`,
 			).run(status, note ?? null, this.#now(), id);
-			const report =
-				swarm.coordinator === actor.handle
-					? undefined
-					: this.#insertPost(
-							swarmId,
-							actor,
-							swarm.coordinator ?? "*",
-							"report",
-							id,
-							`[${status}] #${id} ${task.title}${note ? `\n${note}` : ""}`,
-							null,
-						);
-			return { task: this.task(swarmId, id)!, report };
+			const coordinator = swarm.coordinator ?? "*";
+			const byCoordinator = swarm.coordinator === actor.handle;
+			const report = byCoordinator
+				? undefined
+				: this.#insertPost(
+						swarmId,
+						actor,
+						coordinator,
+						"report",
+						id,
+						`[${status}] #${id} ${task.title}${note ? `\n${note}` : ""}`,
+						null,
+					);
+			const stranded =
+				status === "failed" || status === "cancelled"
+					? this.tasks(swarmId).filter(t => t.status === "open" && depIds(t).includes(id))
+					: [];
+			const notices = this.#nudge(swarmId, actor.handle);
+			if (stranded.length && !byCoordinator) {
+				notices.push(
+					this.#insertPost(
+						swarmId,
+						SYSTEM,
+						coordinator,
+						"alert",
+						id,
+						`#${id} "${task.title}" is ${status}, so ${refs(stranded.map(t => t.id))} can never run as planned. Reopen #${id}, or cancel and re-add the dependents.`,
+						null,
+					),
+				);
+			}
+			const updated = this.task(swarmId, id);
+			if (!updated) throw new Error(`#${id} disappeared during the update`);
+			return { task: updated, report, notices, stranded };
+		});
+	}
+
+	/** End the swarm: no more claims, and everyone is told to wrap up. Managers only. */
+	close(swarmId: string, actor: Sender, summary?: string): Post {
+		this.#need(swarmId);
+		const role = this.member(swarmId, actor.handle)?.role ?? actor.role;
+		if (MANAGERS[role] !== true) throw new Error("only the coordinator, a lead, or the operator can close the swarm");
+		return this.#tx(() => {
+			this.#q("UPDATE swarms SET ended_at = coalesce(ended_at, ?) WHERE id = ?").run(this.#now(), swarmId);
+			return this.#insertPost(
+				swarmId,
+				SYSTEM,
+				"*",
+				"directive",
+				null,
+				`Swarm closed by ${actor.handle}${summary ? `: ${summary}` : "."}\nDo not claim more tasks. Report or release anything you hold, then end your turn.`,
+				null,
+			);
 		});
 	}
 
@@ -603,7 +850,8 @@ export class Store {
 		return counts;
 	}
 
-	status(swarmId: string): SwarmStatus {
+	/** `viewer`: the member asking, whose own turn must not count as the swarm making progress. */
+	status(swarmId: string, viewer?: string): SwarmStatus {
 		const swarm = this.#need(swarmId);
 		const now = this.#now();
 		const tasks = this.tasks(swarmId);
@@ -613,13 +861,17 @@ export class Store {
 			health: health(m, now),
 			task: tasks.find(t => t.status === "claimed" && t.claimed_by === m.handle),
 		}));
+		const closed = swarm.ended_at !== null;
+		const progressing = members.some(m => m.health === "working" && m.handle !== viewer && m.role !== "monitor");
 		return {
 			swarm,
+			closed,
 			members,
 			tasks,
 			counts,
 			expired: tasks.filter(t => t.status === "claimed" && (t.lease_until ?? 0) < now),
-			stalled: counts.open + counts.claimed + counts.blocked > 0 && !members.some(m => m.health === "working"),
+			stranded: tasks.filter(t => t.status === "open" && this.deadDeps(t).length > 0),
+			stalled: !closed && counts.open + counts.claimed + counts.blocked > 0 && !progressing,
 			posts: this.postCount(swarmId),
 		};
 	}
