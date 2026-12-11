@@ -1056,8 +1056,9 @@ fi
 for p in $(pgrep -f -- "$log" 2>/dev/null || true); do
   if [ "$p" != "$$" ] && [ "$p" != "$PPID" ]; then
     cmd="$(ps -p "$p" -o args= 2>/dev/null || true)"
+    # Empty: already gone, e.g. this probe's own command-substitution subshell, which carries "$log" too.
     case "$cmd" in
-      *pgrep*) ;;
+      ""|*pgrep*) ;;
       *) echo "ALIVE"; exit 0 ;;
     esac
   fi
