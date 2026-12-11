@@ -3,6 +3,10 @@
 [NousResearch/proof-finder](https://github.com/NousResearch/proof-finder) (Hermes Agent plugin, MIT) ported to omp:
 autonomous Lean 4 theorem proving, counterexample disproof, and `lake comparator` verification.
 
+> This marketplace (`exotic-matter`) also ships [`swarm`](plugins/swarm/README.md): an agent swarm board with
+> coordinator / worker / monitor agents on any mix of models, and a live operator board
+> (`omp plugin install swarm@exotic-matter`).
+
 | Hermes surface | omp port |
 | --- | --- |
 | 15 agent tools (`proof_*`, `lean_*`, `math_python`) | Same tools over MCP (`server.py`, stdlib only), core vendored in `proof_finder/` @ `fed1efe` (one patch: primed theorem names) |
