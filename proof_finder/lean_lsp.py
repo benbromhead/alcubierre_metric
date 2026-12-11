@@ -40,6 +40,7 @@ class _DocState:
     diagnostics: list[dict[str, Any]] = field(default_factory=list)
     done_event: threading.Event = field(default_factory=threading.Event)
     has_ever_completed: bool = False
+    is_open: bool = False
 
 
 class LeanLspSession:
@@ -197,77 +198,100 @@ class LeanLspSession:
             if uri:
                 with self._state_lock:
                     doc = self._docs.get(uri)
-                    if doc is not None and (ver is None or int(ver) == doc.version):
+                    # A closed file's diagnostics are cleared by the server; the cached ones must survive.
+                    if doc is not None and doc.is_open and (ver is None or int(ver) == doc.version):
                         doc.diagnostics = list(params.get("diagnostics") or [])
 
     def _uri_for(self, rel_path: str) -> str:
         clean = _clean_rel_path(rel_path)
         return f"file://{self.workspace_path}/{clean}"
 
-    def sync_document(self, rel_path: str, text: str, timeout: float = 90.0) -> tuple[str, list[dict[str, Any]], int]:
-        """Open or update a document and block via ``textDocument/waitForDiagnostics`` until version finishes."""
+    def _close_document(self, uri: str) -> None:
+        """Tell the server to drop the file (its elaborated state is what fills RAM); the cached result stays."""
+        with self._state_lock:
+            doc = self._docs.get(uri)
+            if doc is None or not doc.is_open:
+                return
+            doc.is_open = False
+        try:
+            self._send({"jsonrpc": "2.0", "method": "textDocument/didClose", "params": {"textDocument": {"uri": uri}}})
+        except Exception:
+            pass  # server already gone: nothing left to free
+
+    def sync_document(
+        self, rel_path: str, text: str, timeout: float = 90.0, *, keep_open: bool = False
+    ) -> tuple[str, list[dict[str, Any]], int]:
+        """Elaborate ``text`` and block via ``textDocument/waitForDiagnostics``; closes the file unless ``keep_open``.
+
+        The caller of ``keep_open=True`` closes it with ``_close_document``.
+        """
         t0 = time.monotonic()
         self.last_used = t0
         uri = self._uri_for(rel_path)
         with self._state_lock:
             doc = self._docs.get(uri)
-            if doc is not None and doc.text == text and doc.has_ever_completed:
+            if doc is not None and doc.text == text and doc.has_ever_completed and (doc.is_open or not keep_open):
                 elapsed_ms = int((time.monotonic() - t0) * 1000)
                 return uri, list(doc.diagnostics), elapsed_ms
             if doc is None:
-                doc = _DocState(version=1, text=text)
+                doc = _DocState()
                 self._docs[uri] = doc
-                is_new = True
-                version = 1
-            else:
-                doc.version += 1
-                doc.text = text
-                doc.diagnostics = []
-                is_new = False
-                version = doc.version
-
-        if is_new:
-            self._send(
-                {
-                    "jsonrpc": "2.0",
-                    "method": "textDocument/didOpen",
-                    "params": {
-                        "textDocument": {
-                            "uri": uri,
-                            "languageId": "lean4",
-                            "version": version,
-                            "text": text,
-                        }
-                    },
-                }
-            )
-        else:
-            self._send(
-                {
-                    "jsonrpc": "2.0",
-                    "method": "textDocument/didChange",
-                    "params": {
-                        "textDocument": {"uri": uri, "version": version},
-                        "contentChanges": [{"text": text}],
-                    },
-                }
-            )
+            doc.version += 1
+            doc.text = text
+            doc.diagnostics = []
+            doc.has_ever_completed = False
+            was_open = doc.is_open
+            doc.is_open = True
+            version = doc.version
 
         try:
-            self._request(
-                "textDocument/waitForDiagnostics",
-                {"uri": uri, "version": version},
-                timeout=timeout,
-            )
-        except concurrent.futures.TimeoutError as exc:
-            raise TimeoutError(f"Lean LSP elaboration timed out after {timeout:.0f}s for {rel_path}") from exc
+            if was_open:
+                self._send(
+                    {
+                        "jsonrpc": "2.0",
+                        "method": "textDocument/didChange",
+                        "params": {
+                            "textDocument": {"uri": uri, "version": version},
+                            "contentChanges": [{"text": text}],
+                        },
+                    }
+                )
+            else:
+                self._send(
+                    {
+                        "jsonrpc": "2.0",
+                        "method": "textDocument/didOpen",
+                        "params": {
+                            "textDocument": {
+                                "uri": uri,
+                                "languageId": "lean4",
+                                "version": version,
+                                "text": text,
+                            }
+                        },
+                    }
+                )
+            try:
+                self._request(
+                    "textDocument/waitForDiagnostics",
+                    {"uri": uri, "version": version},
+                    timeout=timeout,
+                )
+            except concurrent.futures.TimeoutError as exc:
+                raise TimeoutError(f"Lean LSP elaboration timed out after {timeout:.0f}s for {rel_path}") from exc
 
-        elapsed_ms = int((time.monotonic() - t0) * 1000)
-        if not self.alive:
-            raise RuntimeError(f"Lean LSP server exited while checking {rel_path}")
-        with self._state_lock:
-            doc.has_ever_completed = True
-            diags = list(doc.diagnostics)
+            elapsed_ms = int((time.monotonic() - t0) * 1000)
+            if not self.alive:
+                raise RuntimeError(f"Lean LSP server exited while checking {rel_path}")
+            with self._state_lock:
+                if doc.version == version:
+                    doc.has_ever_completed = True
+                diags = list(doc.diagnostics)
+        except BaseException:
+            self._close_document(uri)
+            raise
+        if not keep_open:
+            self._close_document(uri)
         return uri, diags, elapsed_ms
 
     def check_code(self, rel_path: str, text: str, timeout: float = 90.0) -> dict[str, Any]:
@@ -322,45 +346,43 @@ class LeanLspSession:
     ) -> dict[str, Any]:
         """Query tactic goal, term goal, and optional hover at 1-indexed (line, character)."""
         self.last_used = time.monotonic()
-        if text is not None:
-            uri, _, _ = self.sync_document(rel_path, text, timeout=max(timeout, 60.0))
-        else:
+        if text is None:
             uri = self._uri_for(rel_path)
             with self._state_lock:
-                if uri not in self._docs:
-                    disk_text = self.runner.read_text(f"{self.workspace_path}/{_clean_rel_path(rel_path)}")
-                    need_open = disk_text
+                doc = self._docs.get(uri)
+                text = doc.text if doc is not None else None
+            if text is None:
+                text = self.runner.read_text(f"{self.workspace_path}/{_clean_rel_path(rel_path)}")
+        uri, _, _ = self.sync_document(rel_path, text, timeout=max(timeout, 60.0), keep_open=True)
+        try:
+            pos = {"line": max(0, int(line) - 1), "character": max(0, int(character) - 1)}
+            params = {"textDocument": {"uri": uri}, "position": pos}
+            goal_resp = self._request("$/lean/plainGoal", params, timeout=timeout)
+            term_resp = self._request("$/lean/plainTermGoal", params, timeout=timeout)
+
+            goal_result = goal_resp.get("result") or {}
+            term_result = term_resp.get("result") or {}
+            out: dict[str, Any] = {
+                "rel_path": _clean_rel_path(rel_path),
+                "line": int(line),
+                "col": int(character),
+                "goals": goal_result.get("goals") or [],
+                "rendered": goal_result.get("rendered") or "",
+                "term_goal": term_result.get("goal") or "",
+            }
+            if include_hover:
+                hover_resp = self._request("textDocument/hover", params, timeout=timeout)
+                hover_res = hover_resp.get("result") or {}
+                contents = hover_res.get("contents")
+                if isinstance(contents, dict):
+                    out["hover"] = str(contents.get("value") or "")
+                elif isinstance(contents, str):
+                    out["hover"] = contents
                 else:
-                    need_open = None
-            if need_open is not None:
-                uri, _, _ = self.sync_document(rel_path, need_open, timeout=max(timeout, 60.0))
-
-        pos = {"line": max(0, int(line) - 1), "character": max(0, int(character) - 1)}
-        params = {"textDocument": {"uri": uri}, "position": pos}
-        goal_resp = self._request("$/lean/plainGoal", params, timeout=timeout)
-        term_resp = self._request("$/lean/plainTermGoal", params, timeout=timeout)
-
-        goal_result = goal_resp.get("result") or {}
-        term_result = term_resp.get("result") or {}
-        out: dict[str, Any] = {
-            "rel_path": _clean_rel_path(rel_path),
-            "line": int(line),
-            "col": int(character),
-            "goals": goal_result.get("goals") or [],
-            "rendered": goal_result.get("rendered") or "",
-            "term_goal": term_result.get("goal") or "",
-        }
-        if include_hover:
-            hover_resp = self._request("textDocument/hover", params, timeout=timeout)
-            hover_res = hover_resp.get("result") or {}
-            contents = hover_res.get("contents")
-            if isinstance(contents, dict):
-                out["hover"] = str(contents.get("value") or "")
-            elif isinstance(contents, str):
-                out["hover"] = contents
-            else:
-                out["hover"] = ""
-        return out
+                    out["hover"] = ""
+            return out
+        finally:
+            self._close_document(uri)
 
     def close(self) -> None:
         self._closed = True

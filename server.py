@@ -35,7 +35,7 @@ if __name__ == "__main__":
 
 from proof_finder import lean_project, pf_tools, runner, store  # noqa: E402  (after fd redirection on purpose)
 
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 SUPPORTED_PROTOCOLS = ("2024-11-05", "2025-03-26", "2025-06-18", "2025-11-25")
 INSTRUCTIONS = (
     "Lean 4 theorem proving, counterexample disproof, and lake comparator verification (NousResearch proof-finder). "

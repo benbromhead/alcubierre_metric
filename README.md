@@ -108,6 +108,8 @@ inherits omp's environment):
 | `PROOF_FINDER_RUNNER_MODE` / `PROOF_FINDER_WSL_DISTRO` | `auto` / `Ubuntu` (WSL on Windows) |
 | `PROOF_FINDER_DB_PATH` | `~/.omp/plugin-data/proof-finder/data.db` |
 | `PROOF_FINDER_UNSANDBOXED_PYTHON` | unset. `1` lets `math_python` run model-written Python without bwrap, with your privileges and network (results then report `sandbox: "none"`) |
+| `PROOF_FINDER_MEMORY_MAX` | `25G`: RAM cap shared by every Lean, Lake, comparator and `math_python` process of all your proof-finder servers (one systemd user slice, no swap; the kernel kills the largest process inside it when it is exceeded). `off` disables. Linux with a systemd user session only; elsewhere there is no cap |
+| `PROOF_FINDER_MEMORY_SLICE` | `prooffinder.slice` (the slice that carries the cap; servers sharing a name share the cap) |
 
 Do not redefine the server in `~/.omp/agent/mcp.json` to pass an `env` block: the plugin's server is named
 `proof-finder:proof-finder`, so a user-level `proof-finder` entry is a second server with its own ledger and every

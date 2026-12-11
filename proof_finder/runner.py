@@ -5,6 +5,7 @@ All dynamic arguments pass as argv or stdin, never interpolated into shell strin
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import os
 import platform
@@ -45,6 +46,29 @@ _SETUP_STATE: dict[str, Any] = {
     "message": "",
     "log_tail": "",
 }
+
+
+@functools.lru_cache(maxsize=None)
+def _memory_scope(limit: str, slice_name: str) -> tuple[str, ...]:
+    """argv prefix that runs a command inside ``slice_name``, capped at ``limit`` of RAM (no swap) in total.
+
+    The slice belongs to the user's systemd instance, so every proof-finder server of this user (all omp
+    processes, all swarms) shares the one cap; the kernel OOM-kills inside the slice instead of the machine.
+    ponytail: no cap without a systemd user session and a delegated memory controller (macOS, WSL1, most
+    containers); the upgrade path there is a per-process RLIMIT_AS, which cannot bound the total.
+    """
+    if limit.strip().lower() in ("", "0", "off", "none", "infinity") or not shutil.which("systemd-run"):
+        return ()
+    try:
+        subprocess.run(
+            ["systemctl", "--user", "set-property", "--runtime", slice_name, f"MemoryMax={limit}", "MemorySwapMax=0"],
+            check=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=20,
+        )
+        prefix = ("systemd-run", "--user", "--scope", "--quiet", "--collect", f"--slice={slice_name}", "--")
+        subprocess.run([*prefix, "true"], check=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return ()
+    return prefix
 
 
 def get_setup_state() -> dict[str, Any]:
@@ -129,7 +153,11 @@ class LeanRunner:
                 cmd.extend(["-d", self.config.wsl_distro])
             cmd.extend(["--exec", "bash", "-c", script, "_"])
             return cmd + args
-        return ["bash", "-c", script, "_"] + args
+        scope = _memory_scope(
+            os.environ.get("PROOF_FINDER_MEMORY_MAX") or "25G",
+            os.environ.get("PROOF_FINDER_MEMORY_SLICE") or "prooffinder.slice",
+        )
+        return [*scope, "bash", "-c", script, "_"] + args
 
     def run_bash(
         self,
