@@ -1,0 +1,8 @@
+{
+	"name": "proof-finder",
+	"version": "0.1.0",
+	"description": "Lean 4 theorem proving, counterexample disproof, and lake comparator verification: NousResearch proof-finder ported to omp (MCP tools, skill, worker agents).",
+	"author": { "name": "Nous Research (core); omp port" },
+	"license": "MIT",
+	"repository": "https://github.com/NousResearch/proof-finder"
+}

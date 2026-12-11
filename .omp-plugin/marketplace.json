@@ -1,0 +1,13 @@
+{
+	"name": "exotic-matter",
+	"owner": { "name": "ben" },
+	"plugins": [
+		{
+			"name": "proof-finder",
+			"description": "Lean 4 theorem proving, counterexample disproof, and lake comparator verification (NousResearch proof-finder for omp).",
+			"version": "0.1.0",
+			"category": "tools",
+			"source": "./"
+		}
+	]
+}
