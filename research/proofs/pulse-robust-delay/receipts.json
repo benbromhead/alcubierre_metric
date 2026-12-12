@@ -1,0 +1,32 @@
+{
+  "project": "pulse-robust-delay",
+  "accepted": [
+    {
+      "project_id": "pulse-robust-delay",
+      "id": 183,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "3ae4a5f6219dede0c805632ef6a30de11ba573ab2f0d3bbb4d564f77a4bbdb0d",
+      "solution_sha256": "bfbb6c3251f02b45a914defa7c02203d11ee350a2d75733b828e0c2bb3826c89",
+      "started_at": 1797066698.4822116,
+      "finished_at": 1797066749.5470314,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "3ae4a5f6219dede0c805632ef6a30de11ba573ab2f0d3bbb4d564f77a4bbdb0d",
+    "src/Main.lean": "bfbb6c3251f02b45a914defa7c02203d11ee350a2d75733b828e0c2bb3826c89",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "4ae970b9ad3b21066aa2cbe91d9d8ee6a105411056a6f406a33843d12371427d",
+    "lakefile.toml": "1329daeea9e162ebe57e6477725a9594998445f8587ef70021deb95764bed3a2",
+    "lake-manifest.json": "0f16d646c02744a196958c2173897a91683d8b0d12e0c0c954899b1edf93be48",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

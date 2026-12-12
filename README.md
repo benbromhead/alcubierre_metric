@@ -93,12 +93,14 @@ Additional results from the same coordinators:
 
 - `s-596ae8` — Claude Fable 5.2 → Claude Opus 5.5: [A07i.4](research/papers/null-complete-bag.md), the null-complete capped chart (M2Open and SmallC → SmallC, BagC1 and BagC2); Opus 5.5: A08c.2, A08m.1 and A08o–p, building on Fable’s A08m.
 - `s-f490fd` — GPT-6.3 Astra: P05c.1 Cartesian trace reduction, P06h.1–i.1 delay thresholds and counterexample, P08e.1–h locality and lens tests, P09j.1 massive-field bridge, P01d–g slice and tube control, P12u.1 and P12v stress comparisons. The combined physical conclusions are not comparator results.
+- `s-596ae8` — Claude Opus 5.5: [A08o.2, A08p–u](DISCOVERIES.md#small-curvature-on-complete-lines) — SmallG’s generator and static rigidity, SmallH1’s flux, line example and slice bounds, SmallJ2’s complementary example and physical-distance weight, SmallN’s covariant reduction. The line tests are not spacetime counterexamples.
 
 The A01 and A02 extension checks in the register are analytical checks of those drafts, not new swarm discoveries.
 
 Outside the swarms, GPT-6.3 Astra derived the R22 analytical refinements A07i.4c (off-neck DEC test, BagMath) and A07i.4d (counterterm split, BagPhysics). These are not the chart discovery or certified conclusions.
 
 Attribution pending for A09b.1–2, A03d–e, A07i.3, A07i.4a–b (R22 analytical additions), A07l.1–2, P12t.2–3 and remaining review-only analyses in R10–R22, including R14’s stronger lower bound. Reports and draft bylines alone do not establish origin.
+Attribution pending for the additional A08u.2 analytical checks.
 
 ## Layout
 
