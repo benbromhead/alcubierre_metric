@@ -8,8 +8,8 @@ research pipeline. No human specialist review is recorded. See the [open review 
 Start with `Challenge.lean` to see exactly what was claimed, then `src/Main.lean` for the proof.
 For example, see the anomaly classification [statement](research/proofs/anec-m2-iff/Challenge.lean)
 and [proof](research/proofs/anec-m2-iff/src/Main.lean), or the small-curvature
-[statement](research/proofs/anec-small-curvature/Challenge.lean) and
-[proof](research/proofs/anec-small-curvature/src/Main.lean). The receipts record local checks,
+[statement](research/proofs/anec-wgh-full/Challenge.lean) and
+[proof](research/proofs/anec-wgh-full/src/Main.lean). The receipts record local checks,
 not independent reproduction of the papers.
 
 Two separate questions motivate this repository. The cosmology papers study the averaged null energy
@@ -40,19 +40,39 @@ the slow-variation test.
 
 ## Main results
 
-Units are $8\pi G=1$. Every result applies only to the model and hypotheses stated in its draft.
+Units are $8\pi G=1$. Every result applies only to the model and hypotheses stated in its draft. None has undergone independent external clean replay (R1) or human specialist review in quantum field theory on curved spacetime (R8).
+
+### Track A — Conformal-anomaly FRW & warped-product rigidity / classification
 
 | ID | Result | Status |
 | --- | --- | --- |
-| A01 | With pointwise NEC on the residual, universal achronal ANEC holds **iff** $\alpha=\beta=0$ in the chart model | [Draft](research/papers/anomaly-classification.md), internal formal root; revisions open |
-| A02 | For $\alpha<0$, $\beta>3\lvert\alpha\rvert/4$: arbitrarily small scalar curvature and real Ricci eigenvalues on an extendible domain, **not** slow variation | [Draft](research/papers/small-curvature.md), internal formal root; revisions open |
-| A03 | Closed FRW bounces with residual WEC and positive effective couplings still violate ANEC | [Draft](research/papers/positive-coupling.md), internal formal root |
-| A04 | For every $\alpha,\beta<0$: an open FRW vacuum + $\Lambda$ bounce with negative ANEC | [Draft](research/papers/open-vacuum-bounce.md), internal formal root |
-| A08a | Flat FRW rigidity under small curvature or positive effective coupling | [Draft](research/papers/flat-frw-rigidity.md), selected clauses formalized |
-| P05 | Signed three-angle obstruction: no local trace law of the specified form holds on a stationary radial Alcubierre wall | [Draft](research/papers/radial-trace-obstruction.md), formal root on reduced formulas |
-| P01 | Small-amplitude two-particle packets of a free scalar can approximate any continuous density profile on a compact region, including an Alcubierre wall shape | [Summary](research/alcubierre/packet-control-results.md), formal root; mostly prior art |
+| A09b | Flagship FRW synthesis: for $\alpha>0$ and arbitrary $k,\beta$, conditional $F>0$ and residual NEC on $\{Y>0\}$ force $Y\le0$ on all of $\mathbb R$; flat monotonicity under global residual NEC ($\beta+9\alpha\le0$); integrates closed-FRW calibration ([A07d](research/papers/closed-frw-rigidity.md)) and quantitatively bounds how A03 crosses it | [Draft](research/papers/frw-classification.md), Lean scalar kernels (`anec-frw-rigidity-kernels`); unreduced local model, R1/R8 open |
+| A08a | Flat-FRW rigidity under $\lvert\alpha R\rvert,\lvert\beta\lambda\rvert\le9/11$ or $\beta\ge0,F>0$ (includes non-tachyonic $\alpha<0$) | [Draft](research/papers/flat-frw-rigidity.md), end-to-end 4D chart Lean proofs (`anec-small-curvature`, `anec-effective-coupling`); R1/R8 open |
+| A01 | Foundational full-plane classification: with pointwise residual NEC alone, universal achronal ANEC holds **iff** $\alpha=\beta=0$ in the chart model (strong-curvature witnesses; non-GH static charts) | [Draft](research/papers/anomaly-classification.md), 4D chart Lean root (`anec-m2-iff`); R1/R8 open |
+| A03 | Closed-FRW counterexamples with physical $\beta>0$, $\alpha<0$, residual WEC/DEC, and $f>F>0$ (deeply nonperturbative, $\min F<0.04$) | [Draft](research/papers/positive-coupling.md), 4D chart Lean roots (`anec-effective-coupling-wide`, `anec-effective-coupling-static-wide`); R1/R8 open |
+
+**Consolidation roadmap (Track A):** A09b, A08a, A01, and A03—together with A07d as an absorbed closed-FRW calibration lemma—share one warped-product framework and local anomaly tensor law, and are planned for merger into a single unified FRW/warped-product classification paper (Paper 1) before external submission.
+
+### Track B — Non-FRW conformally flat counterexamples
+
+| ID | Result | Status |
+| --- | --- | --- |
+| A02 | For $\alpha<0$, $\beta>3\lvert\alpha\rvert/4$: arbitrarily small scalar curvature and real Ricci eigenvalues on a pinched extendible Cauchy chart (**amplitude-only**; **not** slow variation) | [Draft](research/papers/small-curvature.md), 4D chart Lean root (`anec-wgh-full`); R1/R8 open |
+
+**Consolidation roadmap (Track B):** A02 leads a separate non-FRW completeness and small-curvature track alongside [R20 (`cauchy-chart-counterexamples.md`)](research/papers/cauchy-chart-counterexamples.md) and [R22 (`null-complete-bag.md`)](research/papers/null-complete-bag.md), with [A08e (`lorentz-jet-rigidity.md`)](research/papers/lorentz-jet-rigidity.md) as a supporting 1D jet lemma, slated for a unified non-FRW paper (Paper 2) addressing the open simultaneous small-amplitude + slow-variation + completeness question.
+
+### Track C — Alcubierre walls, quantum packets & finite pulses
+
+*(Strictly separate from the cosmology tracks above.)*
+
+| ID | Result | Status |
+| --- | --- | --- |
+| P05 | Narrowly scoped technical note: signed three-angle obstruction for an exact prescribed trace law on a stationary, constant-velocity, unit-lapse radial Alcubierre wall | [Technical note](research/papers/radial-trace-obstruction.md), plain-only Lean root on reduced formulas (`alcubierre-mode-trace`); R1/R8 open |
+| P01 | Small-amplitude two-particle packets of a free scalar can approximate any continuous density profile on a compact region, including an Alcubierre wall shape | [Summary](research/alcubierre/packet-control-results.md), formal root (`weak-band-packet-control`); mostly prior art |
 | P03–P04 | Energy and variance lower bounds on sustained or ball-wide negative density | Analytical only |
 | P09 | A free massless scalar cannot produce nonpositive density at both flat ends of a finite pulse | Analytical, reviewed |
+
+**Archived companion and helper drafts (not listed as standalone papers):** [A04](research/papers/open-vacuum-bounce.md) (open-FRW bounce ODE note in the unphysical $\beta<0$ sign-changing-$F$ regime), [A07d](research/papers/closed-frw-rigidity.md) (closed-FRW scalar calibration absorbed into A09b §4), [A08e](research/papers/lorentz-jet-rigidity.md) (1D jet companion lemma to A08a), and [P07f](research/papers/endpoint-deficit.md) (Euclidean calculus helper lemma with no spacetime geometry) were revised for correctness and clarity and remain archived in [DISCOVERIES.md](DISCOVERIES.md) and `research/papers/`.
 
 ### What the pulse results establish
 

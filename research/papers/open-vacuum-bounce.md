@@ -1,10 +1,8 @@
----
-title: "Global open Friedmann bounces for negative curvature-squared coefficients and a positive cosmological constant"
----
+# Global open Friedmann bounces for negative curvature-squared coefficients and a positive cosmological constant
 
 ## Abstract
 
-We construct a smooth open Friedmann–Robertson–Walker solution of the local tensor equation $G+\Lambda g=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ for every $\alpha<0$ and $\beta<0$, with $\Lambda=-3\beta/\alpha^2$. The scale factor has a strict quartic minimum at $\sqrt{-\alpha}$ and grows at least exponentially in both time directions. A first integral and a differential inequality for an auxiliary quantity prevent recollapse and finite-time blow-up, and bound the Hubble rate away from zero outside a compact time interval. The resulting Cauchy chart contains a complete achronal null geodesic on which the total source has an absolutely convergent, strictly negative affine integral. The sign is the known open-universe obstruction of Burwig and Easson. The existence and estimates for this prescribed tensor law are the main result. A Lean 4 theorem certifies the corresponding counterexamples, including global ODE existence. The sign of $\beta$ is opposite to the ordinary unitary conformal-field sign; the construction is a result about a higher-derivative model, not a realization by a quantum state.
+We construct a global smooth open Friedmann–Robertson–Walker solution of the unreduced fourth-order local tensor equation $G+\Lambda g=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ for every $\alpha<0$ and $\beta<0$, with residual tensor $G-T^Q=-\Lambda g$ and tuned cosmological constant $\Lambda=-3\beta/\alpha^2$ ($\Lambda|\alpha|=3r$, $r=\beta/\alpha>0$). The scale factor has a strict quartic minimum at $\sqrt{-\alpha}$ and grows at least exponentially in both time directions. A first integral and a differential inequality for an auxiliary quantity prevent recollapse and finite-time blow-up, and bound the Hubble rate away from zero outside a compact time interval. The bounce lies in a nonperturbative, sign-changing-coupling regime: $|\alpha R(0)|=6$, $|\alpha|\,|\ddot R(0)/R(0)|=2r+1$, and both effective gravitational couplings $f=1-\alpha R/3$ and $F_{\rm eff}=f-2\beta X$ cross zero ($f(0)=-1$, $F_{\rm eff}(0)=-1-2r$). The resulting Cauchy chart (analytically geodesically complete and $C^0$-inextendible) contains a complete achronal null geodesic on which the total source has an absolutely convergent, strictly negative affine integral. The sign is the known open-universe obstruction of Burwig and Easson; global fourth-order ODE existence and uniform estimates for this prescribed tensor law are the main result. A Lean 4 theorem certifies the corresponding chart-level counterexamples, including global ODE existence. The sign of $\beta$ is opposite to the ordinary unitary conformal-field sign and cannot be reversed by a finite $R^2$ counterterm; the construction is a result about a higher-derivative model, not a realization by a quantum state.
 
 ## 1. The existence question
 
@@ -17,7 +15,7 @@ $$
 
 Burwig and Easson [1, 2] give the curvature obstruction, including a theorem for independent endpoints that does not require these regularity assumptions at infinity [2, Theorem 1]. Specifying a scale factor and reading off its Einstein tensor therefore readily gives examples with negative average. This leaves a different question: **does a prescribed local curvature source, with no classical fluid other than a cosmological constant, admit a global solution in this class?** In particular, an interval of smooth evolution through a minimum of $a$ does not suffice. Both affine ends, absolute integrability and the causal character of the entire line must be controlled.
 
-Open cosmologies driven by vacuum effects have a long history. Mamaev and Mostepanenko [3, Eqs. (4)–(5), (12)–(15), (18)] removed the fourth-derivative term by finite renormalization and retained an open-space contribution with energy density proportional to $a^{-4}$. Their expanding branch (15) has a positive minimum and approaches Milne expansion. Anderson [4] studied backreaction with classical radiation, including spatial curvature and a cosmological constant, selecting solutions approaching the corresponding general-relativistic solutions at late times. Gao, Anderson and Link [5] studied order reduction and bounces in closed models with positive cosmological constant. Here we retain the full fourth-order equation, include no independent radiation term, take spatial curvature $-1$, and impose no asymptotic matching condition. A single initial-value construction covers every positive ratio $\beta/\alpha$ in the negative quadrant. The constants in the estimates can depend on that ratio.
+Open cosmologies driven by vacuum effects have a long history following Starobinsky's nonsingular trace-anomaly models [11] and Fischetti, Hartle and Hu [12]. Mamaev and Mostepanenko [3, Eqs. (4)–(5), (12)–(15), (18)] removed the fourth-derivative term by finite renormalization and retained an open-space contribution with energy density proportional to $a^{-4}$. Their expanding branch (15) has a positive minimum and approaches Milne expansion. Anderson [4] studied backreaction with classical radiation, spatial curvature and a cosmological constant, finding time-symmetric bounces for certain parameter choices; Azuma and Wada [13] classified spatially flat cosmological solutions with a cosmological constant and conformal-field backreaction. Gao, Anderson and Link [5] studied order reduction and bounces in closed models with positive cosmological constant. Here we retain the full fourth-order equation, include no independent radiation term, take spatial curvature $-1$, and impose no asymptotic matching condition. A single initial-value construction covers every positive ratio $\beta/\alpha$ in the negative quadrant. The constants in the estimates can depend on that ratio.
 
 ## 2. Model and statement
 
@@ -41,7 +39,7 @@ T^Q_{ab}&=-\tfrac{\alpha}{6}H^{(1)}_{ab}-\beta H^{(3)}_{ab}.
 \end{aligned}\tag{1}
 $$
 
-The superscript $Q$ labels a local tensor, not an asserted expectation value. In particular, *vacuum plus $\Lambda$* means precisely that the classical part of the source is $-\Lambda g$. It does not specify a vacuum state of a field theory.
+The superscript $Q$ labels a local tensor, not an asserted expectation value. In particular, *vacuum plus $\Lambda$* means precisely that the **residual tensor** $G-T^Q$ (called the classical part in the formal laws below) is $-\Lambda g$. It does not specify a vacuum state of a field theory.
 
 **Theorem 1 (open vacuum bounce).** For every pair of real numbers $\alpha<0$, $\beta<0$, put
 
@@ -205,7 +203,7 @@ Every solution of (8) on $[0,T')$ has sup norm at most $B$ there. Indeed, (11) g
 
 Let $f$ be the vector field in (8). Clamp each coordinate to $[-B-1,B+1]$ by a map $P_B$ and solve $z'=f(P_B z)$ from zero. This field is bounded and globally Lipschitz: $P_B$ is nonexpansive in sup norm and $Df$ is bounded on the compact convex cube. For clarity, a globally Lipschitz field with constant $K$ admits a solution on every successive interval of length $\delta$ with $K\delta<1$: the integral map $z\mapsto z_0+\int_{s_0}^s f(P_B z(v))\,dv$ contracts the complete space of continuous curves there. The same construction works backwards, and uniqueness joins the intervals.
 
-A first hit of the cube boundary before $T$ would be preceded by a solution of the true equation with norm at most $B$, which by continuity excludes the hit. For negative times let $J(h,p,q,\ell)=(-h,p,-q,\ell)$. Since $f(Jz)=-Jf(z)$ and $P_BJ=JP_B$, the curve $Jz(-s)$ solves the same truncated problem. The forward bound applies to it as well. Hence the true problem has a solution on $(-T,T)$ for every $T$. Taking $T=n+1$ and using local Lipschitz uniqueness on overlaps gives a solution on $\mathbb R$. Differentiating (8) inductively gives smoothness. Uniqueness also gives $z(s)=Jz(-s)$, so $h,q$ are odd and $p,\ell$ even. In particular
+A first hit of the cube boundary before $T$ would be preceded by a solution of the true equation with norm at most $B$, which by continuity excludes the hit. For negative times let $J(h,p,q,\ell)=(-h,p,-q,\ell)$. Since $f(Jz)=-Jf(z)$ and $P_BJ=JP_B$, the curve $Jz(-s)$ solves the same truncated problem. The forward bound applies to it as well. Hence the true problem has a solution on $(-T,T)$ for every $T$. Taking $T=n+1$ and using local Lipschitz uniqueness on overlaps gives a solution on $\mathbb R$. Differentiating (8) inductively gives smoothness. As an **analytic** deduction from local uniqueness (not an exported conjunct of the Lean root (5)), $z(s)=Jz(-s)$, so $h,q$ are odd and $p,\ell$ even, and integrating the leading cubic term $h(s)=((2r+1)/6)s^3+O(s^5)$ gives
 
 $$
 a(t)=\sigma\left(1+\frac{2r+1}{24}(t/\sigma)^4+O((t/\sigma)^6)\right).
@@ -260,7 +258,7 @@ $$
 
 If $t$ is bounded above, it has a finite future limit by monotonicity. Integrating the first inequality shows $x$ is Cauchy on that end, so $e^{-x}$ is bounded there. The other two inequalities then give limits for $y,z$. The past argument with a lower time bound is identical after reversing the intervals of integration. This proves $A_{\rm gh}$.
 
-By (6)–(8), the source $S=G$ differs from $T^Q$ by precisely $-\Lambda g$. Both $G$ and $-\Lambda g$ are smooth, symmetric and conserved, by the contracted Bianchi identity and metric compatibility, respectively. Equivalently, for $G$ the time component of conservation reduces to $3\dot X-6HY=0$ and the spatial ones vanish by homogeneity. For causal $v$, $-\Lambda g(v,v)\ge0$, with equality on null vectors. This verifies the three law memberships without imposing any pointwise positivity on $G$.
+By (6)–(8), the source $S=G$ differs from $T^Q$ by precisely the residual tensor $-\Lambda g$. Both $G$ and $-\Lambda g$ are smooth, symmetric and conserved, by the contracted Bianchi identity and metric compatibility, respectively. Equivalently, for $G$ the time component of conservation reduces to $3\dot X-6HY=0$ and the spatial ones vanish by spatial isotropy (the mixed components vanish, the spatial coefficient depends only on $t$, and comoving worldlines are geodesic). For causal $v$, $-\Lambda g(v,v)\ge0$, with equality on null vectors. This verifies the three law memberships without imposing any pointwise positivity on $G$.
 
 Let $\tau$ be the inverse of $t\mapsto\int_0^t a(v)\,dv$. This map is onto $\mathbb R$ because $a\ge\sigma$, and $\tau'=1/a(\tau)$. Choose
 
@@ -288,6 +286,8 @@ $$
 
 The two endpoint terms vanish independently by (13). The bulk integral is finite and strictly positive before multiplication by $-2$, since $a^{-3}>0$. This proves (4) and hence (5). In particular the violation does not depend on a principal value or on allowing an infinite negative integral. $\square$
 
+**Global completeness and inextendibility (analytic, not part of (5)).** Because $w=e^{-x}$ covers the full upper half-space $\mathbb H^3$ and the conformal product has complete hyperbolic slices with 1-Lipschitz causal projections in conformal time, every constant-$t$ slice is a Cauchy hypersurface in the standard Lorentzian sense. Moreover, for **any** affine geodesic $\Gamma(\lambda)=(t(\lambda),z(\lambda))$ (timelike, null, or spacelike), the spatial geodesic equation makes $a^2 dz/d\lambda$ spatially parallel along $z$ with constant hyperbolic norm $P_0=a^2|dz/d\lambda|_\gamma$, and $(dt/d\lambda)^2=P_0^2/a^2-g(\Gamma',\Gamma')$. Because $a\ge\sigma$, both $|dt/d\lambda|$ and $|dz/d\lambda|_\gamma$ remain uniformly bounded, so on any finite affine interval the curve stays inside a compact time interval times a closed bounded hyperbolic ball with bounded velocity and extends smoothly. Thus all geodesics are complete. Since the metric is smooth, time-oriented, globally hyperbolic and timelike geodesically complete, Theorem 1 of Galloway, Ling and Sbierski [9] implies that the spacetime is $C^0$-inextendible as a four-dimensional Lorentzian manifold.
+
 ## 6. Asymptotic rate and physical scope
 
 **Corollary (analytic consequence of the estimates).** The limits of $H$ at the future and past ends are $h_*/\sigma$ and $-h_*/\sigma$, respectively, where
@@ -306,9 +306,33 @@ $$
 \operatorname{tr}T^Q=\alpha\Box R-\frac{\beta}{2}E_4.
 $$
 
-In the normalization of Herzog and Huang [6, Eqs. (1), (23)], the type-A term is $-a_4 E_4/(4\pi)^2$. Thus a positive Euler charge corresponds to $\beta=2a_4/(4\pi)^2>0$ in the stated units. In particular, for the four-dimensional unitary parity-preserving CFTs with a unique stress tensor covered by [7], the collider bound $a_4/c_4\ge1/3$ and positive stress-tensor normalization $c_4$ give this sign. A finite local $R^2$ counterterm can shift the $\Box R$ coefficient, not reverse the Euler coefficient [6]. The negative $\beta$ used here is therefore nonphysical for this ordinary class of conformal fields.
+In the normalization of Herzog and Huang [6, Eqs. (1), (23)], the type-A term is $-a_4 E_4/(4\pi)^2$. Restoring $\hbar=c_{\rm light}=1$ and $\ell_{\rm P}^2=G_{\rm N}$, a positive Euler charge corresponds to $\beta=2(8\pi G_{\rm N})a_4/(4\pi)^2>0$; for $(n_s,n_D,n_v)$ free real conformal scalars, Dirac fermions and vectors, $\beta=\ell_{\rm P}^2(n_s+11n_D+62n_v)/(360\pi)>0$. In particular, for the four-dimensional unitary parity-preserving CFTs with a unique stress tensor covered by [7], the collider bound $a_4/c_4\ge1/3$ and positive stress-tensor normalization $c_4$ give this sign. A finite local $R^2$ counterterm can shift the $\Box R$ coefficient, not reverse the Euler coefficient [6]. The trace obstruction is also visible directly along the orbit: on open FRW, $E_4=24X(X+Y)$, so $E_4(0)=0$ and $\Box R(0)=-6(1+2r)/\sigma^4$ at the bounce, whereas $E_4\to24h_*^4/\sigma^4>0$ and $\Box R\to0$ as $|t|\to\infty$. At fixed $G_{\rm N}$ and $\Lambda$, matching the trace therefore fixes $\beta<0$ first and then $\alpha<0$; neither a traceless state contribution nor a change of $R^2$ scheme can reconcile this orbit with unitary conformal fields.
 
-The result neither constructs a renormalized quantum stress tensor nor resolves the self-consistent achronal averaged null energy condition of Graham and Olum [8] for semiclassical gravity. It does not establish stability under perturbations or persistence under order reduction. There is no small-curvature hypothesis: at the bounce $R(0)=-6/\sigma^2$, so $|\alpha R(0)|=6$. These restrictions matter even though the chart, field equation and affine integral are exact.
+The obstruction is quantitative as well as sign-dependent. At the tuned bounce,
+
+$$
+|\alpha R(0)|=6,\qquad |\beta R(0)|=6r,\qquad \Lambda|\alpha|=3r,\qquad |\alpha|\,\left|\frac{\ddot R(0)}{R(0)}\right|=2r+1,
+$$
+
+so neither curvature amplitude nor relative second-derivative variation is small on the coupling scale, even if $|\alpha|\gg\ell_{\rm P}^2$ lowers $|R(0)|\ell_{\rm P}^2=6\ell_{\rm P}^2/|\alpha|$. Denoting the effective gravitational couplings by $f=1-\alpha R/3$ and $F_{\rm eff}=f-2\beta X$ (distinct from the ODE right-hand side $F$ in (7)), one has $f(0)=-1$ and $F_{\rm eff}(0)=-1-2r$, while both approach positive limits as $|t|\to\infty$; both therefore cross zero and cannot be divided by globally. By contrast, in first-order reduction of order [10], substituting the classical vacuum $X_0=\Lambda/3$, $Y_0=0$ gives $H^2=a^{-2}+X_0+\beta X_0^2$, which stays strictly positive for $|\beta|X_0\ll1$. The unreduced fourth-order bounce is thus nonperturbative.
+
+Table 1 summarizes the global pointwise energy conditions (analytic assessment; only the residual cosmological-constant law enters (5)). Entries indicate whether the condition holds everywhere (**yes**) or fails at some event (**no**), together with the value of $\sigma^2(\rho,\rho+P)$ at $t=0$.
+
+**Table 1.** Pointwise energy conditions along the open bounce (analytic).
+
+| Tensor | $\sigma^2(\rho,\rho+P)\big|_{t=0}$ | NEC | WEC | DEC | SEC |
+|:--|:--|:--|:--|:--|:--|
+| Residual $G-T^Q=-\Lambda g$ | $(3r,0)$ | saturated | yes | yes | no |
+| Total $G=S$ | $(-3,-2)$ | no | no | no | no |
+| Local term $T^Q$ | $(-3-3r,-2)$ | no | no | no | no |
+| $-(\alpha/6)H^{(1)}$ | $(-3,4r-2)$ | no | no | no | no |
+| $-\beta H^{(3)}$ | $(-3r,-4r)$ | no | no | no | no |
+
+For $-(\alpha/6)H^{(1)}$, the on-shell null contraction is $\sigma^2(\rho+P)=-2(1+2rD)E$ by (6); since $D$ increases from $-1$ to $h_*^2>0$, there is a point with $D>0$ and $D'=2hE>0$, where the null contraction is strictly negative even when $r\ge1/2$.
+
+**Remark (arbitrary $\Lambda>0$ and homogeneous nearby data; analytic, uncertified).** The tuned relation $\Lambda=3r/\sigma^2$ in (2) fixes the bounce radius to $\sigma$, not the underlying ODE mechanism. For any independently prescribed $d=\Lambda\sigma^2/3>0$, taking $U_b>0$ to solve $(r+1)U_b^2-U_b=d$ with initial data $h=p=q=0$, $\ell(0)=-\tfrac12\log U_b$ gives $L=d$, $q'(0)=2d+U_b>0$, and the factorization $d+U-(r+1)U^2=(U_b-U)((r+1)(U_b+U)-1)\ge(U_b-U)d/U_b$ in (9), so the same continuation and exponential-tail arguments yield a global quartic bounce of minimum radius $\sigma/\sqrt{U_b}$ with limiting rate $h_*^2+rh_*^4=d$. Perturbing to $h=q=0$, $p=\epsilon>0$ with $(r+1)U^2-U=d+\epsilon^2$ and using smooth finite-interval dependence shows that global two-sided bounces (with a simple quadratic minimum) persist on a relatively open neighborhood of constrained homogeneous initial data in $L=d$. This establishes homogeneous persistence only, not stability of the quartic profile or inhomogeneous PDE stability. Neither extension escapes the strong-curvature or negative-coupling regime: for the quartic family $\max(|\alpha|,|\beta|)|R(0)|=6U_b\max(1,r)>3$, $|\alpha||\ddot R(0)/R(0)|=1+2d/U_b>1$, and $F_{\rm eff}(0)=-1-2d/U_b<-1$, and at **any** turning point $h=0$ of $L=d$, $(r+1)U^2=U+p^2+d$ forces $F_{\rm eff}=-rU-d/U-(p-U)^2/U<0$.
+
+The result neither constructs a renormalized quantum stress tensor nor resolves the self-consistent achronal averaged null energy condition of Graham and Olum [8] for semiclassical gravity. It does not establish stability under perturbations or persistence under order reduction. These restrictions matter even though the chart, field equation and affine integral are exact.
 
 ## 7. Formal statement and provenance
 
@@ -320,22 +344,27 @@ The Lean 4 project `anec-m2gh-u3-all` records the root `MasterConjecture.m2gh_op
 (∀ α β : ℝ, α < 0 → β < 0 → ¬ MC (T_anom α β) A_gh)
 ```
 
-The three laws are $\mathcal T_\Lambda,\mathcal T_W,\mathcal T_N$ in that order. For each negative pair the theorem refutes each of the three implications separately. Within the proof, `U3Ode.u3_ode_estimates` gives the first integral, positivity, (11) and (12) for arbitrary forward solutions. `U3Ode.exists_true_sol` and `U3Ode.bounce_exists` establish global existence and smooth bounds, not merely estimates conditional on existence. `N_aB`, `R_aB`, `horo_vac`, `open_counter_general` and `bounce_counter_all` connect the ODE to the field equation and the complete achronal line. The certificate does not concern the literature comparisons, field-theory interpretation or the asymptotic corollary.
+The three laws are $\mathcal T_\Lambda,\mathcal T_W,\mathcal T_N$ in that order. For each negative pair the theorem refutes each of the three implications separately. Within the proof, `U3Ode.u3_ode_estimates` gives the first integral, positivity, (11) and (12) for arbitrary forward solutions. `U3Ode.exists_true_sol` and `U3Ode.bounce_exists` establish global existence and smooth bounds, not merely estimates conditional on existence. `N_aB`, `R_aB`, `horo_vac`, `open_counter_general` and `bounce_counter_all` connect the ODE to the field equation and the complete achronal line. The exported root (5) does **not** assert the explicit scale factor, its even parity or quartic Taylor coefficient, the exact cosmic-time integral identity (4), completeness of all geodesics, $C^0$-inextendibility, the asymptotic corollary, the energy-condition table, the A15 / open-data remarks, or the field-theory interpretation; those are analytic deductions and context separate from the formal certificate.
 
-The local verification record lists comparator runs **141** (plain) and **142** (paranoid) as accepted with exit code zero. The recorded axioms are `propext`, `Classical.choice` and `Quot.sound`. The SHA-256 identifiers are:
+The frozen statement, proof, dependency pins and comparator receipts are archived locally in `research/proofs/anec-m2gh-u3-all/` within this repository. The local verification record lists comparator runs **141** (plain) and **142** (paranoid) as accepted with exit code zero. The recorded axioms are `propext`, `Classical.choice` and `Quot.sound`. The SHA-256 identifiers are:
 
 - `Challenge.lean`: `3d671fc39b2e0b1dad66117de477f1bdb3c3c94a9989ca1ffa29b2be9d2dcde2`
 - `src/Main.lean`: `ce1d5144b7dbeb2e9bf36c7d9c130508ec8d6e0abb181037191f26598f06d422`
 
-These identifiers specify the checked artifacts; they are not public archive links.
+These identifiers specify the locally checked artifacts; they are not independent replays, peer-review approvals or external public archive links.
 
 ## References
 
-1. N. L. Burwig and D. A. Easson, [Open case for a closed universe](https://arxiv.org/abs/2510.13971), arXiv:2510.13971 (2025).
+1. N. L. Burwig and D. A. Easson, [Open case for a closed universe](https://arxiv.org/abs/2510.13971), *Phys. Rev. D* **113**, 083530 (2026), DOI `10.1103/mn3v-myzc`, arXiv:2510.13971.
 2. N. L. Burwig and D. A. Easson, [Affine ANEC selects the closed FRW branch for geodesically complete cosmology](https://arxiv.org/pdf/2605.18965v2), arXiv:2605.18965v2 (2026), §§2–3 and Appendix C.
 3. S. G. Mamaev and V. M. Mostepanenko, [Isotropic cosmological models determined by vacuum quantum effects](https://www.jetp.ras.ru/cgi-bin/dn/e_051_01_0009.pdf), *Sov. Phys. JETP* **51**, 9–13 (1980).
-4. P. R. Anderson, [Effects of quantum fields on singularities and particle horizons in the early universe. II](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.29.615), *Phys. Rev. D* **29**, 615 (1984).
-5. L. Gao, P. R. Anderson and R. S. Link, [Backreaction and order reduction in initially contracting models of the universe](https://arxiv.org/abs/2308.11040), arXiv:2308.11040 (2023).
+4. P. R. Anderson, [Effects of quantum fields on singularities and particle horizons in the early universe. II](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.29.615), *Phys. Rev. D* **29**, 615–627 (1984).
+5. L. Gao, P. R. Anderson and R. S. Link, [Backreaction and order reduction in initially contracting models of the universe](https://arxiv.org/abs/2308.11040), *Phys. Rev. D* **108**, 105011 (2023), arXiv:2308.11040.
 6. C. P. Herzog and K.-W. Huang, [Stress Tensors from Trace Anomalies in Conformal Field Theories](https://arxiv.org/pdf/1301.5002), arXiv:1301.5002 (2013).
 7. D. M. Hofman, D. Li, D. Meltzer, D. Poland and F. Rejon-Barrera, [A Proof of the Conformal Collider Bounds](https://arxiv.org/abs/1603.03771), arXiv:1603.03771 (2016).
 8. N. Graham and K. D. Olum, [Achronal averaged null energy condition](https://arxiv.org/abs/0705.3193), arXiv:0705.3193 (2007).
+9. G. J. Galloway, E. Ling and J. Sbierski, [Timelike completeness as an obstruction to $C^0$-extensions](https://arxiv.org/abs/1704.00353), *Commun. Math. Phys.* **359**, 937–949 (2018), DOI `10.1007/s00220-017-3019-2`, arXiv:1704.00353.
+10. L. Parker and J. Z. Simon, [Einstein equation with quantum corrections reduced to second order](https://arxiv.org/abs/gr-qc/9211002), *Phys. Rev. D* **47**, 1339–1355 (1993), arXiv:gr-qc/9211002.
+11. A. A. Starobinsky, A new type of isotropic cosmological models without singularity, *Phys. Lett. B* **91**, 99–102 (1980).
+12. M. V. Fischetti, J. B. Hartle and B. L. Hu, Quantum effects in the early universe. I. Influence of trace anomalies on homogeneous, isotropic, classical geometries, *Phys. Rev. D* **20**, 1757–1771 (1979).
+13. T. Azuma and S. Wada, Classification of spatially flat cosmological solutions in the presence of the cosmological constant and backreaction of conformally invariant quantum fields, *Prog. Theor. Phys.* **75**, 845–861 (1986).
