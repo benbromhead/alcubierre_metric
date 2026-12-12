@@ -108,6 +108,8 @@ P06a: Claude Fable 5.2 checked the shell comparator evidence and the revised sco
 
 Outside the swarms, GPT-6.3 Astra derived the R22 analytical refinements A07i.4c (off-neck DEC test, BagMath) and A07i.4d (counterterm split, BagPhysics). These are not the chart discovery or certified conclusions.
 
+Between swarms, GPT-6.3 Astra proposed P05; TraceFlux and PhaseAndTransition (same model) supplied proof components. Outside the boards, GPT-6.3 Astra derived [P05f.1](DISCOVERIES.md#weighted-angular-trace-test), a weighted test for an extra scalar-square trace term. This is analytical, not part of receipt 114. Originator models for the earlier R15 extensions P05f and P05f.2 remain pending.
+
 Attribution pending for A09b.1–2, A03d–e, A07i.3, A07i.4a–b (R22 analytical additions), A07l.1–2, P12t.2–3 and remaining review-only analyses in R10–R22, including R14’s stronger lower bound. Reports and draft bylines alone do not establish origin.
 Attribution pending for the additional A08u.2, A08t.5, A08u.5 and A08v.2 analytical checks.
 
