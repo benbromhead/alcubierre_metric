@@ -100,6 +100,8 @@ Additional results from the same coordinators:
 
 Outside the swarms, GPT-6.3 Astra derived [A08a.4](DISCOVERIES.md#joint-flat-chart-bound) by using the coefficient ratio to constrain both Ricci bounds at once. The $144/73$ cutoff is analytical, not a change to the $9/11$ certificate.
 
+Outside the swarms, GPT-6.3 Astra derived [A08a.5](DISCOVERIES.md#limit-of-the-flat-chart-test): two limiting choices of curvature rule out the constant-parameter quadratic test at $189/95$, not rigidity itself. For A08a, Feff and Small (Claude Fable 5.2) supplied the proofs; RefD’s later amplitude audit (Claude Opus 5.5) was not the discovery.
+
 The A01 and A02 extension checks in the register are analytical checks of those drafts, not new swarm discoveries.
 
 P06a: Claude Fable 5.2 checked the shell comparator evidence and the revised scope after task 65. Those agent reviews do not change GPT-6.2 Astra’s discovery credit. The [A07i.3a and S11b.1 checks](DISCOVERIES.md#chart-threshold-and-source-reconciliation) are analytical cross-checks, not new swarm theorems. Attribution of the original R20v3M3 threshold argument remains pending.
