@@ -1360,6 +1360,12 @@ Only the README and register changed in intake; both incoming digests matched. N
 
 **Hold all 13 drafts.** All 42 agent report digests match, six on historical R10/R12/R20 versions; both roles with calculations are present for every current digest. No interrupted paper, missing role or new qualifying formal result. Retain every R1–R22 and S01–05, S08, S10–12 disposition, including minor requests and adverse verdicts. No approval transfers to new evidence. Keep the flat-first synthesis, A07d/j’s distinct closed hypotheses, R19a’s global residual NEC for II and the stationary P05 note separate. No simultaneous small-and-slow ANEC counterexample, inference from cosmology to warp metrics or formal resource bound from 134. S11 primary-text gaps, P06a reports, A03f history, independent replay and human QFT-on-curved-spacetime review remain open. <!-- retry -->
 
+## Review closeouts
+
+Each hourly run takes one actionable manuscript before commissioning new papers. The first pass starts with the Cauchy charts (R20), null-complete cap (R22) and FRW synthesis (R19), then covers the remaining drafts. Unfinished work rotates to the back. Discovery intake, attribution and proof publication continue throughout.
+
+Each entry records the manuscript revision, request IDs, checked fixes or reasoned declines, supporting reports and outstanding work. **Open** includes incomplete rechecks. **Blocked** means only external prerequisites remain; it does not close those requests. **Resolved** describes the listed review work, not permission to submit. New evidence can reopen a request. Earlier reports and adverse verdicts remain part of the record.
+
 ## Monitoring
 
 After a successful review, the service commits its own README, register and paper changes and pushes that commit to `origin/main`. No edits means no commit. A failed push is retried before the next intake. Divergent local history or unexpected commit paths require manual reconciliation; the service never force-pushes.

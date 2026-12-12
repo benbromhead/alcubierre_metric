@@ -1,3 +1,4 @@
+import hashlib
 import sqlite3
 import subprocess
 import tempfile
@@ -5,11 +6,58 @@ import unittest
 from pathlib import Path
 
 import _util  # noqa: F401  (repo imports)
-from research.watch_discoveries import (archive_tree, board_items, changes, proof_delta,
-                                        readonly, review_commit, interrupted_review, verify_release)
+from research.watch_discoveries import (archive_tree, board_items, changes, closeout_queue,
+                                        interrupted_review, proof_delta, readonly, review_commit,
+                                        validate_closeout, verify_release)
 
 
 class DiscoveryFeedTest(unittest.TestCase):
+    def test_closeout_rotation_and_reopening(self):
+        first = 'cauchy-chart-counterexamples'
+        second = 'null-complete-bag'
+        third = 'frw-classification'
+        digest = 'a' * 64
+        drafts = {s: digest for s in ('another', third, second, first)}
+        ledger = ''
+        for slug in (first, second, third, 'another'):
+            self.assertEqual(closeout_queue(drafts, ledger, {})[0], slug)
+            ledger += f'<!-- closeout: {slug} open {digest} -->\nR1: partial\n<!-- /closeout -->\n'
+        self.assertEqual(closeout_queue(drafts, ledger, {})[0], first)
+        held = ledger.replace(' open ', ' blocked ')
+        self.assertEqual(closeout_queue(drafts, held + 'unrelated', {}), [])
+        self.assertEqual(closeout_queue(drafts | {second: 'b' * 64}, held, {}), [second])
+        self.assertEqual(closeout_queue(drafts, held, {f'{third}.review2.md': 'c' * 64}), [third])
+        linked = held.replace('R1: partial', 'R1: post:123', 1)
+        self.assertEqual(closeout_queue(drafts, linked, {'post:12': ['other']}), [])
+        self.assertEqual(closeout_queue(drafts, linked, {'post:123': ['correction']}), [first])
+
+    def test_revision_requires_new_digest_bound_reviews_and_disposition(self):
+        old, new = 'a' * 64, 'b' * 64
+        reports = {'paper.review2.md': f'<!-- review: correctness {new} -->',
+                   'paper.review3.md': f'<!-- review: physics {new} -->'}
+        entry = (f'<!-- closeout: paper open {new} -->\nR19a: corrected §1 from {old}\n'
+                 + '\n'.join(f'{k} {hashlib.sha256(v.encode()).hexdigest()}' for k, v in reports.items())
+                 + '\n<!-- /closeout -->')
+        for invalid in ('', entry.replace(new, old), entry.replace('R19a', 'none')):
+            with self.assertRaises(SystemExit):
+                validate_closeout('paper', old, new, '', invalid, reports)
+        with self.assertRaises(SystemExit):
+            validate_closeout('paper', old, new, entry, entry, reports)
+        stale = reports | {'paper.review3.md': f'<!-- review: physics {old} -->'}
+        with self.assertRaises(SystemExit):
+            validate_closeout('paper', old, new, '', entry, stale)
+        with self.assertRaises(SystemExit):
+            validate_closeout('paper', old, new, '', entry, {'paper.review2.md': reports['paper.review2.md']})
+        validate_closeout('paper', old, new, '', entry, reports)
+        partial = entry.replace('R19a:', '<!-- retry -->\nR19a: missing physics;')
+        validate_closeout('paper', old, new, '', partial, {'paper.review2.md': reports['paper.review2.md']})
+        with self.assertRaises(SystemExit):
+            validate_closeout('paper', old, new, '', partial.replace(' open ', ' resolved '), {})
+        # A partial recheck cannot be retired on the next turn by reusing the same draft hash.
+        retired = f'<!-- closeout: paper blocked {new} -->\nR8: {new}, human required\n<!-- /closeout -->'
+        with self.assertRaises(SystemExit):
+            validate_closeout('paper', new, new, '', retired, {})
+
     def test_proof_drift_blocks_unchanged_or_wrong_mode(self):
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)
