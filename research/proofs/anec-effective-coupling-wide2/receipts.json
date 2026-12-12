@@ -16,6 +16,26 @@
         "nanoda",
         "lean-default"
       ]
+    },
+    {
+      "project_id": "anec-effective-coupling-wide2",
+      "id": 161,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "0af3d1e8e98bd477b1543a1e70f853450f092ff33efd34be6387aa4007750d11",
+      "solution_sha256": "4f6b9ac3bd189f04d1e6b60a89ba7f8c7b7967ef1d4cf43e572936099033ad86",
+      "started_at": 1797059655.733586,
+      "finished_at": 1797067779.2467475,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
     }
   ],
   "build_sidecar_matched": true,

@@ -16,6 +16,26 @@
         "nanoda",
         "lean-default"
       ]
+    },
+    {
+      "project_id": "anec-m2gh-wedge",
+      "id": 184,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "2387a736db02cbf67b8bb05a30a9ea5bdfb322975d21aa2ba6b6ca04d458527d",
+      "solution_sha256": "4e6f1ddd360ea63563991a3343e4a6ec6aa1f21e9d9e196e41f54a622793260a",
+      "started_at": 1797067787.6531637,
+      "finished_at": 1797068039.8380878,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
     }
   ],
   "build_sidecar_matched": true,

@@ -1,0 +1,57 @@
+{
+  "project": "anec-wedge-bag",
+  "accepted": [
+    {
+      "project_id": "anec-wedge-bag",
+      "id": 188,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "ec84440db22fb61d43d144ed0a98979d5d66a5e90a4d50a487e60d28cd756fa6",
+      "solution_sha256": "b39da0791dcf89601561bb1b3491e43935b836729430c8c39ab2ef158eab2bf3",
+      "started_at": 1797068967.5951126,
+      "finished_at": 1797069094.7905474,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-wedge-bag",
+      "id": 190,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "ec84440db22fb61d43d144ed0a98979d5d66a5e90a4d50a487e60d28cd756fa6",
+      "solution_sha256": "b39da0791dcf89601561bb1b3491e43935b836729430c8c39ab2ef158eab2bf3",
+      "started_at": 1797069200.2532234,
+      "finished_at": 1797069489.277805,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "ec84440db22fb61d43d144ed0a98979d5d66a5e90a4d50a487e60d28cd756fa6",
+    "src/Lemmas/BagK1.lean": "9e21cfa57ee8e2740e1070932a2b22dd3c3255023ac6f50ac9ec386be7ff76b6",
+    "src/Lemmas/BagC1.lean": "28e14e76b68fdae14ddc9105d85383084652f900bbdd170939350efe621888a6",
+    "src/Lemmas/BagBase.lean": "c1c62330a688db6a3e1d4a1426056e623de89a0517a6240b572f9f6cefd6cc9c",
+    "src/Lemmas/BagGeo.lean": "8dc30f64a8be86076171589924ea25418cd2ffe893deb435f5b35f5562222e57",
+    "src/Lemmas/BagWb.lean": "ff9a15ca050b0671871cdf9e2b574118bcdabbaaa9d5734c0518aa0060d29ecc",
+    "src/Main.lean": "b39da0791dcf89601561bb1b3491e43935b836729430c8c39ab2ef158eab2bf3",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "5ca7e0cd28d0de7f45a5a1139e025ea0154c134922061f4ac5a705167131b9c8",
+    "lakefile.toml": "3508d411ccee72c5c26f54b9620fdba24e016e25957a52976a1764dc2dff9a8c",
+    "lake-manifest.json": "8861e9d593aa1d50da49f44d338afbf3ac03d0f45376d03a5c9fa8ed959f5cec",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

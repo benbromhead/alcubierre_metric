@@ -16,6 +16,26 @@
         "nanoda",
         "lean-default"
       ]
+    },
+    {
+      "project_id": "anec-corner-nec-gh",
+      "id": 185,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "14219635c5a5722473ccb94687a7f08b0c62029a0e2b1c8ffccf0a7edf3b761c",
+      "solution_sha256": "9a5b4b525536bd751ac2ac6d5bc89e57bee899e4472b2b544023e3bf8fdfcc01",
+      "started_at": 1797068044.3369298,
+      "finished_at": 1797068295.7300408,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
     }
   ],
   "build_sidecar_matched": true,

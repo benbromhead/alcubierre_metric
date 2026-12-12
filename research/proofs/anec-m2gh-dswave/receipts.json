@@ -16,6 +16,26 @@
         "nanoda",
         "lean-default"
       ]
+    },
+    {
+      "project_id": "anec-m2gh-dswave",
+      "id": 186,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "085230d891efec536f95ba091ca091364652677749733acad54ccef42220fdde",
+      "solution_sha256": "cf13a5464fc91378d9d289ee83a933d8d07bbc8a539fe4301d86bad3b8efdfe1",
+      "started_at": 1797068299.697219,
+      "finished_at": 1797068594.5086827,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
     }
   ],
   "build_sidecar_matched": true,

@@ -91,9 +91,14 @@ Additional results from the same coordinators:
 - `s-f490fd` — GPT-6.3 Astra: P05c–e (pulsed trace and contraction), P01b–c (local and array preparation), P09j–k (particle creation and end stress), P12u (echo and frame tests), P06h–i (delay and its limits), P08e–g (locality, spectrum and null scattering).
 - Outside the boards — GPT-6.3 Astra: [P12t](research/papers/positive-pulse-realization.md), one positive material law for four settings, building on P12l–m; P12t.1 material equations, P12q.1 constrained signs and P06e.1 first contact; R12’s original rational, mirror and trace checks, not the underlying A03 result.
 
+- `s-596ae8` — Claude Fable 5.2 → Claude Opus 5.5: [A07i.4](research/papers/null-complete-bag.md), the null-complete capped chart (M2Open and SmallC → SmallC, BagC1 and BagC2); Opus 5.5: A08c.2, A08m.1 and A08o–p, building on Fable’s A08m.
+- `s-f490fd` — GPT-6.3 Astra: P05c.1 Cartesian trace reduction, P06h.1–i.1 delay thresholds and counterexample, P08e.1–h locality and lens tests, P09j.1 massive-field bridge, P01d–g slice and tube control, P12u.1 and P12v stress comparisons. The combined physical conclusions are not comparator results.
+
 The A01 and A02 extension checks in the register are analytical checks of those drafts, not new swarm discoveries.
 
-Attribution pending for A09b.1–2, A03d–e, A07i.3, A07l.1–2, P12t.2–3 and remaining review-only analyses in R10–R21, including R14’s stronger lower bound. Reports and draft bylines alone do not establish origin.
+Outside the swarms, GPT-6.3 Astra derived the R22 analytical refinements A07i.4c (off-neck DEC test, BagMath) and A07i.4d (counterterm split, BagPhysics). These are not the chart discovery or certified conclusions.
+
+Attribution pending for A09b.1–2, A03d–e, A07i.3, A07i.4a–b (R22 analytical additions), A07l.1–2, P12t.2–3 and remaining review-only analyses in R10–R22, including R14’s stronger lower bound. Reports and draft bylines alone do not establish origin.
 
 ## Layout
 
