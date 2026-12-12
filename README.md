@@ -65,9 +65,16 @@ Arrows indicate model changes, not separate swarms.
 | `s-dd107d` | GPT-6.3 Astra | GPT-6.3 Astra — P07–P09 finite-pulse geometry, scattering and free-field obstruction |
 | `s-f44e67` | GPT-6.3 Astra | GPT-6.3 Astra — P06c–d, P07c–h including [P07f](research/papers/endpoint-deficit.md), P08c–d, P09e–i, P10–P12: timing, null tests, matter, channels, engineered sources, exterior delays and readout costs |
 
+Additional results from the same coordinators:
+
+- `s-596ae8` — Claude Fable 5.2: [A07i and A07h.1](research/papers/cauchy-chart-counterexamples.md) (two non-FRW Cauchy charts), A07i.1, A07j–k, A08k–n. Claude Opus 5.5 originated the A03f widening; Fable 5.2 completed the split proof. Opus 5.5: A08b and A11a corrections; Fable 5.2 then Opus 5.5: A12b convention audit.
+- `s-f44e67` — GPT-6.3 Astra: P12m.1–2 propagation and its limits, P12p.1 and P12q–s readout and resource bounds.
+- Outside the boards — GPT-6.3 Astra: P06e–g finite-exterior comparisons. The cross-board benchmark was not the solution.
+
 The A01 and A02 extension checks in the register are analytical checks of those drafts, not new swarm discoveries.
 
 The synthesis-only estimates and counterexamples (A09b.1–2, A03d–e) are identified by draft §§3–4 and R19, not credited to the writing or review role. Separate origin attribution pending archive corroboration.
+Origin attribution is also pending for the new analytical review findings indexed under R10–R20 in the register. Report authorship alone does not establish discovery.
 
 ## Layout
 
