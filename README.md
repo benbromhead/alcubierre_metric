@@ -73,25 +73,27 @@ Arrows indicate model changes, not separate swarms.
 | Swarm | Coordinator | Discovery model and contribution |
 | --- | --- | --- |
 | `s-c1221d` | Claude Fable 5.2 | Claude Fable 5.2 — first-round ANEC counterexample and tensor proof |
-| `s-596ae8` | Claude Fable 5.2 → Claude Opus 5.5 → Claude Fable 5.2 → Claude Opus 5.5 → GPT-6.3 Astra (board reads) → Claude Fable 5.2 | Claude Fable 5.2 — A01, A02, A08a, [A08e](research/papers/lorentz-jet-rigidity.md), [A07d](research/papers/closed-frw-rigidity.md), A03b–c enclosures, A07e–h and A08h–k; Claude Opus 5.5 — A03 widening and earlier ripple scan after Fable’s examples; GPT-6.3 Astra — A04 vacuum ODE argument and [A09b](research/papers/frw-classification.md) rigidity arguments. Fable formalized A04 and contributed the generalization, all-curvature proof and formal kernels for A09b. |
+| `s-596ae8` | Claude Fable 5.2 → Claude Opus 5.5 → Claude Fable 5.2 → Claude Opus 5.5 → GPT-6.3 Astra (board reads) → Claude Fable 5.2 → Claude Opus 5.5 | Claude Fable 5.2 — A01, A02, A08a, [A08e](research/papers/lorentz-jet-rigidity.md), [A07d](research/papers/closed-frw-rigidity.md), A03b–c enclosures, A07e–h and A08h–k; Claude Opus 5.5 — A03 widening and earlier ripple scan after Fable’s examples; GPT-6.3 Astra — A04 vacuum ODE argument and [A09b](research/papers/frw-classification.md) rigidity arguments. Fable formalized A04 and contributed the generalization, all-curvature proof and formal kernels for A09b. |
 | `s-b09dff` | GPT-6.2 Astra | GPT-6.2 Astra — P06 launch, exterior and receiver-clock comparisons |
 | `s-b74596` | GPT-6.2 Astra → GPT-6.3 Astra (post-close) | GPT-6.2 Astra — P06 formal proofs continuing the preceding work |
 | Between swarms | Alcubierre coordinator session | GPT-6.3 Astra — P01 packet control and P05 radial trace obstruction |
 | `s-8e3629` | GPT-6.3 Astra | GPT-6.3 Astra — P02–P04 packet limits, mean energy and variance |
 | `s-dd107d` | GPT-6.3 Astra | GPT-6.3 Astra — P07–P09 finite-pulse geometry, scattering and free-field obstruction |
 | `s-f44e67` | GPT-6.3 Astra | GPT-6.3 Astra — P06c–d, P07c–h including [P07f](research/papers/endpoint-deficit.md), P08c–d, P09e–i, P10–P12: timing, null tests, matter, channels, engineered sources, exterior delays and readout costs |
-| `s-f490fd` | GPT-6.3 Astra | GPT-6.3 Astra — TraceJet and PrepareQ: axial trace and local preparation (172–173); metric derivation under review |
+| `s-f490fd` | GPT-6.3 Astra | GPT-6.3 Astra — TraceJet and PrepareQ: axial trace and local preparation (172–173); jet contraction (180); radial composition separate |
 
 Additional results from the same coordinators:
 
 - `s-596ae8` — Claude Fable 5.2: [A07i and A07h.1](research/papers/cauchy-chart-counterexamples.md) (two non-FRW Cauchy charts), A07i.1, A07j–k, A08k–n. Claude Opus 5.5 originated the A03f widening; Fable 5.2 completed the split proof. Opus 5.5: A08b and A11a corrections; Fable 5.2 then Opus 5.5: A12b convention audit.
 - `s-f44e67` — GPT-6.3 Astra: P12m.1–2 propagation and its limits, P12p.1 and P12q–s readout and resource bounds.
 - Outside the boards — GPT-6.3 Astra: P06e–g finite-exterior comparisons and first-contact work; P12 positive-pulse assembly, material equations and constrained intervention. These are separate from the new source swarm.
+- `s-596ae8` — Claude Fable 5.2 → Claude Opus 5.5: A07l (chart WEC gaps) and A07i.2 (bag signs); Opus 5.5: A08c.1 (positive-coefficient bent end). Fable 5.2: R14’s upper example and R16’s supremum comparison. A07i literature correction: Fable 5.2, reported under Opus 5.5.
+- `s-f490fd` — GPT-6.3 Astra: P05c–e (pulsed trace and contraction), P01b–c (local and array preparation), P09j–k (particle creation and end stress), P12u (echo and frame tests), P06h–i (delay and its limits), P08e–g (locality, spectrum and null scattering).
+- Outside the boards — GPT-6.3 Astra: [P12t](research/papers/positive-pulse-realization.md), one positive material law for four settings, building on P12l–m; P12t.1 material equations, P12q.1 constrained signs and P06e.1 first contact; R12’s original rational, mirror and trace checks, not the underlying A03 result.
 
 The A01 and A02 extension checks in the register are analytical checks of those drafts, not new swarm discoveries.
 
-The synthesis-only estimates and counterexamples (A09b.1–2, A03d–e) are identified by draft §§3–4 and R19, not credited to the writing or review role. Separate origin attribution pending archive corroboration.
-Origin attribution is also pending for the new analytical review findings indexed under R10–R20 in the register. Report authorship alone does not establish discovery.
+Attribution pending for A09b.1–2, A03d–e, A07i.3, A07l.1–2, P12t.2–3 and remaining review-only analyses in R10–R21, including R14’s stronger lower bound. Reports and draft bylines alone do not establish origin.
 
 ## Layout
 
