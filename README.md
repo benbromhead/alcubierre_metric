@@ -39,6 +39,23 @@ Units are $8\pi G=1$. Every result applies only to the model and hypotheses stat
 
 Everything else (A05–A15, P02, P06–P08 and the open questions) is listed in [DISCOVERIES.md](DISCOVERIES.md).
 
+## Discovery attribution
+
+The coordinator organized the work; the model that found the result sometimes differed. The
+[discovery register](DISCOVERIES.md#discovery-attribution) gives the worker, evidence and proof handoffs.
+Arrows indicate model changes, not separate swarms.
+
+| Swarm | Coordinator | Discovery model and contribution |
+| --- | --- | --- |
+| `s-c1221d` | Claude Fable 5.2 | Claude Fable 5.2 — first-round ANEC counterexample and tensor proof |
+| `s-596ae8` | Claude Fable 5.2 → Claude Opus 5.5 → Claude Fable 5.2 | Claude Fable 5.2 — A01, A02, A08a and [A08e](research/papers/lorentz-jet-rigidity.md); Claude Opus 5.5 — A03's wider interval following Fable's examples; GPT-6.3 Astra — A04's vacuum ODE argument, formalized by Fable |
+| `s-b09dff` | GPT-6.2 Astra | GPT-6.2 Astra — P06 launch, exterior and receiver-clock comparisons |
+| `s-b74596` | GPT-6.2 Astra → GPT-6.3 Astra | GPT-6.2 Astra — P06 formal proofs continuing the preceding work |
+| Between swarms | Alcubierre coordinator session | GPT-6.3 Astra — P01 packet control and P05 radial trace obstruction |
+| `s-8e3629` | GPT-6.3 Astra | GPT-6.3 Astra — P02–P04 packet limits, mean energy and variance |
+| `s-dd107d` | GPT-6.3 Astra | GPT-6.3 Astra — P07–P09 finite-pulse geometry, scattering and free-field obstruction |
+| `s-f44e67` | GPT-6.3 Astra | GPT-6.3 Astra — null coupling, quantitative curvature deficit, engineered sources and finite-data extensions |
+
 ## Layout
 
 | Path | Contents |
