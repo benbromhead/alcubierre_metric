@@ -1,0 +1,32 @@
+{
+  "project": "calibrated-scalar-pulse",
+  "accepted": [
+    {
+      "project_id": "calibrated-scalar-pulse",
+      "id": 244,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "f0ea3ab71c2fe2b8b60805c59cb2bb9d6489ff3035ea0eb38f4138c9263d6648",
+      "solution_sha256": "43ce72064d2bac1786f8e52c7cd7e4f1182e3720a322b7ab55a25fae2ed7c6aa",
+      "started_at": 1797104304.7144396,
+      "finished_at": 1797104381.264183,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "f0ea3ab71c2fe2b8b60805c59cb2bb9d6489ff3035ea0eb38f4138c9263d6648",
+    "src/Main.lean": "43ce72064d2bac1786f8e52c7cd7e4f1182e3720a322b7ab55a25fae2ed7c6aa",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "8a955e89240a1a2eda11b7cc026e12b9b75beb0796747bdd641359debbaa3043",
+    "lakefile.toml": "4f38bcd443317be8dc0da0eda343025268f893496347cdd469f8fd635d62ff43",
+    "lake-manifest.json": "7e282d55aa93c784013491668a40224463aa30cef8747036f9f35766619b54d0",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

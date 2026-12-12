@@ -1,0 +1,32 @@
+{
+  "project": "shared-cauchy-front",
+  "accepted": [
+    {
+      "project_id": "shared-cauchy-front",
+      "id": 222,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "6045d8e584a2b832f437c8bcdb0741e243f49c3c15ff818a8e8a5042d9ad1f5a",
+      "solution_sha256": "deba14a18372dc53f779a7ae68918fa03e38d763dd53816a059745275c7f5ca4",
+      "started_at": 1797102844.528733,
+      "finished_at": 1797102871.6084766,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "6045d8e584a2b832f437c8bcdb0741e243f49c3c15ff818a8e8a5042d9ad1f5a",
+    "src/Main.lean": "deba14a18372dc53f779a7ae68918fa03e38d763dd53816a059745275c7f5ca4",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "d11a7a9f343a6e88174cf30f99a9817acc36692629e13b2593bdbb9c95ffcddd",
+    "lakefile.toml": "24215f3348e73de744ddd88e1f928d3cb0ebde6064c976a2099fc79aead800df",
+    "lake-manifest.json": "c727c16fd4c9594b63fa1ca161a40009d4c515ad7b5d8c943a77d3cd6b461eed",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "project": "finite-axis-timing",
+  "accepted": [
+    {
+      "project_id": "finite-axis-timing",
+      "id": 239,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "0f4ded09b8e4d7d51ef5ef69abbbaf66f1a70d2988024873960b5f7e6f7f042f",
+      "solution_sha256": "fd8d652fc86dbd4ca7188afdee97f64fab2c8480a27c67f96adb70ea77431a78",
+      "started_at": 1797103827.5894678,
+      "finished_at": 1797103911.13754,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "0f4ded09b8e4d7d51ef5ef69abbbaf66f1a70d2988024873960b5f7e6f7f042f",
+    "src/Main.lean": "fd8d652fc86dbd4ca7188afdee97f64fab2c8480a27c67f96adb70ea77431a78",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "2dbee7adf3597032f65b7ce2c412e36c4347a55b027679e41817b4e40a349249",
+    "lakefile.toml": "1414461776dc137b7ff5cdb47a068abb674661e02c9f7019244e7d422a66f72f",
+    "lake-manifest.json": "e9af53d73d20a65cb3140f9c802fa74087d789439652fcbdbaaf63e109ab3d7d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

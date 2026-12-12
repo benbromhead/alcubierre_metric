@@ -1,0 +1,132 @@
+{
+  "project": "anec-small-lorentz-rigid",
+  "accepted": [
+    {
+      "project_id": "anec-small-lorentz-rigid",
+      "id": 223,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "3eb570e9629c2a0ee599eb0d6650db3bf2f8c5b03d4b3e5141f707fec48ff497",
+      "solution_sha256": "8c845165776474e429979ce7b96fc2fd4289c39870964fb6e066ce3832d7c7d4",
+      "started_at": 1797102874.1843066,
+      "finished_at": 1797102940.7898452,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-lorentz-rigid",
+      "id": 224,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "3eb570e9629c2a0ee599eb0d6650db3bf2f8c5b03d4b3e5141f707fec48ff497",
+      "solution_sha256": "8c845165776474e429979ce7b96fc2fd4289c39870964fb6e066ce3832d7c7d4",
+      "started_at": 1797102949.5705423,
+      "finished_at": 1797103022.2810876,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-lorentz-rigid",
+      "id": 225,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "3eb570e9629c2a0ee599eb0d6650db3bf2f8c5b03d4b3e5141f707fec48ff497",
+      "solution_sha256": "8c845165776474e429979ce7b96fc2fd4289c39870964fb6e066ce3832d7c7d4",
+      "started_at": 1797103030.0911834,
+      "finished_at": 1797103096.7734823,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-lorentz-rigid",
+      "id": 227,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "3eb570e9629c2a0ee599eb0d6650db3bf2f8c5b03d4b3e5141f707fec48ff497",
+      "solution_sha256": "8c845165776474e429979ce7b96fc2fd4289c39870964fb6e066ce3832d7c7d4",
+      "started_at": 1797103100.528688,
+      "finished_at": 1797103194.5117528,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-lorentz-rigid",
+      "id": 230,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "3eb570e9629c2a0ee599eb0d6650db3bf2f8c5b03d4b3e5141f707fec48ff497",
+      "solution_sha256": "8c845165776474e429979ce7b96fc2fd4289c39870964fb6e066ce3832d7c7d4",
+      "started_at": 1797103201.0732014,
+      "finished_at": 1797103264.666111,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-lorentz-rigid",
+      "id": 232,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "3eb570e9629c2a0ee599eb0d6650db3bf2f8c5b03d4b3e5141f707fec48ff497",
+      "solution_sha256": "8c845165776474e429979ce7b96fc2fd4289c39870964fb6e066ce3832d7c7d4",
+      "started_at": 1797103271.474297,
+      "finished_at": 1797103335.0329988,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-lorentz-rigid",
+      "id": 245,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "3eb570e9629c2a0ee599eb0d6650db3bf2f8c5b03d4b3e5141f707fec48ff497",
+      "solution_sha256": "8c845165776474e429979ce7b96fc2fd4289c39870964fb6e066ce3832d7c7d4",
+      "started_at": 1797104344.9302006,
+      "finished_at": 1797104502.485719,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "3eb570e9629c2a0ee599eb0d6650db3bf2f8c5b03d4b3e5141f707fec48ff497",
+    "src/Main.lean": "8c845165776474e429979ce7b96fc2fd4289c39870964fb6e066ce3832d7c7d4",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "4ed6c63fa1aadace36e535f3646d8ad12168e703e1b7cd2422badb5cbee9209a",
+    "lakefile.toml": "f8c89525127833e1a315952485eb51a9e844162c77c45b815f7e0cb3a7f14963",
+    "lake-manifest.json": "7bd0b7d2f1afa6d394ed76080db9c0a5aca7b7ca1432d69ca6500916127a52d6",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

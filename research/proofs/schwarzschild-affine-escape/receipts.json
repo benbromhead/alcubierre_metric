@@ -1,0 +1,32 @@
+{
+  "project": "schwarzschild-affine-escape",
+  "accepted": [
+    {
+      "project_id": "schwarzschild-affine-escape",
+      "id": 263,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "0bb03b3b42eea75a0d3fa04580d8f79eadcbf7270f06731579b57edc55613925",
+      "solution_sha256": "4dd0b90382bd6c2652034cc2708a576d3f2c9e8ba896abe6b5008054e9ea8a31",
+      "started_at": 1797105480.8783906,
+      "finished_at": 1797105557.0730648,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "0bb03b3b42eea75a0d3fa04580d8f79eadcbf7270f06731579b57edc55613925",
+    "src/Main.lean": "4dd0b90382bd6c2652034cc2708a576d3f2c9e8ba896abe6b5008054e9ea8a31",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "5cba345495e7b4dc7c266dbe536577489aca0348a844fdd5b2bc800858fd083b",
+    "lakefile.toml": "3c02eb26cbb31f8164482b8ef9407db783cd71adb8795ead713d5bebe3e4095c",
+    "lake-manifest.json": "12249b15bf7dc75de8c41e750264e6ff3509b08b58e3d60a09be03cada5ef4c3",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

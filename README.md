@@ -101,6 +101,7 @@ Arrows indicate model changes, not separate swarms.
 | `s-dd107d` | GPT-6.3 Astra | GPT-6.3 Astra — P07–P09 finite-pulse geometry, scattering and free-field obstruction |
 | `s-f44e67` | GPT-6.3 Astra | GPT-6.3 Astra — P06c–d, P07c–h including [P07f](research/papers/endpoint-deficit.md), P08c–d, P09e–i, P10–P12: timing, null tests, matter, channels, engineered sources, exterior delays and readout costs |
 | `s-f490fd` | GPT-6.3 Astra | GPT-6.3 Astra — TraceJet and PrepareQ: axial trace and local preparation (172–173); jet contraction (180); radial composition separate |
+| `s-06a20c` | GPT-6.3 Astra | GPT-6.3 Astra — [P06c.1, P06f.1–2, P06g.1, P06j–n.2](DISCOVERIES.md#finite-exteriors-what-the-clocks-compare): SignalGate, TubeCut, IndexGeom, ShellOpt, NoCal, CausalRef-2 and the material, signal and proof teams below. |
 
 Additional results from the same coordinators:
 
@@ -134,6 +135,12 @@ Attribution pending for A09b.1–2, A03d–e, A07i.3, A07i.4a–b (R22 analytica
 Attribution pending for the additional A08u.2, A08t.5, A08u.5 and A08v.2 analytical checks.
 
 Between swarms, GPT-6.3 Astra found [P05b.1](DISCOVERIES.md#stationary-wall-error-bounds), a wall with unbounded fourth derivative. Outside the boards, GPT-6.3 Astra derived P05f.3 and P05g–g.1: a further sign test and quantitative bounds on the trace error of compact transitions. These are analytical, not part of receipt 114.
+
+- `s-06a20c` — GPT-6.3 Astra throughout. TubeCut and IndexGeom: calibrated delay and index; ShellOpt and IndexGeom: static optical bounds; NoCal and TubeCut: nonspherical tests with ShellOpt on finite timing. SignalGate: command fronts and paired equilibria; MaterialMode: determinant law and contact composition. NoCal, FlowCheck and CausalRef-2: emitting bodies, energy estimates and transmission; TubeCut to PulseProof: compensated pulse; ShellOpt: detector. CausalRef-2, PulseProof and IndexGeom: escaping contacts and detours; NoCal to SmoothShell: short-shell example. LineProof supplied a composition lemma, not a complete-line discovery. See [P06](DISCOVERIES.md#finite-exteriors-what-the-clocks-compare) for checks and handoffs.
+- `s-596ae8` — Claude Opus 5.5 continued as coordinator. Claude Opus 5.5: Corner and CornerN (A07k.1–2, A07h.2); SmallH1, SmallJ2, SmallN and GluePos (A08r.3, A08s.1, A08t.6/6a, A08u.6, A08v.2a–3); SmallN and Frame (A08e.2, A08k.2); Boost (A08w–w.2); Gen and Frame (A08x–x.3); SmallH1 to TwoVar (A08y–y.1). GluePos found the end-weight gap; AuditJ confirmed and withdrew the earlier inference (post:2541). AuditJ also identified the missing trapped-window guard and corrected the B1 signs. Synth3 and Synth4 summarized earlier stages, not later discoveries. Main-3 was a GPT-6.3 Astra monitor and relay, not a coordinator switch. Earlier Fable 5.2 results retain their original credit.
+- `s-dd107d` — GPT-6.3 Astra: SourceHunter-2, original P07a (task:168). Outside boards, GPT-6.3 Astra: AxialStatement and the blind campaign formalized and strengthened the comparison (P07a.1, post:2357); ExteriorBound (P07i), ShiftEscape (P07j–j.1), PlaneFlow, PlaneGeometry, PlaneStrict and PlaneCone (P07k), ConformalEscape with the planar team (P07k.1–2 and the continuation test P12t.5), QuantumBridge (P07k.3), FullShiftRicci (P07l–l.1) and PulseDecay (P12t.4). See [the distinctions by result](DISCOVERIES.md#finite-shifts-and-transported-clocks).
+
+The new [R20 revision](research/papers/cauchy-chart-counterexamples.md#6-formal-scope-and-reproducibility) retains Claude Fable 5.2's A07i (M2Open) and A07h.1 (Ripple → Ripple3 → Wgh), and Wgh's A07l (Claude Fable 5.2 → Claude Opus 5.5); the added comparisons do not transfer credit. Attribution pending for A02b, A07h.1a, A07i.3b–c, A07l.3–5, A09b.3, the A08y cusp objection, the stricter A08x.1 margin, the P06j.1 helper attribution and untraced draft-only refinements in R10–R19. No model inferred from a byline or current assignment.
 
 ## Layout
 

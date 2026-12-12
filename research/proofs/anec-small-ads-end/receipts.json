@@ -1,0 +1,52 @@
+{
+  "project": "anec-small-ads-end",
+  "accepted": [
+    {
+      "project_id": "anec-small-ads-end",
+      "id": 217,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "09e448773673fadecec1b9eda00e340777a77cf98078209972f8cacc2687001f",
+      "solution_sha256": "d3f154f7336d8167d60f9797c64c9ad55ecf5af4e424a01fbc4cd15a2c6f5955",
+      "started_at": 1797101665.8053222,
+      "finished_at": 1797101729.3666742,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-ads-end",
+      "id": 218,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "09e448773673fadecec1b9eda00e340777a77cf98078209972f8cacc2687001f",
+      "solution_sha256": "d3f154f7336d8167d60f9797c64c9ad55ecf5af4e424a01fbc4cd15a2c6f5955",
+      "started_at": 1797101760.629551,
+      "finished_at": 1797101887.8098063,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "09e448773673fadecec1b9eda00e340777a77cf98078209972f8cacc2687001f",
+    "src/Main.lean": "d3f154f7336d8167d60f9797c64c9ad55ecf5af4e424a01fbc4cd15a2c6f5955",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "2e380dc50031d1274a6a06352f30df72a8946ed4cb0872a5ec86dc30d2d4ec17",
+    "lakefile.toml": "5d32d42699a58392f06b16d24b24c8b28ee2562171cce135dafceebff13ba7b1",
+    "lake-manifest.json": "c1eedea1329feb42b0e26350401ab8cefef98ac20d84e430ec5ef46f1f97462f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

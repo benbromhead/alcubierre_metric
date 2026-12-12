@@ -1,0 +1,32 @@
+{
+  "project": "heat-front-readout",
+  "accepted": [
+    {
+      "project_id": "heat-front-readout",
+      "id": 246,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "56214d0c737f470a70011c867c16d5b60183b2aa311d7863883dba635cd4e8e0",
+      "solution_sha256": "36364923c9af7b81bcc15ddd26ea90d8db8e35cc46f2408183a7843d3f695a03",
+      "started_at": 1797104496.1120934,
+      "finished_at": 1797104599.9767485,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "56214d0c737f470a70011c867c16d5b60183b2aa311d7863883dba635cd4e8e0",
+    "src/Main.lean": "36364923c9af7b81bcc15ddd26ea90d8db8e35cc46f2408183a7843d3f695a03",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "5ec2550660c50ce6e9d032a628e821e85c6725ea11f557455b0d6c3f63282105",
+    "lakefile.toml": "ae31eb9b5f801d80eb94a6a81d8c12a5a8fe135c86ba98af551db745d72437f4",
+    "lake-manifest.json": "812a1fcc217f5713876cc08f28cc9125bb2bae7ff66200dabf33396c5ad5bdaf",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

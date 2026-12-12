@@ -1,0 +1,32 @@
+{
+  "project": "dominant-optical-interior",
+  "accepted": [
+    {
+      "project_id": "dominant-optical-interior",
+      "id": 238,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "69b5f605ad30f7d37ce6fa9f78caa8139177b64f643b2cc85f3665be97620636",
+      "solution_sha256": "670138e3fccdf3f999540e2926581a32b988384f625d882d7cf7685a290c69cd",
+      "started_at": 1797103695.208995,
+      "finished_at": 1797103763.4333472,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "69b5f605ad30f7d37ce6fa9f78caa8139177b64f643b2cc85f3665be97620636",
+    "src/Main.lean": "670138e3fccdf3f999540e2926581a32b988384f625d882d7cf7685a290c69cd",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "8a55e7ac7cd450a77c439e1663481e445173224f9c5ce30e72ebe97d847250ea",
+    "lakefile.toml": "d13b14943e371f98687dc1bc30deee74c07bd241010ba60a9c61be3917872f9c",
+    "lake-manifest.json": "ecc35de7ca954c0b41d1b7ad0269e1af0972da4c20258b117ba0f70bef35c45b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

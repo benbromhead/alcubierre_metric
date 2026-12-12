@@ -1,0 +1,32 @@
+{
+  "project": "fermi-cut-index",
+  "accepted": [
+    {
+      "project_id": "fermi-cut-index",
+      "id": 231,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "6ad39759c5b8b84054dda4370fcc3697ee74f270ca34c586675e98e64c48b937",
+      "solution_sha256": "e28588d82de4cc4c004693445183665a323751f7a1c58df97e1251697340a237",
+      "started_at": 1797103235.8736193,
+      "finished_at": 1797103293.4001086,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "6ad39759c5b8b84054dda4370fcc3697ee74f270ca34c586675e98e64c48b937",
+    "src/Main.lean": "e28588d82de4cc4c004693445183665a323751f7a1c58df97e1251697340a237",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "e8a26dcf75601aa7402b522eae3ee558b36ad3d0b33f6ef479cff5bbe69ba13a",
+    "lakefile.toml": "f2e10b7b7da2315862e89c9a5f295732806855ccc2f54ba1ab38dff72f13cf96",
+    "lake-manifest.json": "2f780d5cb67df6a7bb1a84a3ca2841bdef4589cd818bbb1de56fa4d28ef5d41b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "project": "anec-small-ray-drift",
+  "accepted": [
+    {
+      "project_id": "anec-small-ray-drift",
+      "id": 237,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "f90b03ab9c7c45c729b75640c7d3b7408adb44c46cca271c0c3ead37aded6dfe",
+      "solution_sha256": "e0e5fc7349841d60d2067c926ef0b4872f5272211c4f8737f5b8943ffd54effa",
+      "started_at": 1797103657.295413,
+      "finished_at": 1797103687.5922358,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "f90b03ab9c7c45c729b75640c7d3b7408adb44c46cca271c0c3ead37aded6dfe",
+    "src/Main.lean": "e0e5fc7349841d60d2067c926ef0b4872f5272211c4f8737f5b8943ffd54effa",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "8ac6a231599e5c496c19be1759ebf78262a1444316ebe532cd2ce821525bdbcd",
+    "lakefile.toml": "3577c689ddba8b623dc8aa5a1911165187f3ecf58e62c4b924adbae9a74f1664",
+    "lake-manifest.json": "31416b0a5cf87566cfe688f49eeb76a82620032f04b56c2330f6d0cbee673201",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

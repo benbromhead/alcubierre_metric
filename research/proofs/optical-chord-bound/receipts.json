@@ -1,0 +1,32 @@
+{
+  "project": "optical-chord-bound",
+  "accepted": [
+    {
+      "project_id": "optical-chord-bound",
+      "id": 226,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "471d1f6678d8236ee6eca2aefb7ca569d7703b16c073fef304ce5d2b9b1a5aad",
+      "solution_sha256": "7da2540d697fc5dffb84330ae1b00b322bae4853e2d4ffad36a4103768aa1b54",
+      "started_at": 1797103068.8844888,
+      "finished_at": 1797103156.6740615,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "471d1f6678d8236ee6eca2aefb7ca569d7703b16c073fef304ce5d2b9b1a5aad",
+    "src/Main.lean": "7da2540d697fc5dffb84330ae1b00b322bae4853e2d4ffad36a4103768aa1b54",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "79fda71af3b88846f55de6cc34c37250c22ce14bc8af6877102a67278082ae23",
+    "lakefile.toml": "51a54d9ff2776b2a73d9b467515b0741f2f9cf496fc6aa203a997ecac598b153",
+    "lake-manifest.json": "11b4cd861963cd33d86ffab44f6f3661a807f50363b635195defd23a9c1b8fcd",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

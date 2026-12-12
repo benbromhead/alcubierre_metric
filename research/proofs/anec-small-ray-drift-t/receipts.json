@@ -1,0 +1,52 @@
+{
+  "project": "anec-small-ray-drift-t",
+  "accepted": [
+    {
+      "project_id": "anec-small-ray-drift-t",
+      "id": 253,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "b91a6c75e448ed47214a8eb918121e5489fd0d69a71d7b42f4d25c00d8aff4a8",
+      "solution_sha256": "d4d2230839a1ebc478f8eb85abc3f03a90915be4df2ea061f5bd671ecb73c8eb",
+      "started_at": 1797104877.9903414,
+      "finished_at": 1797104905.2432039,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-ray-drift-t",
+      "id": 255,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "b91a6c75e448ed47214a8eb918121e5489fd0d69a71d7b42f4d25c00d8aff4a8",
+      "solution_sha256": "d4d2230839a1ebc478f8eb85abc3f03a90915be4df2ea061f5bd671ecb73c8eb",
+      "started_at": 1797105059.0081959,
+      "finished_at": 1797105110.5231664,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "b91a6c75e448ed47214a8eb918121e5489fd0d69a71d7b42f4d25c00d8aff4a8",
+    "src/Main.lean": "d4d2230839a1ebc478f8eb85abc3f03a90915be4df2ea061f5bd671ecb73c8eb",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "55cf3d37c31c7a01754b7be103ce2e2c5f48884c6019e7c37cb71d4306d36e6c",
+    "lakefile.toml": "429c8c63ee8f48d63c6d8bc6de664c231bd591b055a74670ea54c27842731eae",
+    "lake-manifest.json": "57612c903e213e48fc5bf8c7d68c0f6699bbd2d4c5e84300de9f1795b8a82760",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}
