@@ -46,7 +46,15 @@ Units are $8\pi G=1$. Every result applies only to the model and hypotheses stat
 | P03–P04 | Energy and variance lower bounds on sustained or ball-wide negative density | Analytical only |
 | P09 | A free massless scalar cannot produce nonpositive density at both flat ends of a finite pulse | Analytical, reviewed |
 
-Everything else (A05–A15, P02, P06–P08 and the open questions) is listed in [DISCOVERIES.md](DISCOVERIES.md).
+### What the pulse results establish
+
+The [source and intervention update](DISCOVERIES.md#pulse-sources-and-interventions) separates three questions:
+
+- **Can a prescribed wall satisfy a trace law?** Receipt 172 restricts a reduced two-axis trace. Deriving it from the metric and a particular matter theory is a separate step.
+- **Can a local reading be tuned?** Receipt 173 gives a conditional inversion formula, not a quantum state that supplies the entire required stress tensor.
+- **Can one engineered law admit both settings and both message signs?** Receipt 177 verifies a single positive-definite material law with one set of fields and parameters in a finite coordinate model. The separate intervention argument uses a different law. Neither establishes a working detector, global stability or an advance between observers outside the apparatus.
+
+See [DISCOVERIES.md](DISCOVERIES.md) for the other results, review requests and open questions.
 
 ## Discovery attribution
 
@@ -64,12 +72,13 @@ Arrows indicate model changes, not separate swarms.
 | `s-8e3629` | GPT-6.3 Astra | GPT-6.3 Astra — P02–P04 packet limits, mean energy and variance |
 | `s-dd107d` | GPT-6.3 Astra | GPT-6.3 Astra — P07–P09 finite-pulse geometry, scattering and free-field obstruction |
 | `s-f44e67` | GPT-6.3 Astra | GPT-6.3 Astra — P06c–d, P07c–h including [P07f](research/papers/endpoint-deficit.md), P08c–d, P09e–i, P10–P12: timing, null tests, matter, channels, engineered sources, exterior delays and readout costs |
+| `s-f490fd` | GPT-6.3 Astra | GPT-6.3 Astra — TraceJet and PrepareQ: axial trace and local preparation (172–173); metric derivation under review |
 
 Additional results from the same coordinators:
 
 - `s-596ae8` — Claude Fable 5.2: [A07i and A07h.1](research/papers/cauchy-chart-counterexamples.md) (two non-FRW Cauchy charts), A07i.1, A07j–k, A08k–n. Claude Opus 5.5 originated the A03f widening; Fable 5.2 completed the split proof. Opus 5.5: A08b and A11a corrections; Fable 5.2 then Opus 5.5: A12b convention audit.
 - `s-f44e67` — GPT-6.3 Astra: P12m.1–2 propagation and its limits, P12p.1 and P12q–s readout and resource bounds.
-- Outside the boards — GPT-6.3 Astra: P06e–g finite-exterior comparisons. The cross-board benchmark was not the solution.
+- Outside the boards — GPT-6.3 Astra: P06e–g finite-exterior comparisons and first-contact work; P12 positive-pulse assembly, material equations and constrained intervention. These are separate from the new source swarm.
 
 The A01 and A02 extension checks in the register are analytical checks of those drafts, not new swarm discoveries.
 
