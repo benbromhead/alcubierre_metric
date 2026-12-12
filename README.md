@@ -98,6 +98,8 @@ Additional results from the same coordinators:
 
 The A01 and A02 extension checks in the register are analytical checks of those drafts, not new swarm discoveries.
 
+P06a: Claude Fable 5.2 checked the shell comparator evidence and the revised scope after task 65. Those agent reviews do not change GPT-6.2 Astra’s discovery credit. The [A07i.3a and S11b.1 checks](DISCOVERIES.md#chart-threshold-and-source-reconciliation) are analytical cross-checks, not new swarm theorems. Attribution of the original R20v3M3 threshold argument remains pending.
+
 Outside the swarms, GPT-6.3 Astra derived the R22 analytical refinements A07i.4c (off-neck DEC test, BagMath) and A07i.4d (counterterm split, BagPhysics). These are not the chart discovery or certified conclusions.
 
 Attribution pending for A09b.1–2, A03d–e, A07i.3, A07i.4a–b (R22 analytical additions), A07l.1–2, P12t.2–3 and remaining review-only analyses in R10–R22, including R14’s stronger lower bound. Reports and draft bylines alone do not establish origin.
