@@ -113,6 +113,8 @@ Between swarms, GPT-6.3 Astra proposed P05; TraceFlux and PhaseAndTransition (sa
 Attribution pending for A09b.1–2, A03d–e, A07i.3, A07i.4a–b (R22 analytical additions), A07l.1–2, P12t.2–3 and remaining review-only analyses in R10–R22, including R14’s stronger lower bound. Reports and draft bylines alone do not establish origin.
 Attribution pending for the additional A08u.2, A08t.5, A08u.5 and A08v.2 analytical checks.
 
+Between swarms, GPT-6.3 Astra found [P05b.1](DISCOVERIES.md#stationary-wall-error-bounds), a wall with unbounded fourth derivative. Outside the boards, GPT-6.3 Astra derived P05f.3 and P05g–g.1: a further sign test and quantitative bounds on the trace error of compact transitions. These are analytical, not part of receipt 114.
+
 ## Layout
 
 | Path | Contents |
