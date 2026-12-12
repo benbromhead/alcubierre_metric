@@ -98,6 +98,8 @@ Additional results from the same coordinators:
 
 - `s-596ae8` — Claude Fable 5.2: A08a’s positive-coupling argument came from RefB, then Feff formalized it; Small supplied the amplitude test. RefA recorded A12a’s negative-coefficient identity before Stab’s proof. Outside the boards, GPT-6.3 Astra derived the [A08a.2–3 analytical refinements](DISCOVERIES.md#flat-chart-amplitude-bounds), not the original tests or a new certificate.
 
+Outside the swarms, GPT-6.3 Astra derived [A08a.4](DISCOVERIES.md#joint-flat-chart-bound) by using the coefficient ratio to constrain both Ricci bounds at once. The $144/73$ cutoff is analytical, not a change to the $9/11$ certificate.
+
 The A01 and A02 extension checks in the register are analytical checks of those drafts, not new swarm discoveries.
 
 P06a: Claude Fable 5.2 checked the shell comparator evidence and the revised scope after task 65. Those agent reviews do not change GPT-6.2 Astra’s discovery credit. The [A07i.3a and S11b.1 checks](DISCOVERIES.md#chart-threshold-and-source-reconciliation) are analytical cross-checks, not new swarm theorems. Attribution of the original R20v3M3 threshold argument remains pending.
