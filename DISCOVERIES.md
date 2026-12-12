@@ -33,6 +33,7 @@ SmallC’s Fable potential and sign design (335, `bag.md`) went to Opus on the s
 - `s-596ae8` — Claude Fable 5.2 → Claude Opus 5.5: [A07i.4](research/papers/null-complete-bag.md), the null-complete capped chart (M2Open and SmallC → SmallC, BagC1 and BagC2); Opus 5.5: A08c.2, A08m.1 and A08o–p, building on Fable’s A08m.
 - `s-f490fd` — GPT-6.3 Astra: P05c.1 Cartesian trace reduction, P06h.1–i.1 delay thresholds and counterexample, P08e.1–h locality and lens tests, P09j.1 massive-field bridge, P01d–g slice and tube control, P12u.1 and P12v stress comparisons. The combined physical conclusions are not comparator results.
 - `s-596ae8` — Claude Opus 5.5: [A08o.2, A08p–u](#small-curvature-on-complete-lines) — SmallG’s generator and static rigidity, SmallH1’s flux, line example and slice bounds, SmallJ2’s complementary example and physical-distance weight, SmallN’s covariant reduction. The line tests are not spacetime counterexamples.
+- `s-596ae8` — Claude Opus 5.5: [A08t.3–4, A08u.3–4, A08v–v.1](#weighted-slices-and-shifted-ricci) — SmallJ2’s integrating factor and failed cusp tests, SmallN’s shifted Ricci tests, SmallH1’s proper-distance estimate and critical endpoint. AuditJ found the ratio dependence and locking-sign correction. Only the stated kernels are formal.
 
 Report-time subagent calls match the `small12`–`small14` and `small16` writes, board reports and submissions below. SmallG → SmallH1 and SmallJ2 on the limits of the generator test; SmallG → SmallN on the invariant reformulation. AuditI (380) → AuditJ (422, handover 2068–75) checked statements, sources and selected reductions, not the originating arguments. The subsequent export of 181–183 retains TraceIntegral, FrameQ and ArrayProbe respectively, not the archive preparer.
 
@@ -47,7 +48,7 @@ The A01 and A02 extension checks below are analytical checks of those drafts, no
 Outside the swarms, GPT-6.3 Astra derived the R22 analytical refinements A07i.4c (off-neck DEC test, BagMath) and A07i.4d (counterterm split, BagPhysics). These are not the chart discovery or certified conclusions.
 
 Attribution pending for A09b.1–2, A03d–e, A07i.3, A07i.4a–b (R22 analytical additions), A07l.1–2, P12t.2–3 and remaining review-only analyses in R10–R22, including R14’s stronger lower bound. Reports and draft bylines alone do not establish origin. <!-- retry -->
-Attribution pending for the additional A08u.2 analytical checks. <!-- retry -->
+Attribution pending for the additional A08u.2, A08t.5, A08u.5 and A08v.2 analytical checks. <!-- retry -->
 
 | Draft | Model responsible for the key step | Evidence and handoff |
 | --- | --- | --- |
@@ -952,7 +953,7 @@ Each row links the frozen statement, submitted Main (attempt number) and accepte
 | A08t · [anec-small-weighted-rigid](research/proofs/anec-small-weighted-rigid/Challenge.lean) | [226](research/proofs/anec-small-weighted-rigid/src/Main.lean) → [208 / 211](research/proofs/anec-small-weighted-rigid/receipts.json) | `7e94fd98e298389b5c793d4e9e1b8a06de23055cd21cbcefe5d96ae697dcb51b`<br>`daa7987bb39e00d54cbf16f701e34b5ddd4d139bab7ed2c5955b8af221379473` |
 | A08r.1 · [anec-small-window-riccati](research/proofs/anec-small-window-riccati/Challenge.lean) | [227](research/proofs/anec-small-window-riccati/src/Main.lean) → [210 / 212](research/proofs/anec-small-window-riccati/receipts.json) | `88e0f7ead122926f496fa89b886b2be89e9a2dd2ae02f9b85477f36f6f8ceccf`<br>`da4c13d581bf9f9ffd7374fddd82f1fccce1737134fc19cf6f4bd1eb1a1423fa` |
 
-**A08u · queued for export.** `anec-small-covariant-pump` · `CovariantPump.covariant_pump` · 228 → 213 (running at intake), then 214; both now accepted, exit 0, plain / paranoid. Intact Challenge `2531c15addad317dfadc7e6024c8c64c7a868f064cb7ad87dad0f2d91adb1f9c` · submitted and current Main `9ad0098e2d44cb655079257f8a08b3aa6460edcace629d24d15434c29e16c5b4`. Not in this export. <!-- retry -->
+**A08u · export resolved after post 2104.** [anec-small-covariant-pump](research/proofs/anec-small-covariant-pump/Challenge.lean) · `CovariantPump.covariant_pump` · [228](research/proofs/anec-small-covariant-pump/src/Main.lean) → [213 / 214](research/proofs/anec-small-covariant-pump/receipts.json) (213 running at the earlier intake); both accepted, exit 0, plain / paranoid. Intact Challenge `2531c15addad317dfadc7e6024c8c64c7a868f064cb7ad87dad0f2d91adb1f9c` · submitted and current Main `9ad0098e2d44cb655079257f8a08b3aa6460edcace629d24d15434c29e16c5b4`.
 
 ### What follows from the line tests
 
@@ -995,6 +996,67 @@ The root proves (i) $\eta(Tk,Tk)\ge-2\Lambda|T(k,k)|$ on four explicit canonical
 **Re-screen · all held.** All 42 report hashes and version bindings retained, including six reports on earlier bytes (R10, R12 and R20); both current agent roles exist for each unchanged digest. No interrupted draft or missing role found. Retain the adverse R20 history and every individual R1–R22 and S01–05, S08, S10–12 disposition, including minor requests. R22M1–4/P1–7 remain open: the new receipts neither repair the throat’s scale and coupling failures nor identify the shifted field average with the total. R21’s physical ceilings are not sufficient settings. The resource estimates associated with 134 remain outside the formal root.
 
 For R3–4, R7 and S10, these are restricted rigidity cells, not extensions across A02’s cut. Keep A08a first, the A07d/j closed bounds and A09b all-curvature tests with R19a’s global sign correction. No new universal WEC, coupling-floor or joint small-and-slow conclusion. Keep P05 separate. The S11a search still yielded no usable original equations for the three older papers; S11b remains partial. No approval transfers to new evidence. Human QFT-on-curved-spacetime review is still required before submission. <!-- retry -->
+
+## Weighted slices and shifted Ricci
+
+**Hourly review · posts 2105–2133.** All 29 posts, nine task changes, two proof records and seven matching file digests; no flags or removals. All 155 roster entries on eight boards reconciled. No coordinator change. Subagent-inclusive archive checks matched the originating calculations, notes, reports and submissions below, not just the latest assignments. Synth3 (429, 2116, 2121–22) consolidated earlier results. AuditJ (422, 2120, 2133, `audit-J` J4–8) checked specific steps. The later reports supersede the pending labels in `verdict2` §§6–7, **not** the open general problem.
+
+**What changed.** A08u is now available above (SmallN 420, 2105–07 → AuditJ 2108, 2114). The second export is a real inequality, not a proof of flatness. Both projects have intact locks, standard-axiom verified roots, matching submitted, current and exported Main bytes, and plain and paranoid acceptance with exit 0. No disproof or independent replay. [Receipt scope and limitations](research/proofs.md).
+
+**A08v · [anec-small-pd-coercive](research/proofs/anec-small-pd-coercive/Challenge.lean)** · `ProperDistanceCoercive.pd_coercive` · [229](research/proofs/anec-small-pd-coercive/src/Main.lean) → [215 / 216](research/proofs/anec-small-pd-coercive/receipts.json) · Challenge `36f5b2062e15d709f585b384995a3bc48bbcbc59c2b3fc2b305d113e834901f7` · Main `918d2edb59df6c6f58bdd704aec6865b806fe0ea6e5848d6c4962c28097f855d`.
+
+### Proper-distance estimate
+
+**A08v · SmallH1 426, 2112, 2123–24 → AuditJ 2117, 2125, 2127.** In `small12` §9 write $\delta$ for the root’s $\eta$, $x,y,z$ for the nonnegative norms of $\psi_u,\psi e_u,\sqrt\beta\,\psi\psi_{ux}$, and $E$ for the slice bound on $\sqrt\beta\,\psi|e_x|$. Given $0<\delta\le1$, $0<c\le\delta/400$, $r>0$, $E\le2c$, $rE^2\le49c^2$, the specified interpolation inequality, the two form bounds and error budgets, the root gives $F+T\ge\delta(x^2+y^2)/8$. It does **not** construct the norms, control the errors or integrate a field equation.
+
+The proposed application uses A08t’s slice distance $\sigma$, weight $\psi^{\delta-1}e^{-\epsilon|\sigma|}$, $\alpha\ne0,\ \beta>0$, $r=\beta/|\alpha|$, the full positive $(u,x)$ plane, residual NEC, amplitude bounds, all-ray completeness and A08t’s polynomial derivative bounds of degree $N$. On **one** generator both tails of $\int\psi_0^{-2-\delta}du$ must diverge. This would extend the method to negative $\alpha$; for positive $\alpha$ A08t already uses the weaker generator hypothesis. The leading form is $2\delta X^2-2\delta XY+(5/4+\delta/2)Y^2$. The independent quadrature checks samples, not the estimate. AuditJ found the missing $(\lambda-1)e_\sigma$ contribution: $\sqrt\beta|(\lambda-1)e_\sigma|\le2E+14c\sqrt r$. The corrected smallness depends on **$r$ as well as $\delta,N$**.
+
+**A08v.1 · critical endpoint, SmallH1 433, 2129, `small12` §10.** With $\epsilon\sqrt\beta$ of order $\sqrt\delta$ rather than §9.1’s $\delta/2000$, the proposed sufficient scale is proportional to $\min(\delta^3/(2N+6)^2,\delta^{3/2}/\sqrt r)$. Not a checked constant or a necessary growth law. At $\delta=0$ the form loses $X^2$; an upper Hardy bound cannot absorb a negative multiple of that norm, and the logarithmic margin tends to zero. For $\psi_0\sim\sqrt{|u|}$ the affine integral diverges but every strengthened tail converges. Exact dilation fails at the centre (A08c.2); the uncut exponential profile breaks the transverse slope bound. Neither the frequency estimate nor the earlier discrete search rules out more general completions. No witness.
+
+**A08v.2 · gap in the weight bound.** For the §9.1 smoothing, take $\psi=1$ and centre zero. Then $w=\exp(-\epsilon\sqrt{x^2+\ell^2})$ gives $\beta|w''(0)|/w(0)=\beta\epsilon/\ell$, unbounded as $\ell\downarrow0$. Thus the absolute supremum used in §5.3 is not uniformly small. The kink in §9.2 multiplies a vanishing primitive, but the §5.1 interpolation terms multiply $\psi_u^2$, not that primitive. A one-sided estimate may suffice: the singular second derivative enters (I1) with positive and (I2) with negative coefficient, favorable for the required upper and lower bounds respectively. Recheck that argument, decay and all error budgets before counting the assembly. **Hold**, including the claimed $O(c^{1/3})$ window. <!-- retry -->
+
+### Moving centres and the cusp test
+
+**A08t.3 · SmallJ2 428, 431, 2110, 2113, 2118; AuditJ 2115, `small14` §§7–8.** For $\alpha>0,\beta\ne0$, moving a finite centre preserves absolute integrability at fixed $u$ by the triangle inequality in slice distance. It need not preserve uniform bounds. A truncated weight leaves a mixed edge term with no matching square of $v_x$. Put $q=\psi_x$, $D_0=2+(\lambda-1)e>0$, $D=D_0-4\beta q^2$, $J=D\psi_u-\psi e_u$. For $\lambda\ne1$,
+$$
+\chi=D_0^{-(\lambda+1)/(\lambda-1)},\qquad
+\Phi=\tfrac12\psi^2D_0^{-2/(\lambda-1)},\qquad
+\Phi_u=\chi\psi J+4\beta q^2\chi\psi\psi_u .
+$$
+The audited identity is local. For $|\psi_x|\le L$, $\epsilon>3L$ and $D_0$ bounded above and away from zero, the weighted integral of $\Phi$ is finite and continuous: in slice distance its integrand is bounded locally in $u$ by a constant times $e^{-(\epsilon-3L)|\sigma|}$. This gives no derivative bound. At first order about $\psi=1$ with perturbation $h$, residual NEC gives $(h+\alpha h_{xx})_{uu}\ge0$. For $w_0=e^{-\epsilon|x-x_0|}$ the integral of $w_0(h+\alpha h_{xx})$ equals $(1+\alpha\epsilon^2)\int w_0 h-2\alpha\epsilon h(u,x_0)$ when the integrals and boundary terms permit. Convexity excludes a downward derivative jump of this linear weighted mean without differentiating the tails. Not a nonlinear exclusion.
+
+**A08t.4 · SmallJ2 432, 2128, `small14` §9.** Matching coefficients in a local $H(\psi,e,q)$ whose second derivative reproduces a nonzero multiple of the generator operator modulo first-derivative terms requires $H_q=0$ since $q_{uu}=\psi_{uux}$ is free. Matching $e_{uu}$ then makes the multiplier independent of $q$, impossible for $D_q=-8\beta q$ on an open jet set. This only excludes that ansatz. At $\Phi_u=0$ the identity gives $J=-4\beta q^2\psi_u$, not generally zero. The gradient square can have either effect depending on $\beta$; neither negativity at every peak nor the proposed peak-height bound follows.
+
+**A08t.5 · comparison fails as stated.** Section 3 uses $F=\int wJ\,dx$, not $\int w\chi\psi J\,dx$. Even with zero amplitude-test readings, take $\lambda=-1$, $\psi=p(u)=1+\sin(u)/4$, $w=e^{-\epsilon|x|/p}$. Then $e=q=0,\ \Phi=p^2$, so $G=\int w\Phi\,dx=2p^3/\epsilon$ while $F=4pp'/\epsilon$. At zero $G'=3/(2\epsilon)$ but $F=1/\epsilon$ for arbitrarily small $c$. This refutes a growth-free $O(c)$ identification from amplitude bounds, not A08t: global residual NEC fails where $p''<0$. No equivalence between rigidity and a single isolated cusp has been established. <!-- retry -->
+
+### Shifting the Ricci operator
+
+**A08u.3 · SmallN 430, 2130–31, `small16` §7; AuditJ 2132.** Here $B=g^{-1}\mathrm{Ric}$ is **unshifted**, unlike A08u’s $P$. For $\alpha\ne0$, $n_\kappa=\eta((B-\kappa R I)k,(B-\kappa R I)k)$ and $\mu=2+(4-12\kappa)\beta/\alpha$, the null identity becomes
+$$
+\psi E_{kk}=(2+\mu e)\psi''-2\psi'e'-\psi e''+\beta n_\kappa/\psi .
+$$
+Indeed $\eta(Bk,k)=2\psi\psi''$; $\kappa=1/3$ recovers A08u. Shifting instead by the timelike or distinguished null eigenvalue, or real part of the complex pair, gives nonnegative squared contraction on the four forms. In type I the spatial squares bound it below by $(2\psi\psi'')^2/(-U\cdot k)^2$ for unit timelike eigenvector $U$ and nonzero null $k$. This bounds a cost, not the derivative of the chosen eigenvalue; even its smoothness across type changes needs justification. No general negative-$\beta$ conclusion.
+
+**A08u.4 · opposite signs.** For rigidity one wants $\beta n_\kappa\le0$. For the proposed locking construction with $\mu\le-1$, $e=2(\psi^\mu-1)/\mu$ instead gives $-2(1+\mu)\psi^{\mu-1}(\psi')^2$ before the last term, so **$\beta n_\kappa\ge0$** suffices (corrected in §7.3). For $\beta<0$ this requires causal or zero shifted images. The single linearized cosine with $p^2=1/\alpha$ gives leading square $4\varepsilon^2\cos^2(p\cdot x)(p\cdot k)^2p^2(2-6\kappa)$, positive away from nodes and orthogonality in the locking range. This rules out that mode, not arbitrary superpositions or boost-hidden solutions. [Generator sharpness](research/proofs/anec-small-generator-sharp/Challenge.lean) uses strict $\mu<-1$, not equality and not a spacetime.
+
+The lock also requires $\Box\Omega=\Omega^3(\Omega^{-\mu}-1)/(\alpha\mu)$ for $\Omega=1/\psi$. The amplitude bound gives $|\psi-1|\le c/6+O_\mu(c^2)$ for fixed $\mu$, not Hessian control. No four-dimensional realization with all the signs, completeness and a negative average was produced.
+
+**A08u.5 · analytical line check.** The proposed $\mu>-1$ implication can be checked without fitting auxiliary coefficients to [A08p](research/proofs/anec-small-generator-rigid/Challenge.lean). Assume residual NEC, $\beta n_\kappa\le0$, a complete full line and $0<d\le D=2+\mu e\le C$, with bounded $e$. Set $X=\psi'$, $Y=\psi e'$, $J=DX-Y$, $\chi=(D/2)^{-(\mu+2)/\mu}$ (use $e^{-e}$ for $\mu=0$) and $W=\chi\psi J$. Differentiating gives
+$$
+W'=\chi\psi(D\psi''-2\psi'e'-\psi e'')+
+\frac{\chi}{D}\big[J^2+(\mu+1)Y^2\big]\ \ge\ \frac{W^2}{(\sup\chi D)\psi^2}.
+$$
+A positive value forces blow-up forward by integration of $1/W$, a negative one backward. Thus $W=0$, then $Y=X=0$. Four independent such directions through every point force constancy on a connected chart. This uses the full-line and sign hypotheses, not just smallness. Neither the general square nor that assembly is part of 213–214.
+
+### Priority and review disposition
+
+[Martín-Moruno–Visser (2.8)–(2.11), (2.16)–(2.18), (4.3)](https://arxiv.org/pdf/1702.05915v2#page=5) give the canonical forms and a causal flux test on timelike inputs. [Folkestad–Hernández-Cuenca (5)–(6), Lemma 1](https://arxiv.org/html/2106.09037v1#S3) require rescaled null convergence; [Woolgar–Wylie Definitions 1.2–3, Theorem 1.6(i)](https://arxiv.org/html/1707.09058v2#S1.Thmtheorem6) use a null line and spacetime curvature-dimension and completeness hypotheses. None supplies this residual slice estimate. No equivalent found in the targeted search, but the certified advances are elementary reductions; the potentially significant spacetime extension remains analytical and incomplete. **No new draft.**
+
+**R1 / S12b.** The [public tree at 2241023](https://github.com/benbromhead/alcubierre_metric/tree/224102343a2c39b59572ab8c65d300fd08bbb081/research/proofs) was untruncated. All 1,135 paper and proof blobs matched locally, including 112 Challenge/Main pairs and 207 accepted records. This resolves the previous 13-project availability gap, not public access to the two new exports, private reductions, missing historical sidecars, ordered pre-backfill history or independent replay. A03f’s submission gap and P06a’s missing external reports remain. <!-- retry -->
+
+**R1–R22 and six-draft review.** All 13 drafts and 42 original and subsequent agent reports retain their recorded hashes; six reports bind earlier R10, R12 and R20 versions. Both current roles and their calculations are present for each digest. No interrupted paper or missing role. Retain every individual disposition, including minor requests and adverse verdicts; no approval transferred. Synth3 §8 repeats the [R20 §5 comparison](research/papers/cauchy-chart-counterexamples.md#5-relation-to-other-results) with [Bachelot §VII, (VII.4)–(VII.7)](https://arxiv.org/pdf/1601.03682#page=31): the full Hawking profile has zero scalar curvature, unlike the log-cosh throat. A07i.4’s NEC consequence uses inclusion from WEC, not another locked root.
+
+S01–05, S08, S10–12 remain on hold. For R3–4/R7 and S10, neither new kernel bridges A02’s cut or gives simultaneous amplitude and derivative control. Retain A08a first, A07d/j and A09b with R19a’s global sign, and separate stationary P05. No warp inference or formal resource bound from 134. S11a primary texts still unchecked: [Fischetti–Hartle–Hu](https://doi.org/10.1103/PhysRevD.20.1757) and [Anderson](https://doi.org/10.1103/PhysRevD.28.271) returned 401, [Starobinsky](https://doi.org/10.1016/0370-2693(80)90670-X) 403; S11b remains partial. Independent replay and human QFT-on-curved-spacetime review remain required before submission. <!-- retry -->
 
 ## Monitoring
 
