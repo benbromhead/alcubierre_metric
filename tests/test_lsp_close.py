@@ -5,10 +5,15 @@ No Lean needed: the session's transport is replaced by a recorder. Run: python3 
 
 from __future__ import annotations
 
+import os
+import select
+import signal
 import threading
 import unittest
+from unittest.mock import patch
 
 from proof_finder.lean_lsp import LeanLspSession
+from proof_finder.runner import LeanRunner, load_runner_config
 
 ERR = {"severity": 1, "message": "boom", "range": {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 1}}}
 
@@ -38,6 +43,27 @@ class FakeSession(LeanLspSession):
 
 
 class CloseAfterCheckTest(unittest.TestCase):
+    @unittest.skipUnless(hasattr(os, "pidfd_open"), "requires Linux pidfds")
+    def test_close_kills_launcher_and_group_member(self) -> None:
+        with patch.dict(os.environ, PROOF_FINDER_RUNNER_MODE="local", PROOF_FINDER_MEMORY_MAX="off"):
+            proc = LeanRunner(load_runner_config()).spawn_bash("sleep 30 & echo $!; wait")
+        with proc:
+            session = object.__new__(LeanLspSession)
+            session._proc, session._closed = proc, False
+            child = int(proc.stdout.readline())
+            self.assertNotEqual(child, proc.pid)
+            self.assertEqual(os.getpgid(child), proc.pid)
+            fd = os.pidfd_open(child)
+            try:
+                poll = select.poll()
+                poll.register(fd, select.POLLIN)
+                self.assertFalse(poll.poll(0))
+                session.close()
+                self.assertEqual(proc.returncode, -signal.SIGKILL)
+                self.assertTrue(poll.poll(2000), "group member survived launcher shutdown")
+            finally:
+                os.close(fd)
+
     def test_check_closes_and_cache_survives_the_close(self) -> None:
         s = FakeSession()
         s.diags = [ERR]

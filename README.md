@@ -1,168 +1,66 @@
-# proof-finder for omp
+# exotic_matter
 
-[NousResearch/proof-finder](https://github.com/NousResearch/proof-finder) (Hermes Agent plugin, MIT) ported to omp:
-autonomous Lean 4 theorem proving, counterexample disproof, and `lake comparator` verification.
+Research into whether the negative energy an [Alcubierre warp metric](https://arxiv.org/abs/gr-qc/0009013) needs
+can exist, and which known constraints rule it out. The constraints studied are the averaged null energy condition
+(ANEC), quantum energy inequalities, and causality. Each claim is checked by an independent adversarial review.
+Where a claim can be stated in Lean 4 / Mathlib, its root theorem is also certified by `lake comparator`.
 
-> This marketplace (`exotic-matter`) also ships [`swarm`](plugins/swarm/README.md): an agent swarm board with
-> coordinator / worker / verifier / monitor agents on any mix of models, and a live operator board
-> (`omp plugin install swarm@exotic-matter`).
+The full register of claims, evidence and scope limits is [DISCOVERIES.md](DISCOVERIES.md). Read it before citing
+anything here. A checked lemma does not certify its physical interpretation, and none of this is a construction
+of a warp drive or of a faster-than-light signal.
 
-| Hermes surface | omp port |
+## Questions
+
+1. **Semiclassical ANEC.** With a conformal-anomaly stress term $T^Q=-(\alpha/6){}^{(1)}H-\beta{}^{(3)}H$ added
+   to a classical source, which coefficient signs allow achronal ANEC violation on conformally flat and FRW
+   backgrounds? Under what extra conditions (small curvature, positive effective coupling, global hyperbolicity,
+   WEC) does that still hold?
+2. **Alcubierre wall sources.** Can a local trace equation hold on every sphere of a stationary radial Alcubierre
+   wall? Can quantum states produce the wall's required negative energy profile?
+3. **Resource cost.** How much energy, energy variance or duration does sustained negative energy density cost?
+4. **Finite pulses and clocks.** Can a compact, nonnegative shift pulse or a static shell advance a signal or a
+   receiver clock in a way that can actually be observed? Does a free quantum field allow it at both flat ends?
+
+## Main results
+
+Units are $8\pi G=1$. Every result applies only to the model and hypotheses stated in its draft.
+
+| ID | Result | Status |
+| --- | --- | --- |
+| A01 | With classical pointwise NEC, universal achronal ANEC holds **iff** $\alpha=\beta=0$ | [Draft](research/papers/anomaly-classification.md), formal root, review recommends publication |
+| A02 | For $\alpha<0$, $\beta>3\lvert\alpha\rvert/4$: ANEC counterexamples with Cauchy time and arbitrarily small curvature | [Draft](research/papers/small-curvature.md), formal root, review recommends publication |
+| A03 | Closed FRW bounces with classical WEC and positive effective couplings still violate ANEC | [Draft](research/papers/positive-coupling.md), formal root, review recommends publication |
+| A04 | For every $\alpha,\beta<0$: an open FRW vacuum + $\Lambda$ bounce with negative ANEC | [Draft](research/papers/open-vacuum-bounce.md), formal root, review recommends publication |
+| A08a | Flat FRW rigidity under small curvature or positive effective coupling | [Draft](research/papers/flat-frw-rigidity.md), formal clauses, accepted with minor revisions |
+| P05 | Signed three-angle obstruction: no local trace law of the specified form holds on a stationary radial Alcubierre wall | [Draft](research/papers/radial-trace-obstruction.md), formal root on reduced formulas, accepted with minor revisions |
+| P01 | Small-amplitude two-particle packets of a free scalar can approximate any continuous density profile on a compact region, including an Alcubierre wall shape | [Summary](research/alcubierre/packet-control-results.md), formal root; mostly prior art |
+| P03–P04 | Energy and variance lower bounds on sustained or ball-wide negative density | Analytical only |
+| P09 | A free massless scalar cannot produce nonpositive density at both flat ends of a finite pulse | Analytical, reviewed |
+
+Everything else (A05–A15, P02, P06–P08 and the open questions) is listed in [DISCOVERIES.md](DISCOVERIES.md).
+
+## Layout
+
+| Path | Contents |
 | --- | --- |
-| 15 agent tools (`proof_*`, `lean_*`, `math_python`) | Same tools over MCP (`server.py`, stdlib only), core vendored in `proof_finder/` @ `fed1efe` with the patch set listed in `proof_finder/__init__.py` |
-| Desktop "Setup Mathlib" button | `proof_setup` tool |
-| `proof-worker` skill | `skills/proof-finder` (worker loop, Phase 0 drafting, campaign protocol) |
-| Kanban multi-round campaigns | Main session leads rounds of parallel `task` workers (`agents/proof-worker.md` for Phase A, `agents/proof-formalizer.md` for Phase B, `agents/proof-referee.md`) |
-| Campaign engine state (rounds, plateau, blind flag) | `proof_campaign` tool: the lead records each round in the ledger and reads it back to resume |
-| Cross-model referee / formalizer | `task.agentModelOverrides: { proof-referee: <provider/model>, proof-formalizer: <provider/model> }` |
-| Blind mode `pre_tool_call` gate | `proof-worker-blind` / `proof-referee` agents have no built-in tools and no MCP server other than proof-finder. Lean code is not sandboxed, so "no network from Lean" is a prompt rule, not a barrier (see Trust model) |
-| `/proofs` | `/proof-finder:proofs [project]` command (lemmas, manuscripts, latest campaign round) |
-| `::proof-draft` approval card | `ask` dialog, then `proof_create_project` |
+| [DISCOVERIES.md](DISCOVERIES.md) | Claim register, evidence hashes, prior-art screen, reconciliation log |
+| `research/papers/` | Paper drafts (`*.md`) and their independent referee reports (`*.review*.md`) |
+| `research/anec/round1/` | First ANEC round: statement, FRW families, Hadamard states, 2D QEI, audits, `formal/` proof notes |
+| `research/alcubierre/` | Packet control and wall-shape results |
+| `research/watch_discoveries.py` | Hourly read-only intake that feeds new board posts, tasks and proof receipts into the register |
 
-Not ported: Hermes Desktop UI (radial proof graph, status chip), the Kanban campaign engine and its REST routes,
-and the Phase C LaTeX paper pipeline.
+## Method
 
-## Install
+- Statements are drafted, audited independently and then frozen as `Challenge.lean`. A frozen statement is never
+  edited; a changed statement starts a new project.
+- Proofs are worked by parallel agents on a shared board and recorded in a lemma DAG. Failed approaches are
+  recorded too. A result counts as formal only when `lake comparator` accepts the root. The register lists the
+  challenge and solution SHA-256 for each formal result.
+- Hand calculations, numerical scans and literature bridges are labelled as such and are not counted as
+  certified.
+- Papers need a targeted prior-art search and a separate adversarial referee. The report names the draft digest
+  it reviewed.
 
-Prerequisites on the machine that runs omp (Linux, macOS, or Windows with WSL):
-
-- `python3` ≥ 3.10, `git`, `curl`, [`ripgrep`](https://github.com/BurntSushi/ripgrep) (`lean_search`).
-- [`elan`](https://github.com/leanprover/elan), which provides Lean 4 and `lake`:
-  `curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none`
-- `bubblewrap` (`bwrap`): `math_python` refuses to run without it, and `lake comparator` (the final gate) needs it.
-  Linux only; on other systems see `PROOF_FINDER_UNSANDBOXED_PYTHON` below.
-- Disk: about 7.3 GB for the Mathlib base workspace plus 3 GB for the Lean toolchain. Projects hardlink from the
-  base, so each one costs almost nothing, but they must live on the same filesystem as the base.
-
-```sh
-git clone <this-repo-url> exotic_matter
-omp plugin marketplace add /path/to/exotic_matter     # or owner/repo once pushed
-omp plugin install proof-finder@exotic-matter
-```
-
-Installs copy the tree into omp's plugin cache; after local edits run
-`omp plugin marketplace update exotic-matter && omp plugin upgrade proof-finder@exotic-matter`.
-
-### bwrap on Ubuntu 23.10+
-
-AppArmor blocks unprivileged user namespaces there, so `bwrap` fails with `setting up uid map: Permission denied`.
-Check with `bwrap --unshare-all --ro-bind / / true`. If it fails, save this as `/etc/apparmor.d/bwrap`:
-
-```
-abi <abi/4.0>,
-include <tunables/global>
-profile bwrap /usr/bin/bwrap flags=(unconfined) {
-  userns,
-  include if exists <local/bwrap>
-}
-```
-
-then `sudo apparmor_parser -r /etc/apparmor.d/bwrap` and run the check again.
-
-### Optional: packages for `math_python`
-
-`math_python` uses `~/proof-finder-workspaces/.pyvenv` when it exists, else the system `python3` (stdlib only):
-
-```sh
-python3 -m venv ~/proof-finder-workspaces/.pyvenv
-~/proof-finder-workspaces/.pyvenv/bin/pip install sympy numpy mpmath z3-solver
-```
-
-### First run
-
-In omp, ask for a proof. The agent asks before calling `proof_setup`, which downloads the Mathlib build cache into
-`~/proof-finder-workspaces/_base`: many minutes, with a 20-minute cap per attempt. Setup is finished when
-`proof_setup(status_only=true)` reports `ready: true` (ask the agent "is proof-finder set up?"). The download runs
-inside the plugin's server process, so quitting omp interrupts it; `proof_setup` resumes a half-installed base when
-called again. To reuse an existing built Mathlib checkout on the same filesystem, tell the agent to pass it as
-`seed_from`.
-
-## Using it
-
-- Start: describe the theorem. The agent drafts `Challenge.lean` with you (Phase 0), has it audited, asks for
-  approval, then locks it. A locked statement is never edited; a changed statement is a new project.
-- Watch: `/proof-finder:proofs` lists projects; `/proof-finder:proofs <slug>` shows lemmas, manuscripts, the
-  latest campaign round and the comparator verdict.
-- Where things live: each project is `~/proof-finder-workspaces/<slug>/` (`Challenge.lean`, `src/Main.lean`,
-  `src/Lemmas/`). The ledger (lemma DAG, attempts, manuscripts, campaign rounds, verdicts) is
-  `~/.omp/plugin-data/proof-finder/data.db`, with build-file hashes in `integrity/` next to it. Comparator
-  configs and logs are in `~/proof-finder-workspaces/.verify/<slug>/`.
-- Export a proof: `tar --exclude=.lake -czf <slug>.tgz -C ~/proof-finder-workspaces <slug>`.
-- Resume a campaign: reopen the session (`omp -c`, or `omp --resume`) and say "resume the proof-finder campaign
-  for `<slug>`". The lead reads the recorded rounds with `proof_campaign`. A fresh session works too.
-- Stop a campaign: Esc stops the lead and its workers. A comparator run is detached and keeps going (up to 2 h,
-  4 h in paranoid mode); stop it with `kill -- -$(cat ~/proof-finder-workspaces/.verify/<slug>/comparator-*.log.pid)`.
-- One omp session per project. Tool calls on a project are serialized inside one session; two sessions working
-  on the same project at once can interleave writes, builds and checks.
-
-## Settings
-
-The server reads these environment variables. Set them in the shell that starts omp (the plugin's MCP server
-inherits omp's environment):
-
-| Variable | Default |
-| --- | --- |
-| `PROOF_FINDER_WORKSPACES_ROOT` | `~/proof-finder-workspaces` |
-| `PROOF_FINDER_MATHLIB_TEMPLATE` | unset (prebuilt Mathlib project to hardlink from; same filesystem as the workspaces) |
-| `PROOF_FINDER_LEAN_TOOLCHAIN` | `leanprover/lean4:v4.35.0` (only read when the base workspace is created) |
-| `PROOF_FINDER_RUNNER_MODE` / `PROOF_FINDER_WSL_DISTRO` | `auto` / `Ubuntu` (WSL on Windows) |
-| `PROOF_FINDER_DB_PATH` | `~/.omp/plugin-data/proof-finder/data.db` |
-| `PROOF_FINDER_UNSANDBOXED_PYTHON` | unset. `1` lets `math_python` run model-written Python without bwrap, with your privileges and network (results then report `sandbox: "none"`) |
-| `PROOF_FINDER_MEMORY_MAX` | `25G`: RAM cap shared by every Lean, Lake, comparator and `math_python` process of all your proof-finder servers (one systemd user slice, no swap; the kernel kills the largest process inside it when it is exceeded). `off` disables. Linux with a systemd user session only; elsewhere there is no cap |
-| `PROOF_FINDER_MEMORY_SLICE` | `prooffinder.slice` (the slice that carries the cap; servers sharing a name share the cap) |
-
-Do not redefine the server in `~/.omp/agent/mcp.json` to pass an `env` block: the plugin's server is named
-`proof-finder:proof-finder`, so a user-level `proof-finder` entry is a second server with its own ledger and every
-tool appears twice.
-
-## Trust model
-
-What each gate means, and what it does not:
-
-- `proof_submit_lemma` returning `accepted: true` means: the submitted module built, and a fixed audit script
-  (not text printed by the module) found a public declaration of exactly that name that is sorry-free, uses only
-  `propext` / `Classical.choice` / `Quot.sound`, is not `unsafe`, and whose workspace modules replay in the Lean
-  kernel. It does not compare the declaration's statement with the registered one. A sub-lemma proved in a
-  weakened form is caught only when the modules that use it, and finally the root, fail to check.
-- The guarantee for the root theorem is `proof_verify`: `lake comparator` builds `Challenge.lean` and
-  `src/Main.lean` in its own bwrap sandbox, checks that the solution proves exactly the challenge statement with
-  only the permitted axioms, and re-checks it with the Lean kernel and nanoda (more checkers in `paranoid` mode).
-  The plugin takes the verdict from the comparator's exit code only, regenerates the comparator config from the
-  ledger for every run, and refuses to launch when `Challenge.lean`, `lakefile.toml`, `lean-toolchain` or
-  `lake-manifest.json` differ from the hashes recorded at project creation.
-- `proof_submit_disproof` uses the same audit plus a kernel check that `<disproof> <challenge theorem> : False`.
-- Not sandboxed: Lean code written by the model (`lean_check`, `lean_goal`, `lake build` during submissions) runs
-  with your privileges, file access and network. The skill and agents forbid side effects, but nothing enforces
-  it, so a deliberately adversarial model could tamper with the workspace, the ledger, or the comparator's files
-  while a run is in progress, and blind mode cannot stop Lean code from reaching the network. `math_python` is
-  sandboxed (no network, no home directory), and the comparator sandboxes its own build.
-- For a result that matters, re-check it independently: copy `Challenge.lean` and `src/` out of the workspace,
-  create a fresh project from that `Challenge.lean` (a new slug, ideally on another machine), copy `src/` over
-  the new project's, and run `lake comparator` there yourself:
-  `cd ~/proof-finder-workspaces/<new-slug> && PATH="$(lean --print-prefix)/bin:$PATH" lake comparator` (exit code 0 and
-  "Your solution is okay!"). Read `Challenge.lean` yourself: the tools prove the statement as written, not as
-  intended.
-
-## Updating the vendored core
-
-Copy `events.py runner.py store.py lean_lsp.py lean_project.py search.py pf_tools.py LICENSE` from the upstream
-commit into `proof_finder/`, re-apply every patch listed in `proof_finder/__init__.py` that upstream has not
-fixed (each site is marked `# omp-port:`; `python3 -m unittest discover tests` fails when one is missing), and
-bump the pin there. Upstream PR #2 is already included; `lean_lsp.py`, `events.py` and `search.py` are unmodified.
-
-## Test
-
-```sh
-python3 -m unittest discover tests
-```
-
-The Lean-backed tests run only when the Mathlib base workspace exists (they create and remove `pftest-*` projects
-next to it); the rest need nothing but Python. The ledger is always a temp file.
-
-## Uninstall
-
-```sh
-omp plugin uninstall proof-finder@exotic-matter
-rm -rf ~/proof-finder-workspaces ~/.omp/plugin-data/proof-finder   # all projects, the Mathlib base, the ledger
-elan toolchain uninstall leanprover/lean4:v4.35.0                   # if nothing else uses it
-```
+The Lean proof tooling and the agent swarm board this research runs on are omp plugins in this repository
+(`server.py`, `proof_finder/`, `plugins/swarm/`). See [plugins/proof-finder/README.md](plugins/proof-finder/README.md)
+and [plugins/swarm/README.md](plugins/swarm/README.md).

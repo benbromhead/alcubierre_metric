@@ -97,6 +97,20 @@ export interface Post {
 	origin: string | null;
 }
 
+export interface FeedPost extends Post {
+	/** Goal of the receiving swarm. */
+	goal: string;
+	flag: number | null;
+	flagged_by: string | null;
+	/** Post id in the timeline, flag id in the interesting feed. */
+	cursor: number;
+}
+
+export interface FeedHead {
+	posts: number;
+	flags: number;
+}
+
 export interface Task {
 	id: number;
 	swarm: string;
@@ -131,6 +145,7 @@ export interface JoinInput extends Sender {
 
 export interface PostInput {
 	to?: string;
+	interesting?: boolean;
 	kind?: string;
 	task?: number | null;
 	body: string;
@@ -190,6 +205,8 @@ const SCHEMA = [
 		pid INTEGER, state TEXT NOT NULL DEFAULT 'idle', activity TEXT, ctx_pct INTEGER, waiting INTEGER NOT NULL DEFAULT 0,
 		since INTEGER NOT NULL DEFAULT 0, joined_at INTEGER NOT NULL, last_seen INTEGER NOT NULL, last_post INTEGER,
 		PRIMARY KEY (swarm, handle))`,
+	// One operator-approved pair, stored in ascending id order.
+	"CREATE TABLE IF NOT EXISTS swarm_links (a TEXT NOT NULL, b TEXT NOT NULL, PRIMARY KEY (a, b))",
 	"CREATE INDEX IF NOT EXISTS members_session ON members (session_id)",
 	"CREATE INDEX IF NOT EXISTS members_agent ON members (agent_id, pid)",
 	`CREATE TABLE IF NOT EXISTS posts (
@@ -197,6 +214,8 @@ const SCHEMA = [
 		sender_role TEXT, sender_model TEXT, recipient TEXT NOT NULL, kind TEXT NOT NULL, task INTEGER,
 		body TEXT NOT NULL, origin TEXT)`,
 	"CREATE INDEX IF NOT EXISTS posts_swarm ON posts (swarm, id)",
+	`CREATE TABLE IF NOT EXISTS post_flags (
+		id INTEGER PRIMARY KEY, post INTEGER NOT NULL UNIQUE, swarm TEXT NOT NULL, handle TEXT NOT NULL)`,
 	`CREATE TABLE IF NOT EXISTS deliveries (
 		post INTEGER NOT NULL, handle TEXT NOT NULL, PRIMARY KEY (post, handle))`,
 	`CREATE TABLE IF NOT EXISTS tasks (
@@ -213,6 +232,10 @@ const INBOX_WHERE = `FROM posts p JOIN members m ON m.swarm = p.swarm AND m.hand
 	AND (p.recipient = m.handle OR p.recipient = '@' || m.role OR (p.recipient = '*' AND m.role != 'lead'))
 	AND NOT EXISTS (SELECT 1 FROM deliveries d WHERE d.post = p.id AND d.handle = m.handle)
 	AND (p.origin IS NULL OR m.session_id IS NULL OR p.origin != m.session_id)`;
+
+// Cross-swarm sends live on the receiving board only. Match either endpoint without duplicating the row.
+const FEED_SCOPE = `(?1 IS NULL OR p.swarm IN (SELECT value FROM json_each(?1))
+	OR (p.sender GLOB 'swarm:*/*' AND substr(p.sender, 7, instr(p.sender, '/') - 7) IN (SELECT value FROM json_each(?1))))`;
 
 export function clockTime(ms: number): string {
 	return new Date(ms).toTimeString().slice(0, 5);
@@ -297,6 +320,29 @@ export class Store {
 		return this.#q("SELECT * FROM swarms ORDER BY created_at DESC LIMIT 30").all() as Swarm[];
 	}
 
+	/** Only the operator command can change links. A link allows posts in both directions. */
+	setLink(id: string, other: string, enabled: boolean): void {
+		if (id === other) throw new Error("A swarm cannot link to itself.");
+		this.#tx(() => {
+			const a = this.#need(id);
+			const b = this.#need(other);
+			if (enabled && (a.ended_at !== null || b.ended_at !== null)) throw new Error("Cannot link a closed swarm.");
+			this.#q(
+				enabled
+					? "INSERT OR IGNORE INTO swarm_links (a, b) VALUES (min(?1, ?2), max(?1, ?2))"
+					: "DELETE FROM swarm_links WHERE a = min(?1, ?2) AND b = max(?1, ?2)",
+			).run(id, other);
+		});
+	}
+
+	linked(id: string): Swarm[] {
+		return this.#q(
+			`SELECT * FROM swarms WHERE ended_at IS NULL AND id IN (
+				SELECT b FROM swarm_links WHERE a = ?1 UNION ALL SELECT a FROM swarm_links WHERE b = ?1
+			) ORDER BY created_at DESC`,
+		).all(id) as Swarm[];
+	}
+
 	/**
 	 * Join (or rejoin, same session) a swarm. A handle held by another session gets a `-2`, `-3`… suffix.
 	 * Joining as coordinator hands coordination over: the previous coordinator becomes `lead`. The current
@@ -304,7 +350,9 @@ export class Store {
 	 */
 	join(swarmId: string, input: JoinInput): Member {
 		const base = input.handle.trim();
-		if (!base || RESERVED_HANDLES[base.toLowerCase()]) throw new Error(`handle "${base}" is reserved by the board`);
+		if (!base || RESERVED_HANDLES[base.toLowerCase()] || /^@?swarm:/i.test(base)) {
+			throw new Error(`handle "${base}" is reserved by the board`);
+		}
 		const asked = input.role.trim().replace(/^@/, "").toLowerCase();
 		if (!/^[a-z][a-z0-9_-]*$/.test(asked) || RESERVED_ROLES[asked]) {
 			throw new Error(`role "${input.role}" is not allowed: use a lowercase word such as worker, verifier, monitor`);
@@ -450,22 +498,98 @@ export class Store {
 		task: number | null,
 		body: string,
 		origin: string | null,
+		source = swarmId,
 	): Post {
 		const now = this.#now();
+		const sender = source === swarmId ? from.handle : `swarm:${source}/${from.handle}`;
 		const { lastInsertRowid } = this.#q(
 			`INSERT INTO posts (swarm, ts, sender, sender_role, sender_model, recipient, kind, task, body, origin)
 			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-		).run(swarmId, now, from.handle, from.role, from.model ?? null, recipient, kind, task, body, origin);
-		this.#q("UPDATE members SET last_post = ? WHERE swarm = ? AND handle = ?").run(now, swarmId, from.handle);
+		).run(swarmId, now, sender, from.role, from.model ?? null, recipient, kind, task, body, origin);
+		this.#q("UPDATE members SET last_post = ? WHERE swarm = ? AND handle = ?").run(now, source, from.handle);
 		return this.#q("SELECT * FROM posts WHERE id = ?").get(Number(lastInsertRowid)) as Post;
+	}
+
+	#author(swarm: string, handle: string, session: string | undefined): Member {
+		const member = this.member(swarm, handle);
+		if (!member || member.state === "left" || member.session_id !== session) {
+			throw new Error("This session no longer owns the sending membership.");
+		}
+		return member;
+	}
+
+	#markInteresting(swarm: string, handle: string, post: number): boolean {
+		const result = this.#q("INSERT OR IGNORE INTO post_flags (post, swarm, handle) VALUES (?, ?, ?)").run(post, swarm, handle);
+		return Number(result.changes) > 0;
+	}
+
+	/** A member can flag local history or a post they sent to another board, never a sibling's outbound post. */
+	flag(swarm: string, handle: string, session: string, post: number): boolean {
+		return this.#tx(() => {
+			this.#author(swarm, handle, session);
+			const visible = this.#q(
+				"SELECT 1 FROM posts WHERE id = ? AND (swarm = ? OR (sender = ? AND origin = ?))",
+			).get(post, swarm, `swarm:${swarm}/${handle}`, session);
+			if (!visible) throw new Error(`Post #${post} is not available in this swarm.`);
+			return this.#markInteresting(swarm, handle, post);
+		});
+	}
+
+	/** Resolve and write under the same lock as unlink, close, handover and session rebind. */
+	#crossPost(source: string, from: Sender, input: PostInput, kind: PostKind, address: string): Post {
+		const match = /^swarm:([^/\s]+)(?:\/(\S+))?$/i.exec(address);
+		if (!match) throw new Error("Expected address swarm:<id> or swarm:<id>/<recipient>.");
+		const [, target, to = "coordinator"] = match;
+		const link = this.#q("SELECT 1 FROM swarm_links WHERE a = min(?1, ?2) AND b = max(?1, ?2)").get(source, target);
+		if (!link) throw new Error(`No link to ${target}. Ask the operator to run /swarm link ${target}.`);
+		const dest = this.#need(target);
+		if (this.#need(source).ended_at !== null || dest.ended_at !== null) throw new Error("Cannot message across closed swarms.");
+		if (input.task != null) throw new Error("A cross-swarm post cannot tag a task.");
+		const operator = from.handle === "user" && from.role === "operator";
+		if (kind === "decision" || (kind === "directive" && !operator)) {
+			throw new Error(`Post kind "${kind}" is local to your swarm.`);
+		}
+		const author = operator ? from : this.#author(source, from.handle, input.origin);
+		if (this.member(source, address) || this.member(target, `swarm:${source}/${author.handle}`)) {
+			throw new Error("Cross-swarm address conflicts with a legacy member handle.");
+		}
+		// A typo in a direct address must never expand to a role or a broadcast.
+		let recipient: string | undefined;
+		if (to === "all") recipient = "*";
+		else if (to === "user") recipient = "user";
+		else if (to.startsWith("@")) {
+			const role = to.slice(1).toLowerCase();
+			if (this.#q("SELECT 1 FROM members WHERE swarm = ? AND role = ? AND state != 'left' LIMIT 1").get(target, role)) {
+				recipient = `@${role}`;
+			}
+		} else {
+			const handle = to === "coordinator" ? dest.coordinator : to;
+			const member = handle && this.member(target, handle);
+			if (member && member.state !== "left") recipient = member.handle;
+		}
+		if (!recipient) throw new Error(`Unknown or detached recipient "${to}" in ${target}.`);
+		return this.#insertPost(target, author, recipient, kind, null, input.body, input.origin ?? null, source);
 	}
 
 	/** Post to the board. No `to`: the coordinator (or everyone, when the coordinator posts). */
 	post(swarmId: string, from: Sender, input: PostInput): Post {
-		const swarm = this.#need(swarmId);
 		const kind = (input.kind ?? "note") as PostKind;
 		if (!POST_KINDS.includes(kind)) throw new Error(`kind must be one of: ${POST_KINDS.join(", ")}`);
 		if (!input.body.trim()) throw new Error("body is empty");
+		const address = input.to?.trim().replace(/^@/, "");
+		const remote = address && /^swarm:/i.test(address);
+		if (!remote && !input.interesting) return this.#localPost(swarmId, from, input, kind);
+		return this.#tx(() => {
+			const post = remote
+				? this.#crossPost(swarmId, from, input, kind, address)
+				: this.#localPost(swarmId, this.#author(swarmId, from.handle, input.origin), input, kind);
+			if (input.interesting) this.#markInteresting(swarmId, from.handle, post.id);
+			return post;
+		});
+	}
+
+	#localPost(swarmId: string, from: Sender, input: PostInput, kind: PostKind): Post {
+		const swarm = this.#need(swarmId);
 		let recipient: string | undefined;
 		if (input.to?.trim()) {
 			recipient = this.resolveRecipient(swarmId, input.to);
@@ -517,6 +641,46 @@ export class Store {
 		this.#tx(() => {
 			for (const id of ids) this.claimDelivery(handle, id);
 		});
+	}
+
+	/** Flags arrive independently of posts. Freeze both sequences together when the operator pauses. */
+	feedHead(): FeedHead {
+		return this.#q(
+			`SELECT coalesce((SELECT max(id) FROM posts), 0) AS posts,
+				coalesce((SELECT max(id) FROM post_flags), 0) AS flags`,
+		).get() as FeedHead;
+	}
+
+	/** A page in reading order. An empty scope watches the whole database. */
+	feed(
+		ids: string[],
+		limit: number,
+		{ cursor, newer, interesting, head }: { cursor?: number; newer?: boolean; interesting?: boolean; head?: FeedHead } = {},
+	): FeedPost[] {
+		const key = interesting ? "f.id" : "p.id";
+		const rows = this.#q(
+			`SELECT p.*, s.goal, f.id AS flag, f.swarm || '/' || f.handle AS flagged_by, ${key} AS cursor
+			FROM posts p JOIN swarms s ON s.id = p.swarm
+			${interesting ? "JOIN" : "LEFT JOIN"} post_flags f ON f.post = p.id AND f.id <= ?4
+			WHERE ${FEED_SCOPE} AND p.id <= ?5 AND ${key} ${newer ? ">" : "<"} ?2
+			ORDER BY ${key} ${newer ? "ASC" : "DESC"} LIMIT ?3`,
+		).all(
+			ids.length ? JSON.stringify(ids) : null,
+			cursor ?? (newer ? 0 : Number.MAX_SAFE_INTEGER),
+			limit,
+			head?.flags ?? Number.MAX_SAFE_INTEGER,
+			head?.posts ?? Number.MAX_SAFE_INTEGER,
+		) as FeedPost[];
+		return newer ? rows : rows.reverse();
+	}
+
+	feedCount(ids: string[], since: number, interesting = false): number {
+		const source = interesting ? "post_flags f JOIN posts p ON p.id = f.post" : "posts p";
+		return this.#scalar(
+			`SELECT count(*) AS n FROM ${source} WHERE ${FEED_SCOPE} AND ${interesting ? "f" : "p"}.id > ?2`,
+			ids.length ? JSON.stringify(ids) : null,
+			since,
+		);
 	}
 
 	/** Recent posts, oldest first. */

@@ -100,6 +100,34 @@ Flags to act on:
 To read an agent's full transcript, use omp's Agent Hub (`Alt+A`), or ask an agent to `read history://<agent id>`
 (the agent id is shown in the member's detail pane).
 
+### Live feed
+
+Run `/swarm feed` in an interactive omp terminal to watch every board message in the shared database.
+You can do this in a second terminal without joining anything. The feed refreshes every second and never
+marks messages read. It shows posts, not private agent transcripts.
+
+| Command | Watch |
+| --- | --- |
+| `/swarm feed` | All swarms, including new ones as they start |
+| `/swarm feed here` | The attached swarm |
+| `/swarm feed linked` | The attached swarm and its open, directly linked peers when the feed opens |
+| `/swarm feed s-1a2b3c s-4d5e6f` | One or more specific swarms from `/swarm list`, linked or not |
+
+The newest post is at the bottom. Cross-swarm messages appear once if either end is in scope.
+
+- `e` switches between compact and expanded previews. Expanded previews wrap up to six lines; `Enter` opens the full message.
+- A star marks an interesting post. These posts expand automatically even in compact mode.
+- `i` switches to **Interesting** within the current scope, ordered by when each message was first flagged.
+  An older post flagged now appears at the bottom. Press `i` again to return to the live timeline.
+- Any swarm member can highlight a finding with `swarm_post(body: "...", interesting: true)` or flag an
+  existing post with `swarm_flag(post: 42)`. Open the post to see who flagged it. Flagging does not
+  repost the message, mark it read, or send another notification.
+
+`Space` pauses or resumes. `↑↓` or `j k` select a post; `PgUp` / `PgDn` page through history.
+While paused, the header counts new messages in scope. `Enter` opens the full post, `↑↓` scrolls it,
+and `Esc` returns to the feed. `g` jumps to the beginning, `G` to the end. Press `f` to resume live
+following or `q` to close. Reopen the linked feed to pick up changes to the group.
+
 ## 5. Steer it
 
 While your session is in a swarm, whatever you type in the composer goes to the **coordinator**:
@@ -118,6 +146,29 @@ While your session is in a swarm, whatever you type in the composer goes to the 
 - A message with an image attached is not posted (the board holds text only); it goes to your main agent.
 - Each message is echoed with what happened to it: `woken` or `injected` means the member has it now; `queued`
   means it waits in the member's inbox, with the reason (for example, the member runs in another omp process).
+
+### Message another swarm
+
+Use `/swarm list` to find the other swarm's id. From either open swarm, run `/swarm link s-1a2b3c` with
+the **other** id. Only link swarms that can trust each other's messages and see each other's goals. This
+allows all members on both sides to send messages. It does not join anyone to the other swarm.
+
+```text
+@swarm:s-1a2b3c Is the API ready?
+/swarm post @swarm:s-1a2b3c/@worker Please report any incompatible changes.
+```
+
+The bare address reaches the current coordinator. Append `/ExactHandle`, `/@role`, `/all` (except leads),
+or `/user` (board history and a notification if the operator's TUI is watching). Use `m` on a received
+post to reply. The sender address includes the source swarm, even when both coordinators have the same name.
+
+Agents use `swarm_status(list: true)` for linked destinations and `swarm_post(to: "swarm:s-1a2b3c", body: "...")`.
+They can send notes, reports, questions and alerts. Task tags, agent directives and standing decisions stay
+local. Posts appear only in the receiving board's history. Across omp processes the recipient must use
+`swarm_read` for mail; `wait` can keep it listening. Both processes must use the same board database.
+
+Run `/swarm unlink s-1a2b3c` to stop new messages in both directions. Closing either swarm also stops
+new cross-swarm messages. Existing posts remain on the receiving board.
 
 ## 6. Finish
 
@@ -160,6 +211,7 @@ know when reading transcripts.
 | --- | --- |
 | `swarm_join` | Join a swarm (`swarm`, `role`) or start one (`goal`; main session or coordinator agent only) |
 | `swarm_post` | Post; `to` = handle, `@role`, `all`, `coordinator`, `user`; `kind` = note, directive, report, question, alert, decision |
+| `swarm_flag` | Highlight an existing post by id in the operator feed |
 | `swarm_read` | Read unread posts; `wait` blocks for new ones; `all` / `task` show history |
 | `swarm_status` | Members, task list, and stall / stale / lease / unrunnable flags |
 | `swarm_tasks_add` | Add tasks with `spec`, `deps`, `priority`, `role`, `assignee` |

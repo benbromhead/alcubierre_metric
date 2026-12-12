@@ -77,10 +77,12 @@ While the main session is in a swarm:
 | Command | Effect |
 | --- | --- |
 | `/swarm` or `Alt+S` | Open the board |
+| `/swarm feed` | Watch all messages live, even without attaching. Add `here`, `linked`, or space-separated swarm ids to narrow the [feed](docs/usage.md#live-feed). |
 | `/swarm start <goal>` | New swarm, coordinated by this session |
 | `/swarm plan <goal>` | Same, but the coordinator only plans and waits for your approval |
 | `/swarm attach <id>` | Join a swarm and open its board: as its coordinator when it is yours or its coordinator is gone, otherwise as `lead` |
 | `/swarm post [@to] <text>` | Post as the operator |
+| `/swarm link <id>` / `/swarm unlink <id>` | Allow or stop two-way messages between this swarm and another open swarm on the same board |
 | `/swarm status` / `/swarm list` | Text overview / all swarms on this machine |
 | `/swarm close [summary]` | End the swarm: no more claims, every member is told to wrap up |
 | `/swarm detach` | Leave swarm mode; posts stop reaching this session, the agents keep running |
@@ -91,9 +93,14 @@ posts; `p` cycles the filter (all, alerts, reports, directives, questions, decis
 member the selection is about (the roster row, a task's holder, a post's sender; else the coordinator); `x`
 stops that member's current run; `Esc` closes. Transcripts stay in omp's Agent Hub (`Alt+A`).
 
+To coordinate two trusted swarms without changing membership, find the other id with `/swarm list`, then
+run `/swarm link s-1a2b3c` once from either side. Type `@swarm:s-1a2b3c Is the API ready?` to reach its
+coordinator. Agents use `swarm_status(list: true)` to find linked swarms and
+`swarm_post(to: "swarm:s-1a2b3c", body: "Is the API ready?")` to send. See [addressing and replies](docs/usage.md#message-another-swarm).
+
 ## Agent tools
 
-`swarm_join`, `swarm_post`, `swarm_read` (inbox, `wait` to block for mail, history), `swarm_status`,
+`swarm_join`, `swarm_post`, `swarm_flag` (highlight a post in the live feed), `swarm_read` (inbox, `wait` to block for mail, history), `swarm_status`,
 `swarm_tasks_add`, `swarm_claim`, `swarm_task_update`, `swarm_close`. The protocol each role follows is in
 [`skills/swarm/SKILL.md`](skills/swarm/SKILL.md).
 
@@ -123,8 +130,8 @@ stops that member's current run; `Esc` closes. Transcripts stay in omp's Agent H
   terminal) read their mail with `swarm_read`, which can block for new posts.
 - Delivery into other sessions uses omp's internal `registry/agent-lifecycle` module (extensions have no public
   API for it). If an omp update renames it, the extension fails to load until the import is updated.
-- When a post wakes an idle subagent, omp also relays that agent's closing message back to the poster. The relay
-  duplicates what the agent reports on the board; it is an omp behaviour the plugin cannot switch off.
+- When a local direct post wakes an idle subagent, omp also relays that agent's closing message back to the
+  poster. For cross-swarm posts, reply explicitly on the board instead.
 - Workers share one checkout. The skill makes specs name the files each task owns and forbids stash, reset, and
   repo-wide rewrites, but nothing enforces it; use omp's `task.isolation` for work that must overlap.
 - Post bodies are injected into other agents' contexts as written. Run a swarm only with models and repositories

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import { LEASE_MS, MAX_ATTEMPTS, STALE_MS, Store } from "../extension/store.ts";
-import { type BoardAction, BoardView, formatClaim, formatStatus, keyOf } from "../extension/view.ts";
+import { type BoardAction, BoardView, FeedView, formatClaim, formatStatus, keyOf } from "../extension/view.ts";
 
 const OPERATOR = { handle: "user", role: "operator" };
 
@@ -114,6 +114,90 @@ test("recipients default to the coordinator and inboxes track delivery", () => {
 		["hi", "status?"],
 		"own posts and posts mirrored from Main's own session excluded",
 	);
+});
+
+test("linked swarms exchange mail between identically named coordinators without changing membership", () => {
+	const { store, swarm, join, clock } = setup();
+	const main = join("Main", "coordinator");
+	const other = store.createSwarm("review", "/other");
+	const peer = store.join(other.id, { handle: "Main", role: "coordinator", sessionId: "peer" });
+	const third = store.createSwarm("unrelated", "/third");
+	store.join(third.id, { handle: "Main", role: "coordinator", sessionId: "third" });
+	const question = { to: `swarm:${other.id}`, origin: "sess-Main", kind: "question", body: "Ready?" };
+	assert.throws(() => store.post(swarm.id, main, question), /link/);
+	store.setLink(swarm.id, other.id, true);
+	assert.deepEqual(store.linked(other.id), [store.swarm(swarm.id)]);
+	assert.deepEqual(store.linked(swarm.id), [store.swarm(other.id)]);
+	const post = store.post(swarm.id, main, question);
+	assert.equal(post.sender, `swarm:${swarm.id}/Main`);
+	assert.equal(post.sender_model, "p/Main");
+	assert.equal(post.recipient, "Main");
+	assert.deepEqual(store.recipients(post), [peer]);
+	assert.deepEqual(store.inbox(other.id, "Main"), [post]);
+	assert.equal(store.member(swarm.id, "Main")?.last_post, clock.t);
+	assert.equal(store.member(other.id, "Main")?.last_post, null);
+	assert.equal(store.memberBySession("sess-Main")?.swarm, swarm.id);
+	assert.deepEqual(store.history(swarm.id), []);
+	assert.equal(store.claimDelivery("Main", post.id), true);
+	assert.equal(store.unread(other.id, "Main"), 0);
+	const reply = store.post(other.id, peer, { to: post.sender, origin: "peer", body: "Yes" });
+	assert.deepEqual(store.inbox(swarm.id, "Main"), [reply]);
+	assert.deepEqual(store.history(other.id), [post]);
+	assert.deepEqual(store.history(third.id), []);
+	store.setLink(other.id, swarm.id, false);
+	assert.throws(() => store.post(swarm.id, main, question), /link/);
+});
+
+test("remote handles never fall back to roles and cross-posts cannot set local policy or tag tasks", () => {
+	const { store, swarm, join } = setup();
+	const worker = join("W1", "worker");
+	const other = store.createSwarm("review", "/other");
+	store.join(other.id, { handle: "W1", role: "worker", sessionId: "peer" });
+	store.join(other.id, { handle: "Monitor", role: "worker", sessionId: "another" });
+	store.join(other.id, { handle: "Lead", role: "lead", sessionId: "lead" });
+	store.setLink(swarm.id, other.id, true);
+	const send = (suffix: string, extra = {}) =>
+		store.post(swarm.id, worker, { to: `swarm:${other.id}${suffix}`, origin: "sess-W1", body: "hi", ...extra });
+	for (const suffix of ["", "/", "/worker", "/@monitor", "/missing"]) assert.throws(() => send(suffix), /recipient|address/);
+	assert.throws(() => send("/all", { task: 1 }), /task/);
+	for (const kind of ["decision", "directive"]) assert.throws(() => send("/all", { kind }), /kind/);
+	assert.throws(() => send("/all", { origin: "peer" }), /session/);
+	assert.throws(() => join(`swarm:${other.id}/Main`, "worker"), /reserved/);
+	assert.deepEqual(store.history(other.id), []);
+	const role = send("/@worker");
+	const direct = send("/Monitor");
+	const all = send("/all");
+	assert.deepEqual(store.inbox(other.id, "W1"), [role, all]);
+	assert.deepEqual(store.inbox(other.id, "Monitor"), [role, direct, all]);
+	assert.deepEqual(store.inbox(other.id, "Lead"), []);
+	store.touch(other.id, "Monitor", { state: "left" });
+	assert.throws(() => send("/Monitor"), /recipient/);
+	store.rebind(swarm.id, worker.handle, { sessionId: "new", agentId: "W1", pid: 2 });
+	assert.throws(() => send("/all"), /session/);
+	store.close(other.id, OPERATOR);
+	assert.deepEqual(store.linked(swarm.id), []);
+	assert.throws(() => send("/all", { origin: "new" }), /closed/);
+	assert.throws(() => store.setLink(swarm.id, other.id, true), /closed/);
+	assert.throws(() => store.setLink(swarm.id, "missing", true), /unknown swarm/);
+	assert.throws(() => store.setLink(swarm.id, swarm.id, true), /itself/);
+});
+
+test("board replies use the remote sender address and cannot stop a local namesake", () => {
+	const { store, swarm, join } = setup();
+	const main = join("Main", "coordinator");
+	const other = store.createSwarm("review", "/other");
+	store.join(other.id, { handle: "Main", role: "coordinator", sessionId: "peer" });
+	store.setLink(swarm.id, other.id, true);
+	const post = store.post(swarm.id, main, { to: `swarm:${other.id}`, origin: "sess-Main", body: "Ready?" });
+	const actions: BoardAction[] = [];
+	const view = board(store, other.id, 24, 100, a => actions.push(a));
+	assert.match(view.render(100).join("\n"), new RegExp(`swarm:${swarm.id}/Main`));
+	view.handleInput("x");
+	view.handleInput("m");
+	assert.deepEqual(actions, [{ type: "compose", to: post.sender }]);
+	const reply = store.post(other.id, OPERATOR, { to: post.sender, kind: "directive", body: "Wait", origin: "peer" });
+	assert.equal(reply.sender, `swarm:${other.id}/user`);
+	assert.deepEqual(store.inbox(swarm.id, "Main"), [reply]);
 });
 
 test("recipient names: @role beats a handle of the same name, exact handles beat case-insensitive ones", () => {
@@ -398,6 +482,167 @@ const plainTheme = new Proxy(
 function board(store: Store, swarmId: string, rows: number, columns: number, act: (a: BoardAction) => void = () => {}) {
 	return new BoardView(store, swarmId, plainTheme as never, () => ({ rows, columns }), act);
 }
+
+test("feed includes both ends of a conversation once, pages by post id and never reads mail", () => {
+	const { store, swarm, join } = setup();
+	const a = swarm.id;
+	const main = join("Main", "coordinator");
+	const b = store.createSwarm("Beta", "/repo").id;
+	const c = store.createSwarm("Gamma", "/repo").id;
+	const peer = store.join(b, { handle: "Main", role: "coordinator", sessionId: "peer" });
+	store.setLink(a, b, true);
+	const local = store.post(a, main, { body: "start" });
+	const sent = store.post(a, main, { to: `swarm:${b}`, origin: "sess-Main", body: "ready?" });
+	const noise = store.post(c, OPERATOR, { body: "unrelated" });
+	const reply = store.post(b, peer, { to: sent.sender, origin: "peer", body: "yes" });
+	const other = store.post(b, peer, { body: "internal" });
+	store.setLink(a, b, false);
+	assert.deepEqual(store.feed([], 10).map(p => p.id), [local.id, sent.id, noise.id, reply.id, other.id]);
+	assert.deepEqual(store.feed([a, b], 10).map(p => p.id), [local.id, sent.id, reply.id, other.id]);
+	assert.deepEqual(store.feed([a], 2).map(p => p.id), [sent.id, reply.id]);
+	assert.deepEqual(store.feed([a], 2, { cursor: sent.id }).map(p => p.id), [local.id]);
+	assert.deepEqual(store.feed([a], 2, { cursor: local.id, newer: true }).map(p => p.id), [sent.id, reply.id]);
+	assert.equal(store.feedCount([a], local.id), 2);
+	assert.equal(store.unread(a, "Main"), 1);
+	assert.equal(store.unread(b, "Main"), 1);
+});
+
+test("workers can highlight local posts and their own outbound messages, once, without delivering mail", () => {
+	const { store, swarm, join } = setup();
+	const a = swarm.id;
+	const w = join("Worker", "worker");
+	const sibling = join("Other", "worker");
+	const b = store.createSwarm("Beta", "/repo").id;
+	store.join(b, { handle: "Main", role: "coordinator", sessionId: "peer" });
+	store.setLink(a, b, true);
+	const origin = "sess-Worker";
+	const first = store.post(a, w, { body: "breakthrough", origin, interesting: true });
+	const sent = store.post(a, w, { body: "result", origin, to: `swarm:${b}` });
+	const second = store.post(a, w, { body: "worth sharing", origin, to: `swarm:${b}`, interesting: true });
+	const hidden = store.post(b, OPERATOR, { body: "private" });
+	const before = store.feedHead();
+	assert.throws(() => store.flag(a, sibling.handle, "sess-Other", sent.id), /not available/);
+	assert.throws(() => store.flag(a, w.handle, origin, hidden.id), /not available/);
+	assert.throws(() => store.flag(a, w.handle, origin, 99999), /not available/);
+	assert.throws(() => store.flag(a, w.handle, "stale", sent.id), /session/);
+	assert.throws(() => store.post(a, w, { body: "bad", interesting: true, origin: "stale" }), /session/);
+	assert.equal(store.flag(a, w.handle, origin, sent.id), true);
+	assert.equal(store.flag(b, "Main", "peer", sent.id), false);
+	assert.equal(store.feedHead().posts, before.posts);
+	assert.equal(store.feedCount([a, b], before.flags, true), 1);
+	const flags = store.feed([a, b], 10, { interesting: true });
+	assert.deepEqual(flags.map(p => p.id), [first.id, second.id, sent.id]);
+	assert.deepEqual(store.feed([b], 10, { interesting: true }).map(p => p.id), [second.id, sent.id]);
+	assert.deepEqual(store.feed([a], 10, { interesting: true, head: before }).map(p => p.id), [first.id, second.id]);
+	assert.equal(store.feed([a], 10, { head: before })[1].flag, null);
+	assert.equal(store.unread(b, "Main"), 3);
+	store.rebind(a, w.handle, { sessionId: "new", agentId: "Worker", pid: 2 });
+	assert.throws(() => store.flag(a, w.handle, "new", sent.id), /not available/);
+	store.touch(a, w.handle, { state: "left" });
+	assert.throws(() => store.flag(a, w.handle, "new", first.id), /session/);
+});
+
+test("feed separates messages, expands previews and surfaces old posts marked while watching", () => {
+	const { store, swarm, join } = setup();
+	const worker = join("Worker", "worker");
+	const first = store.post(swarm.id, worker, { body: "Old result\nUnexpected link\nThird line" });
+	const second = store.post(swarm.id, worker, { body: "Latest\nMore detail" });
+	const view = new FeedView(store, [swarm.id], plainTheme as never, () => ({ rows: 16, columns: 100 }), () => {});
+	const screen = () => view.render(100).join("\n");
+	assert.match(screen(), /Old result Unexpected link Third line\n\n.*Worker/);
+	view.handleInput("e");
+	assert.match(screen(), /Old result\n +Unexpected link\n +Third line\n\n/);
+	assert.match(screen(), /Latest\n.*More detail/);
+	view.handleInput("e");
+	store.flag(swarm.id, worker.handle, "sess-Worker", first.id);
+	assert.match(screen(), /★.*Worker.*\n.*Old result\n +Unexpected link/);
+	view.handleInput("i");
+	assert.match(screen(), /Interesting/);
+	assert.doesNotMatch(screen(), /Latest/);
+	view.handleInput(" ");
+	store.flag(swarm.id, worker.handle, "sess-Worker", second.id);
+	assert.match(screen(), /1 new/);
+	view.handleInput("j");
+	assert.doesNotMatch(screen(), /Latest/);
+	view.handleInput("f");
+	assert.match(screen(), /Latest/);
+	view.handleInput("\r");
+	assert.match(screen(), /Flagged by .*Worker/);
+	view.handleInput("\x1b");
+	view.handleInput("i");
+	assert.match(screen(), /LIVE/);
+});
+
+test("paused history keeps its flags and post boundary across pages, including Home", () => {
+	const { store, swarm, join } = setup();
+	const worker = join("Worker", "worker");
+	const posts = Array.from({ length: 8 }, (_, i) => store.post(swarm.id, worker, { body: `event ${i}\nsecond line` }));
+	const view = new FeedView(store, [], plainTheme as never, () => ({ rows: 9, columns: 70 }), () => {});
+	const screen = () => view.render(70).join("\n");
+	view.handleInput("e");
+	assert.match(screen(), /event 7/);
+	view.handleInput(" ");
+	store.flag(swarm.id, worker.handle, "sess-Worker", posts[0].id);
+	store.post(swarm.id, worker, { body: "future" });
+	view.handleInput("g");
+	assert.match(screen(), /event 0/);
+	assert.doesNotMatch(screen(), /★.*Worker/);
+	for (let i = 0; i < 10; i++) view.handleInput("j");
+	assert.match(screen(), /event 7/);
+	assert.doesNotMatch(screen(), /future/);
+	view.handleInput("f");
+	assert.match(screen(), /future/);
+	view.handleInput("i");
+	assert.match(screen(), /★.*\n.*event 0/);
+});
+
+test("feed follows new posts, holds the paused selection through bursts and scrolls safe full text", () => {
+	const { store, swarm, join } = setup();
+	const main = join("Main", "coordinator");
+	const b = store.createSwarm("Beta", "/repo").id;
+	const c = store.createSwarm("Gamma", "/repo").id;
+	store.join(b, { handle: "Peer", role: "coordinator", sessionId: "peer" });
+	store.setLink(swarm.id, b, true);
+	let rows = 14;
+	const actions: BoardAction[] = [];
+	const view = new FeedView(store, [swarm.id], plainTheme as never, () => ({ rows, columns: 90 }), a => actions.push(a));
+	const screen = () => view.render(90).join("\n");
+	assert.match(screen(), /Waiting/);
+	store.post(swarm.id, main, { body: "first\x1b[2J\n" + "long text\n".repeat(30) + "last line" });
+	assert.doesNotMatch(screen(), /\x1b/);
+	store.post(swarm.id, main, { body: "second" });
+	assert.match(screen(), /second/);
+	view.handleInput("k");
+	view.handleInput("\r");
+	for (let i = 0; i < 40; i++) store.post(swarm.id, main, { to: `swarm:${b}`, origin: "sess-Main", body: `message ${i}` });
+	store.post(c, OPERATOR, { body: "not watched" });
+	assert.match(screen(), /40 new/);
+	assert.match(screen(), /first/);
+	assert.doesNotMatch(screen(), /\x1b|not watched|message 39/);
+	view.handleInput("G");
+	assert.match(screen(), /last line/);
+	view.handleInput("\x1b");
+	view.handleInput("G");
+	assert.match(screen(), /LIVE/);
+	assert.match(screen(), /message 39/);
+	assert.match(screen(), new RegExp(`${swarm.id}/Main → ${b}/Peer`));
+	view.handleInput(" ");
+	assert.match(screen(), /PAUSED · 0 new/);
+	for (let i = 0; i < 41; i++) view.handleInput("k");
+	view.handleInput("\r");
+	assert.match(screen(), /first/);
+	view.handleInput("\x1b");
+	for (let i = 0; i < 41; i++) view.handleInput("j");
+	assert.match(screen(), /message 39/);
+	for (const width of [36, 80, 156]) {
+		rows = width === 36 ? 8 : 25;
+		const lines = view.render(width);
+		assert.equal(lines.length, rows);
+		assert.ok(lines.every(line => line.length <= width));
+	}
+	view.handleInput("q");
+	assert.deepEqual(actions, [{ type: "close" }]);
+});
 
 test("board renders exactly the screen height at any size", () => {
 	const { store, swarm, join } = setup();

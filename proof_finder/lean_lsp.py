@@ -10,7 +10,9 @@ import atexit
 import concurrent.futures
 import json
 import logging
+import os
 import re
+import signal
 import subprocess
 import threading
 import time
@@ -66,7 +68,11 @@ class LeanLspSession:
         self._err_reader = threading.Thread(target=self._stderr_loop, name="lean-lsp-stderr", daemon=True)
         self._reader.start()
         self._err_reader.start()
-        self._initialize()
+        try:
+            self._initialize()
+        except BaseException:
+            self.close()
+            raise
 
     @property
     def alive(self) -> bool:
@@ -385,16 +391,23 @@ class LeanLspSession:
             self._close_document(uri)
 
     def close(self) -> None:
+        if self._closed:
+            return
         self._closed = True
-        try:
-            if self._proc.poll() is None:
-                self._proc.terminate()
-                try:
-                    self._proc.wait(timeout=3)
-                except subprocess.TimeoutExpired:
-                    self._proc.kill()
-        except Exception:
-            pass
+        # Lake starts Lean as a child; stopping only Lake leaks the server on pool eviction.
+        if os.name == "posix":
+            try:
+                os.killpg(self._proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        else:
+            if self._proc.stdin is not None:
+                self._proc.stdin.close()
+            try:
+                self._proc.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                self._proc.kill()
+        self._proc.wait()
 
 
 class LeanLspPool:

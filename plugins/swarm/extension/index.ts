@@ -19,7 +19,7 @@ import type { ExtensionAPI, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 // bundled) omp module; if an omp update renames it, the extension fails to load until this import is updated.
 import { AgentLifecycleManager } from "@oh-my-pi/pi-coding-agent/registry/agent-lifecycle";
 import { type Member, POST_KINDS, type Post, type Sender, Store, type Swarm, type TaskUpdate, UPDATE_STATUSES } from "./store.ts";
-import { type BoardAction, BoardView, formatClaim, formatPost, formatStatus, recipientLabel, taskLine, widgetLines } from "./view.ts";
+import { type BoardAction, BoardView, FeedView, formatClaim, formatPost, formatStatus, recipientLabel, taskLine, widgetLines } from "./view.ts";
 
 const OPERATOR: Sender = { handle: "user", role: "operator" };
 /** Kinds worth waking an idle role/broadcast recipient for; direct posts always wake. */
@@ -67,6 +67,11 @@ function sleep(ms: number, signal: AbortSignal | undefined): Promise<void> {
 	const timer = setTimeout(done, ms);
 	signal?.addEventListener("abort", done, { once: true });
 	return promise;
+}
+
+function postTarget(source: string, post: Post): string {
+	const prefix = post.swarm === source ? "" : `swarm:${post.swarm}/`;
+	return prefix + recipientLabel(post.recipient);
 }
 
 function describe(deliveries: Delivery[]): string {
@@ -190,8 +195,8 @@ export default function swarm(pi: ExtensionAPI): void {
 					to: m.agent_id,
 					body: `[swarm ${post.swarm}] ${formatPost(post)}`,
 					ts: Date.now(),
-					// A post to a role or to everyone asks no single member for a reply: omp must not auto-relay one.
-					...(post.recipient === m.handle ? {} : { broadcast: true }),
+					// Remote replies belong on the board, not in an automatic relay of the recipient's closing message.
+					...(post.recipient === m.handle && !post.sender.startsWith("swarm:") ? {} : { broadcast: true }),
 				});
 				out.push({ handle: m.handle, outcome });
 			} catch (error) {
@@ -211,7 +216,8 @@ export default function swarm(pi: ExtensionAPI): void {
 	/** Post as the operator. A post addressed to this very session is not pushed: the caller prompts it. */
 	async function operatorPost(ctx: ExtensionContext, swarmId: string, to: string | undefined, body: string) {
 		const post = board().post(swarmId, OPERATOR, { to, body, kind: "directive", origin: ctx.sessionManager.getSessionId() });
-		return { post, deliveries: post.recipient === mine?.handle ? [] : await push(ctx, post) };
+		const self = post.swarm === mine?.swarm && post.recipient === mine.handle;
+		return { post, self, label: postTarget(swarmId, post), deliveries: self ? [] : await push(ctx, post) };
 	}
 
 	/** Run a tool body; append the caller's unread count so mail that was not pushed still surfaces. */
@@ -327,6 +333,23 @@ export default function swarm(pi: ExtensionAPI): void {
 		}
 	}
 
+	function overlay(ctx: ExtensionContext, target: string | string[]) {
+		return ctx.ui.custom<BoardAction>(
+			(ui, theme, _keys, done) => {
+				const view = Array.isArray(target)
+					? new FeedView(board(), target, theme, () => ui.size(), done)
+					: new BoardView(board(), target, theme, () => ui.size(), done);
+				const timer = ctx.setInterval(() => ui.requestRender(), 1000);
+				return {
+					render: (width: number) => view.render(width),
+					handleInput: (data: string) => view.handleInput(data),
+					dispose: () => ctx.clearTimer(timer),
+				};
+			},
+			{ overlay: true, fullscreen: true },
+		);
+	}
+
 	async function openBoard(ctx: ExtensionContext, swarmId: string): Promise<void> {
 		const s = board();
 		if (ctx.mode !== "tui") {
@@ -334,18 +357,7 @@ export default function swarm(pi: ExtensionAPI): void {
 			return;
 		}
 		for (;;) {
-			const action = await ctx.ui.custom<BoardAction>(
-				(ui, theme, _keys, done) => {
-					const view = new BoardView(s, swarmId, theme, () => ui.size(), done);
-					const timer = ctx.setInterval(() => ui.requestRender(), 1000);
-					return {
-						render: (width: number) => view.render(width),
-						handleInput: (data: string) => view.handleInput(data),
-						dispose: () => ctx.clearTimer(timer),
-					};
-				},
-				{ overlay: true, fullscreen: true },
-			);
+			const action = await overlay(ctx, swarmId);
 			if (action.type === "close") return;
 			if (action.type === "open") {
 				await ctx.ui.editor(action.title, action.body);
@@ -356,9 +368,9 @@ export default function swarm(pi: ExtensionAPI): void {
 				const body = (await ctx.ui.input(`Message to ${to}`, "sent to the board as the operator"))?.trim();
 				if (!body) continue;
 				try {
-					const { post, deliveries } = await operatorPost(ctx, swarmId, to, body);
-					if (post.recipient === mine?.handle) await pi.sendUserMessage(body);
-					else ctx.ui.notify(`Posted #${post.id} → ${recipientLabel(post.recipient)}: ${describe(deliveries) || "on the board"}`, "info");
+					const { post, self, label, deliveries } = await operatorPost(ctx, swarmId, to, body);
+					if (self) await pi.sendUserMessage(body);
+					else ctx.ui.notify(`Posted #${post.id} → ${label}: ${describe(deliveries) || "on the board"}`, "info");
 				} catch (error) {
 					ctx.ui.notify(errorText(error), "error");
 				}
@@ -459,21 +471,27 @@ export default function swarm(pi: ExtensionAPI): void {
 		const s = board();
 		const addressed = ADDRESSED.exec(text);
 		if (addressed?.[1].toLowerCase() === "main") return { text: addressed[2] };
-		// Only names the board knows are recipients: `@src/parser.rs why does this panic` stays a prompt with a file mention.
-		const to = addressed && s.resolveRecipient(m.swarm, `@${addressed[1]}`) ? `@${addressed[1]}` : undefined;
+		// Never let a failed remote address fall through to a local prompt. Ordinary file mentions stay local.
+		const remote = /^@swarm:/i.test(text);
+		if (remote && (!addressed || event.images?.length)) {
+			ctx.ui.notify("Use @swarm:<id> <text> without images. Nothing was sent.", "warning");
+			ctx.ui.setEditorText(event.text);
+			return { handled: true };
+		}
+		const local = !remote && addressed && s.resolveRecipient(m.swarm, `@${addressed[1]}`);
+		const to = addressed && (remote || local) ? `@${addressed[1]}` : undefined;
 		const body = to && addressed ? addressed[2] : text;
-		const target = to ? s.resolveRecipient(m.swarm, to) : (s.swarm(m.swarm)?.coordinator ?? "*");
-		if (target !== m.handle && event.images?.length) {
+		if (event.images?.length && (local || s.swarm(m.swarm)?.coordinator) !== m.handle) {
 			ctx.ui.notify("Images cannot be posted to the swarm board: this message went to the main agent only.", "warning");
 			return;
 		}
 		try {
-			const { post, deliveries } = await operatorPost(ctx, m.swarm, to, body);
+			const { post, self, label, deliveries } = await operatorPost(ctx, m.swarm, to, body);
 			// This session is the recipient: the prompt proceeds, and the board keeps a copy.
-			if (post.recipient === m.handle) return to ? { text: body } : undefined;
+			if (self) return to ? { text: body } : undefined;
 			pi.sendMessage({
 				customType: "swarm",
-				content: `→ ${recipientLabel(post.recipient)} (board #${post.id}; ${describe(deliveries) || "no member matches yet"}): ${post.body}`,
+				content: `→ ${label} (board #${post.id}; ${describe(deliveries) || "on the board"}): ${post.body}`,
 				display: true,
 				// A coordinating main agent must know what the operator told its workers behind its back.
 				excludeFromContext: m.role !== "coordinator",
@@ -495,10 +513,10 @@ export default function swarm(pi: ExtensionAPI): void {
 		},
 	});
 
-	const SUBCOMMANDS = ["board", "start", "plan", "attach", "post", "status", "list", "close", "detach"];
+	const SUBCOMMANDS = ["board", "feed", "start", "plan", "attach", "post", "status", "list", "link", "unlink", "close", "detach"];
 	pi.registerCommand("swarm", {
 		description:
-			"Swarm board: /swarm [board | start <goal> | plan <goal> | attach <id> | post [@to] <text> | status | list | close [summary] | detach]",
+			"Swarm board: /swarm [board | feed [all|here|linked|<ids>] | start <goal> | plan <goal> | attach <id> | post [@to] <text> | status | list | link <id> | unlink <id> | close [summary] | detach]",
 		getArgumentCompletions: prefix =>
 			SUBCOMMANDS.filter(c => c.startsWith(prefix)).map(c => ({ value: `${c} `, label: c })),
 		handler: async (args, ctx) => {
@@ -509,6 +527,23 @@ export default function swarm(pi: ExtensionAPI): void {
 			const show = (content: string) => pi.sendMessage({ customType: "swarm", content, display: true, excludeFromContext: true });
 			const m = me();
 			switch (sub) {
+				case "feed": {
+					if (ctx.mode !== "tui" || ctx.agent.kind !== "main") {
+						return ctx.ui.notify("The live feed requires an interactive main session.", "warning");
+					}
+					let ids: string[] = [];
+					if (arg === "here" || arg === "linked") {
+						if (!m) return ctx.ui.notify("Not attached. Use /swarm feed or /swarm feed <id>.", "warning");
+						ids.push(m.swarm);
+						if (arg === "linked") ids.push(...s.linked(m.swarm).map(peer => peer.id));
+					} else if (arg && arg !== "all") {
+						ids = [...new Set(arg.split(/\s+/))];
+						const unknown = ids.find(id => !s.swarm(id));
+						if (unknown) return ctx.ui.notify(`Unknown swarm "${unknown}" (/swarm list).`, "warning");
+					}
+					await overlay(ctx, ids);
+					return;
+				}
 				case "start":
 				case "plan": {
 					if (!arg) return ctx.ui.notify(`Usage: /swarm ${sub} <goal>`, "warning");
@@ -559,6 +594,8 @@ export default function swarm(pi: ExtensionAPI): void {
 				case "board":
 				case "status":
 				case "post":
+				case "link":
+				case "unlink":
 				case "close":
 				case "detach": {
 					if (!m) return ctx.ui.notify(NO_SWARM, "info");
@@ -573,15 +610,26 @@ export default function swarm(pi: ExtensionAPI): void {
 						);
 					}
 					try {
+						if (sub === "link" || sub === "unlink") {
+							if (!arg) return ctx.ui.notify(`Usage: /swarm ${sub} <id> (/swarm list)`, "warning");
+							s.setLink(m.swarm, arg, sub === "link");
+							return ctx.ui.notify(
+								sub === "link"
+									? `Linked ${m.swarm} and ${arg} for two-way messaging. Send with @swarm:${arg} <text>.`
+									: `Unlinked ${m.swarm} and ${arg}.`,
+								"info",
+							);
+						}
 						if (sub === "close") {
 							const deliveries = await push(ctx, s.close(m.swarm, OPERATOR, arg || undefined));
 							return ctx.ui.notify(`Closed ${m.swarm}. Told: ${describe(deliveries) || "nobody live"}.`, "info");
 						}
 						if (!arg) return ctx.ui.notify("Usage: /swarm post [@to] <text>", "warning");
 						const addressed = ADDRESSED.exec(arg);
-						const { post, deliveries } = await operatorPost(ctx, m.swarm, addressed?.[1], addressed?.[2] ?? arg);
-						if (post.recipient === m.handle) await pi.sendUserMessage(post.body);
-						else ctx.ui.notify(`Posted #${post.id} → ${recipientLabel(post.recipient)}: ${describe(deliveries) || "on the board"}`, "info");
+						if (!addressed && /^@swarm:/i.test(arg)) return ctx.ui.notify("Usage: /swarm post @swarm:<id> <text>", "warning");
+						const { post, self, label, deliveries } = await operatorPost(ctx, m.swarm, addressed?.[1], addressed?.[2] ?? arg);
+						if (self) await pi.sendUserMessage(post.body);
+						else ctx.ui.notify(`Posted #${post.id} → ${label}: ${describe(deliveries) || "on the board"}`, "info");
 					} catch (error) {
 						ctx.ui.notify(errorText(error), "error");
 					}
@@ -635,11 +683,12 @@ export default function swarm(pi: ExtensionAPI): void {
 		name: "swarm_post",
 		label: "Swarm post",
 		description:
-			"Post to the swarm board. `to`: a member handle, @role (e.g. @worker), all, coordinator, or user (the human operator); omitted = the coordinator (the coordinator's own posts default to all). Direct posts, directives, and alerts wake their recipients; other posts are read at the recipient's next step or turn. `decision` posts are kept as the swarm's standing rules and shown to every worker with its task.",
+			"Post to the swarm board. Omit `to` for the coordinator (coordinator defaults to all). Use swarm:<id> for a linked coordinator; swarm_status(list: true) lists links. Direct posts, directives and alerts wake recipients. Local decisions are standing rules shown with every claim.",
 		approval: "read",
 		parameters: z.object({
 			body: z.string().describe("Message text"),
-			to: z.string().describe("Recipient: handle | @role | all | coordinator | user").optional(),
+			interesting: z.boolean().describe("Highlight a noteworthy finding in the operator's live feed without extra notifications").optional(),
+			to: z.string().describe("Local handle | @role | all | coordinator | user. Linked swarm: swarm:<id> (coordinator) or swarm:<id>/<recipient>. Copy a remote sender to reply. No remote task, directive or decision.").optional(),
 			kind: z.enum(POST_KINDS).describe("note (default) | directive | report | question | alert | decision").optional(),
 			task: z.number().int().describe("Task id this post is about").optional(),
 		}),
@@ -648,7 +697,24 @@ export default function swarm(pi: ExtensionAPI): void {
 				const m = need();
 				const post = board().post(m.swarm, sender(m), { ...params, origin: ctx.sessionManager.getSessionId() });
 				const deliveries = describe(await push(ctx, post));
-				return `Posted #${post.id} → ${recipientLabel(post.recipient)}.${deliveries ? ` ${deliveries}.` : ""}`;
+				return `Posted #${post.id} → ${postTarget(m.swarm, post)}.${deliveries ? ` ${deliveries}.` : ""}`;
+			}),
+	});
+
+	pi.registerTool({
+		name: "swarm_flag",
+		label: "Swarm flag",
+		description:
+			"Highlight an existing post in the operator's Interesting feed. Use for significant findings or turning points, not routine progress. Does not repost or notify anyone.",
+		approval: "read",
+		parameters: z.object({
+			post: z.number().int().min(1).describe("Post id from swarm_read or swarm_post, not a task id"),
+		}),
+		execute: (_id, params, _signal, _update, ctx) =>
+			respond(() => {
+				const m = need();
+				const added = board().flag(m.swarm, m.handle, ctx.sessionManager.getSessionId(), params.post);
+				return `Post #${params.post} ${added ? "flagged" : "already flagged"} as interesting.`;
 			}),
 	});
 
@@ -701,10 +767,16 @@ export default function swarm(pi: ExtensionAPI): void {
 		description:
 			"Swarm overview: members (role, model, health: working/waiting/idle/stale/offline, task held, activity, context use), task ledger, and `!` flags for a stall (work left, nobody else working), stale members, expired leases, and tasks that can never run.",
 		approval: "read",
-		parameters: z.object({}),
-		execute: () =>
+		parameters: z.object({
+			list: z.boolean().describe("List open swarms linked for messaging instead of local status").optional(),
+		}),
+		execute: (_id, params) =>
 			respond(() => {
 				const m = need();
+				if (params.list) {
+					const peers = board().linked(m.swarm);
+					return peers.map(p => `swarm:${p.id} · ${p.goal}`).join("\n") || "No open linked swarms. The operator can /swarm link <id>.";
+				}
 				return formatStatus(board(), board().status(m.swarm, m.handle));
 			}),
 	});

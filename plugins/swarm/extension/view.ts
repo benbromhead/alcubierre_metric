@@ -3,6 +3,8 @@ import type { ExtensionTheme } from "@oh-my-pi/pi-coding-agent";
 import {
 	clockTime,
 	depIds,
+	type FeedHead,
+	type FeedPost,
 	type Member,
 	type MemberStatus,
 	type Post,
@@ -34,17 +36,19 @@ function pad(text: string, width: number): string {
 const oneLine = (text: string) => text.replace(/\s+/g, " ").trim();
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, Math.floor(n)));
 
-function wrap(text: string, width: number): string[] {
+function wrap(text: string, width: number, limit?: number): string[] {
 	const out: string[] = [];
-	for (const paragraph of text.split("\n")) {
+	for (const paragraph of text.split("\n", limit)) {
 		let rest = paragraph.trimEnd();
 		while (rest.length > width) {
 			let cut = rest.lastIndexOf(" ", width);
 			if (cut <= 0) cut = width;
 			out.push(rest.slice(0, cut));
+			if (out.length === limit) return out;
 			rest = rest.slice(cut).trimStart();
 		}
 		out.push(rest);
+		if (out.length === limit) break;
 	}
 	return out;
 }
@@ -263,6 +267,222 @@ const KIND_TOKENS: Record<string, string> = {
 	question: "accent",
 	decision: "accent strong",
 };
+/** Keep line breaks for detail, but never let a post or a goal write terminal commands. */
+const terminalText = (text: string) => text.replace(/[^\S\n]/g, " ").replace(/(?!\n)[\p{Cc}\p{Bidi_Control}]/gu, "");
+
+export class FeedView {
+	#store: Store;
+	#ids: string[];
+	#theme: ExtensionTheme;
+	#size: () => { rows: number; columns: number };
+	#act: (action: BoardAction) => void;
+	#posts: FeedPost[] = [];
+	#capacity = 0;
+	#at = 0;
+	#head: FeedHead = { posts: -1, flags: -1 };
+	#pausedAt: FeedHead | undefined;
+	#expanded = false;
+	#interesting = false;
+	#new = 0;
+	#offset: number | undefined;
+	#lastLine = 0;
+
+	constructor(
+		store: Store,
+		ids: string[],
+		theme: ExtensionTheme,
+		size: () => { rows: number; columns: number },
+		act: (action: BoardAction) => void,
+	) {
+		this.#store = store;
+		this.#ids = ids;
+		this.#theme = theme;
+		this.#size = size;
+		this.#act = act;
+	}
+
+	#pageSize(): number {
+		// Two content rows per compact post, with one blank row between neighbors.
+		return Math.max(1, Math.floor((this.#size().rows - 2) / 3));
+	}
+
+	#live(): void {
+		this.#pausedAt = undefined;
+		this.#new = 0;
+		this.#offset = undefined;
+		this.#capacity = 0;
+	}
+
+	#move(delta: number): void {
+		this.#pausedAt ??= this.#head;
+		const next = this.#at + delta;
+		if (next < 0 || next >= this.#posts.length) {
+			const older = next < 0;
+			const edge = this.#posts.at(older ? 0 : -1);
+			if (!edge) return;
+			const page = this.#store.feed(this.#ids, this.#pageSize(), {
+				cursor: edge.cursor, newer: !older, interesting: this.#interesting, head: this.#pausedAt,
+			});
+			if (page.length) {
+				const index = older ? page.length + next : next - this.#posts.length;
+				this.#posts = page;
+				this.#at = clamp(index, 0, page.length - 1);
+				return;
+			}
+		}
+		this.#at = clamp(next, 0, this.#posts.length - 1);
+	}
+
+	handleInput(data: string): void {
+		const key = keyOf(data);
+		if (key === "q" || (key === "esc" && this.#offset === undefined)) return this.#act({ type: "close" });
+		if (key === "enter" || key === "o" || key === "esc") {
+			if (this.#offset !== undefined) this.#offset = undefined;
+			else if (this.#posts.length) {
+				this.#pausedAt ??= this.#head;
+				this.#offset = 0;
+			}
+			return;
+		}
+		if (key === "e" && this.#offset === undefined) {
+			this.#expanded = !this.#expanded;
+			return;
+		}
+		if (key === "i") {
+			this.#interesting = !this.#interesting;
+			this.#live();
+			return;
+		}
+		if (key === "space" || key === "f") {
+			if (this.#pausedAt !== undefined) this.#live();
+			else this.#pausedAt = this.#head;
+			return;
+		}
+		const step = this.#offset === undefined ? this.#pageSize() : Math.max(1, this.#size().rows - 3);
+		let delta: number;
+		switch (key) {
+			case "up": case "k": delta = -1; break;
+			case "down": case "j": delta = 1; break;
+			case "pageup": delta = -step; break;
+			case "pagedown": delta = step; break;
+			case "g": case "home":
+				if (this.#offset !== undefined) this.#offset = 0;
+				else {
+					this.#pausedAt ??= this.#head;
+					this.#posts = this.#store.feed(this.#ids, step, {
+						newer: true, interesting: this.#interesting, head: this.#pausedAt,
+					});
+					this.#at = 0;
+				}
+				return;
+			case "G": case "end":
+				if (this.#offset !== undefined) this.#offset = this.#lastLine;
+				else this.#live();
+				return;
+			default: return;
+		}
+		if (this.#offset !== undefined) this.#offset = clamp(this.#offset + delta, 0, this.#lastLine);
+		else this.#move(delta);
+	}
+
+	render(width: number): string[] {
+		const t = this.#theme;
+		const height = this.#size().rows;
+		const pageSize = this.#pageSize();
+		const head = this.#store.feedHead();
+		const live = this.#pausedAt === undefined;
+		const changed = head.flags !== this.#head.flags || (!this.#interesting && head.posts !== this.#head.posts);
+		if (live && (changed || this.#capacity !== pageSize)) {
+			this.#capacity = pageSize;
+			this.#posts = this.#store.feed(this.#ids, pageSize, { interesting: this.#interesting, head });
+			this.#at = Math.max(0, this.#posts.length - 1);
+		} else if (this.#pausedAt && changed) {
+			const since = this.#interesting ? this.#pausedAt.flags : this.#pausedAt.posts;
+			this.#new = this.#store.feedCount(this.#ids, since, this.#interesting);
+		}
+		this.#head = head;
+		const out = [
+			row(t, width, [
+				["accent strong", this.#interesting ? "★ Interesting  " : "Swarm feed  "],
+				live ? ["success", "LIVE"] : ["warning", `PAUSED · ${this.#new} new`],
+				["accent", this.#expanded ? "  Expanded" : ""],
+				["muted", `  ${this.#ids.join(" · ") || "All swarms"}`],
+			]),
+			t.style("borderMuted", "─".repeat(width)),
+		];
+		const post = this.#posts[this.#at];
+		if (!post) {
+			const waiting = this.#interesting ? "  No flagged messages yet. Press i for all messages." : "  Waiting for the first message…";
+			out.push(t.style("muted", clip(waiting, width)));
+		} else if (this.#offset !== undefined) {
+			const flag = post.flagged_by ? `★ Flagged by ${post.flagged_by}\n` : "";
+			const text = `${flag}${post.swarm} · ${post.goal}\n${formatPost(post)}`;
+			const lines = wrap(terminalText(text), Math.max(1, width));
+			const room = Math.max(1, height - 3);
+			this.#lastLine = Math.max(0, lines.length - room);
+			this.#offset = Math.min(this.#offset, this.#lastLine);
+			out.push(...lines.slice(this.#offset, this.#offset + room));
+		} else {
+			// Pack whole messages around the selection. A long preview must never push it below the footer.
+			const room = Math.max(2, height - 3);
+			const previews: string[][] = [];
+			let used = 0;
+			let start = this.#at;
+			for (let i = this.#at; i >= 0; i--) {
+				const lines = this.#preview(this.#posts[i], width, room);
+				if (used + lines.length + 1 > room) break;
+				previews[i] = lines;
+				start = i;
+				used += lines.length + 2;
+			}
+			for (let i = start; i < this.#posts.length; i++) {
+				const p = this.#posts[i];
+				const lines = previews[i] ?? this.#preview(p, width, room);
+				if (out.length + lines.length + (i === start ? 1 : 2) > height - 1) break;
+				if (i !== start) out.push("");
+				const remote = p.sender.startsWith("swarm:");
+				const sender = remote ? p.sender.slice(6) : `${p.swarm}/${p.sender}`;
+				const recipient = (remote ? `${p.swarm}/` : "") + recipientLabel(p.recipient);
+				const selected = i === this.#at;
+				out.push(row(t, width, [
+					["accent", selected ? "› " : "  "],
+					["warning", p.flag ? "★ " : ""],
+					["dim", `${clockTime(p.ts)}  `],
+					[selected ? "accent strong" : "strong", oneLine(terminalText(sender))],
+					["muted", ` → ${oneLine(terminalText(recipient))}  `],
+					[KIND_TOKENS[p.kind] ?? "muted", p.kind],
+					["dim", `${p.task ? ` · task #${p.task}` : ""} · ${oneLine(terminalText(p.goal))}`],
+				]));
+				for (const line of lines) {
+					out.push(row(t, width, [["accent", selected ? "│ " : "  "], [undefined, line]]));
+				}
+			}
+		}
+		const help = this.#offset !== undefined
+			? "↑↓ scroll · enter back · f live · q close"
+			: width >= 78
+				? `↑↓ select · enter read · e ${this.#expanded ? "compact" : "expand"} · i ${this.#interesting ? "all" : "interesting"} · space ${live ? "pause" : "live"} · esc close`
+				: `↑↓ enter · e ${this.#expanded ? "compact" : "expand"} · i ${this.#interesting ? "all" : "★"} · f live · q`;
+		while (out.length < height - 1) out.push("");
+		out.length = Math.max(0, height - 1);
+		out.push(t.style("muted", clip(help, width)));
+		return out;
+	}
+
+	#preview(post: FeedPost, width: number, room: number): string[] {
+		const body = terminalText(post.body).trim();
+		if (!this.#expanded && !post.flag) return [oneLine(body)];
+		const columns = Math.max(1, width - 2);
+		const limit = Math.min(6, room - 1);
+		const lines = wrap(body, columns, limit + 1);
+		if (lines.length > limit) {
+			lines.length = limit;
+			lines[limit - 1] = `${lines[limit - 1].slice(0, columns - 1)}…`;
+		}
+		return lines;
+	}
+}
+
 /** Live work first, finished work last. */
 const TASK_ORDER: Record<string, number> = { claimed: 0, blocked: 1, open: 2, failed: 3, done: 4, cancelled: 5 };
 const HEALTH_ORDER: Record<string, number> = { working: 0, stale: 1, waiting: 2, idle: 3, offline: 4 };
@@ -329,7 +549,7 @@ export class BoardView {
 			posts: this.#store
 				.history(this.#swarm, { limit: 500 })
 				.filter(p =>
-					filter === "all" ? true : filter === "user" ? p.sender === "user" || p.recipient === "user" : p.kind === filter,
+					filter === "all" ? true : filter === "user" ? p.sender_role === "operator" || p.recipient === "user" : p.kind === filter,
 				),
 		};
 		const lists = this.#lists();
@@ -472,9 +692,11 @@ export class BoardView {
 			case "o":
 				if (count > 0) this.#act({ type: "open", ...this.#item(this.#store.now()) });
 				break;
-			case "m":
-				this.#act({ type: "compose", to: this.#subject()?.handle });
+			case "m": {
+				const sender = pane === 2 ? this.#shown.posts[this.#sel[2]]?.sender : undefined;
+				this.#act({ type: "compose", to: sender?.startsWith("swarm:") ? sender : this.#subject()?.handle });
 				break;
+			}
 			case "x": {
 				const member = this.#subject();
 				if (member) this.#act({ type: "stop", member });

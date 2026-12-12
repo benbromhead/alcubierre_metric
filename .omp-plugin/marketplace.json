@@ -12,7 +12,7 @@
 		{
 			"name": "swarm",
 			"description": "Agent swarm control: shared message board and task ledger, coordinator/worker/verifier/monitor agents on any mix of models and providers, live board TUI.",
-			"version": "0.2.0",
+			"version": "0.5.0",
 			"category": "development",
 			"source": "./plugins/swarm"
 		}

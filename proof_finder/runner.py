@@ -269,6 +269,7 @@ class LeanRunner:
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             env=env,
+            start_new_session=os.name == "posix",
             creationflags=_NO_WINDOW if platform.system().lower() == "windows" else 0,
         )
 
