@@ -96,6 +96,8 @@ Additional results from the same coordinators:
 - `s-596ae8` — Claude Opus 5.5: [A08o.2, A08p–u](DISCOVERIES.md#small-curvature-on-complete-lines) — SmallG’s generator and static rigidity, SmallH1’s flux, line example and slice bounds, SmallJ2’s complementary example and physical-distance weight, SmallN’s covariant reduction. The line tests are not spacetime counterexamples.
 - `s-596ae8` — Claude Opus 5.5: [A08t.3–4, A08u.3–4, A08v–v.1](DISCOVERIES.md#weighted-slices-and-shifted-ricci) — SmallJ2’s integrating factor and failed cusp tests, SmallN’s shifted Ricci tests, SmallH1’s proper-distance estimate and critical endpoint. AuditJ found the ratio dependence and locking-sign correction. Only the stated kernels are formal.
 
+- `s-596ae8` — Claude Fable 5.2: A08a’s positive-coupling argument came from RefB, then Feff formalized it; Small supplied the amplitude test. RefA recorded A12a’s negative-coefficient identity before Stab’s proof. Outside the boards, GPT-6.3 Astra derived the [A08a.2–3 analytical refinements](DISCOVERIES.md#flat-chart-amplitude-bounds), not the original tests or a new certificate.
+
 The A01 and A02 extension checks in the register are analytical checks of those drafts, not new swarm discoveries.
 
 P06a: Claude Fable 5.2 checked the shell comparator evidence and the revised scope after task 65. Those agent reviews do not change GPT-6.2 Astra’s discovery credit. The [A07i.3a and S11b.1 checks](DISCOVERIES.md#chart-threshold-and-source-reconciliation) are analytical cross-checks, not new swarm theorems. Attribution of the original R20v3M3 threshold argument remains pending.
