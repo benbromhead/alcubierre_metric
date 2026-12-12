@@ -82,4 +82,4 @@ The Lean proof tooling and the agent swarm board this research runs on are omp p
 (`server.py`, `proof_finder/`, `plugins/swarm/`). See [plugins/proof-finder/README.md](plugins/proof-finder/README.md)
 and [plugins/swarm/README.md](plugins/swarm/README.md).
 
-* None of this has been checked by a human, let alone one qualified to do so
+\* None of this has been checked by a human, let alone one qualified to do so
