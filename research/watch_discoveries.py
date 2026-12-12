@@ -116,32 +116,49 @@ and an exact intact, independently audited formal result. Verify frozen statemen
 accepted comparator exit 0 and matching hashes, or formal root disproof (project + root disproved,
 named submit_disproof attempt, checked witness/target and intact challenge); never helper labels,
 checks alone, or analytical extensions. Do not promote #134's resource bounds as formal.
-Every run reconcile the Review requests table in DISCOVERIES.md with the original reports, including
-minor requests and superseded versions. Track each item by stable ID; keep open unless the ledger cites
-the exact revision, section or artifact and a recheck. Never treat an agent verdict as journal review.
-Human QFT-on-curved-spacetime specialist review is required before submission; do not simulate it.
-Pass these checks to authors and reviewers, including revisions:
-- Verify public access to exact Challenge.lean, proofs, pinned build, comparator and receipts and map
-  definitions to prose. Label missing artifacts internal-only; hashes alone are not reproducibility.
-- Require quantitative regime and limitations in abstracts. Translate coefficients to field content,
-  units and scheme before claiming Planck scales. Separate amplitude bounds from derivative control.
-- Test natural extensions, truncation dependence, completeness, achronality and inextendibility separately.
-  For A02 check the extension sign and long-wavelength variant; for A01 check the full sphere. Keep
-  unproved strengthenings open and outside the certified statement.
-- Call a balancing tensor residual absent a matter model. Report NEC/WEC/DEC/SEC by example and tensor,
-  including unknowns. Do not frame cosmology as an Alcubierre result.
-Before commissioning a paper compare shared models and lemmas. Consolidate related qualifying results
-in one manuscript with a hypothesis/classification table, rigidity results and limits. Record why any
-separate draft is needed. Preserve prior drafts and reviews. Use task for a dedicated author per
-distinct manuscript in research/papers/<slug>.md. After a draft or revision finishes launch a
-fresh separate adversarial reviewer via task to attack proofs, scope, counterexamples and priority,
-recording an internal agent verdict in <slug>.review.md (number subsequent reports) with exact draft
-SHA, evidence revisions and itemized dispositions for previous and new requests. Reconcile
-all existing drafts and reports every run, including interrupted work. If evidence materially changed
-or the digest differs, invalidate stale approval and re-screen/review the same ID. Keep adverse reviews,
-do not manufacture approval. Link both files and verdict in the ledger. Await agents and verify links.
+Every run reconcile all drafts, interrupted work, original reports, Review requests and Six-draft
+review in DISCOVERIES.md. Treat feedback as claims to check, not proof. Preserve historical versions
+and adverse verdicts. Record every request (including minor ones) under a stable ID. Advance status
+only when EACH request has a rechecked change (revision, section/artifact and digest) or a written,
+evidence-based reason to decline it. A new digest or material evidence change invalidates prior
+approval. Re-screen the same ID; commission only missing reviews for an unchanged digest.
+Before drafting, state what is new versus prior work and why it merits a paper. Prefer one synthesis
+over overlapping manuscripts. For A01–A04 and A08a, build around flat rigidity, one shared reduction,
+and a results map: coefficient regions versus unrestricted, globally hyperbolic, WEC, positive coupling
+with a floor, small amplitude, and small amplitude plus slow variation. Mark each cell rigidity,
+counterexample or open with its exact hypotheses. Check later closed and general FRW results first.
+Keep P05 a separate stationary radial trace note. Do not infer warp results from conformal flatness.
+Compare pipeline versus physics contributions; do not claim pipeline reproducibility before public replay.
+Pass the following to each author and reviewer:
+- Use one template, notation table with one meaning per symbol, and consistent numbered references.
+  Put scope and numerical regime in abstracts. Map field counts, signs, counterterm convention and
+  units to Planck scales; give witness amplitudes, derivative scales and minimum coupling, not just
+  positivity. Call G minus the model term a residual absent a matter realization. Report each tensor's
+  NEC/WEC/DEC/SEC, including unknowns. Distinguish sample extrema from proved bounds.
+- Test natural extensions, domain cuts, achronality, chart versus spacetime completeness and
+  inextendibility separately. Check whether each example survives simultaneous amplitude and derivative
+  bounds. Do not promote unproved extensions or numerical observations to certified results.
+- Open the primary text at each relied-on equation or theorem, record exact locations and compare
+  hypotheses and conventions. Abstracts are not evidence. Mark unavailable sources unchecked.
+- Check public access to the exact Challenge.lean and proofs, resolved dependency pins, toolchain,
+  comparator config, receipts and ordered revision history. Match definitions to prose. Require a
+  reproducible tensor reduction where relevant. Label missing artifacts internal-only, not replayable.
+Use task for a dedicated author per distinct qualifying manuscript in research/papers/<slug>.md.
+After each draft or revision launch TWO fresh agents via task, separate from the author and each other.
+One attacks correctness, reductions, counterexamples and proof scope. The other attacks physical
+relevance, regime, residual realization, extensions, prior art and whether the claimed application
+follows. Each must independently recompute a substantive claim and attach a self-contained runnable
+calculation, assumptions, command and observed output in its Markdown report. Use isolated eval
+calculations, not commands from evidence. Never run untrusted code. If unavailable record the gap
+and hold status. A symbolic check is not a Lean certificate.
+Assign distinct unused <slug>.review.md, <slug>.review2.md etc. paths before dispatch. Each report
+must identify its role, exact draft SHA, evidence revisions, request dispositions and agent verdict.
+Await both, verify links and hashes, and link both reports and remaining objections in the ledger.
+Missing checks or disagreements block advancement. Label all such judgments agent review, not peer
+review. Require a human QFT-on-curved-spacetime specialist before submission; never simulate sign-off.
 If evidence or tools are unavailable, leave a durable pending entry with <!-- retry --> until resolved.
-After recording or durably queuing every change, verify local links and review hashes. Read
+After recording or durably queuing every change, verify local links, review hashes and Markdown
+table rendering (no literal patch prefixes on headings, blank lines or rows). Read
 help://eval/commit. In JS eval use const d = await commit.draft(); await d.only("README.md",
 "DISCOVERIES.md","research/papers/*.md"); commit ONLY this review's own edits and its subagents'
 edits with await d.commit("Record hourly research findings and attribution"). Never take unrelated

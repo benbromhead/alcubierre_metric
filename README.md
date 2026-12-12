@@ -15,6 +15,11 @@ of a warp drive or of a faster-than-light signal.
 
 ## Questions
 
+The [six-draft review](DISCOVERIES.md#six-draft-review) puts the flat FRW rigidity result first:
+which hypotheses force the energy condition to hold, and which counterexamples survive **both**
+small curvature amplitude and slow variation? The existing small-amplitude example does not meet
+the slow-variation test.
+
 1. **Semiclassical ANEC.** With a conformal-anomaly stress term $T^Q=-(\alpha/6){}^{(1)}H-\beta{}^{(3)}H$ added
    to a residual tensor $G-T^Q$, which coefficient signs allow achronal ANEC violation on conformally flat and FRW
    backgrounds? Under what extra conditions (small curvature, positive effective coupling, global hyperbolicity,
@@ -83,7 +88,10 @@ The synthesis-only estimates and counterexamples (A09b.1–2, A03d–e) are iden
   challenge and solution SHA-256 for each formal result.
 - Hand calculations, numerical scans and literature bridges are labelled as such and are not counted as
   certified.
-- Agent reports apply only to the named draft digest. Before submission, resolve review requests and obtain
+- New and revised drafts require two agent reviews of the same version: mathematical correctness and
+  physical relevance. Each reviewer must attach an independent calculation and check cited results in
+  the primary text. Older reports do not automatically meet this standard.
+- Each request needs a checked revision or a written reason for declining it. Before submission, obtain
   a human specialist review in quantum field theory on curved spacetime. The workflow cannot grant this approval.
 
 The Lean proof tooling and the agent swarm board this research runs on are omp plugins in this repository
