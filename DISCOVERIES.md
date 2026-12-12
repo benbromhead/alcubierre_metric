@@ -32,6 +32,22 @@ Credit here identifies the model behind the project's argument, not priority ove
 
 P01 (`weak-band-packet-control`, receipt 134) also came from the GPT-6.3 Astra coordinator session between `s-b74596` and `s-8e3629`. Neither P01 nor P05 is assigned to a swarm merely because it shared that session.
 
+## Review requests
+
+A01 and A02 are **on hold for external submission**. Historical recommendations below are internal agent opinions about specific versions. For each request, retain the original concern and record the disposition, revised section or artifact, draft digest and recheck. A favorable summary does not close individual requests.
+
+| ID | Scope | Status and evidence needed |
+| --- | --- | --- |
+| R1 | Both · reproducibility | Open. Link the exact `Challenge.lean` first, then proof sources, pinned dependencies/toolchain, comparator configuration, receipts and replay instructions. Check definitions and quantifiers against the prose. Local hashes are not public sources. |
+| R2 | Both · physical scales | Open. Give numerical dimensionless ratios in the abstracts and a field-content dictionary with gravitational units, species counts and counterterm convention. Quantify when the scale is Planckian rather than assuming it. A02 [agent report](research/papers/small-curvature.review.md) notes the cited scalar prescription has positive equal coefficients, outside the theorem. |
+| R3 | A02 · slow variation | Open. Section 7's normalized second derivative tends to **one**, not zero. Define a separate derivative-controlled test with variation length much larger than $\sqrt{\lvert a\rvert}$ and determine whether a witness survives. Do not change the certified amplitude-only statement. |
+| R4 | A02 · domain | Open. Disclose the restricted domain in the abstract. Exhibit where the residual condition fails in the natural extension, with the contraction and sign checked. Seek an inextendible witness or a scoped impossibility proof; failure of this extension alone would not prove either. Also address the report's distinction between a proper open subset and a proper map. |
+| R5 | Both · matter | Open. Use “residual tensor” for $G-T^Q$ absent a matter realization. Tabulate NEC, WEC, DEC and SEC for each example, distinguishing residual from total and unknown from violated. |
+| R6 | A01 · full sphere | Open. Section 3 uses a hemisphere. Check the full round spatial extension: compare every ray segment's conformal duration with spherical distance below the antipodal cut, then separately check global energy conditions, geodesic completeness and inextendibility. Distinguish any analytical extension from the certified chart. |
+| R7 | ANEC series · overlap | Open. Evaluate a single classification paper with shared lemma, hypothesis table, rigidity results alongside counterexamples, and limits section. Document any distinct contribution justifying a separate paper. |
+| R8 | All · review provenance | README labels corrected. Human specialist review in quantum field theory on curved spacetime remains outstanding before submission. No automated sign-off. |
+| R9 | Both · framing | README separates cosmology from Alcubierre work. Check revised abstracts and titles for the same distinction. |
+
 ## Paper candidates
 
 **Selection rule.** Require a substantial new statement, no equivalent identified after a targeted search, an independent statement audit and a matching formal root certificate. A checked lemma or simulation does not certify its physical interpretation. Drafts require a separate adversarial review; the reviewed manuscript digest and evidence revision identify exactly what the verdict covers.

@@ -1,9 +1,13 @@
 # exotic_matter
 
-Research into whether the negative energy an [Alcubierre warp metric](https://arxiv.org/abs/gr-qc/0009013) needs
-can exist, and which known constraints rule it out. The constraints studied are the averaged null energy condition
-(ANEC), quantum energy inequalities, and causality. Each claim is checked by an independent adversarial review.
-Where a claim can be stated in Lean 4 / Mathlib, its root theorem is also certified by `lake comparator`.
+**Research drafts, not peer-reviewed publications.** The referee reports are by AI agents in the same
+research pipeline. No human specialist review is recorded. Internal Lean checks concern specific statements;
+hashes alone do not let readers inspect or replay a proof. See the [open review requests](DISCOVERIES.md#review-requests).
+
+Two separate questions motivate this repository. The cosmology papers study the averaged null energy
+condition (ANEC) in a local conformal-anomaly model. They do not analyze an Alcubierre metric.
+The second line of work studies [Alcubierre geometries](https://arxiv.org/abs/gr-qc/0009013),
+quantum energy inequalities and causal comparisons.
 
 The full register of claims, evidence and scope limits is [DISCOVERIES.md](DISCOVERIES.md). Read it before citing
 anything here. A checked lemma does not certify its physical interpretation, and none of this is a construction
@@ -12,7 +16,7 @@ of a warp drive or of a faster-than-light signal.
 ## Questions
 
 1. **Semiclassical ANEC.** With a conformal-anomaly stress term $T^Q=-(\alpha/6){}^{(1)}H-\beta{}^{(3)}H$ added
-   to a classical source, which coefficient signs allow achronal ANEC violation on conformally flat and FRW
+   to a residual tensor $G-T^Q$, which coefficient signs allow achronal ANEC violation on conformally flat and FRW
    backgrounds? Under what extra conditions (small curvature, positive effective coupling, global hyperbolicity,
    WEC) does that still hold?
 2. **Alcubierre wall sources.** Can a local trace equation hold on every sphere of a stationary radial Alcubierre
@@ -27,12 +31,12 @@ Units are $8\pi G=1$. Every result applies only to the model and hypotheses stat
 
 | ID | Result | Status |
 | --- | --- | --- |
-| A01 | With classical pointwise NEC, universal achronal ANEC holds **iff** $\alpha=\beta=0$ | [Draft](research/papers/anomaly-classification.md), formal root, review recommends publication |
-| A02 | For $\alpha<0$, $\beta>3\lvert\alpha\rvert/4$: ANEC counterexamples with Cauchy time and arbitrarily small curvature | [Draft](research/papers/small-curvature.md), formal root, review recommends publication |
-| A03 | Closed FRW bounces with classical WEC and positive effective couplings still violate ANEC | [Draft](research/papers/positive-coupling.md), formal root, review recommends publication |
-| A04 | For every $\alpha,\beta<0$: an open FRW vacuum + $\Lambda$ bounce with negative ANEC | [Draft](research/papers/open-vacuum-bounce.md), formal root, review recommends publication |
-| A08a | Flat FRW rigidity under small curvature or positive effective coupling | [Draft](research/papers/flat-frw-rigidity.md), formal clauses, accepted with minor revisions |
-| P05 | Signed three-angle obstruction: no local trace law of the specified form holds on a stationary radial Alcubierre wall | [Draft](research/papers/radial-trace-obstruction.md), formal root on reduced formulas, accepted with minor revisions |
+| A01 | With pointwise NEC on the residual, universal achronal ANEC holds **iff** $\alpha=\beta=0$ in the chart model | [Draft](research/papers/anomaly-classification.md), internal formal root; revisions open |
+| A02 | For $\alpha<0$, $\beta>3\lvert\alpha\rvert/4$: arbitrarily small scalar curvature and real Ricci eigenvalues on an extendible domain, **not** slow variation | [Draft](research/papers/small-curvature.md), internal formal root; revisions open |
+| A03 | Closed FRW bounces with residual WEC and positive effective couplings still violate ANEC | [Draft](research/papers/positive-coupling.md), internal formal root |
+| A04 | For every $\alpha,\beta<0$: an open FRW vacuum + $\Lambda$ bounce with negative ANEC | [Draft](research/papers/open-vacuum-bounce.md), internal formal root |
+| A08a | Flat FRW rigidity under small curvature or positive effective coupling | [Draft](research/papers/flat-frw-rigidity.md), selected clauses formalized |
+| P05 | Signed three-angle obstruction: no local trace law of the specified form holds on a stationary radial Alcubierre wall | [Draft](research/papers/radial-trace-obstruction.md), formal root on reduced formulas |
 | P01 | Small-amplitude two-particle packets of a free scalar can approximate any continuous density profile on a compact region, including an Alcubierre wall shape | [Summary](research/alcubierre/packet-control-results.md), formal root; mostly prior art |
 | P03–P04 | Energy and variance lower bounds on sustained or ball-wide negative density | Analytical only |
 | P09 | A free massless scalar cannot produce nonpositive density at both flat ends of a finite pulse | Analytical, reviewed |
@@ -75,8 +79,8 @@ Arrows indicate model changes, not separate swarms.
   challenge and solution SHA-256 for each formal result.
 - Hand calculations, numerical scans and literature bridges are labelled as such and are not counted as
   certified.
-- Papers need a targeted prior-art search and a separate adversarial referee. The report names the draft digest
-  it reviewed.
+- Agent reports apply only to the named draft digest. Before submission, resolve review requests and obtain
+  a human specialist review in quantum field theory on curved spacetime. The workflow cannot grant this approval.
 
 The Lean proof tooling and the agent swarm board this research runs on are omp plugins in this repository
 (`server.py`, `proof_finder/`, `plugins/swarm/`). See [plugins/proof-finder/README.md](plugins/proof-finder/README.md)

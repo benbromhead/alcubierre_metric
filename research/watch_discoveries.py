@@ -116,10 +116,27 @@ and an exact intact, independently audited formal result. Verify frozen statemen
 accepted comparator exit 0 and matching hashes, or formal root disproof (project + root disproved,
 named submit_disproof attempt, checked witness/target and intact challenge); never helper labels,
 checks alone, or analytical extensions. Do not promote #134's resource bounds as formal.
-For EACH qualifying result use task to launch a dedicated author for a self-contained paper in
-research/papers/<slug>.md; avoid duplicate or overlapping drafts. After a draft finishes launch a
+Every run reconcile the Review requests table in DISCOVERIES.md with the original reports, including
+minor requests and superseded versions. Track each item by stable ID; keep open unless the ledger cites
+the exact revision, section or artifact and a recheck. Never treat an agent verdict as journal review.
+Human QFT-on-curved-spacetime specialist review is required before submission; do not simulate it.
+Pass these checks to authors and reviewers, including revisions:
+- Verify public access to exact Challenge.lean, proofs, pinned build, comparator and receipts and map
+  definitions to prose. Label missing artifacts internal-only; hashes alone are not reproducibility.
+- Require quantitative regime and limitations in abstracts. Translate coefficients to field content,
+  units and scheme before claiming Planck scales. Separate amplitude bounds from derivative control.
+- Test natural extensions, truncation dependence, completeness, achronality and inextendibility separately.
+  For A02 check the extension sign and long-wavelength variant; for A01 check the full sphere. Keep
+  unproved strengthenings open and outside the certified statement.
+- Call a balancing tensor residual absent a matter model. Report NEC/WEC/DEC/SEC by example and tensor,
+  including unknowns. Do not frame cosmology as an Alcubierre result.
+Before commissioning a paper compare shared models and lemmas. Consolidate related qualifying results
+in one manuscript with a hypothesis/classification table, rigidity results and limits. Record why any
+separate draft is needed. Preserve prior drafts and reviews. Use task for a dedicated author per
+distinct manuscript in research/papers/<slug>.md. After a draft or revision finishes launch a
 fresh separate adversarial reviewer via task to attack proofs, scope, counterexamples and priority,
-recording a reasoned verdict in <slug>.review.md with exact draft SHA and evidence revisions. Reconcile
+recording an internal agent verdict in <slug>.review.md (number subsequent reports) with exact draft
+SHA, evidence revisions and itemized dispositions for previous and new requests. Reconcile
 all existing drafts and reports every run, including interrupted work. If evidence materially changed
 or the digest differs, invalidate stale approval and re-screen/review the same ID. Keep adverse reviews,
 do not manufacture approval. Link both files and verdict in the ledger. Await agents and verify links.
