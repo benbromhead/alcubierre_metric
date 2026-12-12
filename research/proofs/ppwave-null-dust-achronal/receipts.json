@@ -1,0 +1,68 @@
+{
+  "project": "ppwave-null-dust-achronal",
+  "accepted": [
+    {
+      "project_id": "ppwave-null-dust-achronal",
+      "id": 68,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "f8479520eb55efa89b0dd2157bffdfde268f862399f34c82d336ebe6c795ea8f",
+      "solution_sha256": "fb93dac9d0557988bb2fc432a1047b5e89483e25363fb2a2a88a2f7c85806745",
+      "started_at": 1797026161.4804049,
+      "finished_at": 1797026200.9287117,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "ppwave-null-dust-achronal",
+      "id": 70,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "f8479520eb55efa89b0dd2157bffdfde268f862399f34c82d336ebe6c795ea8f",
+      "solution_sha256": "fb93dac9d0557988bb2fc432a1047b5e89483e25363fb2a2a88a2f7c85806745",
+      "started_at": 1797026313.52305,
+      "finished_at": 1797026380.217613,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    },
+    {
+      "project_id": "ppwave-null-dust-achronal",
+      "id": 77,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "f8479520eb55efa89b0dd2157bffdfde268f862399f34c82d336ebe6c795ea8f",
+      "solution_sha256": "fb93dac9d0557988bb2fc432a1047b5e89483e25363fb2a2a88a2f7c85806745",
+      "started_at": 1797028331.0095482,
+      "finished_at": 1797028364.4006493,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "f8479520eb55efa89b0dd2157bffdfde268f862399f34c82d336ebe6c795ea8f",
+    "src/Main.lean": "fb93dac9d0557988bb2fc432a1047b5e89483e25363fb2a2a88a2f7c85806745",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "a0ac35dbec6ebbfa33b9e8fcafd5c6b05a4f4cb42da2014c5229d46efe3d04ef",
+    "lakefile.toml": "cd3246a8b56ae400c52005eeea109701133271bb7c9b864a5dc27a18f15f6b03",
+    "lake-manifest.json": "5ac987b034aa80576b52729c8cb5c90549fb409d73ebda10ddb7f5b033bb8ffe",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

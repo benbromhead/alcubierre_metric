@@ -1,0 +1,32 @@
+{
+  "project": "calibrated-einstein-mission",
+  "accepted": [
+    {
+      "project_id": "calibrated-einstein-mission",
+      "id": 156,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "cb12839d1aa365b8b85d0277f5ad67dc203a7d4bcb9e87c8859f1e9ae24f9ee9",
+      "solution_sha256": "3f21df45e364eb4c06a56a08a81dc725b99608519087f5ad4da58e5a0bac87f5",
+      "started_at": 1797058079.0256605,
+      "finished_at": 1797058145.1103678,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "cb12839d1aa365b8b85d0277f5ad67dc203a7d4bcb9e87c8859f1e9ae24f9ee9",
+    "src/Main.lean": "3f21df45e364eb4c06a56a08a81dc725b99608519087f5ad4da58e5a0bac87f5",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "3b1642a37f22d6860f1cecb3ad880a95a7fea06180f6ebcb183d4c5442b83fc0",
+    "lakefile.toml": "1d318c6f0f3a765ff7652bcb5e9998a237bbd19c8584815b692cb0756e641944",
+    "lake-manifest.json": "ee5433ca95fc0cf625cbf4755b3bda45aa4c9cb64a40b67554e726c027b09dec",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

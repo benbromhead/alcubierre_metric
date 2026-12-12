@@ -1,0 +1,52 @@
+{
+  "project": "riccati-focusing",
+  "accepted": [
+    {
+      "project_id": "riccati-focusing",
+      "id": 3,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "5be50db0d5aedb1733787c84ff3a633549d7a5f43f343a967b8351886a67e5dd",
+      "solution_sha256": "d8afd15715dc1a4a05779403f6b6169a6c1403dc2dc64cd554923ee9f5e6ef87",
+      "started_at": 1796973867.5983114,
+      "finished_at": 1796973924.6688108,
+      "config": "reconstructed from ledger (legacy)",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "riccati-focusing",
+      "id": 9,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "5be50db0d5aedb1733787c84ff3a633549d7a5f43f343a967b8351886a67e5dd",
+      "solution_sha256": "d8afd15715dc1a4a05779403f6b6169a6c1403dc2dc64cd554923ee9f5e6ef87",
+      "started_at": 1796974911.6700516,
+      "finished_at": 1796975031.82773,
+      "config": "reconstructed from ledger (legacy)",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": false,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "5be50db0d5aedb1733787c84ff3a633549d7a5f43f343a967b8351886a67e5dd",
+    "src/Main.lean": "d8afd15715dc1a4a05779403f6b6169a6c1403dc2dc64cd554923ee9f5e6ef87",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "ecefd7ddf917af62611d576004fc51f6e5257382e72f9eeaf54d65a0870104d6",
+    "lakefile.toml": "2f4909018e5b33ddb691b3ed4d0a0477c3a5fc72fa959496444a9edde3330834",
+    "lake-manifest.json": "74678bb60adb7ca6b20e662003f87867c9d09615fe79118fde77e39912907da2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

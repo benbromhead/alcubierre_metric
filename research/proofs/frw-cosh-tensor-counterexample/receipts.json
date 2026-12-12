@@ -1,0 +1,52 @@
+{
+  "project": "frw-cosh-tensor-counterexample",
+  "accepted": [
+    {
+      "project_id": "frw-cosh-tensor-counterexample",
+      "id": 18,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "6309c5de5b24bcbac44f5b5aa86e69f760e528a23fd96a8f534ac0c25edec6e5",
+      "solution_sha256": "bbf67d7e31a669356f28c2ec1997263d43ed7d72b855a7d61b716565b37408a1",
+      "started_at": 1796976695.639799,
+      "finished_at": 1796976779.7408426,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "frw-cosh-tensor-counterexample",
+      "id": 19,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "6309c5de5b24bcbac44f5b5aa86e69f760e528a23fd96a8f534ac0c25edec6e5",
+      "solution_sha256": "bbf67d7e31a669356f28c2ec1997263d43ed7d72b855a7d61b716565b37408a1",
+      "started_at": 1796976856.4524605,
+      "finished_at": 1796977073.3216965,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "6309c5de5b24bcbac44f5b5aa86e69f760e528a23fd96a8f534ac0c25edec6e5",
+    "src/Main.lean": "bbf67d7e31a669356f28c2ec1997263d43ed7d72b855a7d61b716565b37408a1",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "2c2bd9cb54fedfbaf18b5ccbc329c375a744ea635e3449cdd80bec547f56a8e4",
+    "lakefile.toml": "8f28737b75549b281497554e81dcb8d38dc3fff155b1f765425ef20e6dce4aec",
+    "lake-manifest.json": "65a532029b900e35f35d660e2d9b69c85fd06ebc248567d106c4558a733a798c",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

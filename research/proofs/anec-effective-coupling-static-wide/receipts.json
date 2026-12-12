@@ -1,0 +1,52 @@
+{
+  "project": "anec-effective-coupling-static-wide",
+  "accepted": [
+    {
+      "project_id": "anec-effective-coupling-static-wide",
+      "id": 123,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "94eebbe787179c1bf932948e47988ea9b42ce66b8f3c591e4fdfe4e6db2c1f71",
+      "solution_sha256": "b9125fd73d71c44c968c5e04f1f42307ed78b13571684c9b6ebb73e5c2c10816",
+      "started_at": 1797035198.1965547,
+      "finished_at": 1797035407.2067094,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-effective-coupling-static-wide",
+      "id": 128,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "94eebbe787179c1bf932948e47988ea9b42ce66b8f3c591e4fdfe4e6db2c1f71",
+      "solution_sha256": "b9125fd73d71c44c968c5e04f1f42307ed78b13571684c9b6ebb73e5c2c10816",
+      "started_at": 1797037991.0773273,
+      "finished_at": 1797038503.552193,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "94eebbe787179c1bf932948e47988ea9b42ce66b8f3c591e4fdfe4e6db2c1f71",
+    "src/Main.lean": "b9125fd73d71c44c968c5e04f1f42307ed78b13571684c9b6ebb73e5c2c10816",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "cad347aac0b9282b248c885ecdcc033195392b6a25aaf167b4d959eef042898a",
+    "lakefile.toml": "4005cf48148df9423192de41d206ca7b77fe69186595952c6680939548c678aa",
+    "lake-manifest.json": "fa2f5d1e1f27c07d77cb787ed6edf69c5f3a8aae1edd53238e95247c4d3fdd4b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

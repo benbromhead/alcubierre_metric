@@ -1,0 +1,32 @@
+{
+  "project": "intrinsic-causal-mission",
+  "accepted": [
+    {
+      "project_id": "intrinsic-causal-mission",
+      "id": 162,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "c02b3df80d7a41e55ea305e21cd23e7db7016d3e231bcd81bd5d20acd9f780a0",
+      "solution_sha256": "c2758a1f5813f5a7699038a3bce609daead784bb5ebfe5f960586756ad3bc22c",
+      "started_at": 1797059982.4292274,
+      "finished_at": 1797060066.5294566,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "c02b3df80d7a41e55ea305e21cd23e7db7016d3e231bcd81bd5d20acd9f780a0",
+    "src/Main.lean": "c2758a1f5813f5a7699038a3bce609daead784bb5ebfe5f960586756ad3bc22c",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "3b1642a37f22d6860f1cecb3ad880a95a7fea06180f6ebcb183d4c5442b83fc0",
+    "lakefile.toml": "94e49cee85f07794a46e679e039e7c30ef1e61d79e0b0653d42c71826646e710",
+    "lake-manifest.json": "2a0c2e9102a2cf94b07e2b278d209ad33f9f9b1886808294fe8f4f915212b743",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

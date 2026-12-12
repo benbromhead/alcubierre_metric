@@ -1,0 +1,44 @@
+{
+  "project": "metric-exterior-wall-cut",
+  "accepted": [
+    {
+      "project_id": "metric-exterior-wall-cut",
+      "id": 20,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "a45da703280110fcfc6ef6d7cd592cb7dc0e77432d7228360d44c7f7f330c070",
+      "solution_sha256": "7f796053d3d70ad991d41079d6dddb59e82421ea590dff89e888c493d26dcefd",
+      "started_at": 1797016045.629937,
+      "finished_at": 1797016134.9922729,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "a45da703280110fcfc6ef6d7cd592cb7dc0e77432d7228360d44c7f7f330c070",
+    "src/Lemmas/ExtCone.lean": "c286da98229c2e15f54e749ae044ae7c64da87a8944d693a6f84c2714404b4b7",
+    "src/Lemmas/ExtMink.lean": "2ae6cc1171bc1d5b03ac60a033468bcd276fd5ceee022512a50d8a2dd6b41523",
+    "src/Lemmas/ExtRestrict.lean": "d51d7fa508f197b22447af2ee1a6cf90c707959112904faf97710da1fe9ada3a",
+    "src/Lemmas/ExtContacts.lean": "cf6ac34def97aed7669b81a019f1e0faa3ecb185a316d8f5df13e70ac2422de9",
+    "src/Lemmas/ExtCrossings.lean": "87a649e2c98ac7ebe6f011222a9564f08896ddc32df64c43c840674228e10da5",
+    "src/Lemmas/ExtSplice.lean": "5d304c08f769fbe1da83dd3e8417e83addb32c9f183413a897d2472aa2120bfe",
+    "src/Lemmas/ExtTailPhase.lean": "7a247678d10363cc1daacc8e192b7f4d9d2e100f805378b89e522fa8c6ba0cf4",
+    "src/Lemmas/ExtBypass.lean": "7ab0e52b88e10a752289fc057c692ce996cd9c8594f24081af4e2e5adc12d3e0",
+    "src/Lemmas/ExtPair.lean": "065b5c0a9ed284183631da1826f753366dbb31f495adc8e7d0f2e9e6e08ffc1f",
+    "src/Lemmas/ExtAttach.lean": "e0a3a7aae43e1e640d75f0b061f930fc5e3cb661fe44d524a7d2493fdd02dc63",
+    "src/Lemmas/ExtMinimum.lean": "a4864a8826c6ef41ea097bd2c9aebdcb7f4a4beda862f59d2f21919e00083a11",
+    "src/Lemmas/ExtAchronal.lean": "24253711be22afec75b26135cb85950b33bac53eaa058ba4e52531afa579b45e",
+    "src/Main.lean": "7f796053d3d70ad991d41079d6dddb59e82421ea590dff89e888c493d26dcefd",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "a96e6e33b9c1ea4f65d255f768a7c1a2e1e9ac15b24234cf16def269a837f11b",
+    "lakefile.toml": "203be57c76b9242c6ad7e54dcc7f57947995c0b10ff1aa7e1c302ab7d6ccdb32",
+    "lake-manifest.json": "3d203686e2f26472047ccf66ec5a98eb9291b65394979d132d7f812352371606",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

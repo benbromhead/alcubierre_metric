@@ -1,0 +1,32 @@
+{
+  "project": "two-sided-null-coupling",
+  "accepted": [
+    {
+      "project_id": "two-sided-null-coupling",
+      "id": 147,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "1d8efb817557eb270e51a8175d96214b8d42dc57b4c1d0a4bbe435b7098a7202",
+      "solution_sha256": "f79aea6af3eb09fe7b4625bf467afb4b3c7b033c571507fafdc2221d1bdfc534",
+      "started_at": 1797054792.412778,
+      "finished_at": 1797054867.5051136,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "1d8efb817557eb270e51a8175d96214b8d42dc57b4c1d0a4bbe435b7098a7202",
+    "src/Main.lean": "f79aea6af3eb09fe7b4625bf467afb4b3c7b033c571507fafdc2221d1bdfc534",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "d9500d738310e740d889dd1d436e95b222a9e6ea657eacc8b8b53a905e9bfa50",
+    "lakefile.toml": "b92fc8935cd74a1be3fb50315d4c954511a6d1f03806a82c04742cb73b98719f",
+    "lake-manifest.json": "a0cfb4403d031e97b7e54a2993cc3a1a3b7304a8f6810d7f42666a1e21bd7ab2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

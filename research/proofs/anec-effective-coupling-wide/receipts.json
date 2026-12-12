@@ -1,0 +1,52 @@
+{
+  "project": "anec-effective-coupling-wide",
+  "accepted": [
+    {
+      "project_id": "anec-effective-coupling-wide",
+      "id": 120,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "27848f7b387bd5082a20960511b6124dbe627a9841e5110a3f4a49364233105b",
+      "solution_sha256": "8afe4e9689c05f1e5e78a7d40467c665e7b95c774d9ec1c3b4428d6c92c02e1b",
+      "started_at": 1797033484.8384058,
+      "finished_at": 1797033745.3351932,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-effective-coupling-wide",
+      "id": 121,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "27848f7b387bd5082a20960511b6124dbe627a9841e5110a3f4a49364233105b",
+      "solution_sha256": "8afe4e9689c05f1e5e78a7d40467c665e7b95c774d9ec1c3b4428d6c92c02e1b",
+      "started_at": 1797033798.0536735,
+      "finished_at": 1797034401.398751,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "27848f7b387bd5082a20960511b6124dbe627a9841e5110a3f4a49364233105b",
+    "src/Main.lean": "8afe4e9689c05f1e5e78a7d40467c665e7b95c774d9ec1c3b4428d6c92c02e1b",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "7615e0dfb313996ef15a35e5b1bbe121c5d411edd8f4602f05f8526e5db632ff",
+    "lakefile.toml": "a8ea11acc9487fcc5b2cf3b1a778cd14f93985a337585b994c708bea84067052",
+    "lake-manifest.json": "4b30fb775b54aa82bb2b40227df782f531e8a1003f6b82760b88f1ba363cae09",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

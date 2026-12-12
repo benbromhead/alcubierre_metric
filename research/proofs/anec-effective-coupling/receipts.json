@@ -1,0 +1,72 @@
+{
+  "project": "anec-effective-coupling",
+  "accepted": [
+    {
+      "project_id": "anec-effective-coupling",
+      "id": 57,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "1407629e2791b3a241779e404cda895c3b3183f6447c6b367160d25eb1f5b590",
+      "solution_sha256": "c8a4109196d29c85099c5c9ed84616736954ee8ad66aa8f81797c251d149e2dc",
+      "started_at": 1797023983.5600972,
+      "finished_at": 1797024056.2636633,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-effective-coupling",
+      "id": 58,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "1407629e2791b3a241779e404cda895c3b3183f6447c6b367160d25eb1f5b590",
+      "solution_sha256": "c8a4109196d29c85099c5c9ed84616736954ee8ad66aa8f81797c251d149e2dc",
+      "started_at": 1797024090.0013802,
+      "finished_at": 1797024284.1276853,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    },
+    {
+      "project_id": "anec-effective-coupling",
+      "id": 60,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "1407629e2791b3a241779e404cda895c3b3183f6447c6b367160d25eb1f5b590",
+      "solution_sha256": "c8a4109196d29c85099c5c9ed84616736954ee8ad66aa8f81797c251d149e2dc",
+      "started_at": 1797024371.7332666,
+      "finished_at": 1797024529.29458,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "1407629e2791b3a241779e404cda895c3b3183f6447c6b367160d25eb1f5b590",
+    "src/Main.lean": "c8a4109196d29c85099c5c9ed84616736954ee8ad66aa8f81797c251d149e2dc",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "8b4dbaeec3b8088a2c3194f108bc06fa65c3beb8e62939c611a42e181eda77e1",
+    "lakefile.toml": "8ab4237c280109683dfeb159601f2d865e2186546352da8a70e627460dc2e682",
+    "lake-manifest.json": "4c8b6e767201e678c2f0838ee1c8a3a6f643713240cf0690f7e3f6bc290f3ae6",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

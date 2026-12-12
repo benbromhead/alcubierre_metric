@@ -1,0 +1,52 @@
+{
+  "project": "null-ray-achronal",
+  "accepted": [
+    {
+      "project_id": "null-ray-achronal",
+      "id": 13,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "63cadb83f5f7e873010986f7b30e98f599631a60aeb13fd4cbc87771d03285c2",
+      "solution_sha256": "79b05b533a33540eb03b03f1e31740e133e5a5712abffa64561ad180952a88a7",
+      "started_at": 1796975152.92146,
+      "finished_at": 1796975213.0018966,
+      "config": "reconstructed from ledger (legacy)",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "null-ray-achronal",
+      "id": 14,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "63cadb83f5f7e873010986f7b30e98f599631a60aeb13fd4cbc87771d03285c2",
+      "solution_sha256": "79b05b533a33540eb03b03f1e31740e133e5a5712abffa64561ad180952a88a7",
+      "started_at": 1796975272.3734396,
+      "finished_at": 1796975401.5342758,
+      "config": "reconstructed from ledger (legacy)",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": false,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "63cadb83f5f7e873010986f7b30e98f599631a60aeb13fd4cbc87771d03285c2",
+    "src/Main.lean": "79b05b533a33540eb03b03f1e31740e133e5a5712abffa64561ad180952a88a7",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "878e89e09b36d65d53b0570697df7fa7c2cb51ecbc5e22f13a28bc47cd95a695",
+    "lakefile.toml": "fa9ab457f58f8865d8149a78fffa3b58daeec42f36e76c850c315bf29f3cfb38",
+    "lake-manifest.json": "6ee914bade9085b0a00629b3edff1c594aed2a95914328a8bf4a6d519bb7d6fe",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

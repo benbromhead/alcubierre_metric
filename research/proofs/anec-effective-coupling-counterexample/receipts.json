@@ -1,0 +1,52 @@
+{
+  "project": "anec-effective-coupling-counterexample",
+  "accepted": [
+    {
+      "project_id": "anec-effective-coupling-counterexample",
+      "id": 96,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "9cc196c7a8e19770a98ed2469f1d914951b67355b95e6227a024d8d762eedb49",
+      "solution_sha256": "061362fa06616acc0383c119f8cd137d925d9927cd853ada451b0d5dabd51b8b",
+      "started_at": 1797030143.8332999,
+      "finished_at": 1797030271.0477808,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-effective-coupling-counterexample",
+      "id": 107,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "9cc196c7a8e19770a98ed2469f1d914951b67355b95e6227a024d8d762eedb49",
+      "solution_sha256": "061362fa06616acc0383c119f8cd137d925d9927cd853ada451b0d5dabd51b8b",
+      "started_at": 1797031350.851196,
+      "finished_at": 1797031647.7730353,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "9cc196c7a8e19770a98ed2469f1d914951b67355b95e6227a024d8d762eedb49",
+    "src/Main.lean": "061362fa06616acc0383c119f8cd137d925d9927cd853ada451b0d5dabd51b8b",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "033d27f1bdcb57cfd42c5edecd92c6866e7162562bc3635b9116768805978e5e",
+    "lakefile.toml": "8d8b619951fe58d4d96ecf82e3dd9606d18039aac4667047780b2695265fe3f7",
+    "lake-manifest.json": "b2008ff8be8f002d8c152e71c1708e40eb065c9933122830a138b42cc6bcc678",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

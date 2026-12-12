@@ -72,7 +72,7 @@ A01 and A02 are **on hold for external submission**. Historical recommendations 
 
 | ID | Scope | Status and evidence needed |
 | --- | --- | --- |
-| R1 | Both · reproducibility | Open. Link the exact `Challenge.lean` first, then proof sources, pinned dependencies/toolchain, comparator configuration, receipts and replay instructions. Check definitions and quantifiers against the prose. Local hashes are not public sources. |
+| R1 | Both · reproducibility | **Partial.** [A01 statement](research/proofs/anec-m2-iff/Challenge.lean) and [proof](research/proofs/anec-m2-iff/src/Main.lean); [small-curvature statement](research/proofs/anec-small-curvature/Challenge.lean) and [proof](research/proofs/anec-small-curvature/src/Main.lean). [All projects and receipts](research/proofs/README.md) include dependency pins, toolchains and comparator configurations. [Replay instructions and provenance limits](research/proofs.md). Independent clean replay and checking every definition and quantifier against the prose remain open. |
 | R2 | Both · physical scales | Open. Give numerical dimensionless ratios in the abstracts and a field-content dictionary with gravitational units, species counts and counterterm convention. Quantify when the scale is Planckian rather than assuming it. A02 [agent report](research/papers/small-curvature.review.md) notes the cited scalar prescription has positive equal coefficients, outside the theorem. |
 | R3 | A02 · slow variation | Open. Section 7's normalized second derivative tends to **one**, not zero. Define a separate derivative-controlled test with variation length much larger than $\sqrt{\lvert a\rvert}$ and determine whether a witness survives. Do not change the certified amplitude-only statement. |
 | R4 | A02 · domain | Open. Disclose the restricted domain in the abstract. Exhibit where the residual condition fails in the natural extension, with the contraction and sign checked. Seek an inextendible witness or a scoped impossibility proof; failure of this extension alone would not prove either. Also address the report's distinction between a proper open subset and a proper map. |
@@ -82,11 +82,11 @@ A01 and A02 are **on hold for external submission**. Historical recommendations 
 | R8 | All · review provenance | README labels corrected. Human specialist review in quantum field theory on curved spacetime remains outstanding before submission. No automated sign-off. |
 | R9 | Both · framing | README separates cosmology from Alcubierre work. Check revised abstracts and titles for the same distinction. |
 
-**Report-by-report dispositions.** Suffixes are stable request IDs, including optional items. Draft SHA-256 prefixes identify the exact revisions in the linked reports. “Closed” below means a specific textual change was rechecked, not approval for submission. R1 and R8 apply to **every** paper: the proofs and receipts inspected here are internal-only. No public package with the exact challenges, solutions, resolved dependencies, toolchain, comparator and replay records was established.
+**Report-by-report dispositions.** Suffixes are stable request IDs, including optional items. Draft SHA-256 prefixes identify the exact revisions in the linked reports. “Closed” below means a specific textual change was rechecked, not approval for submission. R1 and R8 apply to **every** paper. References to internal-only sources in earlier reviews describe the evidence then available. The [Lean archive](research/proofs/README.md) supplies sources and local verification records, not independent replay or human approval.
 
 | ID · report | Disposition at this review |
 | --- | --- |
-| R10 · A01 [first](research/papers/anomaly-classification.review.md) → [second](research/papers/anomaly-classification.review2.md) | `52415e1b` → `a0352f9f`. **Closed** a: Nakayama’s different normalizations and finite counterterm, §§1.1–1.2; b: flat staticity argument, §6; c: alternative homogeneous cover retaining the profile test, §5. Rechecked against second report lines 7–29. d: public archive **open** (§7, R1). |
+| R10 · A01 [first](research/papers/anomaly-classification.review.md) → [second](research/papers/anomaly-classification.review2.md) | `52415e1b` → `a0352f9f`. **Closed** a: Nakayama’s different normalizations and finite counterterm, §§1.1–1.2; b: flat staticity argument, §6; c: alternative homogeneous cover retaining the profile test, §5. Rechecked against second report lines 7–29. d: [sources available](research/proofs/anec-m2-iff/); replay and definition map open (§7, R1). |
 | R11 · A02 [report](research/papers/small-curvature.review.md) | `07679616`, **open** a: §§2,7, add the Urban–Olum sign/normalization dictionary, trace and scheme (R2); b: §7, proper open image, not proper map (R4); c: §8 replay package (R1). Rechecked report lines 56–60; no revised paper. |
 | R12 · A03 [first](research/papers/positive-coupling.review.md) → [second](research/papers/positive-coupling.review2.md) | `8d116a90` → `385fd920`. **Closed** a: trace, free-field signs, Gao convention, mirror limits and trace-only example, §§2,7; b: Skenderis–Townsend, Grisa–Pujolàs and Nakayama, §§1,6; c: uniqueness versus differentiability of the witness, product rule and Barceló–Visser, §2 after (3). Second report lines 8–20 recheck these changes, not all 876 rational tests. **Open** d: optional [Pujolàs](https://arxiv.org/abs/0809.0005) comparison (§6); e: archive (§7). |
 | R13 · A04 [report](research/papers/open-vacuum-bounce.review.md) | `1e4a20e6`, **open** a: isotropy rather than homogeneity alone (§5); b: label Taylor/parity deductions analytical (§§4,7); c: published Burwig–Easson citation (ref. 1); d: archive (§7); e: optional prescribed cosmological constant (A15, §§2–4). Rechecked recommendations 1–3; only the chosen value is certified. |
@@ -643,7 +643,7 @@ SHA-256 of each manuscript and the two distinct reports. Numbers link the correc
 
 ## Pulse sources and interventions
 
-**Source swarm `s-f490fd`** · `openai-codex/gpt-6.3-astra` coordinated and staffed this board. TraceJet (340) and PrepareQ (341) developed the two reductions; SourceVerify (344–345) checked the analytical work. The plain comparator accepted the following roots with exit 0. The local challenge and solution files matched the receipt hashes. These are not public replay packages.
+**Source swarm `s-f490fd`** · `openai-codex/gpt-6.3-astra` coordinated and staffed this board. TraceJet (340) and PrepareQ (341) developed the two reductions; SourceVerify (344–345) checked the analytical work. The plain comparator accepted the following roots with exit 0. The local challenge and solution files matched the receipt hashes. [Sources and receipts](research/proofs/README.md) are available for independent checks.
 
 | Receipt and root | Challenge SHA-256 | Main SHA-256 |
 | --- | --- | --- |
@@ -664,8 +664,18 @@ Unlike the conditional receiver clause of 162, this root constructs one tuple wi
 
 **P06 · first contact.** CutContact, GPT-6.3 Astra, `exterior-first-contact.txt`. The newer scratch argument derives first contact and orientation conditional on variation data, unlike the earlier circular scalar premise. The 1+1 controls do not supply the two transverse directions or four-dimensional geometric hypotheses. Neither version of the finite exterior delay bound is thereby certified.
 
+## Proof archive additions
+
+[Shift-metric contractions](research/proofs/shift-geometry-contractions/Challenge.lean) · [proof](research/proofs/shift-geometry-contractions/src/Main.lean) · [plain receipt 180](research/proofs/shift-geometry-contractions/receipts.json). `s-f490fd` · TraceJet (GPT-6.3 Astra), tasks 364 and 375, posts 1871, 1878 and 1880. The accepted target is `ShiftMetric.contractions`, not the separate symmetry calculations reported on the board.
+
+| Project | Challenge SHA-256 | Main SHA-256 |
+| --- | --- | --- |
+| `shift-geometry-contractions` | `5656ce863ccd0c9906332124675dd9b39265ef5c578bbe49d3116666d182edf5` | `6d37d18537e17312b1045f8317d2be18eced205a85bf1e52eb1ff9fb91ad14f3` |
+
 ## Monitoring
 
 After a successful review, the service commits its own README, register and paper changes and pushes that commit to `origin/main`. No edits means no commit. A failed push is retried before the next intake. Divergent local history or unexpected commit paths require manual reconciliation; the service never force-pushes.
 
 `exotic-matter-discoveries.timer` runs on the hour UTC. [Intake source](research/watch_discoveries.py) compares posts, independent flags, tasks, model assignments, research files, scoped notes, proof receipts and manuscript revisions. Every review reconciles discovery attribution here and in the README against historical model records. It skips inference when unchanged with no retry. An interrupted or unacknowledged batch remains eligible. Use `systemctl --user status exotic-matter-discoveries.timer` and `journalctl --user -u exotic-matter-discoveries.service` for operation; `systemctl --user disable --now exotic-matter-discoveries.timer` stops future checks. The service uses an installed copy under `~/.config/exotic-matter/`, not live checkout code.
+
+Before skipping a batch, the watcher [exports accepted Lean projects](research/publish_proofs.py) and compares the [archive](research/proofs/README.md) with the committed tree. An archive change alone triggers publication. It checks the complete candidate archive before pushing or advancing the checkpoint. Install the watcher and exporter together. [Scope, evidence gaps and replay procedure](research/proofs.md).

@@ -1,0 +1,32 @@
+{
+  "project": "achronal-endpoint-deficit",
+  "accepted": [
+    {
+      "project_id": "achronal-endpoint-deficit",
+      "id": 149,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "7bf228cb78f395ebc7636923b571634ea747bbc44c61c0bd13788238f0d6c617",
+      "solution_sha256": "6ce5a566ea45863a6bb99208d3ed2d712bf9a5e65da622e9318ba7449c466d61",
+      "started_at": 1797055252.1935754,
+      "finished_at": 1797055312.2701647,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "7bf228cb78f395ebc7636923b571634ea747bbc44c61c0bd13788238f0d6c617",
+    "src/Main.lean": "6ce5a566ea45863a6bb99208d3ed2d712bf9a5e65da622e9318ba7449c466d61",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "ce3552647dda48262350c01382ccc659fb2e9335dadcd5924e64b338d011b46a",
+    "lakefile.toml": "15128d58e970d051d4c83759a4568aeb436aaa9d082e26a46890cdcf75f06b04",
+    "lake-manifest.json": "51a793214f201a59cf2253999aea110893803cf07ecb52b2272995a536cafc25",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

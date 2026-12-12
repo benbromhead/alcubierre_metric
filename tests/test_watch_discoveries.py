@@ -1,13 +1,43 @@
 import sqlite3
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
 import _util  # noqa: F401  (repo imports)
-from research.watch_discoveries import board_items, changes, readonly, review_commit
+from research.watch_discoveries import (archive_tree, board_items, changes, proof_delta,
+                                        readonly, review_commit, interrupted_review, verify_release)
 
 
 class DiscoveryFeedTest(unittest.TestCase):
+    def test_proof_drift_blocks_unchanged_or_wrong_mode(self):
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            (folder / 'README.md').write_text('index')
+            expected = archive_tree(folder)
+            self.assertEqual(proof_delta(expected, expected), [])
+            self.assertEqual(proof_delta({}, expected), ['research/proofs/README.md'])
+            with self.assertRaises(SystemExit):
+                verify_release({}, expected)
+            symlink = {path: entry.replace(b'100644', b'120000') for path, entry in expected.items()}
+            with self.assertRaises(SystemExit):
+                verify_release(symlink, expected)
+            with self.assertRaises(SystemExit):
+                proof_delta(expected, {})
+            original = {'research/proofs/root/src/Main.lean': b'old'}
+            with self.assertRaises(SystemExit):
+                proof_delta(original, dict.fromkeys(original, b'new'))
+            blob = subprocess.check_output(['git', 'hash-object', folder / 'README.md']).strip()
+            self.assertEqual(expected['research/proofs/README.md'], b'100644 blob ' + blob)
+
+    def test_only_the_exact_interrupted_review_can_resume(self):
+        head = 'f' * 40
+        message = f'DISCOVERY_SCAN_OK {head}\nUnexpected review commit ancestry or paths; refusing push'
+        self.assertTrue(interrupted_review(message, head))
+        self.assertFalse(interrupted_review(message, '0' * 40))
+        self.assertFalse(interrupted_review(message.splitlines()[0], head))
+        self.assertFalse(interrupted_review('quoted ' + message, head))
+
     def test_only_acknowledged_review_commits_are_publishable(self):
         sha = 'a' * 40
         self.assertEqual(review_commit(f'notes\nDISCOVERY_SCAN_OK {sha}\n'), sha)

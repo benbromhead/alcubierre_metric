@@ -1,8 +1,16 @@
 # exotic_matter
 
 **Research drafts, not peer-reviewed publications.** The referee reports are by AI agents in the same
-research pipeline. No human specialist review is recorded. Internal Lean checks concern specific statements;
-hashes alone do not let readers inspect or replay a proof. See the [open review requests](DISCOVERIES.md#review-requests).
+research pipeline. No human specialist review is recorded. See the [open review requests](DISCOVERIES.md#review-requests).
+
+**[Lean proofs and verification receipts](research/proofs/README.md)** · [How to replay a proof](research/proofs.md)
+
+Start with `Challenge.lean` to see exactly what was claimed, then `src/Main.lean` for the proof.
+For example, see the anomaly classification [statement](research/proofs/anec-m2-iff/Challenge.lean)
+and [proof](research/proofs/anec-m2-iff/src/Main.lean), or the small-curvature
+[statement](research/proofs/anec-small-curvature/Challenge.lean) and
+[proof](research/proofs/anec-small-curvature/src/Main.lean). The receipts record local checks,
+not independent reproduction of the papers.
 
 Two separate questions motivate this repository. The cosmology papers study the averaged null energy
 condition (ANEC) in a local conformal-anomaly model. They do not analyze an Alcubierre metric.
@@ -93,7 +101,8 @@ Origin attribution is also pending for the new analytical review findings indexe
 | `research/papers/` | Paper drafts (`*.md`) and their independent referee reports (`*.review*.md`) |
 | `research/anec/round1/` | First ANEC round: statement, FRW families, Hadamard states, 2D QEI, audits, `formal/` proof notes |
 | `research/alcubierre/` | Packet control and wall-shape results |
-| `research/watch_discoveries.py` | Hourly read-only intake that feeds new board posts, tasks and proof receipts into the register |
+| [Lean archive](research/proofs/README.md) | Frozen statements, proofs, supporting modules, pinned dependencies and comparator receipts |
+| [Hourly review](research/watch_discoveries.py) | Reconciles board evidence and attribution, then publishes [verified proof inputs](research/publish_proofs.py) with the register |
 
 ## Method
 

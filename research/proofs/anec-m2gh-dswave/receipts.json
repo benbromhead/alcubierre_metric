@@ -1,0 +1,32 @@
+{
+  "project": "anec-m2gh-dswave",
+  "accepted": [
+    {
+      "project_id": "anec-m2gh-dswave",
+      "id": 176,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "085230d891efec536f95ba091ca091364652677749733acad54ccef42220fdde",
+      "solution_sha256": "cf13a5464fc91378d9d289ee83a933d8d07bbc8a539fe4301d86bad3b8efdfe1",
+      "started_at": 1797064664.456846,
+      "finished_at": 1797064773.436677,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "085230d891efec536f95ba091ca091364652677749733acad54ccef42220fdde",
+    "src/Main.lean": "cf13a5464fc91378d9d289ee83a933d8d07bbc8a539fe4301d86bad3b8efdfe1",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "0b1c3cd01f557791395efe7b11df7bf6b4542b3aff8ab9b29053f69a5cd4e1fc",
+    "lakefile.toml": "97f6f368187798a5b9f15f5407f060eb4146d96f511345c61281194878f342e3",
+    "lake-manifest.json": "490b32cbea59969f420415341ed440df7ce48c16d484a401b04a94bf118d8d0b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

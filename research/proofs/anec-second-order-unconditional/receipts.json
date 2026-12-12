@@ -1,0 +1,52 @@
+{
+  "project": "anec-second-order-unconditional",
+  "accepted": [
+    {
+      "project_id": "anec-second-order-unconditional",
+      "id": 117,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "77cfc885cbf7dd92ec0d6a32fb6579a74956427665934b36bb5ae0ccfea44713",
+      "solution_sha256": "d455420e0728848f769750d8981379f5cb8a3b3b02bb4e2dac5fab48e8114902",
+      "started_at": 1797032722.6332705,
+      "finished_at": 1797032807.5529315,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-second-order-unconditional",
+      "id": 119,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "77cfc885cbf7dd92ec0d6a32fb6579a74956427665934b36bb5ae0ccfea44713",
+      "solution_sha256": "d455420e0728848f769750d8981379f5cb8a3b3b02bb4e2dac5fab48e8114902",
+      "started_at": 1797032947.1218143,
+      "finished_at": 1797033101.7477968,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "77cfc885cbf7dd92ec0d6a32fb6579a74956427665934b36bb5ae0ccfea44713",
+    "src/Main.lean": "d455420e0728848f769750d8981379f5cb8a3b3b02bb4e2dac5fab48e8114902",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "3357ec252c1f9af66f865e8284cbfb8684ea21adbddf72af6ce46f945843eda0",
+    "lakefile.toml": "bf59685327212f4b57ea7be45c3dd39dc013a12da4d079d36f8b6d770b36656f",
+    "lake-manifest.json": "80f7b1724618ba85c4ab04b34f89f24037425940a52f823f0d4121c398e2be64",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

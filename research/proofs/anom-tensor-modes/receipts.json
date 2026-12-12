@@ -1,0 +1,52 @@
+{
+  "project": "anom-tensor-modes",
+  "accepted": [
+    {
+      "project_id": "anom-tensor-modes",
+      "id": 48,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "3b3641b0d87561432e66caccd1a7a422fa2d77ca5e6da0fb9eea7e3bd5837f6e",
+      "solution_sha256": "619cec938f5d5e7e403e0b0185d9bfa64470d0070f7cfa2de4c53b7b31b5f5ec",
+      "started_at": 1797022343.3951304,
+      "finished_at": 1797022391.8918185,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anom-tensor-modes",
+      "id": 49,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "3b3641b0d87561432e66caccd1a7a422fa2d77ca5e6da0fb9eea7e3bd5837f6e",
+      "solution_sha256": "619cec938f5d5e7e403e0b0185d9bfa64470d0070f7cfa2de4c53b7b31b5f5ec",
+      "started_at": 1797022492.1212363,
+      "finished_at": 1797022595.146499,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "3b3641b0d87561432e66caccd1a7a422fa2d77ca5e6da0fb9eea7e3bd5837f6e",
+    "src/Main.lean": "619cec938f5d5e7e403e0b0185d9bfa64470d0070f7cfa2de4c53b7b31b5f5ec",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "0922dcc74c00d79e7931039a67c8ef281bf3ea95a78abe83702a0428a897ec7e",
+    "lakefile.toml": "066679d68db1413f8f9b98f41184f336244378309d530e21e3ca609266f014c8",
+    "lake-manifest.json": "6c672abd12b4409cb5811b3974b990bdd01bd9236ae1479fec9cc0078cbaae7e",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

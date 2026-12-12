@@ -1,0 +1,32 @@
+{
+  "project": "pulse-exterior-rigidity",
+  "accepted": [
+    {
+      "project_id": "pulse-exterior-rigidity",
+      "id": 143,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "faa79bf9f1d755dfa803cea8bf8ab07c0c812e205de451ac267285b260283be3",
+      "solution_sha256": "aa02bc46e7091a94a81f9e1219b8e454cf2baeea529850508609bbb25e3aeafa",
+      "started_at": 1797049919.1918366,
+      "finished_at": 1797049973.266887,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "faa79bf9f1d755dfa803cea8bf8ab07c0c812e205de451ac267285b260283be3",
+    "src/Main.lean": "aa02bc46e7091a94a81f9e1219b8e454cf2baeea529850508609bbb25e3aeafa",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "ac3640a30928a22431eaf903dca653d01909df925da8f383cbc2073be2e5ae23",
+    "lakefile.toml": "a325aab6500da4273fbbbf4ce6043235366fb5c6a1aa987166b666c926bef7b4",
+    "lake-manifest.json": "d49f1465f09190f098162d7868fd2cd10c3f4e3d47f681cf340e763693e8d625",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

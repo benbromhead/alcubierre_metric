@@ -1,0 +1,32 @@
+{
+  "project": "cartesian-radial-wave",
+  "accepted": [
+    {
+      "project_id": "cartesian-radial-wave",
+      "id": 181,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "89198ac88308e1dd6c3b232cf5ef215411059d6148f4340b69427c2747f2f88d",
+      "solution_sha256": "731b766a1b3d6fa27a207f24c03f1f55fb92607daf88b6f1e43497fd6f37f43a",
+      "started_at": 1797066489.3958933,
+      "finished_at": 1797066546.4680374,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "89198ac88308e1dd6c3b232cf5ef215411059d6148f4340b69427c2747f2f88d",
+    "src/Main.lean": "731b766a1b3d6fa27a207f24c03f1f55fb92607daf88b6f1e43497fd6f37f43a",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "1587fdef19213e76c4f2a929e59f11a06c35730b94e338b6d4650b7721223dd7",
+    "lakefile.toml": "8446e5dd9467c718ccff152583416a15d82d0d686c5902d9275e5097d5db54ad",
+    "lake-manifest.json": "4c0eccab58135aa7b57ae3945c04487d0ed8d0ba78ae46b2c0f5308b1fa79b3b",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

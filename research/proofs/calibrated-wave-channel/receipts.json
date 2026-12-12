@@ -1,0 +1,32 @@
+{
+  "project": "calibrated-wave-channel",
+  "accepted": [
+    {
+      "project_id": "calibrated-wave-channel",
+      "id": 153,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "aa4be5cb9c6143f4b2b16c6f523ec8f6789a0c46015d55c703153fb3f03b8a40",
+      "solution_sha256": "619147d63d308e96ee75d326bf68f389f10e1758b9aad7065db5c1a9697fd755",
+      "started_at": 1797056137.9677148,
+      "finished_at": 1797056203.78133,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "aa4be5cb9c6143f4b2b16c6f523ec8f6789a0c46015d55c703153fb3f03b8a40",
+    "src/Main.lean": "619147d63d308e96ee75d326bf68f389f10e1758b9aad7065db5c1a9697fd755",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "440e5073069cd089099430aaefa37cc9621c516f9fc0f826fb33da4d68199b69",
+    "lakefile.toml": "0fba2c1764ab42ad9d0bab5e72b11237cb2b7c4663a776aad557a33442e80f87",
+    "lake-manifest.json": "19a737a053ebb8e1cdbce32b7c3537d6667577c17c6f9a9f3289ba1841651e33",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

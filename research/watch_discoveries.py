@@ -6,6 +6,8 @@ import os
 import re
 import sqlite3
 import subprocess
+import sys
+import tempfile
 from contextlib import closing
 from pathlib import Path
 
@@ -47,6 +49,8 @@ def snapshot():
         sessions = db.execute('''SELECT DISTINCT session_id FROM members m JOIN swarms s
             ON s.id=m.swarm WHERE s.cwd=? AND role='coordinator' AND session_id IS NOT NULL''',
             (str(root),)).fetchall()
+    # A board may report only the qualified target until the coordinator posts the slug.
+    targets = set(re.findall(r'\b\w+(?:\.\w+)+', json.dumps(items, ensure_ascii=False)))
     sources = [root]
     session_root = HOME / '.omp/agent/sessions/-git-exotic_matter'
     for (sid,) in sessions:
@@ -57,6 +61,8 @@ def snapshot():
     for base in sources:
         for directory, subdirs, names in os.walk(base, onerror=raise_io_error):
             subdirs[:] = [d for d in subdirs if not d.startswith('.') and d not in ('node_modules', '__pycache__')]
+            if Path(directory) == root / 'research' and 'proofs' in subdirs:
+                subdirs.remove('proofs')
             for name in names:
                 path = Path(directory) / name
                 if path.suffix.lower() not in {'.md', '.tex', '.lean', '.txt', '.pdf', '.ipynb', '.bib', '.csv'}:
@@ -68,11 +74,11 @@ def snapshot():
                 if path.suffix in {'.md', '.txt', '.tex'}:
                     words.update(re.findall(r'[a-z0-9_-]+', data.decode(errors='replace')))
     with readonly(Path(os.environ.get('PROOF_FINDER_DB_PATH', DATA / 'proof-finder/data.db'))) as db:
-        for pid, status, sha, updated, vid, mode, verdict, code, challenge, solution in db.execute('''
-            SELECT p.id,p.status,p.challenge_sha256,p.updated_at,v.id,v.mode,v.status,v.exit_code,
+        for pid, names, status, sha, updated, vid, mode, verdict, code, challenge, solution in db.execute('''
+            SELECT p.id,p.theorem_names_json,p.status,p.challenge_sha256,p.updated_at,v.id,v.mode,v.status,v.exit_code,
                    v.challenge_sha256,v.solution_sha256 FROM projects p
             LEFT JOIN verifications v ON v.project_id=p.id ORDER BY v.id'''):
-            if pid in words:
+            if pid in words or not targets.isdisjoint(json.loads(names)):
                 items[f'proof:{pid}'] = [status, sha, updated, vid, mode, verdict, code, challenge, solution]
     return items
 
@@ -93,8 +99,9 @@ The full current roster is included: member:swarm/handle=[role,latest model,sess
 have SHA256, null means removed. Read relevant changed files. proof:slug=[status,locked SHA,updated,
 latest verification ID,mode,status,exit,verification challenge SHA,Main SHA]. Check new leads even
 without flags. First scan: reconcile existing IDs, don't rewrite the baseline. Preserve user edits.
-Only write DISCOVERIES.md, the Discovery attribution section of README.md, and research/papers/
-manuscripts and reviews. Never change board, proof workspaces, config, code or git except the scoped
+Only write DISCOVERIES.md, the Discovery attribution section of README.md, research/papers/
+manuscripts and reviews, and the exact generated archive changes instructed below.
+Never change board, proof workspaces, config, code or git except the scoped
 commit below. No external submission, uploading, credentials, public priority claims
 or proof jobs. For Lean read skill://proof-finder; only proof_status for named existing projects with
 receipts; use eval tool.mcp__proof_finder_proof_finder_proof_status, not other proof tools. For swarm
@@ -157,10 +164,21 @@ Await both, verify links and hashes, and link both reports and remaining objecti
 Missing checks or disagreements block advancement. Label all such judgments agent review, not peer
 review. Require a human QFT-on-curved-spacetime specialist before submission; never simulate sign-off.
 If evidence or tools are unavailable, leave a durable pending entry with <!-- retry --> until resolved.
+The watcher has independently exported accepted scoped Lean roots to {stage}/research/proofs.
+Read {stage}/paths.json for the exact allowed archive changes. For each newly accepted result
+link research/proofs/<project>/Challenge.lean and src/Main.lean from the register and check the
+receipt IDs, scope and limitations in research/proofs.md. If the project is not staged, do not
+invent a link. For independently confirmed in-scope results record the exact slug and both
+hashes on one register line with <!-- retry --> for publication next run. Never infer project
+ownership from a slug mention alone. Distinguish source availability from independent replay.
+Copy only the generated changes byte-for-byte via JS eval just before final checks:
+const paths = await Bun.file("{stage}/paths.json").json();
+for (const path of paths) await Bun.write(path, Bun.file("{stage}/" + path));
+Do not modify or execute the generated files.
 After recording or durably queuing every change, verify local links, review hashes and Markdown
 table rendering (no literal patch prefixes on headings, blank lines or rows). Read
 help://eval/commit. In JS eval use const d = await commit.draft(); await d.only("README.md",
-"DISCOVERIES.md","research/papers/*.md"); commit ONLY this review's own edits and its subagents'
+"DISCOVERIES.md","research/papers/*.md", ...paths); commit ONLY this review's own edits and its subagents'
 edits with await d.commit("Record hourly research findings and attribution"). Never take unrelated
 or pre-existing edits. Do not push; the caller handles that. If successful end with DISCOVERY_SCAN_OK
 followed by a space and the full returned commit SHA on the last line. If no edits were needed end
@@ -182,6 +200,60 @@ def push_review(pending):
     pending.unlink()
 
 
+def archive_tree(folder):
+    entries = {}
+    for path in folder.rglob('*'):
+        if path.is_file():
+            data = path.read_bytes()
+            blob = hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
+            entries['research/proofs/' + str(path.relative_to(folder))] = b'100644 blob ' + blob.encode()
+    return entries
+
+
+def committed_tree(rev):
+    entries = subprocess.check_output(['git', 'ls-tree', '-rz', rev, '--', 'research/proofs'])
+    return {path.decode(): meta for meta, path in
+            (entry.split(b'\t', 1) for entry in entries.split(b'\0') if entry)}
+
+
+def proof_delta(before, expected):
+    paths = sorted(changes(before, expected))
+    for path in paths:
+        if path not in expected or (path in before and path != 'research/proofs/README.md'
+                                    and not path.endswith('/receipts.json')):
+            raise SystemExit(f'Published proof changed or missing; reconcile before release: {path}')
+        if Path(path).resolve() != Path.cwd() / path:
+            raise SystemExit(f'Unsafe proof destination: {path}')
+    return paths
+
+
+def verify_release(actual, expected):
+    if actual != expected:
+        raise SystemExit('Incomplete or modified proof archive; refusing publication and checkpoint')
+
+
+def interrupted_review(journal, head):
+    return re.search(rf'^DISCOVERY_SCAN_OK {head}\nUnexpected review commit ancestry or paths; refusing push$',
+                     journal, re.M) is not None
+
+
+def publish_commit(base, sha, expected, paths, pending):
+    verify_release(committed_tree(sha or base), expected)
+    readme = subprocess.check_output(['git', 'show', f'{sha or base}:README.md'])
+    if b'](research/proofs/README.md)' not in readme or b'](research/proofs.md)' not in readme:
+        raise SystemExit('Missing README proof links')
+    if sha:
+        parents = subprocess.check_output(['git', 'show', '-s', '--format=%P', sha], text=True).strip()
+        diff = subprocess.check_output(['git', 'diff', '--no-renames', '--name-only', '-z', base, sha])
+        allowed = {path.encode() for path in paths}
+        if parents != base or not all(path in allowed or re.fullmatch(
+                rb'README\.md|DISCOVERIES\.md|research/papers/[^/]+\.md', path)
+                for path in diff.rstrip(b'\0').split(b'\0')):
+            raise SystemExit('Unexpected review commit ancestry or paths; refusing push')
+        pending.write_text(sha)
+        push_review(pending)
+
+
 def main():
     STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
     pending = STATE / 'pending-push'
@@ -192,38 +264,53 @@ def main():
     old = json.loads(checkpoint.read_text()) if checkpoint.exists() else {}
     current = snapshot()
     changed = changes(old, current)
-    if not changed and '<!-- retry -->' not in Path('DISCOVERIES.md').read_text():
-        print('No research changes or pending retries.')
-        return
     # Unchanged workers still need to be identifiable for new discoveries.
     roster = {key: value for key, value in current.items() if key.startswith('member:')}
     base = subprocess.check_output(['git', 'rev-parse', 'refs/remotes/origin/main'], text=True).strip()
     if subprocess.check_output(['git', 'symbolic-ref', '--short', 'HEAD'], text=True).strip() != 'main':
         raise SystemExit('Discovery reviews require main')
-    if subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() != base:
-        raise SystemExit('Local branch differs from origin/main; refusing to publish unrelated commits')
+    head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+    if head != base:
+        # A manual publication can land while the editor is working. Recover only its
+        # acknowledged, docs-only child; never include unpublished commits in a push.
+        journal = subprocess.check_output(['journalctl', '--user', '-u', 'exotic-matter-discoveries.service',
+                                           '-o', 'cat', '-n', '100', '--no-pager'], text=True)
+        if not interrupted_review(journal, head):
+            raise SystemExit('Local branch differs from origin/main; refusing to publish unrelated commits')
+        publish_commit(base, head, committed_tree(base), [], pending)
+        base = head
+    if subprocess.check_output(['git', 'status', '--porcelain', '--', 'README.md', 'DISCOVERIES.md',
+                                'research/papers', 'research/proofs', 'research/proofs.md']):
+        raise SystemExit('Review files have local changes; refusing to publish unrelated edits')
+    with tempfile.TemporaryDirectory(dir=STATE) as directory:
+        stage = Path(directory)
+        (stage / 'research').mkdir()
+        folder = stage / 'research/proofs'
+        subprocess.run([sys.executable, '-I', Path(__file__).with_name('publish_proofs.py'), folder],
+                       check=True)
+        expected = archive_tree(folder)
+        paths = proof_delta(committed_tree(base), expected)
+        if not changed and not paths and '<!-- retry -->' not in Path('DISCOVERIES.md').read_text():
+            print('No research changes or pending retries.')
+            return
+        (stage / 'paths.json').write_text(json.dumps(paths))
+        publish(batch, changed, roster, base, stage, paths, expected, pending)
+    # Save the pre-review snapshot: changes arriving during review are next hour's work.
+    tmp = checkpoint.with_suffix('.tmp')
+    tmp.write_text(json.dumps(current, ensure_ascii=False))
+    tmp.replace(checkpoint)
+
+
+def publish(batch, changed, roster, base, stage, paths, expected, pending):
     batch.write_text(json.dumps(changed | roster, ensure_ascii=False, indent=1))
     print(f'{len(changed)} changed items; reviewing {batch}', flush=True)
     run = subprocess.run([str(HOME / '.local/bin/omp'), '-p', '--no-session', '--no-lsp', '--no-pty',
         '--wait-async', '--max-time=50m', '--model=openai-codex/gpt-6.3-astra', '--thinking=high',
         '--tools=read,glob,grep,eval,write,edit,task,wait,todo,web_search',
-        '--only-mcp=proof-finder:proof-finder', INSTRUCTIONS.format(batch=batch)],
+        '--only-mcp=proof-finder:proof-finder', INSTRUCTIONS.format(batch=batch, stage=stage)],
         stdout=subprocess.PIPE, text=True, check=True)
     print(run.stdout)
-    sha = review_commit(run.stdout)
-    if sha:
-        parents = subprocess.check_output(['git', 'show', '-s', '--format=%P', sha], text=True).strip()
-        paths = subprocess.check_output(['git', 'diff', '--name-only', '-z', base, sha])
-        if parents != base or not all(re.fullmatch(
-                rb'README\.md|DISCOVERIES\.md|research/papers/[^/]+\.md', path)
-                for path in paths.rstrip(b'\0').split(b'\0')):
-            raise SystemExit('Unexpected review commit ancestry or paths; refusing push')
-        pending.write_text(sha)
-        push_review(pending)
-    # Save the pre-review snapshot: changes arriving during review are next hour's work.
-    tmp = checkpoint.with_suffix('.tmp')
-    tmp.write_text(json.dumps(current, ensure_ascii=False))
-    tmp.replace(checkpoint)
+    publish_commit(base, review_commit(run.stdout), expected, paths, pending)
 
 
 if __name__ == '__main__':

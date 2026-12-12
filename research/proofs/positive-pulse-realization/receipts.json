@@ -1,0 +1,32 @@
+{
+  "project": "positive-pulse-realization",
+  "accepted": [
+    {
+      "project_id": "positive-pulse-realization",
+      "id": 177,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "8e6c30a2d229137e1b44aac159ca3d49a923ee7a1f81a3c417f38978f2407679",
+      "solution_sha256": "95b9f521d5d4aa88d3844cb137115a874fda5c8eae1c6b3cda4d51d6d79f1a66",
+      "started_at": 1797065289.9755788,
+      "finished_at": 1797065453.441254,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "8e6c30a2d229137e1b44aac159ca3d49a923ee7a1f81a3c417f38978f2407679",
+    "src/Main.lean": "95b9f521d5d4aa88d3844cb137115a874fda5c8eae1c6b3cda4d51d6d79f1a66",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "f892ac39dc53fb42d88edc1e868b2ea002fcd4edeefce6ba49859962f9e246f6",
+    "lakefile.toml": "13773aca819ce2d4d6c74dc11a187b215be7e179753f025325ab842c6bffe41b",
+    "lake-manifest.json": "1c8c71ca912cf7d6ca5e375e05e34116704dd725bd12816f44ce9e5e871f0e6c",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

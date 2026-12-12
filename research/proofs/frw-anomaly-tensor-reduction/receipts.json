@@ -1,0 +1,52 @@
+{
+  "project": "frw-anomaly-tensor-reduction",
+  "accepted": [
+    {
+      "project_id": "frw-anomaly-tensor-reduction",
+      "id": 15,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e7f44185c80ea24f6f9d6648ef41a3d1283662e4530a2d53d45af09a22ce8bad",
+      "solution_sha256": "1b280495c7969a5a5d6d81ea371036359cb31e514cb002a03e2d2220ab1e8806",
+      "started_at": 1796975347.394586,
+      "finished_at": 1796975401.47184,
+      "config": "reconstructed from ledger (legacy)",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "frw-anomaly-tensor-reduction",
+      "id": 16,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e7f44185c80ea24f6f9d6648ef41a3d1283662e4530a2d53d45af09a22ce8bad",
+      "solution_sha256": "1b280495c7969a5a5d6d81ea371036359cb31e514cb002a03e2d2220ab1e8806",
+      "started_at": 1796975523.0659957,
+      "finished_at": 1796975622.1852226,
+      "config": "reconstructed from ledger (legacy)",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": false,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "e7f44185c80ea24f6f9d6648ef41a3d1283662e4530a2d53d45af09a22ce8bad",
+    "src/Main.lean": "1b280495c7969a5a5d6d81ea371036359cb31e514cb002a03e2d2220ab1e8806",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "08079c62bc0d31eb6072f34c62af777b14ca1ff84ac1a38e86cf9f9aae39dcdc",
+    "lakefile.toml": "1ee987bb358b4087b8a19f54b29843232429f34aa0484f6f6bb153a81f7615cc",
+    "lake-manifest.json": "3dde7ff3692de274a5c82cc6edf551e7dc6de22ee035bd6a1f256b53ea56f058",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "project": "shapiro-obstruction",
+  "accepted": [
+    {
+      "project_id": "shapiro-obstruction",
+      "id": 4,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "d5e7ce584f176619175898f4f835ece8a72f70ad6d7047d8441aa009e8938f38",
+      "solution_sha256": "a89674f959a8c64b5f99eae3bccb1aa8059723d6d226d8392ad7026023b6664f",
+      "started_at": 1796973875.7201924,
+      "finished_at": 1796973944.8103135,
+      "config": "reconstructed from ledger (legacy)",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "shapiro-obstruction",
+      "id": 10,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "d5e7ce584f176619175898f4f835ece8a72f70ad6d7047d8441aa009e8938f38",
+      "solution_sha256": "a89674f959a8c64b5f99eae3bccb1aa8059723d6d226d8392ad7026023b6664f",
+      "started_at": 1796974961.8608274,
+      "finished_at": 1796975112.0756977,
+      "config": "reconstructed from ledger (legacy)",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": false,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "d5e7ce584f176619175898f4f835ece8a72f70ad6d7047d8441aa009e8938f38",
+    "src/Main.lean": "a89674f959a8c64b5f99eae3bccb1aa8059723d6d226d8392ad7026023b6664f",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "7ed19aafd1c97a676e6f3ccc1c023c23ab0ab02b687e33ad5093b89ff8a90fa1",
+    "lakefile.toml": "7468fefc9aa8c39d9a6c603167873d00b8dace953664680342b73b6c84e60de6",
+    "lake-manifest.json": "abbdca41b68723a7198228c61b13d5df8d41aa8f3b2f0aa3d1f1846b0e88638d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

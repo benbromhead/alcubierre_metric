@@ -1,0 +1,52 @@
+{
+  "project": "twod-anec-kernel",
+  "accepted": [
+    {
+      "project_id": "twod-anec-kernel",
+      "id": 1,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "392a64944cb8cb854166bff9eb42fa7a812d01329272468d18f0a10bba017b2d",
+      "solution_sha256": "d39c58c75ea6dae9307e9a70378082e9bf5028b8deb263a1d32bab8325b01d54",
+      "started_at": 1796973724.3731465,
+      "finished_at": 1796973790.4565926,
+      "config": "reconstructed from ledger (legacy)",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "twod-anec-kernel",
+      "id": 7,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "392a64944cb8cb854166bff9eb42fa7a812d01329272468d18f0a10bba017b2d",
+      "solution_sha256": "d39c58c75ea6dae9307e9a70378082e9bf5028b8deb263a1d32bab8325b01d54",
+      "started_at": 1796974821.3785148,
+      "finished_at": 1796974971.5676222,
+      "config": "reconstructed from ledger (legacy)",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": false,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "392a64944cb8cb854166bff9eb42fa7a812d01329272468d18f0a10bba017b2d",
+    "src/Main.lean": "d39c58c75ea6dae9307e9a70378082e9bf5028b8deb263a1d32bab8325b01d54",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "bad1569af033a381f8217c6a1c94c50792f0e0e719d3f9b9a7b001b4e37458b4",
+    "lakefile.toml": "75d74ff5d85ced2fea43fd4cbfa582d42278a29f222bb0a2130b47f8cee85722",
+    "lake-manifest.json": "061b7805011cb62dfa52b5aaa67b565c040be779848ec10d0eaca048ba486006",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}
