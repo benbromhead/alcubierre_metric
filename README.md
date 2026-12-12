@@ -21,12 +21,85 @@ The full register of claims, evidence and scope limits is [DISCOVERIES.md](DISCO
 anything here. A checked lemma does not certify its physical interpretation, and none of this is a construction
 of a warp drive or of a faster-than-light signal.
 
-## Questions
+## What this work adds
 
-The [six-draft review](DISCOVERIES.md#six-draft-review) puts the flat FRW rigidity result first:
-which hypotheses force the energy condition to hold, and which counterexamples survive **both**
-small curvature amplitude and slow variation? The existing small-amplitude example does not meet
-the slow-variation test.
+A light ray can encounter negative energy locally. The **achronal averaged null energy condition**
+(ANEC) asks whether the integral along a complete null geodesic is nevertheless nonnegative when
+no two points on it can be joined by a timelike curve. The cosmology papers ask a more specific
+question: **if the stress left after subtracting a prescribed curvature contribution obeys the
+pointwise null energy condition, what forces the total stress to obey achronal ANEC?**
+
+Two lines of work motivate that question:
+
+- **Quantum fields and backreaction.** [Urban–Olum](https://arxiv.org/abs/0910.5925) exhibit violations
+  on prescribed backgrounds. [Flanagan–Wald](https://arxiv.org/abs/gr-qc/9602052) study perturbative
+  backreaction, [Graham–Olum](https://arxiv.org/abs/0705.3193) formulate a self-consistent achronal
+  ANEC conjecture, and [Kontou–Olum](https://arxiv.org/abs/1507.00297) prove a restriction under
+  specific field and geometric hypotheses. These are different tests of what a quantum state can source.
+- **Cosmological dynamics and geometry.** Anomaly cosmology, from Starobinsky, Fischetti–Hartle–Hu
+  and Anderson to Hawking–Hertog–Reall and [Cesar e Silva–Shapiro](https://arxiv.org/abs/2402.18785),
+  studies how curvature corrections affect expansion and bounces. [Burwig–Easson](https://arxiv.org/abs/2605.18965)
+  constrain the total null average through the expansion history. Geometric splitting results by
+  Galloway, Case and Woolgar–Wylie give rigidity under curvature or weighted curvature hypotheses.
+  The [FRW synthesis](research/papers/frw-classification.md) compares those hypotheses with a sign
+  condition on the **residual** tensor $D=G-T^Q$.
+
+### Why two curvature terms matter
+
+In a Friedmann–Robertson–Walker (FRW) universe with scale factor $a$, expansion rate $H=\dot a/a$
+and spatial curvature parameter $k$, the two coefficients in the null equation are
+
+$$
+f=1-\frac{\alpha R}{3},\qquad F=f-2\beta\left(H^2+\frac{k}{a^2}\right).
+$$
+
+The scalar weight $f$ controls the derivative term, while $F$ multiplies null Ricci curvature.
+They coincide when $\beta=0$. With both curvature tensors active they generally differ, so a
+splitting argument using a single scalar weight does not directly give the desired result.
+
+- [A08a](research/papers/flat-frw-rigidity.md) uses a cubic correction to a Riccati identity to
+  force a constant scale factor under either of two flat-universe tests.
+- [A09b, Part I](research/papers/frw-classification.md) treats **every spatial curvature** for
+  $\alpha>0$. If $F>0$ and residual null energy is nonnegative wherever null convergence would
+  fail, that failure would force blowup in finite cosmic time. A solution defined for all cosmic
+  time therefore has pointwise null convergence, a stronger conclusion than an averaged sign.
+- For closed universes, [A07d](research/papers/closed-frw-rigidity.md) gives a quartic integral
+  test. The [A03 bounces](research/papers/positive-coupling.md) show that even $f>F>0$ and the
+  residual weak energy condition do not suffice in general. Equation (7) of A09b quantifies how
+  far those examples cross the test's threshold; it does not establish a universal sharp cutoff.
+
+### What changes without homogeneity
+
+[A02](research/papers/small-curvature.md) makes scalar curvature and all real Ricci eigenvalues
+arbitrarily small in coefficient units. Its residual even satisfies the dominant energy condition
+on the Cauchy chart, by a separate analytical calculation. But the variation remains rapid, and
+the natural extension violates the residual null energy condition. [R22](research/papers/null-complete-bag.md)
+instead makes **every null geodesic complete** on a single chart covering $\mathbb R^4$, with
+residual weak energy and an exactly flat exterior. Its neck has large curvature in coefficient units.
+Both examples have a negative total average on a complete achronal null line.
+
+**Open question:** With residual null energy nonnegative, do small curvature amplitude, slow
+variation on the coefficient scales and global null completeness **together** force achronal ANEC?
+
+### What the formal proofs establish
+
+The [Lean archive](research/proofs/README.md) lets readers distinguish four-dimensional chart
+theorems from proofs of reduced equations. For example, the [classification](research/proofs/anec-m2-iff/Challenge.lean)
+and [small-amplitude counterexample](research/proofs/anec-wgh-full/Challenge.lean) connect explicit
+metric and curvature definitions to stress tensors, null geodesics and their affine integrals.
+The [closed-bounce proof](research/proofs/anec-effective-coupling-wide/src/Main.lean) checks the
+four-dimensional construction. The [draft's additional diagnostics](research/papers/positive-coupling.md)
+use exact rational Bernstein bounds over intervals rather than sampled values; those extra bounds
+are analytical, not part of the Lean certificate. The
+[FRW kernels](research/proofs/anec-frw-rigidity-kernels/Challenge.lean) start from scalar hypotheses;
+the geometric reduction and additional estimates in the draft need separate scrutiny.
+
+These are results about a prescribed, unreduced fourth-order curvature law. They neither construct
+a Hadamard quantum state nor establish a violation in an order-reduced effective field theory.
+Independent external Lean replay and human specialist review in quantum field theory on curved
+spacetime remain open.
+
+## Questions
 
 1. **Semiclassical ANEC.** With a conformal-anomaly stress term $T^Q=-(\alpha/6){}^{(1)}H-\beta{}^{(3)}H$ added
    to a residual tensor $G-T^Q$, which coefficient signs allow achronal ANEC violation on conformally flat and FRW
