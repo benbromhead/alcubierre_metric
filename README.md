@@ -117,22 +117,15 @@ Units are $8\pi G=1$. Every result applies only to the model and hypotheses stat
 
 ### Track A — Conformal-anomaly FRW & warped-product rigidity / classification
 
-| ID | Result | Status |
+| Manuscript | Scope & unified constituents | Status & verification tiers |
 | --- | --- | --- |
-| A09b | Flagship FRW synthesis: for $\alpha>0$ and arbitrary $k,\beta$, conditional $F>0$ and residual NEC on $\{Y>0\}$ force $Y\le0$ on all of $\mathbb R$; flat monotonicity under global residual NEC ($\beta+9\alpha\le0$); integrates closed-FRW calibration ([A07d](research/papers/closed-frw-rigidity.md)) and quantitatively bounds how A03 crosses it | [Draft](research/papers/frw-classification.md), Lean scalar kernels (`anec-frw-rigidity-kernels`); unreduced local model, R1/R8 open |
-| A08a | Flat-FRW rigidity under $\lvert\alpha R\rvert,\lvert\beta\lambda\rvert\le9/11$ or $\beta\ge0,F>0$ (includes non-tachyonic $\alpha<0$) | [Draft](research/papers/flat-frw-rigidity.md), end-to-end 4D chart Lean proofs (`anec-small-curvature`, `anec-effective-coupling`); R1/R8 open |
-| A01 | Foundational full-plane classification: with pointwise residual NEC alone, universal achronal ANEC holds **iff** $\alpha=\beta=0$ in the chart model (strong-curvature witnesses; non-GH static charts) | [Draft](research/papers/anomaly-classification.md), 4D chart Lean root (`anec-m2-iff`); R1/R8 open |
-| A03 | Closed-FRW counterexamples with physical $\beta>0$, $\alpha<0$, residual WEC/DEC, and $f>F>0$ (deeply nonperturbative, $\min F<0.04$) | [Draft](research/papers/positive-coupling.md), 4D chart Lean roots (`anec-effective-coupling-wide`, `anec-effective-coupling-static-wide`); R1/R8 open |
+| **[Paper 1: FRW & Warped-Product Classification](research/papers/frw-anec-classification.md)** | Unified rigidity-versus-violation classification on FRW and warped-product geometries ($G=D+T^Q[\alpha,\beta;g]$) via one signed reduction and phase diagram: unrestricted `iff` $\alpha=\beta=0$ (**A01**); all-$k$ $\alpha>0$ convergence & flat monotone $\Omega$ (**A09b**); flat-FRW rigidity under $\lvert\alpha R\rvert,\lvert\beta\lambda_{\rm Ric}\rvert\le9/11$ or $\beta\ge0,F>0$, including non-tachyonic $\alpha<0$ (**A08a**); closed-FRW quartic calibration (**A07d** + **A07j**); physical $\beta>0,\alpha<0$ closed-FRW residual-WEC/DEC bounces with $f>F\ge1/500>0$ and quantitative calibration gap (**A03**, static AdS$_3$ mirror in Appendix A); and global open-FRW vacuum+$\Lambda$ bounces segregated in the unphysical $\beta<0$ quadrant (**A04**). | Consolidated draft (`81a63e38`), per-theorem tiers: `[Lean: 4D chart]` (A01, A03, A04, A08a), `[Lean: scalar ODE]` (A09b, A07d, A07j), `[Analytical]` (full-$S^3$ completeness, A08a.2–5, DEC/scalar diagnostics, A15); unreduced local model; R1/R8 open |
 
-**Consolidation roadmap (Track A):** A09b, A08a, A01, and A03—together with A07d as an absorbed closed-FRW calibration lemma—share one warped-product framework and local anomaly tensor law, and are planned for merger into a single unified FRW/warped-product classification paper (Paper 1) before external submission.
+### Track B — Non-FRW conformally flat counterexamples & completeness
 
-### Track B — Non-FRW conformally flat counterexamples
-
-| ID | Result | Status |
+| Manuscript | Scope & unified constituents | Status & verification tiers |
 | --- | --- | --- |
-| A02 | For $\alpha<0$, $\beta>3\lvert\alpha\rvert/4$: arbitrarily small scalar curvature and real Ricci eigenvalues on a pinched extendible Cauchy chart (**amplitude-only**; **not** slow variation) | [Draft](research/papers/small-curvature.md), 4D chart Lean root (`anec-wgh-full`); R1/R8 open |
-
-**Consolidation roadmap (Track B):** A02 leads a separate non-FRW completeness and small-curvature track alongside [R20 (`cauchy-chart-counterexamples.md`)](research/papers/cauchy-chart-counterexamples.md) and [R22 (`null-complete-bag.md`)](research/papers/null-complete-bag.md), with [A08e (`lorentz-jet-rigidity.md`)](research/papers/lorentz-jet-rigidity.md) as a supporting 1D jet lemma, slated for a unified non-FRW paper (Paper 2) addressing the open simultaneous small-amplitude + slow-variation + completeness question.
+| **[Paper 2: Non-FRW Counterexamples & Completeness](research/papers/non-frw-anec-counterexamples.md)** | Beyond FRW symmetry via one unified Cauchy-lens and mixed-Ricci framework: arbitrarily small Ricci eigenvalues on a pinched extendible Cauchy chart for $\alpha<0,\beta>3\lvert\alpha\rvert/4$ (**A02**, amplitude-only with $O(1)$ variation); three non-FRW Cauchy charts (**R20**: AdS wave A07h.1, shifted-cosh wave A07l, de Sitter throat A07i with analytical DEC threshold $r_*\approx8.4505$); single-chart all-null-complete de Sitter-capped flat-exterior bag with residual WEC at strong curvature (**R22**: A07i.4); and a 1D Lorentz-invariant jet rigidity proposition for $c\le3/11$ (**A08e**) framing the open simultaneous small-amplitude + slow-variation + completeness problem. | Consolidated draft (`56685ec5`), per-theorem tiers: `[Lean: 4D chart]` (A02, R20, R22), `[Lean: 1D jet]` (A08e), `[Analytical]` (Cauchy/DEC/counterterm-split sign-reversal diagnostics); unreduced local model; R1/R8 open |
 
 ### Track C — Alcubierre walls, quantum packets & finite pulses
 
@@ -140,12 +133,16 @@ Units are $8\pi G=1$. Every result applies only to the model and hypotheses stat
 
 | ID | Result | Status |
 | --- | --- | --- |
-| P05 | Narrowly scoped technical note: signed three-angle obstruction for an exact prescribed trace law on a stationary, constant-velocity, unit-lapse radial Alcubierre wall | [Technical note](research/papers/radial-trace-obstruction.md), plain-only Lean root on reduced formulas (`alcubierre-mode-trace`); R1/R8 open |
-| P01 | Small-amplitude two-particle packets of a free scalar can approximate any continuous density profile on a compact region, including an Alcubierre wall shape | [Summary](research/alcubierre/packet-control-results.md), formal root (`weak-band-packet-control`); mostly prior art |
-| P03–P04 | Energy and variance lower bounds on sustained or ball-wide negative density | Analytical only |
-| P09 | A free massless scalar cannot produce nonpositive density at both flat ends of a finite pulse | Analytical, reviewed |
+| **P05** | Narrowly scoped short technical note: signed three-angle obstruction for an exact prescribed trace law on a stationary, constant-velocity, unit-lapse, flat-slice radial Alcubierre wall (unrelated receipt-114 conjuncts in Appendix A; analytical $\gamma R^2$ and compact-wall error extensions P05b.1/P05f–g in §4) | [Short technical note](research/papers/radial-trace-obstruction.md) (`176cf824`) + runnable exact-rational CAS metric check ([`verify_p05_invariants.py`](research/alcubierre/verify_p05_invariants.py), `ddf01420`, separate from plain-only Lean root `alcubierre-mode-trace` receipt 114 on reduced formulas with stale manifest); R1/R8 open |
+| **P12t** | Separate finite-slab engineered-material coordinate model: one positive six-scalar kinetic law accommodating two shift settings and both probe signs | [Draft](research/papers/positive-pulse-realization.md) (`3edc8579`), formal root (`positive-pulse-realization`, receipt 177); separate coordinate-model track, R1/R8/R21 open |
+| **P01** | Small-amplitude two-particle packets of a free scalar can approximate any continuous density profile on a compact region, including an Alcubierre wall shape | [Summary](research/alcubierre/packet-control-results.md), formal root (`weak-band-packet-control`); mostly prior art |
+| **P03–P04** | Energy and variance lower bounds on sustained or ball-wide negative density | Analytical only |
+| **P09** | A free massless scalar cannot produce nonpositive density at both flat ends of a finite pulse | Analytical, reviewed |
 
-**Archived companion and helper drafts (not listed as standalone papers):** [A04](research/papers/open-vacuum-bounce.md) (open-FRW bounce ODE note in the unphysical $\beta<0$ sign-changing-$F$ regime), [A07d](research/papers/closed-frw-rigidity.md) (closed-FRW scalar calibration absorbed into A09b §4), [A08e](research/papers/lorentz-jet-rigidity.md) (1D jet companion lemma to A08a), and [P07f](research/papers/endpoint-deficit.md) (Euclidean calculus helper lemma with no spacetime geometry) were revised for correctness and clarity and remain archived in [DISCOVERIES.md](DISCOVERIES.md) and `research/papers/`.
+**Archived constituent drafts & helper lemmas (preserved intact for SHA-256 provenance):**
+- *Superseded by Consolidated Paper 1:* [A01 (`anomaly-classification.md`)](research/papers/anomaly-classification.md), [A03 (`positive-coupling.md`)](research/papers/positive-coupling.md), [A04 (`open-vacuum-bounce.md`)](research/papers/open-vacuum-bounce.md), [A07d (`closed-frw-rigidity.md`)](research/papers/closed-frw-rigidity.md), [A08a (`flat-frw-rigidity.md`)](research/papers/flat-frw-rigidity.md), and [A09b (`frw-classification.md`)](research/papers/frw-classification.md).
+- *Superseded by Consolidated Paper 2:* [A02 (`small-curvature.md`)](research/papers/small-curvature.md), [R20 (`cauchy-chart-counterexamples.md`)](research/papers/cauchy-chart-counterexamples.md), [R22 (`null-complete-bag.md`)](research/papers/null-complete-bag.md), and [A08e (`lorentz-jet-rigidity.md`)](research/papers/lorentz-jet-rigidity.md).
+- *Internal helper lemma (excluded as a standalone paper):* [P07f (`endpoint-deficit.md`)](research/papers/endpoint-deficit.md) — verified Euclidean calculus helper lemma (`achronal-endpoint-deficit`) with no spacetime geometry, archived in [DISCOVERIES.md](DISCOVERIES.md) and `research/papers/`.
 
 ### What the pulse results establish
 
@@ -220,9 +217,9 @@ The new [R20 revision](research/papers/cauchy-chart-counterexamples.md#6-formal-
 | Path | Contents |
 | --- | --- |
 | [DISCOVERIES.md](DISCOVERIES.md) | Claim register, evidence hashes, prior-art screen, reconciliation log |
-| `research/papers/` | Paper drafts (`*.md`) and their independent referee reports (`*.review*.md`) |
+| `research/papers/` | Consolidated manuscripts, archived constituent drafts (`*.md`), and independent referee reports (`*.review*.md`) |
 | `research/anec/round1/` | First ANEC round: statement, FRW families, Hadamard states, 2D QEI, audits, `formal/` proof notes |
-| `research/alcubierre/` | Packet control and wall-shape results |
+| `research/alcubierre/` | Packet control, wall-shape results, and exact-rational P05 metric verification script (`verify_p05_invariants.py`) |
 | [Lean archive](research/proofs/README.md) | Frozen statements, proofs, supporting modules, pinned dependencies and comparator receipts |
 | [Hourly review](research/watch_discoveries.py) | Reconciles board evidence and attribution, then publishes [verified proof inputs](research/publish_proofs.py) with the register |
 
