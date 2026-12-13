@@ -1,0 +1,32 @@
+{
+  "project": "alcubierre-finite-coupling",
+  "accepted": [
+    {
+      "project_id": "alcubierre-finite-coupling",
+      "id": 371,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "bcc7abd0a760e5e2050ab1608fad4a9e62768bfa8f428e88c487def461bd8302",
+      "solution_sha256": "e10e9e7c2248df390a98efd7563f4a2a047d920ab0638d88918794a6a44b5d76",
+      "started_at": 1797139632.1599874,
+      "finished_at": 1797139721.8369775,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "bcc7abd0a760e5e2050ab1608fad4a9e62768bfa8f428e88c487def461bd8302",
+    "src/Main.lean": "e10e9e7c2248df390a98efd7563f4a2a047d920ab0638d88918794a6a44b5d76",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "b65418292bf23156319e4487c3fc72e163fcda49ca2fbcb087d347f21be1ec5a",
+    "lakefile.toml": "8724c8b144d52c75d6d4096f7fc7a059dd9c9e1ced2ca3a041efcced77197297",
+    "lake-manifest.json": "87d160df60c2b508e03a102cb64b37b4b6cc41883b7e670772c38dff38f7c95e",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}
