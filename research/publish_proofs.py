@@ -193,6 +193,9 @@ if __name__ == '__main__':
     with closing(sqlite3.connect(board.resolve().as_uri() + '?mode=ro', uri=True)) as db:
         rows = list(evidence(db, str(Path.cwd())))
     rows.extend(Path('DISCOVERIES.md').read_text().splitlines())
+    for log in Path('logs').glob('*.md'):
+        if not log.is_symlink():
+            rows.extend(log.read_text().splitlines())
     with closing(sqlite3.connect(ledger.resolve().as_uri() + '?mode=ro', uri=True)) as db:
         db.execute('BEGIN')
         files = archive(db, rows, Path.home() / 'proof-finder-workspaces', ledger.parent / 'integrity')

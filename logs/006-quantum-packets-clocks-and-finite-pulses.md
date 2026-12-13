@@ -1,0 +1,16 @@
+## Quantum packets, clocks and finite pulses
+
+[Packet results and assumptions](../research/alcubierre/packet-control-results.md) · boards `s-8e3629`, `s-b09dff`, `s-b74596`, `s-dd107d`. The packet estimates concern vacuum plus two particles, not arbitrary states.
+
+| ID | Result | Evidence and disposition |
+|---|---|---|
+| P01 | Any continuous density profile on compact spacetime can be approximated to relative-to-amplitude accuracy by one packet in any admissible open band for sufficiently small amplitudes. | `weak-band-packet-control` 134 verified; wall and precision applications separate Lean checks. Hold: [Ford–Helfer–Roman Eq. 21](https://arxiv.org/abs/gr-qc/0208045) plus [Micchelli–Xu–Zhang Prop. 15](https://jmlr.org/papers/volume7/micchelli06a/micchelli06a.pdf) supply most of the argument. No operational preparation or fixed strength. |
+| P02 | Fixed-strength single-slice approximation with a full high-energy tail, not general sparse unbounded bands. Common cutoff obstructs arbitrarily accurate walls with interior zeros. | Tasks 158–161, analytical. Distinct from spacetime approximation. |
+| P03 | At a fixed point, sustained negative depth $A$ for $T$ costs $P_0\langle H\rangle\ge(\pi^3/120)A^2T^7$ in natural units. | Tasks 162–163, high-interest candidate; independently reviewed, no formal root. Not the usual temporal density ceiling. |
+| P04 | At one instant, fixed negative margin $D$ on a ball of radius $R$ with mean energy $\mu\to0$ implies $\liminf\mu\log(\operatorname{Var}H/E_*^2)\ge16\pi^3R^7D^2/105$. | Tasks 164–165, high-interest candidate; analytical only. Global energy variance, not local stress fluctuations. |
+| P05 | Stationary radial Alcubierre trace obstruction for the specified curvature law; separate time-dependent parity extension. | `alcubierre-mode-trace` 114. Reduced formulas supplied as inputs. Not generic sources or geometries. |
+| P06 | Launch-only no-advance, exterior causal-cut comparison, and earlier receiver-clock reading for a static charged shell vs flat at equal surveyed length. | Task 78, `launch-local-first-front` 17, `metric-exterior-wall-cut` 20, `finite-clock-charged-shell` 21. Different hypotheses; not operational FTL. Compare [Cabrera Palmer–Marolf](https://arxiv.org/abs/gr-qc/0211045). |
+| P07 | Monotone finite radial shift admits an advancing complete achronal axial ray with negative integrated null Ricci under the stated wall crossing; nonmonotone control can fail. Wall entropy argument conditional. | Tasks 168, 171, 173, 180–183, 191, 193. Analytical geometry and individual checks; not a certified end-to-end obstruction. |
+| P08 | Localized scattering with a cyclic exterior and matched zero-energy ends cannot alter represented observables. | `pulse-exterior-rigidity` 143; tasks 175, 184–185. Formal abstract implication only. Its hypotheses are not the physical conclusion. |
+| P09 | Both-end nonpositive density obstructs the specified free massless minimally coupled scalar pulse. Rapidly decaying tanh tails, cusp argument and stationary-end variants investigated. | Tasks 169–170, 172, 174, 176–178, 186–194; `mission-verdict.txt`, posts 921–922. Closed with analytical review and wording limits, not certified by 143. Entire flat ends required for the main claim; no generic positive-mass apparatus exclusion. |
+

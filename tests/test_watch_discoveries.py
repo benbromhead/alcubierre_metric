@@ -7,11 +7,19 @@ from pathlib import Path
 
 import _util  # noqa: F401  (repo imports)
 from research.watch_discoveries import (archive_tree, board_items, changes, closeout_queue,
-                                        interrupted_review, proof_delta, readonly, review_commit,
+                                        interrupted_review, journal_text, proof_delta, readonly, review_commit,
                                         validate_closeout, verify_release)
 
 
 class DiscoveryFeedTest(unittest.TestCase):
+    def test_log_order_preserves_closeout_state_without_reviving_old_retries(self):
+        with tempfile.TemporaryDirectory() as folder:
+            logs = Path(folder)
+            sha = 'a' * 64
+            for name, state in [('20261213T210000Z.md', 'blocked'), ('044-old.md', 'open')]:
+                (logs / name).write_text(f'<!-- closeout: chart {state} {sha} -->\nR8\n<!-- /closeout -->')
+            self.assertEqual(closeout_queue({'chart': sha}, journal_text(logs), {}), [])
+
     def test_closeout_rotation_and_reopening(self):
         first = 'cauchy-chart-counterexamples'
         second = 'null-complete-bag'

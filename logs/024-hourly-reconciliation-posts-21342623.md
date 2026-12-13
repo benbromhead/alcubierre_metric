@@ -1,0 +1,6 @@
+## Hourly reconciliation · posts 2134–2623
+
+**Hold for revision.** [R20](../research/papers/cauchy-chart-counterexamples.md) is now v4; see the [digest-bound decision](043-review-closeouts.md#review-closeouts). Ten other drafts changed without corresponding reports. The earlier statements that all current roles were present or all textual work was addressed do not apply to these bytes. Two other pairs can be reused with the new evidence checks below. No new manuscript or submission. Queue P07a.1 first for novelty and statement audit, P06f/j/k for a single comparative study if its geometric bridges check, and P07k.1–3 for analytical review, not as certified results.
+
+The cutoff includes 490 posts, 133 task records (434–566), 14 flags duplicating posts, the nine-board roster, 204 file records (145 distinct names, matching duplicate digests, no removals) and 32 project records. Post:2134 is a continuation relay, not a discovery. Flags do not delimit the review. Work after the cutoff is not assigned to this batch; live receipt changes are distinguished below. New results here are internal claims or checks, not peer review, public priority findings or evidence of a repeatable end-to-end pipeline.
+

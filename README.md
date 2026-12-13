@@ -17,7 +17,7 @@ condition (ANEC) in a local conformal-anomaly model. They do not analyze an Alcu
 The second line of work studies [Alcubierre geometries](https://arxiv.org/abs/gr-qc/0009013),
 quantum energy inequalities and causal comparisons.
 
-The full register of claims, evidence and scope limits is [DISCOVERIES.md](DISCOVERIES.md). Read it before citing
+See the [discovery index](DISCOVERIES.md) and [detailed research logs](logs/) before citing
 anything here. A checked lemma does not certify its physical interpretation, and none of this is a construction
 of a warp drive or of a faster-than-light signal.
 
@@ -264,7 +264,8 @@ The new [R20 revision](research/papers/cauchy-chart-counterexamples.md#6-formal-
 
 | Path | Contents |
 | --- | --- |
-| [DISCOVERIES.md](DISCOVERIES.md) | Claim register, evidence hashes, prior-art screen, reconciliation log |
+| [DISCOVERIES.md](DISCOVERIES.md) | Current findings, scope limits and manuscript review status |
+| [Research logs](logs/) | Historical records by section, then one UTC timestamped file per review with evidence, attribution and request dispositions |
 | `research/papers/` | Consolidated manuscripts, archived constituent drafts (`*.md`), and independent referee reports (`*.review*.md`) |
 | `research/anec/round1/` | First ANEC round: statement, FRW families, Hadamard states, 2D QEI, audits, `formal/` proof notes |
 | `research/alcubierre/` | Packet control, wall-shape results, and exact-rational P05 metric verification script (`verify_p05_invariants.py`) |

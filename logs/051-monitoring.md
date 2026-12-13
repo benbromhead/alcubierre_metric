@@ -1,0 +1,7 @@
+## Monitoring
+
+After a successful review, the service commits its own README, register and paper changes and pushes that commit to `origin/main`. No edits means no commit. A failed push is retried before the next intake. Divergent local history or unexpected commit paths require manual reconciliation; the service never force-pushes.
+
+`exotic-matter-discoveries.timer` runs on the hour UTC. [Intake source](../research/watch_discoveries.py) compares posts, independent flags, tasks, model assignments, research files, scoped notes, proof receipts and manuscript revisions. Every review reconciles discovery attribution here and in the README against historical model records. It skips inference when unchanged with no retry. An interrupted or unacknowledged batch remains eligible. Use `systemctl --user status exotic-matter-discoveries.timer` and `journalctl --user -u exotic-matter-discoveries.service` for operation; `systemctl --user disable --now exotic-matter-discoveries.timer` stops future checks. The service uses an installed copy under `~/.config/exotic-matter/`, not live checkout code.
+
+Before skipping a batch, the watcher [exports accepted Lean projects](../research/publish_proofs.py) and compares the [archive](../research/proofs/README.md) with the committed tree. An archive change alone triggers publication. It checks the complete candidate archive before pushing or advancing the checkpoint. Install the watcher and exporter together. [Scope, evidence gaps and replay procedure](../research/proofs.md).
