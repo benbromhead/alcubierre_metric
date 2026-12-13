@@ -33,13 +33,17 @@ def evidence(db, cwd):
         yield text
 
 
+class PrivateMaterial(ValueError):
+    """The complete project must stay out of the public archive."""
+
+
 def checked(path):
     if path.resolve() != path or not path.is_file():
         raise ValueError(f'Unsafe or missing input: {path}')
     data = path.read_bytes()
     if re.search(r'/home/|/Users/|/tmp/|[\x00]|BEGIN .*PRIVATE KEY|(?:ghp_|github_pat_|sk-)[\w-]{16,}|'
                  r'(?:token|password|api_key)\s*[:=]\s*\S+', data.decode(), re.I):
-        raise ValueError(f'Private material in {path}')
+        raise PrivateMaterial(f'Private material in {path}')
     return data
 
 
@@ -167,7 +171,13 @@ def archive(db, rows, workspaces, integrity):
         if (Path(path) != root or any(r['challenge_sha256'] != lock for r in runs) or
                 len({r['solution_sha256'] for r in runs}) != 1):
             raise ValueError(f'Workspace or accepted revision mismatch: {pid}')
-        files = package(root, integrity, names, runs)
+        try:
+            files = package(root, integrity, names, runs)
+        except PrivateMaterial:
+            # Never redact hash-bound inputs. The watcher still rejects removal of published files.
+            print(f'Withholding {pid}: private material in proof inputs; retrying next scan',
+                  file=sys.stderr)
+            continue
         output.update({f'{pid}/{name}': data for name, data in files.items()})
         labels = ', '.join(f'{r["mode"]} {r["id"]}' for r in runs)
         index.append(f'| [{pid}]({pid}/) | [Challenge.lean]({pid}/Challenge.lean) | '

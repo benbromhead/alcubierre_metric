@@ -60,6 +60,8 @@ The [watcher](watch_discoveries.py) runs the [exporter](publish_proofs.py) befor
 there is anything to review. It uses the local board and register, not links in this archive, to
 associate project IDs with qualified theorem names, receipt numbers or hashes. Only accepted, exit-zero comparator results
 are eligible. Missing evidence stays pending; a helper, manuscript or running verification is not
-an accepted root. A different accepted solution under an existing slug requires manual revision
-reconciliation. The watcher rejects changes to published source bytes and verifies the proposed
+an accepted root. If a new project's inputs contain a private path or credential, the exporter
+withholds that whole project, logs the slug locally and retries next scan. It does not redact
+the certified files or block other new projects. A different accepted solution under an existing
+slug requires manual revision reconciliation. The watcher rejects changes to published source bytes and verifies the proposed
 Git tree before pushing. Install both Python scripts together beside each other (Python 3.11+).
