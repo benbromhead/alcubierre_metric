@@ -40,8 +40,8 @@ Each row links to the draft and its review record. **Open** means a revision or 
 
 | Review | Manuscript | Outstanding work |
 | --- | --- | --- |
-| [R23 · open](logs/035-manuscript-reconciliation-after-consolidation.md) | [FRW synthesis](research/papers/frw-anec-classification.md) | Reconcile the rigidity thresholds, energy conditions and coefficient conventions. |
-| [R24 · open](logs/035-manuscript-reconciliation-after-consolidation.md) | [Non-FRW synthesis](research/papers/non-frw-anec-counterexamples.md) | Compare chart domains and completeness without transferring slow variation. |
+| [R23 · open](logs/054-review-frw-anec-classification.md) | [FRW synthesis](research/papers/frw-anec-classification.md) | v3 paired reviews done (all `R23v2*` closed; correctness clear): patch 2 localized v3 physics items (`R23v3P1–P2`: flat $\nu\to\infty$ slow-variation wording, §3.1 `p=1/5` / factor-of-2, Table 6 Row 9); R1/R8/S11a open. |
+| [R24 · blocked](logs/055-review-non-frw-anec-counterexamples.md) | [Non-FRW synthesis](research/papers/non-frw-anec-counterexamples.md) | v3 paired reviews done (zero remaining actionable defects); blocked strictly on external gates R1 (clean Lean replay), R8 (human QFT-on-curved-spacetime specialist review), and S11a (paywalled 1979–84 originals). |
 | [R10 · open](logs/047-review-anomaly-classification.md) | [A01 · coefficient classification](research/papers/anomaly-classification.md) | Recheck the extended charts and analytical refinements. |
 | [R11 · open](logs/003-review-requests.md) | [A02 · small curvature](research/papers/small-curvature.md) | Keep the domain cut, derivative scale and source limitations explicit. |
 | [R12 · open](logs/003-review-requests.md) | [A03 · positive coupling](research/papers/positive-coupling.md) | Check coupling floors, residual signs and extended interval evidence. |

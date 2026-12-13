@@ -1,0 +1,22 @@
+Historical v2 review record: [053-review-non-frw-anec-counterexamples.md](053-review-non-frw-anec-counterexamples.md) ([review 1](../research/papers/non-frw-anec-counterexamples.review.md) `c544a42f6c5917bdd5699799f7891ca1aa39df5b05f19ecf3dd0e9a32a21c15f`, [review 2](../research/papers/non-frw-anec-counterexamples.review2.md) `0ed5dfbf9c0cde95c4c58ea2d4859a1a7e49f8371bbe39198912073e6f50aac2`).
+
+<!-- closeout: non-frw-anec-counterexamples blocked 14b99da49d2f16d2f930ef46df5891083a40611b07a1cf3e8b22d51b9fe0e967 -->
+### R24 · Track B · Non-Friedmann conformally flat ANEC counterexamples, revision 3
+
+[Draft](../research/papers/non-frw-anec-counterexamples.md) v2 `d8e68a63fd1f8d040e1488288d44e9b2bf3604559317ab76442d967b9c9f5ea5` → v3 `14b99da49d2f16d2f930ef46df5891083a40611b07a1cf3e8b22d51b9fe0e967`. Resolved every substantive and minor v2 finding (`R24v2M1`–`M6`, `R24v2P1`–`P6`): restored conformal weight $e^{-2w_{\rm mir}(s,0)}$ in §3.3's A02c central-axis ANEC integral, corrected §1.2's self-contradictory scale factor to $a=e^{-t}$, added `wgh_mirror` zeroth-jet/axis-positivity guards and strict $\sigma_{\rm mir}\in(0,1/3200)$, added A09b I $t\in\mathbb R$ domain completeness and $Y_{\rm fl}$, eliminated cross-section symbol collisions, updated Appendix A.1 exact `comparator.json` target names (`BagKernel.bag_kernel`, `SmallCurvaturePlane.small_curvature_plane`), added A02's $3+2q_{\rm sh}\ge 3$ counterterm-split negative amplification (`N/N/N/N*`), A02c's analytical `Y/Y*/Y*/N*` vs. ambient `N/N/N/N*` and 1st- vs. 2nd-derivative split, unshifted pure-Maxwell benchmarks ($v_1=+12$ in A07l; $v_1=-18$ thresholds for A07i/A07i.4; exact scalar ceilings $n_0\ge 62330, 62408$), and A07i's algebraic shifted-tensor profile (tightened asymptotic SEC leading coefficient $-(31+32q_{\rm sh})/4$), while maintaining R22's `A07i.4g` quarantine (`?`). **Blocked on external gates only** *(agent assessment, not peer review)*. Both independent v3 reviewers confirmed **zero** remaining actionable mathematical or physical defects.
+
+**S12a, S10.5 · both independent agent reports read, not peer review.** Both markers bind v3 `14b99da49d2f16d2f930ef46df5891083a40611b07a1cf3e8b22d51b9fe0e967`. Each attaches a self-contained runnable Python script, explicit assumptions, command, and observed output.
+
+- [non-frw-anec-counterexamples.review3.md](../research/papers/non-frw-anec-counterexamples.review3.md) · correctness `6398f454714d7ca64262d723407257703915d0acccd8c5d25b40cbed6e4c61c6`. Independently verified all `R24v2M1`–`M6` fixes, all v3 algebra from `R24v2P1`–`P4` via exact 4D rational Taylor jets and quadrature, all 5 Markdown tables, sequential equations `(1)`–`(30)`, references `[1]`–`[26]`, and all 10 on-disk Lean projects (`comparator.json`, `Challenge.lean` lines, 20 receipts, `SHA256SUMS`, manifests) + 4 archived drafts. Verdict: **Blocked on external gates only** (zero remaining `R24v3M*` defects; one non-blocking typesetting note on `x` vs `\xi` subscripts in §3.3).
+- [non-frw-anec-counterexamples.review4.md](../research/papers/non-frw-anec-counterexamples.review4.md) · physics `509ba4e0127d2017d75c81cf14e3cc2c9c47d7c16b4faa805a92f71d05a70425`. Independently verified `R24v2P1`–`P6` and physical consistency of `R24v2M1`–`M6`, including A02 amplification, A02c analytical energy conditions & 1st/2nd-derivative split, unshifted pure-Maxwell benchmarks & exact scalar ceilings, A07i algebraic shifted tensor, R22 shifted-NEC `?` quarantine, order-reduction bounds, and non-Alcubierre boundary. Verdict: **Blocked on external gates only** (zero remaining `R24v3P*` defects).
+
+**Request-level recheck on v3:**
+
+- **`R24a`–`f`, `R24v2M1`–`M6`, `R24v2P1`–`P6`, `R2`–`R7`, `R9`, `R11`, `R17`, `R20`, `R22`, `S02`, `S10`, `S12a` · all actionable items closed and independently rechecked on v3 `14b99da49d2f`.**
+- **Remaining actions are strictly external blockers (all open — hold submission):**
+  - **R1 / S12b:** Independent clean third-party replay of all 10 pinned Lean projects (20 receipts) and full pre-backfill provenance verification.
+  - **R8 / S12c:** Human specialist peer review in quantum field theory on curved spacetime before any submission.
+  - **S11a:** Direct full-equation verification against paywalled 1979–84 anomaly-cosmology primary texts (Fischetti–Hartle–Hu, Anderson I/II, Starobinsky 1980).
+
+**S12c, R8 · blocked on external prerequisites only. Missing agent roles: none on v3.** Do not submit until R1, R8, and S11a are satisfied by external parties.
+<!-- /closeout -->
