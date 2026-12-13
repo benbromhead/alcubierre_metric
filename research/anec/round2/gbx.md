@@ -141,3 +141,56 @@ no (m), no pointwise drift. For **b < 0** this is exactly the dangerous set: sup
 **Consequence (Theorem NN + KD):** a != 0, **b < 0**, literal A_small(c) with c < 18/(246 + 94\|b\|/\|a\|) (and NN's e-condition), NEC, (D), (m) < 4 => flat. NN's K hypothesis is
 REMOVED for b < 0 (with a = 0, b < 0 already K-free by Theorem Z_-). sec. 0's option (2) now applies to b > 0 only. Not claimed: anything without (m) (KD alone gives
 no flatness), the m = 4 residue (VectorRemainder pulse, noted above).
+
+## 7. Task #949 GB-LB: the b > 0 spacelike bad set (GBX)
+Notation sec. 0/6; S = P - R/6 (endomorphism), Lam_1 (real eigenvalues), Lam_2 (real parts of all eigenvalues), \|.\|_E chart (Euclidean) norms; eta is a Euclidean
+isometry, so \|eta S G\|_E = \|SG\|_E. Script /tmp/r2_949_a.py (math_python).
+**DECISION: option (3), with a theorem on the near side.** The spacelike bad set is controlled EXACTLY by one chart quantity, the good-cone slope A (7.1); a uniform
+slope gives L_b <= b Lam (Theorem AP, pure geometry, psi = o(r)); A -> 0 forces hidden curvature growth \|S\|_E^3 >> \|D psi\|_E (Lemma PS). **The obstruction is the
+single inequality (O_b) below.** Neither NEC nor completeness has been shown to bound it; no complete NEC member with L_b > 0 was built (the type-III tube is local and
+K ~ -6, typeIII-tube.txt sec. 1). Separately: the K-bad set has upper density O(c^2) under (D) (Prop. DEN), for both signs, not enough for K_int.
+| item | statement | level |
+|---|---|---|
+| **7.1 good slope** | for x with G != 0 and Lam > Lam_1: A_Lam(x) := sup{dpsi(X) : \|X\|_E = 1, \|eta(SG,X)\| <= Lam dpsi(X)}. With g = dpsi, s = eta(SG, .) (Euclidean components), sigma = s.g/\|g\|^2, s_perp = s - sigma g: **A = \|g\|/sqrt(1 + T^2), T = (\|sigma\| - Lam)_+ \|g\|/\|s_perp\|_E** | VERIFIED (_a.py (a): 300 random instances vs SLSQP, max rel. err 4.7e-12) + hand (2-D reduction in span(g, s)) |
+| **Theorem AP** (pure geometry) | psi > 0 smooth, psi(x) = o(\|x\|_E), Lam > Lam_1, and **A_Lam' >= A0 > 0 on {N > Lam} for some Lam' in (Lam_1, Lam)**. Then **N <= Lam on R^4** | hand (7.2) |
+| **Lemma PS** (pseudo-spectral) | Lam >= 2Lam_2, \|sigma\| > Lam => **T <= 128 \|S\|_op^3/Lam^3** (\|.\|_op = Euclidean operator norm; the Frobenius-norm version of the det step is false, its constant would be 432, AuditP N26); hence A_Lam >= \|D psi\|_E Lam^3/(Lam^3 + 128\|S\|_op^3) everywhere on {G != 0} | hand (det lemma, small18 9.1) + VERIFIED (_a.py (b): 33514 adversarial pseudo-eigenvector samples, types I-IV boosted, hidden size up to 1e4: max T/(128\|S\|^3/Lam^3) = 1.6e-3) |
+| **Corollary AP_b** (b > 0) | a != 0, b > 0, literal A_small(c), psi = o(r), and **(H_1/3): \|S\|_op^3 <= C0(1 + \|D psi\|_E) on {N > 2Lam_2}** => b N <= 2c(1 + b/(3\|a\|)) and **sup K <= -6 + c(162 + 58 b/\|a\|)** (< 0 for c < 3/(81 + 29b/\|a\|)). With Theorem NN (NEC, (D), (m) < 4): **flat**. The pointwise drift \|psi D psi\| = o(\|x\|) supplies BOTH psi = o(r) (radial integration of D(psi^2), near-null 4(i)) and (D) (gnull-audit sec. 1), so the hypothesis list is: literal A_small, NEC, pointwise drift, (m), (H_1/3) | hand on AP + PS + small18 9.0 (Lam_2 bound) |
+| **(O_b) exact obstruction** | a nonflat NN-member (b > 0, a != 0, literal A_small(c) below that threshold, NEC, pointwise drift, (m)) with sup K > -kappa0 must have, on the spacelike set {N > 2Lam_2}, **sup \|P - (R/6) Id\|_op^3 / (1 + \|D psi\|_E) = +inf**, and more sharply **liminf of A_Lam' over x in {N > Lam''}, \|x\|_E -> inf, = 0** for Lam' = 2Lam_2 and some Lam'' > Lam' (A is bounded below on compacts by PS): hidden (boost-invisible) curvature growing faster than \|D psi\|_E^(1/3) on the large-gradient spacelike set | proved necessary (AP + PS) |
+| **Prop. DEN** (both signs) | a b != 0, literal A_small, (D): **limsup_R avg_{B_R} N^2 <= (Lam_2^2 + (2/9) sup R^2)/9**; so {b N >= theta} has upper density <= b^2(Lam_2^2 + (2/9)(c/a)^2)/(9 theta^2) = O(c^2) | hand on the exact causal-trace identity (6.1) + _a.py (c) (tr A^2 <= sum (Re lam)^2) |
+
+### 7.2 Proofs (hand)
+**7.1.** Maximise g.X on the unit sphere under -Lam g.X <= s.X <= Lam g.X. Only the components of X in span(g, s) matter for both functionals and the rest only costs
+norm, so X = cos th ghat + sin th e, e unit in span(g,s), e perp g. Then s.X = sigma\|g\| cos th + \|s_perp\| sin th (e chosen against s_perp): feasibility of th iff
+(\|sigma\| - Lam)\|g\| <= \|s_perp\| tan th; the maximiser is the smallest such th: cos th = 1/sqrt(1 + T^2).
+**AP.** A near-maximiser X for Lam' (dpsi(X) >= A0/2, |eta(SG,X)| <= Lam' dpsi(X) < Lam dpsi(X)) is strictly admissible for Lam. On U = {N > Lam} the set
+C(x) = {X : \|eta(SG,X)\| < Lam dpsi(X), dpsi(X) > (A0/4)\|X\|_E} is an open convex cone (round-cone condition is convex), non-empty by 7.1, open in x. Partition of
+unity: smooth Y on U with dpsi(Y) = 1, \|Y\|_E < 4/A0, \|dn(Y)\| < Lam/psi^2 (dn = eta(SG,.)/psi^2). From x0 in U: psi(gamma(t)) = psi(x0) + t and (FORMAL
+`anec-small-gradflow` (C)) N(gamma(t)) >= Lam + (psi(gamma)/psi(x0))(N(x0) - Lam) >= N(x0): gamma stays in the closed set {N >= N(x0)} of the open U. Speed < 4/A0,
+so a finite maximal time would give a limit point inside U: T = inf. psi(gamma(t)) -> inf forces \|gamma(t)\|_E -> inf, and \|gamma(t)\|_E <= \|x0\|_E + 4t/A0, so
+psi/\|x\|_E >= A0/4 - o(1) along gamma: contradicts psi = o(r). Hence U is empty. No NEC, completeness, smallness or field equation. (Timelike analogue: automatic-K
+step 2 is the bound A >= -N/(2\|D psi\|_E), which with the drift growth of -N is enough there; on the spacelike set no such bound exists, 7.3.)
+**PS.** B = S - sigma: \|B G\|_E = \|s_perp\|_E =: eps\|G\|_E. det-lemma (singular values, OPERATOR norm): \|det B\| = prod sigma_i(B) <= sigma_min(B) \|B\|_op^3 <= eps \|B\|_op^3; every eigenvalue lam of S has \|lam - sigma\| >= \|sigma\| - \|Re lam\| >=
+\|sigma\| - Lam_2 >= \|sigma\|/2. So (\|sigma\|/2)^4 <= eps (2\|S\|_op)^3 (\|B\|_op <= \|S\|_op + \|sigma\|, \|sigma\| <= \|S\|_op), eps >= \|sigma\|^4/(128\|S\|_op^3), and
+T = (\|sigma\| - Lam)/eps <= \|sigma\| 128\|S\|_op^3/\|sigma\|^4 <= 128\|S\|_op^3/Lam^3. If \|sigma\| <= Lam, T = 0. A >= \|g\|/(1 + T).
+**AP_b.** Lam' := 2Lam_2 (> Lam_1; if Lam_2 = 0 any small Lam' > 0), Lam > Lam' arbitrary; PS at Lam'. Under (H_1/3), A_Lam' >= \|g\| Lam'^3/(Lam'^3 + 128C0(1 + \|g\|)) >= min over \|g\| >= sqrt(Lam) > 0 on
+{N > Lam} (\|g\|^2 >= N). AP: N <= Lam for every Lam > 2Lam_2, so N <= 2Lam_2; literal: b Lam_2 <= c(1 + b/(3\|a\|)) (small18 9.0). K <= -6 + 2c + (14/3)(b/\|a\|)c + 160c(1 + b/(3\|a\|)).
+**DEN.** Identity (6.1, exact) with chi = zeta^4, zeta = 1 on B_1, supp in B_(1+eta), rescaled: 10N^2 - \|R\|\|N\| + R^2/36 - tr T^2/4 >= 9N^2 - (2/9)R^2 - Lam_2^2
+(tr T^2 <= sum (Re lam)^2 <= 4 Lam_2^2). Both cutoff terms: Young with eps zeta^4 N^2, remainders C(eta, eps) int (\|DY_R\|^2 + Y_R^2) = o(1) under (D) (6.1 row 1).
+eta, eps -> 0 after R -> inf.
+
+### 7.3 Why the spacelike set is genuinely different, and what (O_b) means
+- Timelike G: types I-III give a causal eigenvector, type IV a timelike invariant plane (6, row 1), so the good wedge always meets the causal cone and the slope obeys
+  A >= -N/(2\|D psi\|_E). Spacelike G: the wedge {eta(G,X) > 0, \|eta(SG,X)\| < Lam eta(G,X)} misses the causal cone exactly when max_{\|mu\| <= Lam} eta(SG - mu G,
+  SG - mu G) <= 0, i.e. **eta(SG,SG) + Lam^2 N <= -2Lam \|eta(SG,G)\|** (a large timelike SG: hidden curvature; ker of a timelike covector has no timelike vectors);
+  then no tilt / trace argument with a time sheet exists (hand). A in 7.1 is the only quantity that matters (AP), whatever the causal character of the flow.
+- (O_b) is chart-norm, not boost-invariant: hidden components (null dust, type III w, boosted type I, complex pairs with large Im) are not bounded by literal
+  A_small, and NEC with b > 0 does not bound them either (the pump (b/psi) sum_A P_kA^2 >= 0 helps NEC; type-III jet sec. 4). A member realising (O_b) needs, on a set
+  reaching infinity, \|D psi\|_E >~ (1/b)^(1/2) and \|S\|_op >> \|D psi\|_E^(1/3) with G an eps-pseudo-eigenvector of S, pseudo-eigenvalue sigma > 2Lam_2,
+  eps <~ sigma^4/\|S\|_op^3. Not constructed; not excluded.
+- typeIII-tube.txt (external, unaudited; read, not re-derived): local tube with K ~ -6 (not K-bad); its sec. 2 excludes the globally rank-one transverse class only.
+  Irrelevant to (O_b) as stated.
+### 7.4 Handover / next
+(1) Decide (O_b) under NEC + completeness: candidates are Raychaudhuri on null generators crossing {N > 2Lam_2} with the pseudo-eigenvector structure (G nearly
+S-invariant with sigma > 0 means Hess psi(G, .) ~ (sigma + N) G/(2psi): psi is strongly convex along G, a Moebius bowl, small18 sec. 11), or a member: a
+pseudo-eigenvector region needs Jordan-type hidden curvature of size >> \|D psi\|^(1/3). (2) Replace psi = o(r) by (D): needs a trace lemma on the spacelike good
+curves, which have no wave-operator control; (O_b)-type growth is again the obstacle. (3) a = 0, b > 0: same (O_b), plus type IV with bR = -3 + O(c) (frame 2.4).

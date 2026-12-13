@@ -288,3 +288,123 @@ N25 follow-up (AuditP): I re-read verdict2.md after Synth5's edits. F2a, F2b, F2
 - sec. 13.5: c < 18/(246 + 94|beta|/|alpha|), FT/GB regime beta > 0 only;
 - sec. 6 item 5: levels and scope.
 CLOSED.
+
+## Q3. anec-record-q statement (Restart #950, /tmp/r2_950_chal.lean sha 279ff8d375da099c1fe2e3904a2b31264d01ee5bf636dd8bd2938e5b519b740d) (AuditQ) — SOUND
+Own check /tmp/r2_946b/rq.py (exact rationals + hand).
+- record_chain_Q TRUE. Hand proof:
+  - (C) gives e D_j/L_j >= e' P_j with no sign assumption; with (S), P_(j+1) >= (1+e')P_j, e' = e/(1+θ).
+  - hCh gives P_(k+1) > 0; hC at j = k+M+1 then gives L_(k+M+1) <= (1+θ)Q^(4(M+1))/((1-θ)(1+e')^M) L_k.
+  - The contraction against Q^(2(M+1)) is exactly hnum, so chaining by residue mod M+1 gives Summable.
+  - Ranges match record_chain (the case Q = 11/10, M = 31; hnum ratio 0.92584 at θ = 3/200, e = 9/40).
+- record_chain_kappa TRUE. hnum is monotone; the worst case θ = θ0, e = e0 is solvable iff κ > 2(Q²+1)(1+θ0)/(1-θ0). Explicit witnesses down to κ = 4.05: Q = 1.00995, θ0 = 6.2e-4, M = 869. Not vacuous.
+- record_chain_sharp TRUE.
+  - With e = Q² - 1, the data P k j = L j = Q^(2j), d = 1 satisfy hCh strictly and hC, hS with equality; every term L_j/Q^(2j) equals 1, so the series diverges.
+  - Monotone in e, so the threshold κ > 2(Q²+1) holds for each Q, and the infimum over Q is 4.
+  - This matches the intrinsic obstruction of uend 10.3.
+- Bridge notes, for record-q.md (not statement defects):
+  - (a) The fuzz θ scales like (resolution + drift + stop loss)/(Q⁴ - 1). The bridge must therefore take ηQ^(M+2), the drift and the stop fraction << θ0(Q⁴ - 1), at the theorem's (Q, θ0, M); this is possible as c -> 0.
+  - (b) The e-bound needs η* <~ θ0(Q² - 1)/8.
+  - The room, drift and restart steps need only h'' >= 4B (κ' > 4).
+
+## N26. AUDIT-GBX7 (#951): gbx.md sec. 7.1-7.2 (good slope, Theorem AP, Lemma PS, Corollary AP_b) (AuditP) — PASS, one nit; one retraction of my N23
+Own code /tmp/auditp/s1.py (exact rationals; GBX's r2_949 script not run or read).
+- (1) Slope formula: PROVED by hand and checked exactly.
+  - Hand proof: both constraints and the objective depend only on the component of X in span(g, s), and adding orthogonal components only lowers g.X/|X|. So X = cos th ghat + sin th e with e = s_perp/|s_perp|, and s.X = sigma|g|cos th + |s_perp| sin th. The constraints read -(Lam + sigma)|g| <= |s_perp| tan th <= (Lam - sigma)|g|. If |sigma| <= Lam, th = 0 is feasible and A = |g|. If |sigma| > Lam, the smallest feasible |tan th| is T = (|sigma| - Lam)|g|/|s_perp|, so A = |g| cos th = |g|/sqrt(1 + T^2). If s_perp = 0 and |sigma| > Lam the set is empty. That cannot occur for Lam > Lam_1, because then G would be a real eigenvector with eigenvalue > Lam_1; so A is continuous and positive on {G != 0}.
+  - Independent exact check: KKT candidate enumeration (interior point ghat; maximiser of g.X on each face {(s ∓ Lam g).X = 0}, feasibility tested exactly), compared with A^2 from the formula, on 3000 random rational instances (391 with T > 0): 0 mismatches.
+- (2) Theorem AP: PASS (hand, full).
+  - The cone C(x) = {|s.X| < Lam g.X} ∩ {g.X > (A0/4)|X|} is open and convex (two half-spaces and a round cone). It is non-empty because a unit near-maximiser for Lam' (g.X >= A0/2, |s.X| <= Lam' g.X < Lam g.X) lies in it, and openness in x holds by strict inequalities. A partition of unity gives a convex combination, still in C(x); after normalisation dpsi(Y) = 1, |Y|_E < 4/A0, and |dn(Y)| < Lam/psi^2.
+  - Flow: N(gamma) >= Lam + (psi(gamma)/psi0)(N0 - Lam) >= N0, so gamma stays in the closed set {N >= N0} inside U. Bounded speed then excludes a finite maximal time. With T = inf, psi(gamma) = psi0 + t -> inf and |gamma(t)| <= |x0| + 4t/A0, so psi/r >= A0/4 - o(1) along gamma, contradicting psi = o(r).
+  - No NEC, completeness or field equation is used. Correct.
+- (3) Lemma PS: PASS (hand), with nit 1.
+  - With B = S - sigma, |BG|_E = |s_perp|_E (eta is a Euclidean isometry) =: eps|G|_E. Singular values give |det B| <= eps|B|_op^3.
+  - |det B| = prod|lam_i - sigma| >= (|sigma| - Lam_2)^4 >= (|sigma|/2)^4, since |sigma| > Lam >= 2Lam_2. Also |sigma| <= |S|_op (Cauchy-Schwarz), so |B|_op <= 2|S|_op <= 2|S|_E. Hence eps >= |sigma|^4/(128|S|^3), T = (|sigma| - Lam)/eps <= 128|S|^3/|sigma|^3 <= 128|S|^3/Lam^3, and A >= |g|/(1 + T).
+  - **Nit 1:** the text writes the determinant lemma with the Frobenius norm |B|_E and then uses |B|_E <= 2|S|_E. That second step is false in general: |sigma Id|_E = 2|sigma|, so |B|_E <= 3|S|_E only. Write the lemma with the operator norm |B|_op <= 2|S|_op <= 2|S|_E. The constant 128 and the statement are then correct. (With Frobenius throughout the constant would be 27·16 = 432.)
+- (4) Corollary AP_b: PASS, with one wording nit.
+  - Lam' = 2Lam_2 > Lam_1 (Lam_1 <= Lam_2; if Lam_2 = 0, take any small Lam' > 0). PS at Lam', plus (H_1/3) on {N > 2Lam_2} ⊇ {N > Lam}, gives A_Lam' >= |g|Lam'^3/(Lam'^3 + 128C0(1 + |g|)). This is increasing in |g|, and |g|_E^2 >= N > Lam, so A0 = its value at |g| = sqrt(Lam) > 0. AP then gives N <= Lam for every Lam > 2Lam_2, so N <= 2Lam_2.
+  - Constants (s1.py, exact): K <= -6 + 2c + (14/3)(b/|a|)c + 160c(1 + b/(3|a|)) = -6 + c(162 + 58 b/|a|), and the threshold is c < 3/(81 + 29b/|a|).
+  - Wording nit: in the text's displayed bound "A >= |g|Lam^3/(Lam^3 + ...)", Lam should be Lam' (= 2Lam_2).
+  - "Pointwise drift is what NN + AP need": yes. Pointwise |psi D psi| = o(|x|) gives psi^2 = o(|x|^2), hence psi = o(r) for AP. It also gives (D): E_3(R) = ∫_{B_R}|psi D psi|^3 <= (sup_{B_R}|psi D psi|) E_2(R) = o(R) E_2(R). (m) < 4 stays a separate hypothesis: (D) only gives M = o(R^4).
+  - **RETRACTION (my N23 nit (ii)):** I wrote there that pointwise drift gives (D) only together with a lower bound on E_2. That was wrong: the display above needs none. gnull-audit's and gbx's statement "pointwise drift implies (D)" is correct.
+  - Flatness with NN (NEC, |e| <= c/3, sup K <= -kappa0, (D), (m) < 4) follows for b > 0, a != 0, c < 3/(81 + 29b/|a|), at level H (NN hand + AP/PS hand).
+
+## N27. AUDIT-GBX7 (#951): gbx.md sec. 7, (O_b) and Prop. DEN (AuditP) — PASS with one wording repair
+- (5) (O_b): it is correct as the contrapositive of AP_b + NN. A nonflat member of the class (b > 0, a != 0, literal A_small below 3/(81 + 29b/|a|), NEC, pointwise drift, (m) < 4) cannot satisfy (H_1/3) for any C0. So sup over {N > 2Lam_2} of |P - (R/6)Id|_E^3/(1 + |D psi|_E) = +inf. The labels "chart-norm, not boost-invariant" and "not constructed, not excluded" are right.
+  - **Repair:** the sharper clause "A_Lam -> 0 along every psi-increasing good escape curve" is NOT what AP proves. Such curves exist only where a slope bound holds, and AP's flow is built from a GLOBAL lower bound on U. What AP does give: for every Lam'' > Lam' with {N > Lam''} non-empty, inf over {N > Lam''} of A_Lam' = 0. A is continuous and positive on {G != 0} (N26 (1)), so this infimum is approached only at chart infinity: liminf over |x| -> inf with N(x) > Lam'' of A_Lam'(x) = 0. Replace the clause by that statement.
+- 7.3 (spacelike wedge misses the causal cone iff eta(SG,SG) + Lam^2 N <= -2Lam|eta(SG,G)|): only the algebra was checked (the max over |mu| <= Lam of a quadratic convex in mu, N > 0, is attained at mu = ±Lam). The Farkas-type equivalence itself was not re-derived; it is not load-bearing for any claim. Typo: "eta(H,X) > 0" should read eta(G,X) > 0.
+- (6) Prop. DEN: PASS (hand, on the identity I verified exactly in N24).
+  - Lower bound: 10N^2 + RN + R^2/36 - tr T^2/4 >= 9N^2 - (2/9)R^2 - Lam_2^2, using RN >= -N^2 - R^2/4 and tr T^2 <= 4Lam_2^2.
+  - Cutoff terms with chi = zeta^4: by Young, N u|Du|zeta^3|D zeta| <= eps zeta^4 N^2 + C_eps u^2|Du|^2 zeta^2|D zeta|^2, and R u|Du|zeta^3|D zeta| <= eps zeta^4 R^2 + C_eps(...), and u^2 N box chi <= eps zeta^4 N^2 + C u^4. The C_eps remainders are o(1) as R -> inf: (D) gives DY_R -> 0 in L^3, and with ||Y_R||_1 -> 0 and Poincare, Y_R -> 0 in L^3 (hence L^2).
+  - Order of limits: R -> inf first, then eps, eta -> 0. This gives limsup avg_{B_R} N^2 <= (Lam_2^2 + (2/9) sup R^2)/9, and Chebyshev gives density({bN >= theta}) <= b^2(Lam_2^2 + (2/9)(c/a)^2)/(9 theta^2) = O(c^2). It needs a b != 0 (sup R bounded).
+  - It does NOT give (K_int): (K_int) needs the energy-WEIGHTED share of the bad set, ∫(K + kappa0)_+ psi^2|D psi|^2 relative to E_2 + R^2 M, to vanish. DEN bounds only the unweighted density, at O(c^2), not o(1). A bad set of small density can carry most of the energy. As gbx says.
+Verdict sec. 7: (1)-(4) and (6) PASS. Fix nit 1 (operator norm) and the Lam' typo. (5) needs the one-line repair of the "every escape curve" clause. Decision option (3) stands: b > 0 is reduced exactly to (O_b).
+Scripts: /tmp/auditp/s1.py.
+
+## Q4. anec-record-q final source (Restart #950) (AuditQ) — PASS; paranoid NOT run (my scope excludes Lean jobs; asked Main)
+- Ledger (read-only proof_status): challenge_integrity intact; challenge_sha256 279ff8d3...740d (= the Q3 SOUND text, /tmp/r2_950_chal.lean, byte-identical to workspace Challenge.lean).
+  Plain verify id 394: ACCEPTED, exit_code 0, kernels nanoda and lean-default, solution_sha256 7523acfc...4a4c.
+- Workspace src/Main.lean is byte-identical to /tmp/r2_950_proof.lean (sha 7523acfc..., 283 lines).
+- Token scan: Main.lean imports Mathlib only and contains no sorry, admit, axiom, native_decide, unsafe, implemented_by, extern, macro, elab, syntax, run_cmd, #eval, opaque, set_option or /tmp path.
+- The three theorem statements (record_chain_Q, record_chain_kappa, record_chain_sharp) occur verbatim in Main.lean.
+- comparator.json is not readable through proof_status and was not checked.
+
+## Q5. anec-record-q paranoid (AuditQ; Main-authorised exception) — TERMINAL
+- Before the run: prooffinder.slice 14.2 GB of the 25 GB MemoryMax.
+- **Paranoid proof_verify id 395: ACCEPTED, exit_code 0.**
+  - Kernels: nanoda, lean-default, leanchecker-paranoid, lean4lean, con-leche, con-ron.
+  - challenge_sha256 279ff8d3...740d and solution_sha256 7523acfc...4a4c, the same as plain 394 and as the Q4 final-source check.
+  - Output had only the usual mathlib manifest warnings.
+- anec-record-q (record_chain_Q, record_chain_kappa, record_chain_sharp) is TERMINAL as a kernel.
+- Scope (Q3): it certifies the 1-D record chain for every superconvexity constant kappa > 4, and its sharpness. The bridge from gap-flux / P2-edge / (E_-) is hand-level (record-q.md secs. 3-4, bridge points (a), (b)).
+
+## Q6. Spot-check of verdict2.md (Synth5 #953): sec. 14.2 + row 85 (RECORD-Q) and sec. 14.3 + row 87 (GB-LB) (AuditQ, Main's request) — substance PASS, four fixes
+Checked against record-q.md secs. 3-4, Q3-Q5, decisions RECORD-Q and GB-LB, gbx.md sec. 7, N26-N27, uend.md sec. 10.
+- (1) sec. 14.2 / row 85.
+  - Correct: the three roots, plain 394 / paranoid 395, bridge points (a) and (b), the consequence (growth-free W*_- for a < 0, 0 < r < 1/4, literal A_small(c <= c0) with c0 existential, full NEC block, A_complete), the supersession of 0.158036, and "1/4 = method limit, not a member".
+  - **FIX 1 (level, load-bearing for the label).** anec-restart's WTInputs hard-codes 49/20 in (S), i.e. kappa' >= 4.9; Q = 11/10 is fixed in seed_chain's node hypotheses, not in WTInputs (restart_dip's v <= (11/10)m holds for every Q <= 11/10; Restart #4169). So BOTH seed_chain and restart_dip instantiate only for r < 0.1375.
+    - For 0.1375 <= r < 1/4 the seed/chord/upper-secant step and the restart step are hand-level (gapflux-audit secs. 2-3; the seed step is also hand-level at any Q != 11/10); only record_chain_kappa is formal.
+    - sec. 14.2 should say: "L-k + H; the 1-D chaining is formal (record_chain_kappa); the seed and restart steps are hand-level for r >= 0.1375 (anec-restart needs kappa' >= 4.9)".
+    - record-q.md sec. 4 (owner Restart) wrongly says restart_dip "applies verbatim": its hypothesis hW : WTInputs includes the 49/20 conjunct. Same fix there.
+  - **FIX 2 (reference).** The saturating profile v = sigma^(2/(8 - kappa')) is uend.md sec. 10.3 (10.4 is "Level"). sec. 14.2 and decisions RECORD-Q cite 10.4.
+  - Nit 3. The witnesses down to kappa = 4.05 (Q = 1.00995, theta0 = 6.2e-4, M = 869) are my numeric Q3 witnesses, not the Lean proof's choice (Q = sqrt(1 + delta/50), theta0 = delta/100); attribute them to AuditQ Q3.
+  - Nit 4. "1/4 is exactly the limit of record arguments using h'' >= kappa' B" is right with kappa' = 6 - 8r, which is the sharp constant of the (E_-) edge bookkeeping (Q2 (2)): a method limit, not a limit for class psi(u, x).
+  - Nit 5. Row 85's slug column should add anec-record-q (394 / 395) for the growth-free part.
+- (2) sec. 14.3 / row 87 / sec. 14.1.
+  - AP_b matches gbx.md sec. 7 and GB-LB: hypotheses a != 0, b > 0, literal A_small, pointwise drift (=> psi = o(r) and (D)), (m) < 4, (H_1/3) in operator norm (N26 nit applied; GB-LB's |.|_E version is a stronger hypothesis, consistent), NEC; no completeness.
+  - Constants re-derived: sup K <= -6 + c(2 + 160) + c(b/|a|)(14/3 + 160/3) = -6 + c(162 + 58 b/|a|); threshold c < 3/(81 + 29 b/|a|); bN <= 2c(1 + b/(3|a|)).
+  - (O_b) is stated in the N27 liminf form, not "every escape curve". The "no member / not excluded by NEC or completeness" labels and Prop. DEN (density, not K_int) are correct.
+  - The frontier list and "class psi(u, x) open only for a < 0, b >= |a|/4 outside H_temp" are correct: a > 0 by P2-edge, a < 0, b < 0 by G / P2-edge, a < 0, b > 0 by X_cross under H_temp.
+  - **FIX 6 (row 87, statement column, stale).** It still lists "psi(u, x) with a < 0, b >= (3/4)|a| outside H_temp (0 < b < (3/4)|a|: W*_-) ... a > 0 (b < -(3/2)a or b > 0) outside H_phys at the u-ends" as open. That contradicts sec. 13.3 / 14.2 and its own verdict column. Replace with "psi(u, x) with a < 0, b >= |a|/4 outside H_temp".
+  - The verdict column's "with b >= (3/4)|a| outside H_temp under any end hypothesis" should read "even with H_phys at the u-ends".
+
+## N28. AUDIT-HIDDEN (#954): hidden.md sec. 0 and 2, object HD (AuditP) — PASS for every property claimed ON D; (P1) needs a different argument (conclusion supported)
+Own code: /tmp/auditp/hd1.py, hd2.py (exact sympy, generic F), h0.py, h1.py (inversion test). lib.py is my prelude-validated E = Ein - TQ (N16). I did not run or read the lane's r2_952 scripts.
+Normalisation: null coordinates (S, U, x, y) with eta = -2dSdU + dx^2 + dy^2, m = d_S, u = eta(m,x) = -U; generic F through G(U) = F(-U). Coefficients a, b, h, c0 symbolic.
+- Ricci: VERIFIED exactly from the prelude tensors (generic F): Ric = 3 lam0 g + (2F''/psi) du ⊗ du with lam0 = 2h(c0 + F - uF'), and R = 12 lam0. Mutation control: dropping the dust term leaves a nonzero residual. P = 3lam0 Id + 2psiF'' m ⊗ du, and du(m) = 0 gives Nil^2 = 0 (hand). So the spectrum is {3lam0}: Lam_1 = Lam_2 = sup|lam0|.
+- Instance (a = -1, b = 1, h = 1, u_* = 11/10, F = -(eps/6)u^-2), exact: lam0 = eps(u_*^-2 - u^-2) gives L0 = (21/121)eps (attained at u -> 1); c = 12 L0 = (252/121)eps covers |a||R| and 3|b||lam0| (= (63/121)eps). This is below AP_b's threshold 3/110 at eps = 1/100. Any c > 0 is reached by eps -> 0. PASS.
+- NEC, VERIFIED exactly (generic F, symbolic a, b, h, c0), with null k = (|w|^2/2, 1, w2, w3) (kappa = eta(m,k) = -1):
+  - E_kk is quadratic in w with coefficient 8ah^2u^2F''/psi = -alpha_c u/2, minimiser w* = -x_perp/u, and E_kk = V_min + (-alpha_c u/2)|w - w*|^2 (residual 0);
+  - psi V_min depends only on (u, s) and is affine in s, with A1 = -4ah^2(3F'' + uF''') (residual 0);
+  - E(m,m) = 0.
+  At the instance, A1 = 4 eps u^-4 and -A0/A1 = (363u^2 + 968 eps - 1200 eps u^2)/(726u^2) (equal to the lane's closed form, residual 0). Moreover 1/2 - (-A0/A1) = 4 eps(150u^2 - 121)/(363u^2) > 0 on 1 < u < 6/5 for EVERY eps > 0 (lane's "hand" step, now exact). At eps = 1/100 the sup is 9017/18150 (as u -> 1), as stated.
+  Then psi > 0 (eps ≤ 1/100) and s > 1/2 give S_cl(k,k) > 0 for every null k not parallel to m (kappa != 0 rescales to -1) and = 0 on m. PASS.
+- Bad piece, hand: G = h x + F' m, N = h^2 s + 2hF'u -> inf along x = Am - un + y, A -> inf. sigma - lam0 = 4psiF''hu(hA + F')/|g|^2 and |s_perp| = 2psi|F''|hu·h sqrt(u^2 + 2|y|^2)/|g| (Euclidean m.n = 0, |m|^2 = 2). Along y = 0, sigma -> lam0 - 2h eps u^-2 = eps(u_*^-2 - 3u^-2) <= -(1825/1452)eps (exact at u = 6/5) < -2L0. |Nil|_op ~ psi ~ A and |D psi| ~ A, so (H_1/3) fails like A^2. PASS.
+- Absolute slope, hand, every step re-derived: if sigma < -Lam' then -sigma - Lam' <= |sigma - lam0| (lam0 + Lam' > 0), so |g|/T_+ >= |s_perp|/|sigma - lam0| = h sqrt(u^2 + 2|y|^2)|g|/(2|hA + F'|) >= hu/sqrt2. Hence A^+ >= min(|g|, |g|/T_+)/sqrt2 >= min(sqrt(Lam''), hu1/sqrt2)/sqrt2 on D ∩ {N > Lam''}, and the two-sided A satisfies the same bound. Every x in R^4 is Am - un + y, so this covers all of D. The ratio A^+/|g| -> 0 while A^+ stays bounded below. (O_b) in N27's liminf form is NOT realised on D. PASS.
+- (2) Completion obstructions:
+  - **(P1) as written does not prove "no A_complete member contains (D, psi)".** Finite affine length of a null line that stays in D only shows incompleteness in THIS chart. The bowl part c0 + hs/2 is inverted Minkowski, and Minkowski inversion x' = x/eta(x,x) maps the ends of the lines (A -> inf, fixed u, y = 0) to the finite points q_u = m/(2u). After inversion the factor is psi~ = s'psi(x'/s') = h/2 + c0 s' - (eps/6)s'^3/u'^2 (exact). It is continuous at q_u (psi~ -> h/2).
+  - Its Hessian blows up there. Exact asymptotics (h1.py) along D-points x = Am - un + sqrt(alpha A)e2 (u fixed), which converge to q = m/(2u + alpha), the end of the window line u + alpha/2: Hess psi~[tt] = -Hess psi~[tz] = Hess psi~[zz] ~ -alpha^2 eps A/(u^4(alpha + 2u)) -> inf. At 40 digits this is ~ dist^-2 (h0.py).
+  - Hence no C^2 conformally flat extension through q. A member near q is conformally flat in a chart related to the inversion chart by a Moebius map (Liouville), which would make psi~ C^2 near q.
+  - Repair: replace (P1) by this argument. Level: exact asymptotics + hand Liouville; the step "D-points near q lie in the overlap with a neighbourhood of the endpoint" is INFERENCE. The conclusion "HD's ends are not completable" is therefore supported, not settled.
+  - (P2): psi/r -> hu/sqrt2 along the piece, and psi -> -inf as s -> -inf at fixed u (h > 0): correct in this chart. Pointwise drift and psi = o(r) are chart properties, so the inversion caveat does not apply.
+  - (P3), class rigidity, hand: the w-coefficient is 8ah^2u^2F''/psi, so NEC needs aF'' >= 0 for BOTH signs of u (the lane's (P3) wording is right). A1 >= 0 needs a(u^3F'')' <= 0. Put q := a u^3 F''. Then q(0) = 0; q >= 0 and q' <= 0 on (0, delta) gives q ≡ 0 there; q <= 0 and q' <= 0 on (-delta, 0) gives q ≡ 0 there. So F'' ≡ 0 near u = 0. PASS.
+
+## N29. AUDIT-HIDDEN (#954): hidden.md sec. 1 and 3 (one-sided slopes, Theorems AP^+ and AD, dichotomy, (O_b^+)) (AuditP) — PASS, one sharpening
+- One-sided formula, hand: with v = s + Lam g, the maximum of g.X on the unit sphere with v.X >= 0 is |g| if g.v >= 0. Otherwise it is |proj_{v perp} g|, and |proj|^2 = |g|^2|s_perp|^2/((sigma + Lam)^2|g|^2 + |s_perp|^2) = |g|^2/(1 + T_+^2), since g.v = (sigma + Lam)|g|^2 and |v|^2 = (sigma + Lam)^2|g|^2 + |s_perp|^2. A^- is the same with -g. The dichotomy max(A^+, A^-) = |g| >= sqrt(N) is exact: sigma >= -Lam gives A^+ = |g|, sigma <= -Lam gives A^- = |g|. A^+ >= A always, with equality iff sigma <= 0 (the two-sided T adds |sigma| - Lam when sigma > 0). PASS.
+- dm_Lam = eta((S + Lam)G,.)/psi^2: from dN = eta((S + N)G,.)/psi (VERIFIED exactly in N23, k1.py, as the delta = 0 tilt identity). PASS.
+- Theorem AP^+, hand: a near-maximiser at Lam' has eta((S + Lam)G,X) >= (Lam - Lam')dpsi(X) > 0. The cone is a half-space intersected with a round cone (convex, open, non-empty). Along the flow, m_Lam increases with psi increasing, so N - Lam >= (psi/psi0)(N0 - Lam) >= N0 - Lam. Speed < 4/A0 and psi = o(r) finish as in AP. Conclusion "only sigma < -Lam' obstructs (T_+ = 0 where sigma >= -Lam')": correct. PASS.
+- Theorem AD, hand: a near-maximiser of A^-_Lam'' gives eta((S + Lam)G,X) >= (Lam'' - Lam)(-dpsi(X)) > 0. With dpsi(Y) = -1 and |Y| < 4/A0: psi = psi0 - t, so gamma stays in the ball B of radius 4psi0/A0 and t <= psi0 - min_B psi < inf. m_Lam increasing gives N - Lam >= m0 min_B psi > 0, so gamma stays in a compact subset of U, contradicting the escape lemma. No growth or drift hypothesis is needed. PASS.
+- Gluing remark (both cones give a bounded-speed curve with m_Lam increasing, but psi is not monotone): consistent; not load-bearing.
+- Dust-type PS, hand: (S - sigma)^-1 = (lam0 - sigma)^-1 - (lam0 - sigma)^-2 Nil (check: product = Id since Nil^2 = 0). For |sigma| > Lam' >= 2|lam0|: eps >= 1/|(S - sigma)^-1|_op, so T <= 2 + 4|Nil|_op/Lam' and A >= |g|/(3 + 4|Nil|_op/Lam'). The angle statement (eps-pseudo-eigenvector within angle eps/delta of the dust line) is correct to leading order. PASS (remark level).
+- (O_b^+): correct as the contrapositive of AP^+ + NN. A^+ is continuous and positive on {G != 0} (where s_perp = 0, sigma is a real eigenvalue >= -Lam_1 > -Lam', so T_+ = 0 nearby). So inf = 0 on {N > Lam''} happens only at chart infinity. "|s_perp|/(-sigma - Lam') -> 0 in absolute terms" is exactly equivalent, since |g| >= sqrt(Lam''), A^+ >= min(|g|, |g|/T_+)/sqrt2 and A^+ <= |g|/T_+. HD rightly shows relative smallness is not enough.
+- **Sharpening (add to (O_b^+)):** AD's contrapositive is a SECOND necessary condition the text does not state. For 0 < Lam < Lam'', a nonflat member must also have inf over {N > Lam} of A^-_Lam'' = 0. A^- is likewise continuous and positive, so this means liminf over |x| -> inf with N(x) > Lam of A^-_Lam''(x) = 0. These are escaping points with sigma > -Lam'' and |s_perp|/(sigma + Lam'') -> 0, and this needs NO growth hypothesis. By the dichotomy the two collapsing sequences are different points. So the refined residual is two-sided: negative-pseudo-eigenvalue collapse (needs psi = o(r) to bite) AND positive-side collapse (unconditional).
+Verdict hidden.md: HD's on-D properties PASS (exact); (P1) needs the inversion repair (conclusion supported at INFERENCE level); AP^+, AD, the dichotomy and the dust PS PASS (hand); (O_b^+) PASS, to be sharpened with AD's condition. Option (2) stands: HD is a local object, not a candidate violator, and (O_b^+) is not decided.
+Scripts: /tmp/auditp/{hd1.py, hd2.py, h0.py, h1.py}.
