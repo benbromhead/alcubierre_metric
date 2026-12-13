@@ -1,0 +1,32 @@
+{
+  "project": "harmonic-layer-budget",
+  "accepted": [
+    {
+      "project_id": "harmonic-layer-budget",
+      "id": 300,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "05813f168f2f3e4172795927517a0aff9775ddf3372d7aa546d1da7791115027",
+      "solution_sha256": "41540b6c2f9d7da5d9b6e03cd061f050955a9beda66ec7dd187bf06ad7c9f022",
+      "started_at": 1797107912.8290567,
+      "finished_at": 1797108031.3680234,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "05813f168f2f3e4172795927517a0aff9775ddf3372d7aa546d1da7791115027",
+    "src/Main.lean": "41540b6c2f9d7da5d9b6e03cd061f050955a9beda66ec7dd187bf06ad7c9f022",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "e7456da76a2777916c32aebccc6cbfea93f88a2288d8c9816bb3ecff4c0f60ab",
+    "lakefile.toml": "6e5d52f4eed3a27a6aeaae88a256241deda526e878d040ddc47e2956614dea98",
+    "lake-manifest.json": "ebee0e03bfd87562ac7971800d8c3892ad06d0d8b00ec8afe053ad256a22c1c1",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

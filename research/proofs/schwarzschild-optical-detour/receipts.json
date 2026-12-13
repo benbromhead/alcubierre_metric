@@ -1,0 +1,32 @@
+{
+  "project": "schwarzschild-optical-detour",
+  "accepted": [
+    {
+      "project_id": "schwarzschild-optical-detour",
+      "id": 265,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "ac0c0311b29f4b10bbd6ccb6cde32ce659f59dbc0368ecfa645802dc7c979624",
+      "solution_sha256": "192553426dad16dc7c3ef123e5daa9ceec59462e333116d026b2e402eb5cb724",
+      "started_at": 1797105563.0262825,
+      "finished_at": 1797105632.3659024,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "ac0c0311b29f4b10bbd6ccb6cde32ce659f59dbc0368ecfa645802dc7c979624",
+    "src/Main.lean": "192553426dad16dc7c3ef123e5daa9ceec59462e333116d026b2e402eb5cb724",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "c236ffaeaee677e8c1a6020ff9fa556585a53637765fd28906658f1be2e4e04e",
+    "lakefile.toml": "2d8c0156867a578e09c09533715a5f4907b2281b8cf80bc8b55d9846bcab1182",
+    "lake-manifest.json": "85394e462f82cdeb30306af49419ea1452856dba5e2462b53ce5c0188a1cf48e",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

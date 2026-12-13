@@ -1,0 +1,52 @@
+{
+  "project": "anec-small-gradflow-bg",
+  "accepted": [
+    {
+      "project_id": "anec-small-gradflow-bg",
+      "id": 284,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "0b0806480107f9220f02f0690aafa017652689206c478b9cfedc98f6a526705e",
+      "solution_sha256": "956c69089801ce4d6c0268b358659db0abea7ceefb17813f8c9aa654d2682f53",
+      "started_at": 1797106980.4741838,
+      "finished_at": 1797107004.6953614,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-gradflow-bg",
+      "id": 285,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "0b0806480107f9220f02f0690aafa017652689206c478b9cfedc98f6a526705e",
+      "solution_sha256": "956c69089801ce4d6c0268b358659db0abea7ceefb17813f8c9aa654d2682f53",
+      "started_at": 1797107024.729318,
+      "finished_at": 1797107058.0817554,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "0b0806480107f9220f02f0690aafa017652689206c478b9cfedc98f6a526705e",
+    "src/Main.lean": "956c69089801ce4d6c0268b358659db0abea7ceefb17813f8c9aa654d2682f53",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "cb092f85d7fdcb9f400a547ffacc477d875e16c986e98a81faf678989e297667",
+    "lakefile.toml": "6df0a2714ca62963fb95ee58ac3671e394ec0de7b98d184bba4fa6229ca260eb",
+    "lake-manifest.json": "617f6008a69c0db8603e9ce75cf288ff000f2fbb93a483ebf55d6c18b663b3a0",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

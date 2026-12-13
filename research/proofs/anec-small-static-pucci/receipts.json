@@ -1,0 +1,180 @@
+{
+  "project": "anec-small-static-pucci",
+  "accepted": [
+    {
+      "project_id": "anec-small-static-pucci",
+      "id": 310,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e3ea17cc6ff3bf03b999de10b0b6907d39f0c6ecad77143d2feae395fb0933f9",
+      "solution_sha256": "8ede6bf0dea0b43b0736449104d787b8f9da09a2401735c4d4dc1596ef719bdd",
+      "started_at": 1797109185.333137,
+      "finished_at": 1797109236.935957,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-static-pucci",
+      "id": 311,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e3ea17cc6ff3bf03b999de10b0b6907d39f0c6ecad77143d2feae395fb0933f9",
+      "solution_sha256": "8ede6bf0dea0b43b0736449104d787b8f9da09a2401735c4d4dc1596ef719bdd",
+      "started_at": 1797109250.5691528,
+      "finished_at": 1797109299.2040098,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-static-pucci",
+      "id": 312,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e3ea17cc6ff3bf03b999de10b0b6907d39f0c6ecad77143d2feae395fb0933f9",
+      "solution_sha256": "8ede6bf0dea0b43b0736449104d787b8f9da09a2401735c4d4dc1596ef719bdd",
+      "started_at": 1797109310.765225,
+      "finished_at": 1797109340.8191195,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-static-pucci",
+      "id": 313,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e3ea17cc6ff3bf03b999de10b0b6907d39f0c6ecad77143d2feae395fb0933f9",
+      "solution_sha256": "8ede6bf0dea0b43b0736449104d787b8f9da09a2401735c4d4dc1596ef719bdd",
+      "started_at": 1797109341.029471,
+      "finished_at": 1797109389.7347238,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-static-pucci",
+      "id": 314,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e3ea17cc6ff3bf03b999de10b0b6907d39f0c6ecad77143d2feae395fb0933f9",
+      "solution_sha256": "8ede6bf0dea0b43b0736449104d787b8f9da09a2401735c4d4dc1596ef719bdd",
+      "started_at": 1797109401.2607884,
+      "finished_at": 1797109450.0365515,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-static-pucci",
+      "id": 315,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e3ea17cc6ff3bf03b999de10b0b6907d39f0c6ecad77143d2feae395fb0933f9",
+      "solution_sha256": "8ede6bf0dea0b43b0736449104d787b8f9da09a2401735c4d4dc1596ef719bdd",
+      "started_at": 1797109461.4888556,
+      "finished_at": 1797109510.2615962,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-static-pucci",
+      "id": 316,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e3ea17cc6ff3bf03b999de10b0b6907d39f0c6ecad77143d2feae395fb0933f9",
+      "solution_sha256": "8ede6bf0dea0b43b0736449104d787b8f9da09a2401735c4d4dc1596ef719bdd",
+      "started_at": 1797109521.719232,
+      "finished_at": 1797109570.494766,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-static-pucci",
+      "id": 317,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e3ea17cc6ff3bf03b999de10b0b6907d39f0c6ecad77143d2feae395fb0933f9",
+      "solution_sha256": "8ede6bf0dea0b43b0736449104d787b8f9da09a2401735c4d4dc1596ef719bdd",
+      "started_at": 1797109581.9621072,
+      "finished_at": 1797109627.7146409,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-static-pucci",
+      "id": 318,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e3ea17cc6ff3bf03b999de10b0b6907d39f0c6ecad77143d2feae395fb0933f9",
+      "solution_sha256": "8ede6bf0dea0b43b0736449104d787b8f9da09a2401735c4d4dc1596ef719bdd",
+      "started_at": 1797109642.1640687,
+      "finished_at": 1797109669.4299269,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    },
+    {
+      "project_id": "anec-small-static-pucci",
+      "id": 320,
+      "mode": "paranoid",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e3ea17cc6ff3bf03b999de10b0b6907d39f0c6ecad77143d2feae395fb0933f9",
+      "solution_sha256": "8ede6bf0dea0b43b0736449104d787b8f9da09a2401735c4d4dc1596ef719bdd",
+      "started_at": 1797109689.9396482,
+      "finished_at": 1797109741.4356196,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default",
+        "leanchecker-paranoid",
+        "lean4lean",
+        "con-leche",
+        "con-ron"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "e3ea17cc6ff3bf03b999de10b0b6907d39f0c6ecad77143d2feae395fb0933f9",
+    "src/Main.lean": "8ede6bf0dea0b43b0736449104d787b8f9da09a2401735c4d4dc1596ef719bdd",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "c9b8620f7756478bbe88fd5a648735c8b09b0611d3600ca23be08b80a9851a60",
+    "lakefile.toml": "337fa1bd51f98bf317f0055609c205261f10ead7e0ad66e821b7434b6d1bf4b1",
+    "lake-manifest.json": "edd171c86bf4271ccf4f2faf0c4408ba27989f6b9ae7a7b9e1e467b4ea212fb3",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

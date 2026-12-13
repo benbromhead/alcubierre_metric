@@ -1,0 +1,32 @@
+{
+  "project": "shell-anomaly-virial",
+  "accepted": [
+    {
+      "project_id": "shell-anomaly-virial",
+      "id": 287,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "298e877cf4a82f12060926d304323f1857603bde860169c9a2eee486b388256b",
+      "solution_sha256": "266f561dd57c1ae7ea84ff5e8f72215feb692e96ca1e52b8459df0da7a67bc06",
+      "started_at": 1797107164.56146,
+      "finished_at": 1797107240.772311,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "298e877cf4a82f12060926d304323f1857603bde860169c9a2eee486b388256b",
+    "src/Main.lean": "266f561dd57c1ae7ea84ff5e8f72215feb692e96ca1e52b8459df0da7a67bc06",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "ffca712f3546aca314f79c4ce5e08a62fb1eb850eadbd157b207fd6a726bf700",
+    "lakefile.toml": "c71c1506c6bef5822525e8476417d661742d31e4cb467c5c3973b21733a230e9",
+    "lake-manifest.json": "c47f4018149540658d1ee45c394ee23317d74bfb39dfff63db83458554774d89",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

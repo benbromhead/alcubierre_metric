@@ -1,0 +1,32 @@
+{
+  "project": "alcubierre-planar-jordan",
+  "accepted": [
+    {
+      "project_id": "alcubierre-planar-jordan",
+      "id": 309,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "4f72eb90d2019c2993c4dd8b027b9b7ed1911723bedcf926f279f9ada0304dd0",
+      "solution_sha256": "2fc1d9a0017a02d982c53a255b551b0fb0a06880ca4c261ec4c43990ab806554",
+      "started_at": 1797109124.9617503,
+      "finished_at": 1797109275.786149,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "4f72eb90d2019c2993c4dd8b027b9b7ed1911723bedcf926f279f9ada0304dd0",
+    "src/Main.lean": "2fc1d9a0017a02d982c53a255b551b0fb0a06880ca4c261ec4c43990ab806554",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "614f2175c94ae51ef789888ae509a3777d742a842f77aed7088e8aad2e1bdfc4",
+    "lakefile.toml": "ada905d666da429b5056f89828fbf23fe9b5a5693e9b63fbf7fb7b6bd92ece23",
+    "lake-manifest.json": "107babd5e1ef069480b7fa26026e3089b895c4295c9cfa1284b7cc6495f36156",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

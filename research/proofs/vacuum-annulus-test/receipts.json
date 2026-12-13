@@ -1,0 +1,32 @@
+{
+  "project": "vacuum-annulus-test",
+  "accepted": [
+    {
+      "project_id": "vacuum-annulus-test",
+      "id": 297,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "3f9e82ad55762c28d8db7c1e20f8eb5f6c9699238f0e79c29308ce4d04469773",
+      "solution_sha256": "85bcbf880a26f8f3b120c0fabee9cb5d2477f791dcde5d0d1c6e5f256c577e98",
+      "started_at": 1797107631.5071213,
+      "finished_at": 1797107723.1256292,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "3f9e82ad55762c28d8db7c1e20f8eb5f6c9699238f0e79c29308ce4d04469773",
+    "src/Main.lean": "85bcbf880a26f8f3b120c0fabee9cb5d2477f791dcde5d0d1c6e5f256c577e98",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "7f405997869bc4c49a456192773c4bc429b53129c0a1b7335ce894e98086e30b",
+    "lakefile.toml": "cc3cfc7d083a9250be14660869f9bf4af150955d1c6f86484f43a05c7a503e53",
+    "lake-manifest.json": "92150804f85e75f0cfa2a3e3ef758d95252f523503ac204f060f4f59ea57dbc0",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "project": "spherical-optical-cutoff",
+  "accepted": [
+    {
+      "project_id": "spherical-optical-cutoff",
+      "id": 286,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "d930dfdedc2423b679850811d688d4e0dbaf0200765e91c1f0645f8154391ee7",
+      "solution_sha256": "c1155c53512210b6544a9d2f97dcf7b3d7960ac37ae9be500e9575455309d2c6",
+      "started_at": 1797107102.2620823,
+      "finished_at": 1797107155.1980922,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "d930dfdedc2423b679850811d688d4e0dbaf0200765e91c1f0645f8154391ee7",
+    "src/Main.lean": "c1155c53512210b6544a9d2f97dcf7b3d7960ac37ae9be500e9575455309d2c6",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "8fb45f552a06dfad2a7b923c62a86f0d5aae6aa1fab487a82f35e2df89d5efe5",
+    "lakefile.toml": "183a1d2c807a42c50fa756deb66028d129c7c65bcd8958c27d8038011d4bf26b",
+    "lake-manifest.json": "f4d4b414aa2488c9af9a8f8c6078db4cd35bfaa22d47516db27ea225b3e81e22",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

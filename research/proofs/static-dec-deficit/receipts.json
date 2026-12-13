@@ -1,0 +1,32 @@
+{
+  "project": "static-dec-deficit",
+  "accepted": [
+    {
+      "project_id": "static-dec-deficit",
+      "id": 233,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "f2ac8ad552631b5181d3f74690d8d8b8658b8fe1d0b5782d791d990f3170f3f0",
+      "solution_sha256": "2b96e0e8b71a9b9004c4c2af630978d2c46a4779703dc9bd5d1fcbbfc8662b45",
+      "started_at": 1797103303.0317817,
+      "finished_at": 1797103371.1427426,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "f2ac8ad552631b5181d3f74690d8d8b8658b8fe1d0b5782d791d990f3170f3f0",
+    "src/Main.lean": "2b96e0e8b71a9b9004c4c2af630978d2c46a4779703dc9bd5d1fcbbfc8662b45",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "b0676186da65d3b39ccc7c813aa10d5d667ea66658b04302f7f67d384ae390f8",
+    "lakefile.toml": "831ae02062bb39ef48102cbc58c5c76c025b55191720925c58bc5924affcf19f",
+    "lake-manifest.json": "1f071789aaf6d9bd31e1c94a5dcb45973d10173ba427188fe97d4e211fbb88a2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

@@ -1,10 +1,12 @@
 # Negative achronal null average with a de Sitter cap and an exactly flat exterior
 
-A07i.4 · R22 · Version 1
+A07i.4 · R22 · Version 2
 
 ## Abstract
 
-For every $\alpha<0$ and $r=\beta/|\alpha|\ge1$, we give a smooth conformally flat metric on one $\mathbb R^4$ chart for which **every nonzero null initial datum** has a two-sided complete affine geodesic. The residual $D=G-Q$ of the prescribed local curvature tensor $Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ obeys the weak energy condition everywhere. Yet the total tensor $G$ has a strictly negative, absolutely convergent integral on a complete achronal null line. The throat radius is $3\sqrt{|\alpha|/8}/2$; there $|\alpha R|=803/75$, the normal Ricci amplitude is $801r/50$ in $\beta$ units, and the algebraic null coupling is negative. This is not a small-curvature or slowly varying example. The cap parameter has an existential upper threshold at most $1/50000$, not a fitted numerical value. The formal result tests null completeness, not joint global hyperbolicity. We give a separate Cauchy argument. No quantum state or matter realization is assumed.
+For every $\alpha<0$ and $r=\beta/|\alpha|\ge1$, we give a smooth conformally flat metric on one unrestricted $\mathbb R^4$ chart with Minkowski image $\sigma=|\mathbf x|^2-T^2>-1$. **Every nonzero null initial datum** gives a two-sided complete affine geodesic. The residual $D=G-Q$ of the prescribed local tensor $Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ obeys the weak energy condition everywhere. Yet the **Einstein-side effective total** $G$, including the finite curvature term, has a strictly negative, absolutely convergent average on a complete achronal crossing line. Moving that gravitational term back to the left gives a **positive** average of the residual plus the putative field stress in the nonnegative box prescription of §5. This analytical distinction does not establish a matter realization or a scheme-independent violation.
+
+The de Sitter curvature radius at the neck is $3\sqrt{|\alpha|/8}/2$. There $|\alpha R|=803/75$, $|\beta R^x{}_x|=801r/50$, the algebraic null factor is negative and the coefficient-scaled relative normal Hessian exceeds $10.7r$. Neither small amplitude nor slow variation holds. The cap threshold is existential, at most $1/50000$. The formal result tests null completeness; Cauchy time, completeness of all geodesics and inextendibility are separate analytical conclusions.
 
 ## 1. Statement and distinction from the Cauchy example
 
@@ -22,18 +24,32 @@ $$
 |---|---|
 | $g,\eta$ | physical metric and Minkowski metric |
 | $G,R,\Box$ | Einstein tensor, scalar curvature, $\nabla^a\nabla_a$ |
-| $A,r,L$ | $-\alpha>0$, $\beta/A$, length $\sqrt{A/8}$ |
-| $t,X=(T,\mathbf x),\sigma$ | chart time, Minkowski position, $\eta(X,X)$ |
-| $W,\zeta,x$ | log conformal factor apart from $L$, conformal radial coordinate, normal distance in units of $L$ |
-| $Z,z,V$ | slice radius in units of $L$, its argument as an independent radius variable, $dZ/dx$ |
-| $\epsilon,u_e,S$ | cap curvature in $L^{-2}$ units, radial potential with parameter $e$, flat-cut exponential |
-| $E,p,N$ | residual density, normal pressure and $E+p$, all in $L^{-2}$ units |
-| $s,\lambda,k$ | Minkowski line parameter, physical affine parameter, $dX/d\lambda$ |
-| $f,F$ | scalar and algebraic null factors defined in §5 |
+| $H^{(1)},H^{(3)}$ | curvature tensors of (1), dimension length to the power $-4$ in an orthonormal frame |
+| $\alpha,\beta; A,r,L$ | signed length-squared coefficients; $-\alpha>0$, $\beta/A$, length $\sqrt{A/8}$ |
+| $Q,D$ | prescribed tensor and residual $G-Q$; like $G$, inverse length squared in an orthonormal frame |
+| $t,X=(T,\mathbf x),\sigma,\mathcal U$ | chart time, Minkowski position, $\eta(X,X)$, conformal image |
+| $W,\Omega,\zeta,x,\tau$ | log factor apart from $L$, $L\exp W$, conformal radial coordinate, normal distance in $L$ units, unit-slice time |
+| $Z,z,V;z_0,z_c$ | slice curvature radius in $L$ units, independent radius variable, $dZ/dx$; neck and cutoff values |
+| $\zeta_1,\zeta_2$ | cap and exterior matching coordinates |
+| $\epsilon,\epsilon_0,e$ | dimensionless cap curvature, existence threshold, potential parameter ($\epsilon$ or zero on the two branches) |
+| $J,\theta,S,u_e,u$ | flat cutoff function, step, exponential profile, potential (3), its value at $z$ |
+| $w,b,y,l$ | $z-z_0$, $z_c-z$, $-\log S$, $S'/S$ before cutoff |
+| $\mathcal R,Y$ | $L^2R$, $u-zu'/2$, dimensionless |
+| $m_i,h_i,d_i$ | mixed entries of $\mathrm{Ric},\nabla^2R,D$ multiplied by $L^2,L^4,L^2$ respectively; $i=x,\parallel$ (normal, slice) |
+| $E,p,N;\Phi_E,\Phi_N$ | dimensionless residual density, normal pressure and sum **after multiplication by $L^2$**; $z^4 E,z^4 N$ |
+| $s,n,a_*$ | Minkowski line parameter, its tangent and $\eta(X_0,n)$ |
+| $\lambda,k,\ell$ | physical affine parameter, $dX/d\lambda$, formal affine parameter |
+| $P,h,C_*$ | rescaled velocity, squared affine speed in $g/L^2$, radial first integral (§4) |
+| $f,F,\nu$ | scalar factor, algebraic null Ricci factor, isotropic Schouten coefficient (§5) |
+| $\ell_P,\alpha_0,a_q,Q_q$ | Planck length, dimensionless finite action coupling, field box coefficient in length squared, local field term in curvature units |
+| $n_0,n_D,n_1,E_4$ | real conformal scalar, Dirac and vector counts, Euler density |
+| $v,\mu,M,B$ | absolute radial speed, layer measure and its two dimensionless moments (§5) |
 
-**Theorem.** For the coefficients in the abstract there exist a smooth time-oriented Lorentzian chart with one smooth conformal pullback, smooth symmetric conserved $G,D$ satisfying (1) and $D(v,v)\ge0$ for every causal vector, and a complete achronal null geodesic with $G(k,k)\in L^1(d\lambda)$ and $\int G(k,k)\,d\lambda<0$. The chart is null geodesically complete.
+Primes denote $d/dz$ (including on $\theta(z-2)$); $W_\sigma,W_{\sigma\sigma}$ refer to the Minkowski invariant. Except for the physical scales and affine normalizations, the coordinates and profile quantities are dimensionless.
 
-The [A07i chart](cauchy-chart-counterexamples.md#2-a-spacelike-normal-and-de-sitter-slices-a07i) already gives this coefficient range and residual WEC with Cauchy time. A fixed-normal null geodesic of its planar de Sitter slice has finite past affine length proportional to $\int_{-\infty}^0 e^\tau d\tau$. Restoring the full slices there changes the topology to $\mathbb R^2\times S^2$. Here we fill one side instead, retaining a single chart. The [A07i.1 scans](../../DISCOVERIES.md) at $r=1,27/8,10$ sampled a different interpolation; they do not prove any interval of signs. The point of this construction is to join an all-ratio sign proof to an all-data completeness proof, not to find another range of coefficients.
+**Theorem.** For the coefficients in the abstract there exist a smooth time-oriented Lorentzian chart with one smooth conformal pullback, smooth symmetric conserved $G,D$ satisfying (1) and $D(\xi,\xi)\ge0$ for every causal vector $\xi$, and a complete achronal null geodesic with $G(k,k)\in L^1(d\lambda)$ and $\int G(k,k)\,d\lambda<0$. The chart is null geodesically complete.
+
+The [A07i chart in R20, §2](cauchy-chart-counterexamples.md#2-a-spacelike-normal-and-de-sitter-slices-a07i) already gives this coefficient range and certified residual WEC with Cauchy time. A fixed-normal null geodesic of its planar de Sitter slice has finite past affine length proportional to $\int_{-\infty}^0\exp(\tau_{\rm planar})\,d\tau_{\rm planar}$. Restoring the full slices there changes the topology to $\mathbb R^2\times S^2$. **This is not that extension:** we change the potential even at the neck ($|\alpha R|=803/75$ instead of $32/3$), fill one side and make the other exactly flat outside the layer. The [A07i.1 scans](../../DISCOVERIES.md) at $r=1,27/8,10$ sampled a different interpolation; they prove no interval of signs. The point here is to join an all-ratio sign proof to an all-data completeness proof, not to enlarge the coefficient range.
 
 ## 2. The cap, throat and flat side
 
@@ -46,7 +62,7 @@ $$
 
 This is a diffeomorphism from unrestricted $(t,\mathbf x)$ onto a proper open subset, not a proper map into all Minkowski space. For $\sigma>0$, set $\zeta=\log(\sigma)/2$ and $Z=\exp(W+\zeta)$. Then $g/L^2=dx^2+Z^2 g_{\mathrm{dS}_3}$ with $dx=Z\,d\zeta$ and unit de Sitter metric $-d\tau^2+\cosh^2\tau\,d\Omega_2^2$, by writing $X=\exp(\zeta)$ times a unit spacelike vector.
 
-Let $J(q)=\exp(-1/q)$ for $q>0$ and zero otherwise, $\theta(q)=J(q)/(J(q)+J(1-q))$. Set $z_0=3/2$, $z_c=43/2$ and
+Thus the neck's slice radius is $Lz_0$, but its two-spheres have radius $Lz_0\cosh\tau$. This local minimum on the joined layers is not a global lower bound for $LZ$: on the cap $Z\to0$ at the cone. Let $J(q)=\exp(-1/q)$ for $q>0$ and zero otherwise, $\theta(q)=J(q)/(J(q)+J(1-q))$. Set $z_0=3/2$, $z_c=43/2$ and
 
 $$
 S(z)=\exp(1/20-2(z-z_0))J(z_c-z),\qquad
@@ -72,21 +88,26 @@ The last equality is preserved by the first two. On the descending cap $V=-\tanh
 Here is a reproducible reduction using only scalar differentiation. Work in $L$ units, so the coefficients are $(-8,8r)$. Write $u=u_e(z)$, primes for radius derivatives, and $Y=u-zu'/2$. The mixed Ricci entries normal and tangent to the slices, and the scalar curvature, in these units are
 
 $$
-m_x=\frac{3u'}{2z},\qquad m_s=\frac{2u}{z^2}+\frac{u'}{2z},\qquad
-\mathcal R=L^2R=m_x+3m_s.
+m_x=\frac{3u'}{2z},\qquad m_\parallel=\frac{2u}{z^2}+\frac{u'}{2z},\qquad
+\mathcal R=L^2R=m_x+3m_\parallel.
 $$
 
-Indeed, $Z_{xx}=-u'/2$ and the cross connections are $\Gamma^x_{ij}=-(V/Z)(g/L^2)_{ij}$, $\Gamma^i_{xj}=(V/Z)\delta^i_j$ with slice Ricci twice its unit metric. The two mixed Hessian entries of $\mathcal R$ are $h_x=(1-u)\mathcal R''-u'\mathcal R'/2$, $h_s=(1-u)\mathcal R'/z$. For $i=x,s$ evaluate
+Indeed, $Z_{xx}=-u'/2$ and the cross connections are $\Gamma^x_{ij}=-(V/Z)(g/L^2)_{ij}$, $\Gamma^i_{xj}=(V/Z)\delta^i_j$ with slice Ricci twice its unit metric. The two mixed Hessian entries of $\mathcal R$ for $g/L^2$ are $h_x=(1-u)\mathcal R''-u'\mathcal R'/2$, $h_\parallel=(1-u)\mathcal R'/z$. For $i=x,\parallel$ evaluate
 
 $$
 \begin{aligned}
-d_i={}&m_i-\mathcal R/2-\tfrac86[2h_i-2(h_x+3h_s)+\mathcal R^2/2-2\mathcal Rm_i]\\
-&+8r[m_i^2-2\mathcal Rm_i/3+\mathcal R^2/4-(m_x^2+3m_s^2)/2],\\
-\Phi_N={}&z^4(d_x-d_s),\qquad \Phi_E=-z^4d_s. \tag{5}
+d_i={}&m_i-\mathcal R/2-\tfrac86[2h_i-2(h_x+3h_\parallel)+\mathcal R^2/2-2\mathcal Rm_i]\\
+&+8r[m_i^2-2\mathcal Rm_i/3+\mathcal R^2/4-(m_x^2+3m_\parallel^2)/2],\\
+\Phi_N={}&z^4(d_x-d_\parallel),\qquad \Phi_E=-z^4d_\parallel. \tag{5}
 \end{aligned}
 $$
 
-Thus $p=d_x$, $E=-d_s$, $D=-E g/L^2+N\,dx^2$. Differentiating gives $dp/dx=-3VN/Z$, the conservation equation. On the cap $L^2\mathrm{Ric}=3\epsilon g$ and $D=-3\epsilon(1-8r\epsilon)g/L^2$ directly from (1), so there is no spacelike-normal assumption inside the cone. Conservation of $G$ follows from Bianchi.
+Thus $p=d_x$, $E=-d_\parallel$, $D=-E g/L^2+N\,dx^2$. For a check independent of the tangential entry, expand
+$$
+z^4p=-3uz^2+8(1-u)(3z^2u''+3zu'-12u)+24(r-1)u^2+6(zu')^2,
+\qquad 3\Phi_N=4z^4p-z(z^4p)' .
+$$
+The last identity follows by substitution into (5); multiplying by $V$ gives $dp/dx=-3VN/Z$ even at the turn. On the cap the conformal Ricci formula gives $L^2\mathrm{Ric}=3\epsilon g$ and (1) gives $D=-3\epsilon(1-8r\epsilon)g/L^2$, so there is no spacelike-normal assumption inside the cone. Conservation of $G$ follows from Bianchi.
 
 **Sign lemma.** For some common $0<\epsilon_0\le1/50000$, whenever $0\le e\le\epsilon_0$, $r\ge1$, $er\le1/8$ and $z\ge z_0$, one has $\Phi_N,\Phi_E,Y\ge0$, with $Y>0$ for $z<z_c$. This gives WEC, including the null directions tangent to the slices.
 
@@ -98,7 +119,7 @@ $$
 
 and take the coefficients of $q,q^2$ in (5). Their slopes in $r$ for $\Phi_N$ are $16ez^2(2-zl),16(2-zl)$, and for $\Phi_E$ are $-16ez^2(1+zl),8(1-2zl)$, all nonnegative. It suffices to test $r=1$ after setting aside the nonnegative pure term.
 
-For clarity the following finite rational certificate gives the details of that test. Write $T_i(y)=\sum_{k=0}^i y^k/k!$. Each row bounds $a+jS$ below by $m$: use the two indicated endpoints for $S$ by affinity, and both endpoints of the $e$ range in the last row. The exponential bounds follow from Taylor's formula, including $T_4(3)>16$.
+For clarity the following finite rational certificate gives the details of that test. Write $T_i(y)=\sum_{k=0}^i y^k/k!$. Each row bounds $a+jS$ below by the margin $m$: use the two indicated endpoints for $S$ by affinity, and both endpoints of the $e$ range in the last row. The exponential bounds follow from Taylor's formula, including $T_4(3)>16$.
 
 | $w$ | $e$ in this calculation | $m$ | endpoints for $S$ | multipliers for the two tests |
 |---|---|---|---|---|
@@ -125,73 +146,190 @@ Outside $[2,3]$ these are precisely the required branches, and $Y=S(1-zl/2)>0$ b
 
 ## 4. Complete null data and a negative line
 
-Every Minkowski null line $X=X_0+sn$ through $X_0\in\mathcal U$ has $\sigma=\sigma_0+2s\eta(X_0,n)$. Its intersection with (2) is either the whole line at constant $\sigma$ or a half-line. Null conformal rescaling gives $d\lambda=L\exp(2W)ds$; rescale $n$ to match any prescribed nonzero initial velocity. At a finite endpoint the affine cost diverges as $\int(1+\sigma)^{-2}d\sigma$. At an infinite endpoint the conformal factor is eventually constant. This proves completeness for **both** time orientations. A future timelike absolutely continuous curve has $dT>|d\mathbf x|$ almost everywhere, since $dt$ is timelike and agrees in orientation with $dT$. Integration forbids joining two points on the line, even allowing curves in all of Minkowski space.
+The coefficient of $dt$ in
+$$
+dT=\sqrt{1+|\mathbf x|^2}\operatorname{sech}^2t\,dt+
+\frac{\tanh t}{\sqrt{1+|\mathbf x|^2}}\mathbf x\cdot d\mathbf x
+$$
+is positive and the spatial coefficient has norm less than one. Thus $dt$ is timelike and agrees with $dT$ on future causal vectors in sign. Smooth coordinate change preserves absolute continuity on compact segments. Integrating $dT>|d\mathbf x|$ almost everywhere on a future timelike curve gives strictly timelike endpoint separation. This excludes shortcuts between points of any Minkowski null line even through the ambient space outside $\mathcal U$.
 
-Take $X_0=(1/2,1/2,0,0)$ and $n=(-1,1,0,0)$, so $\sigma=2s$ and $s>-1/2$. On this line $G(n,n)=-8(W''-W'^2)$ with derivatives now in $\sigma$, by conformal Ricci transformation. It vanishes in the cap and flat regions; in between (4) gives $-2Y/\sigma^2$. Consequently
+Every such line $X=X_0+sn$ through $X_0\in\mathcal U$ has $\sigma=\sigma_0+2a_*s$, $a_*=\eta(X_0,n)$. Its intersection with (2) is either the whole line at constant $\sigma$ or a half-line traversing $-1<\sigma<\infty$. Null conformal rescaling gives $d\lambda=L\exp(2W)ds$; take $n=L\exp(2W(\sigma_0))$ times the image of the prescribed initial velocity and choose $\lambda=0$ at $s=0$. At a finite endpoint the affine cost diverges as $\int(1+\sigma)^{-2}d\sigma$. At an infinite endpoint the conformal factor is eventually constant. This proves completeness for **both** time orientations.
+
+Conformal Ricci transformation gives $G(n,n)=-8a_*^2(W_{\sigma\sigma}-W_\sigma^2)$. This vanishes on the cap and flat exterior and everywhere if $a_*=0$ (for example $X_0=0$). In the layers $2\sigma W_\sigma=V-1$ and (4) gives $G(n,n)=-2a_*^2Y/\sigma^2$. Take $X_0=(1/2,1/2,0,0)$ and $n=(-1,1,0,0)$, so $a_*=1$, $\sigma=2s$ and $s>-1/2$. Then $ds=\sigma\,d\zeta$ and $\exp(-2W)=\sigma/Z^2$, hence
 
 $$
 \int G(k,k)\,d\lambda=-\frac2L\int_{\zeta_1}^{\zeta_2}\frac{Y}{Z^2}\,d\zeta<0, \tag{6}
 $$
 
-where $\zeta_2$ begins the flat exterior. The integrand has compact affine support and is strictly negative near the throat. This proves the theorem. The line runs toward decreasing $T$; reversing it leaves (6) unchanged.
+where $\zeta_2$ begins the flat exterior. The contraction has compact affine support and is strictly negative near the neck. This proves the theorem. The line runs toward decreasing $T$; reversing it leaves (6) unchanged. In general $|ds|=\sigma\,|d\zeta|/|a_*|$ on a crossing, so its integral equals $|a_*|$ times (6). Completeness for every datum does **not** mean negativity for every line.
+
+The formal normalization in [BagGeo 995–1003](../proofs/anec-wedge-bag/src/Lemmas/BagGeo.lean#L995) is $ds/d\ell=\exp(-2W_{\rm Lean})$. [BagWb 961–996](../proofs/anec-wedge-bag/src/Lemmas/BagWb.lean#L961) uses $W_{\rm Lean}=W+\log L$ in the chosen units, so $d\ell=L\,d\lambda$ and the formal integral for the same $n$ is (6) divided by $L$.
 
 **Domain checks beyond the root.** Cutting at $\sigma=0$ would lose the line's continuation at finite affine cost. The cap crosses that cone smoothly with unchanged WEC. At $\sigma=-1$ the conformal chart ends, not at a finite-affine null cut. The chart time is analytically Cauchy: on a future causal curve $|d\mathbf x|\le dT$, while each of $T\pm\sqrt{1+|\mathbf x|^2}$ is increasing. If $T\to+\infty$, then $|\mathbf x|\le T+O(1)$ forces $\tanh t\to1$. Otherwise the coordinates converge, and bounded $t$ above keeps the limit off the upper boundary; monotonicity keeps it off the lower one. Reverse time for the past. Thus the same spacetime has Cauchy time, but `A_gh` is **not** a conjunct of the formal conclusion.
 
-In fact all geodesics of (2) are complete by a separate argument. With dots denoting any affine derivative set $P=\exp(2W)\dot X$, $h=\exp(2W)\eta(\dot X,\dot X)$ constant. The geodesic equation gives $\dot P=2hW'X$, so $\eta(P,X)^2-h\sigma\exp(2W)$ is constant and $\dot\sigma=2\exp(-2W)\eta(P,X)$. Hence $|\dot\sigma|=O(1+\sigma)$ near $-1$ and $O(1+\sqrt\sigma)$ at positive infinity. Neither end is attainable in finite parameter. On the remaining compact $\sigma$ range the linear system for $(X,P)$ has bounded coefficients, excluding finite escape. Smooth ODE continuation applies. No proper open isometric extension to a connected same-dimensional $C^2$ Lorentzian manifold is possible: a convex normal neighborhood of a boundary point would give a geodesic from inside with a finite first exit. No lower-regularity extension claim is needed.
+The same monotonicity makes $\mathcal U$ causally convex: on a segment between two interior points both signed boundary functions stay between their endpoint values. In particular its causal diamonds coincide with the compact ambient diamonds, and strong causality is inherited. Thus the spacetime is globally hyperbolic.
+
+For **all** geodesics of (2), with dots denoting affine derivatives, put $P=\exp(2W)\dot X$ and $h=\exp(2W)\eta(\dot X,\dot X)$ constant. The geodesic equation gives $\dot P=2hW_\sigma X$ and $d\eta(P,X)/d\lambda_{\rm geo}=h(1+2\sigma W_\sigma)$ for affine parameter $\lambda_{\rm geo}$. Hence
+$$
+C_*=\eta(P,X)^2-h\sigma\exp(2W)\ \text{is constant},\qquad
+\dot\sigma^2=4\exp(-4W)(C_*+h\sigma\exp(2W)).
+$$
+Thus $|\dot\sigma|=O(1+\sigma)$ near $-1$ and $O(1+\sqrt\sigma)$ at positive infinity. Neither end is attainable in finite parameter. Bounded invariant radius alone would not control boosts, but on a compact $\sigma$ range the linear evolution of $(X,P)$ has bounded coefficients. Grönwall bounds both on finite intervals and smooth ODE continuation applies.
+
+This proves completeness on the spacetime itself. A connected same-dimensional $C^2$ extension with proper open isometric image would have a boundary point. Join a nearby interior point to it in a convex normal neighborhood. Uniqueness identifies that geodesic up to its first exit with the image of a complete intrinsic one, impossible by continuity at the finite exit. More strongly, the spacetime is smooth, time-oriented, timelike geodesically complete and globally hyperbolic, so Galloway–Ling–Sbierski [8, Theorem 1, p. 1] gives $C^0$-inextendibility. This uses more than the certified null-data assertion.
 
 ## 5. Energy conditions and scales (analytical)
+
+### 5.1. Which average is negative?
+
+With $\hbar$ and light speed one, $\ell_P^2=G_{\rm N}$; divide curvature-normalized stress by $8\pi G_{\rm N}$ for physical stress. In conformal flatness $\mathrm{tr}\,H^{(1)}=-6\Box R$, $\mathrm{tr}\,H^{(3)}=E_4/2$ with $E_4=\mathrm{Riem}^2-4\mathrm{Ric}^2+R^2$, so $\mathrm{tr}\,Q=\alpha\Box R-\beta E_4/2$. Use the prescription of Carlson et al. [1, pp. 11–13, (2.1), (2.5), (2.7)–(2.15)]:
+$$
+a_q=\frac{\ell_P^2}{360\pi}(n_0+6n_D+12n_1),\qquad
+\beta=\frac{\ell_P^2}{360\pi}(n_0+11n_D+62n_1),\qquad
+\alpha=a_q-48\pi\ell_P^2\alpha_0. \tag{7}
+$$
+Their flat Robertson–Walker conformal-vacuum **density** uses $+3H^4=-H^{(3)}_{tt}$ here ($H$ is the expansion rate). Their action has $\alpha_0R^2/2$, contributing $+\alpha_0H^{(1)}$ on the stress side before normalization. Their (2.15) symbols are not our coefficients. This maps conventions, not a state theorem for the cap.
+
+Keep $D$ fixed and put $Q_q=-a_qH^{(1)}/6-\beta H^{(3)}$. Since $\alpha=-A$, the finite gravitational term in $Q$ is $(A+a_q)H^{(1)}/6$. Moving it back to the left gives
+$$
+D+Q_q=G-\frac{A+a_q}{6}H^{(1)},\qquad
+\int(D+Q_q)_{kk}\,d\lambda
+=\int[1+(A+a_q)R/3]G_{kk}\,d\lambda. \tag{8}
+$$
+Indeed $H^{(1)}_{kk}=2\,d^2R/d\lambda^2-2RG_{kk}$ on an affine null line; the first derivative vanishes on both constant-curvature ends. All these contractions vanish on constant-$\sigma$ lines. On crossings they have compact affine support. We now prove that (8) is **strictly positive** for every crossing if $a_q\ge0$.
+
+On each branch use increasing $z$ in the integral, taking the absolute Jacobian even on descent:
+$$
+v=\sqrt{1-u},\quad |d\zeta|=\frac{|dz|}{zv},\quad
+d\mu=\frac{Y\,dz}{z^3 v},\quad
+M=\int_{z_0}^{z_c}d\mu,\qquad B=\int_{z_0}^{z_c}(-AR/3)\,d\mu .
+$$
+The square-root singularity at the turn is integrable. Contributions outside these layers vanish. Equations (6) and (8) give the shifted average
+$$
+\frac{2|a_*|}{L}\sum_{\rm in,out}\big[(1+a_q/A)B-M\big]. \tag{9}
+$$
+
+**Upper bound per branch.** Since $v'=-u'/(2v)$,
+$$
+d\mu=d(v/z^2)+(1/v+v)\,dz/z^3 .
+$$
+The lower endpoint term is zero; keep the upper one. For $0<w\le1/4$ the step vanishes and $v^2\ge1-\exp(-2w)\ge3w/2$ by concavity and $\exp(1/2)>13/8>8/5$. Thereafter $u\le\exp(-1/2)+1/100<16/25$, so $v>3/5$. Using $v\le1$, $\int_0^{1/4}(3w/2)^{-1/2}dw=\sqrt{2/3}<5/6$ and extending just the last $z^{-3}$ integral to infinity,
+$$
+0<M\le U_M:=z_c^{-2}+\frac{5/6+1/4}{z_0^3}+
+\frac{5/3+1}{2(7/4)^2}<0.7586 .
+$$
+
+**Lower bound per branch.** Write $d_S=-l=2+b^{-2}$ and suppress the argument $z-2$ of the step. From the scalar curvature in §3,
+$$
+-AR/3=8\left[\frac{(zd_S-2)S}{z^2}-e(4\theta+z\theta')\right],\qquad
+Y=S(1+zd_S/2)-ez^3\theta'/2 .
+$$
+The first curvature term is nonnegative throughout; retain only $0\le w\le1/4$. Here $(zd_S-2)/z^2\ge 2(z-1)/z^2\ge4/9$ since the latter increases up to $z=2$, and $Y\ge5S/2$. Also $y\le21w/10$, so $S\ge1-21w/10$ and $v^2\le y\le9w/4$. Convexity gives $(z_0/z)^3\ge1-2w$. The product of the three nonnegative lower factors for $S^2(z_0/z)^3$ is at least $1-31w/5$ (one minus the sum of their deficits). Even when this last bound becomes negative it remains a lower bound. Its integral against $dw/\sqrt w$ is $1-31/60=29/60$.
+
+For the subtraction, $0\le\theta\le1$ and $\theta'\ge0$ is supported on $[2,3]$ with integral one. There $d_S<21/10$, so
+$$
+z\,d\mu/dz\le\frac{1+3(21/10)/2}{4(3/5)}<2 .
+$$
+Consequently
+$$
+B\ge\frac{8(4/9)(5/2)}{z_0^3(3/2)}\,\frac{29}{60}
+-\frac{8(4U_M+2)}{50000}>0.847,\qquad B/M>1.0984 .
+$$
+These rational estimates sharpen the lower bound in the [v1 physical report, R22P1](null-complete-bag.review2.md); no quadrature or numerical step threshold is used. This proves the sign of (9) even at $a_q=0$. It does not assert pointwise positivity, a sign for $Q_q$ alone, or the same conclusion for arbitrary negative box prescriptions. For example if $a_q=-A$ no shift occurs.
+
+### 5.2. Scheme and state assumptions
+
+Grisa–Pujolàs [2, (3.4)–(3.10)] count $2n_D$ Majorana fields and use $-18$ instead of $+12$ per vector in the box coefficient. To **emulate** that lower coefficient within (7), increase $\alpha_0$ by $n_1/(576\pi^2)$. To **keep $\alpha$ fixed** when switching the field prescription from [1] to [2], decrease $\alpha_0$ by the same amount. Their (3.10) specializes to zero box coefficient, unlike (1). Hawking–Hertog–Reall [11, (2.3)–(2.11)] explicitly distinguish the vector prescriptions, Dirac counting and finite shift; their (2.27)–(2.28) continue a spherical instanton to closed de Sitter, not this spatial interpolation.
+
+For a massless conformally coupled real scalar there is a conditional state comparison. Restrict the Minkowski vacuum to the causally convex globally hyperbolic $\mathcal U$ of §4, then transport to $g=\Omega^2\eta$ by
+$$
+\omega_{2,g}(p_1,p_2)=\frac{\omega_{2,\eta}(p_1,p_2)}{\Omega(p_1)\Omega(p_2)} .
+$$
+Here $p_1,p_2$ are spacetime points. The identity conformal map preserves time and space orientation with the induced choices. Pinamonti [6, pp. 6–8, Lemmas 2.1–2.4] gives conformal wave and causal propagator transport (field weight one, test weight three) and preservation of the microlocal spectrum condition; positivity follows by smearing with the transformed tests. The factor is smooth and positive on the open domain, not bounded at its missing pole. Use the **local** transformation law of Urban–Olum [7, (28)–(32)], not the bounded compact deformation assumptions of their (5)–(7). With zero initial renormalized Minkowski stress, $\bar H=-H^{(3)}$, $\bar I=H^{(1)}$ and $\gamma_{\rm UO}=-2\beta_{\rm UO}=1/(2880\pi^2)$ give $a_q=\beta$ for these scalars after normalization. This candidate supplies neither the finite gravitational term nor a source for $D$.
+
+### 5.3. Pointwise conditions and the residual
+
+Entries are global; “no” requires only one violation. The last two rows use (7) with nonnegative field counts. A positive integral in (9) is not a pointwise energy condition.
 
 | Tensor | NEC | WEC | DEC | SEC |
 |---|---|---|---|---|
 | $G$ | no | no | no | no |
 | $Q$ | no | no | no | no |
-| $D$ | yes | yes | no for $1\le r<5388439747/4103680000$; otherwise undetermined here | no |
+| $D$ | yes | yes | no for $1\le r\le8$; not decided here above 8 | no |
+| $Q_q$ | no | no | no | no |
+| $D+Q_q$ | undetermined | undetermined | undetermined | no |
 
-A negative total null contraction and residual NEC imply a negative $Q$ contraction. All four conditions imply NEC by continuity. The residual principal pressures are $(p,-E,-E)$, so given WEC the dominant and strong tests require $N\le2E$ and $N\ge2E$, respectively. At the throat (5) gives $z_0^4(N-2E)=1284759747/128000000-(8015/250)(r-1)$. Near the outgoing cutoff both polynomials have the same leading term $8z^3 S/(z_c-z)^6$, hence $N/E\to1$ and SEC fails. A single smooth minimally coupled canonical scalar with smooth potential cannot realize the full residual: zero contraction on all slice-null directions forces its gradient to be normal. On the flat side it is constant at a critical point of the potential. Uniqueness for the regular normal scalar equation with that value and zero derivative precludes the neighboring nonconstant stress. More general matter is not excluded.
-
-For null $n$, (1) gives $D(n,n)=F\operatorname{Ric}(n,n)-\nabla^2 f(n,n)$, where $f=1-\alpha R/3$ and $F=f-4\beta\nu$ when the Schouten tensor $(\mathrm{Ric}-Rg/6)/2$ is $\nu g$ plus a rank-one term. Here $\nu=u/(2L^2z^2)$ on the layers, $\epsilon/(2L^2)$ on the cap. Thus
-
+At the neck $G_{kk}<0$ on the crossing and $Q_{kk}\le G_{kk}$. All four conditions imply NEC by continuity. To check $Q_q$ take a null vector with unit normal component and unit timelike slice component in a physical orthonormal frame. Multiply its contraction by $L^2z_0^4$. By (5) the result is
 $$
-f=1+16u/z^2+8u'/z,\qquad f_{\min}=-578/225,\qquad F_{\min}=-578/225-64r/9.
+\frac{a_q}{A}\,\frac83 z_0^4\big[\mathcal R(m_x-m_\parallel)-h_x+h_\parallel\big]-32r uY .
 $$
+At the neck $u=1$, $Y>5/2$, $h_\parallel=0$ and the coefficient of $a_q/A$ is less than 17 by the jets below. Since $0\le a_q/A\le r$, this is negative. On the cap $H^{(1)}=0$ and $D+Q_q=G=-3\epsilon g/L^2$, violating SEC.
 
-Both minima occur at the throat. The step adds a nonnegative amount to $f$. For $u=S$ its derivative has the sign of $z^2(m^2-2/b^3)-zm-4$ with $m=2+b^{-2}$. For $b\ge1$ use $m\le3$, $m^2-2/b^3\ge4$; for $b<1$ use $m^2-2/b^3>m$ and $z>20$. Also $(u/z^2)'=-2Y/z^3\le0$. On the cap $f=1+32\epsilon$ and $F=f-16r\epsilon$. Both factors return to one in the flat region. They are algebraic diagnostics, not a stability test.
+For $D$ the principal pressures in scaled units are $(p,-E,-E)$, so given WEC the dominant and strong tests require $N\le2E$ and $N\ge2E$, respectively. At the neck (5) gives $z_0^4(N-2E)=1284759747/128000000-(8015/250)(r-1)$, excluding DEC below $5388439747/4103680000$ but **not** making that a sufficient threshold. Near the outgoing cutoff both polynomials have leading term $8z^3 S/b^6$ from $-8z^3 S'''$, hence $N/E\to1$ and SEC fails. The exterior is flat with zero residual, excluding any strictly positive global density floor.
 
-At the throat $\mathcal R=-803/600$, $m_x=-801/400$, $\mathcal R_x=0$ and $\mathcal R_{xx}=114956761/64000000$ by (5)'s inputs. In a slice-adapted orthonormal frame with unit normal $e_x=L^{-1}\partial_x$,
-
+**Off-neck check.** For the [R22M3 test](null-complete-bag.review.md) put $\Delta_D=2\Phi_E-\Phi_N$ at $z=9/4$ on the outgoing branch. Write $j_i=z^iS^{(i)}/S$ for $i=1,2,3$. From the jet in §3 with $b=77/4$,
 $$
-A\,|\nabla^2R(e_x,e_x)/R|=344870283/32120000>10.7.
+-4.507<j_1<-4.506,\quad 20.30<j_2<20.31,\quad -91.52<j_3<-91.44 .
 $$
-
-The corresponding local variation length is below $0.31\sqrt A$. Thus a joint test requiring $|\alpha R|,|\beta\lambda_{\rm Ric}|\le9/11$ for every real mixed Ricci eigenvalue and $\max(A,\beta)|\nabla^2R(e_i,e_j)|\le0.1|R|$ in this frame (zero numerator at zeros) fails **both** parts already here. The cap radius is $L/\sqrt\epsilon\ge\sqrt{50000}L$; increasing it does not soften the throat.
-
-**Physical dictionary.** With $\hbar$ and light speed one, $\ell_P^2=G_{\rm N}$, divide curvature-normalized stress by $8\pi G_{\rm N}$. In conformal flatness $\operatorname{tr}Q=\alpha\Box R-\beta E_4/2$ with $E_4=\mathrm{Riem}^2-4\mathrm{Ric}^2+R^2$. Using real conformal scalar, Dirac and vector counts $(n_0,n_D,n_1)$, Carlson et al. [1, pp. 12–13, (2.5), (2.7)–(2.15)] give the prescription
-
+At $r=8$, expanding (5) gives $\Delta_D/S=c_0+c_1 S$ with
 $$
-\frac{\alpha}{\ell_P^2}=\frac{n_0+6n_D+12n_1}{360\pi}-48\pi\alpha_0,\qquad
-\frac{\beta}{\ell_P^2}=\frac{n_0+11n_D+62n_1}{360\pi}.
+\begin{aligned}
+c_0&=4z^2+64+(z^2+8)j_1-40j_2-8j_3<-54,\\
+c_1&=-176-152j_1+40j_2+8j_3+4j_1j_2<225 .
+\end{aligned}
 $$
+These are outward rational bounds, not sampled signs. Since $y>3/2$, $S<1/T_3(3/2)=16/67$, giving $\Delta_D/S<-54+225(16/67)<0$. Also $\partial_r\Delta_D=-16S^2(1+j_1)>0$, proving the exclusion down to $r=1$. We do not import the report's proposed sufficiency for $r\ge9$: it requires separate polynomial tests and possibly shrinking the common step threshold. Neither §3's WEC test nor the formal root certifies that strengthening for the chosen profile.
 
-Their flat Robertson–Walker conformal-vacuum density uses $+3H^4=-H^{(3)}_{tt}$ in our convention, and $+\alpha_0 H^{(1)}$ on the stress side from a finite gravitational $R^2$ term. Grisa–Pujolàs [2, (3.4)–(3.9)] count $2n_D$ Majorana fields and use $-18$ instead of $+12$ for vectors in the box coefficient (3.8), equivalent to increasing $\alpha_0$ by $n_1/(576\pi^2)$ in the displayed dictionary. Their (3.10) specializes to zero box coefficient, unlike this example.
+**Source obstruction.** For finitely many smooth minimally coupled on-shell scalar fields $\psi_i$ with positive canonical kinetic terms and smooth joint potential $U_\psi$, the slice-null contractions would be sums of squares. Their vanishing forces every tangential derivative to vanish because the slice nulls span each tangent space. Thus on the connected layers and flat side the fields depend only on $x$. Zero flat-side stress also forces the normal derivatives to vanish. The equations
+$$
+\partial_x^2\psi_i+3(V/Z)\partial_x\psi_i=L^2\partial_{\psi_i}U_\psi
+$$
+then require a critical point of the potential. Uniqueness of this regular system with constant data and zero derivatives forces constant continuation, contradicting the neighboring nonzero residual. More general matter is not excluded.
 
-With scalars alone choose $\alpha_0=n_0(1+1/r)/(17280\pi^2)$, giving $L^2/\ell_P^2=n_0/(2880\pi r)$. Even $|R|\ell_P^2<1$ at the throat needs $n_0>19272\pi r/5$; larger counts do not change the coefficient-scale tests. Matching local coefficients is not constructing a state, controlling fluctuations or reducing order. At fixed $r$ the curvature diverges as $A\to0$. This is not a disproof of Graham–Olum's semiclassical Condition 1 [3, pp. 2–3].
+### 5.4. Coupling and simultaneous scale test
+
+For null $n$, (1) gives $D(n,n)=F\operatorname{Ric}(n,n)-\nabla^2 f(n,n)$, with $f=1-\alpha R/3$ and $F=f-4\beta\nu$ when the Schouten tensor $(\mathrm{Ric}-Rg/6)/2$ is $\nu g$ plus a rank-one term. Here $\nu=u/(2L^2z^2)$ on the layers and $\epsilon/(2L^2)$ on the cap. Thus
+$$
+f=1+16u/z^2+8u'/z,\qquad f_{\min}=-578/225,\qquad F_{\min}=-578/225-64r/9 .
+$$
+Both minima occur at the neck. The step adds $32e\theta+8ez\theta'\ge0$ to $f$. For $u=S$ its derivative has the sign of $z^2(d_S^2-2/b^3)-zd_S-4$. For $b\ge1$ use $d_S\le3$, $d_S^2-2/b^3\ge4$; for $b<1$ use $d_S^2-2/b^3-d_S=2+b^{-2}[(b^{-1}-1)^2+2]>0$ and $z>20$. Also $(u/z^2)'=-2Y/z^3\le0$. On the cap $f=1+32\epsilon$ and $F=f-16r\epsilon$; both return to one in the flat region. Neither admits a positive floor. These are algebraic diagnostics, not propagators or a stability test. Compare Lobo–Oliveira [10, (1)–(2), (19)–(20)]: their Jordan-frame matter equation has the action derivative multiplying Ricci, not our additional $-4\beta\nu$. A positive-divisor argument cannot be continued through our zero.
+
+At the neck $u'=-801/400$, $u''=(801/400)^2-1/4000$, $\mathcal R=-803/600$, $m_x=-801/400$, $\mathcal R_x=0$ and $h_x=\mathcal R_{xx}=-u'\mathcal R'/2=114956761/64000000$. In a slice-adapted orthonormal frame with unit normal $e_x=L^{-1}\partial_x$,
+$$
+|\alpha R|=803/75,\qquad |\beta R^x{}_x|=801r/50,\qquad
+\max(A,\beta)\left|\frac{\nabla^2R(e_x,e_x)}{R}\right|
+=\frac{344870283r}{32120000}>10.7r .
+$$
+The local variation length $|R/\nabla^2R(e_x,e_x)|^{1/2}$ is about $0.3052\sqrt A$. Thus the joint test requiring $|\alpha R|,|\beta\lambda_{\rm Ric}|\le9/11$ for every real mixed Ricci eigenvalue $\lambda_{\rm Ric}$ and $\max(A,\beta)|\nabla^2R(e_i,e_j)|\le0.1|R|$ throughout this frame fails **both** parts already here. Moreover on approach to the outgoing flat join, $\mathcal R\sim-3S/(zb^2)$ and the leading second derivative multiplies this by $b^{-4}$, since $S'/S=-2-b^{-2}$ and $V\to1$. Thus $|\mathcal R_{xx}/\mathcal R|\sim b^{-4}$ even before the zero. Absolute derivatives vanish at the join, but no finite global relative tolerance works.
+
+With scalars alone choose $\alpha_0=n_0(1+1/r)/(17280\pi^2)$, giving $L^2/\ell_P^2=n_0/(2880\pi r)$. At the neck $|R|\ell_P^2<1$ needs $n_0>19272\pi r/5$; adding $|R^x{}_x|\ell_P^2<1$ requires $n_0>28836\pi r/5$. These are local tests, not global bounds. Neither large field counts nor a cap radius $L/\sqrt\epsilon\ge\sqrt{50000}L$ soften the coefficient-scale failures. At fixed $r$ the neck curvature diverges as $A\to0$. We solve the exact fourth-order law, not the perturbatively expandable branch selected by Parker–Simon [9, pp. 9–11, discussion after (2.9) and example (2.10)–(2.13)]. We do not use their later radiation correction. No fluctuation control or self-consistent sub-Planckian semiclassical system is established. This is not a disproof of Graham–Olum's Condition 1 [3, pp. 2–3].
 
 ## 6. Comparisons and formal record
 
-Bachelot [4, §I p. 2; §VII, (VII.2)–(VII.7)] already gives the Lorentzian Hawking wormhole with de Sitter throat, conformal flatness, crossing light rays and a negative null contraction. Reversing the line-element sign and using unit throat radius gives $Z=\sqrt{1+x^2}$, hence $u=z^{-2}$, $\mathcal R=0$. With our Ricci convention (rather than importing his $\bar R\bar g/2-\overline{\mathrm{Ric}}$), $m_x-m_s=-4/z^4$; the residual null factor $1-16r/z^4$ is positive far out. Residual NEC therefore fails there. His two asymptotically flat ends do not supply the filled chart. Mehdizadeh, Ziaie and Lobo [5, pp. 3–4, (1)–(10)] use a static Morris–Thorne ansatz and set the classical term to zero after (8). Their trace $\tilde\lambda C^2-\tilde\alpha E_4$ has Euler coefficient $8\pi G_{\rm N}\tilde\alpha=\beta/2$ in our units, not our $\alpha$; it does not prescribe our box term or full residual test. No equivalent result was identified in these comparisons; this is not a priority claim.
+Grisa–Pujolàs [2, (2.2)–(2.4), (2.11)–(2.12)] already use a maximally symmetric slicing and transverse pressure with precisely the normal conservation law of §3 (their proper coordinate is $Lx$ and their radius is $LZ$). Their (3.2)–(3.3) and following discussion leave a traceless conserved contribution proportional to $(LZ)^{-4}$ before horizon regularity removes it. Here (1) fixes the local tensor rather than reconstructing it from a trace. Their reflection-symmetric wall and special zero-box equation are not this asymmetric cap.
 
-**Specification.** [Challenge](../proofs/anec-wedge-bag/Challenge.lean#L278) lines 278–280 state `MasterConjecture.wedge_bag_acomplete`: for all real $\alpha<0$, $-\alpha\le\beta$, `¬ MC (T_anomW α β) A_complete`. The specification's placeholder is not the proof. Lines 19–64 define (1); 103–134 require an all-real affine line, nonzero null tangent and exclusion of absolutely continuous future timelike curves, timelike almost everywhere. Lines 158–191 impose smooth Lorentz signature, timelike time differential, conservation, all components of the field equation and integrability of the **total** contraction. Lines 209–214 and 225–237 use one conformal pullback and causal-vector WEC for the residual. Lines 270–272 demand a global affine solution with each specified nonzero null initial velocity, not an extra `IsNull` clause for each solution; nullness propagates by metric compatibility. Lines 243–265 define the unused Cauchy test.
+Bachelot [4, §I p. 2; §VII, (VII.2)–(VII.7)] gives the Lorentzian Hawking wormhole with de Sitter throat, conformal flatness, crossing light rays and a negative null contraction. Reversing the line-element sign and taking the neck radius to be $L$ gives $Z=\sqrt{1+x^2}$, hence $u=z^{-2}$, $\mathcal R=0$. With our Ricci convention (rather than importing his $\bar R\bar g/2-\overline{\mathrm{Ric}}$), $m_x-m_\parallel=-4/z^4$; the residual null factor $1-16r/z^4$ is positive far out. Residual NEC therefore fails there. His two asymptotically flat ends do not supply the filled chart. Mehdizadeh, Ziaie and Lobo [5, pp. 3–4, (1)–(10)] use a static Morris–Thorne ansatz and set the classical term to zero after (8). Their trace $\tilde\lambda C^2-\tilde\alpha E_4$ has Euler coefficient $8\pi G_{\rm N}\tilde\alpha=\beta/2$ in our units, not our $\alpha$; it does not prescribe our box term or full residual test. No equivalent result was identified in these comparisons; this is not a priority claim.
+
+**Scope within the series.** [A02 §§7–8](small-curvature.md) already covers this wedge analytically with residual WEC and DEC on a restricted lens (formal NEC only). R20 adds a certified WEC throat with Cauchy time; R22 adds the single-chart all-null-data result. The [Track B synthesis, §§3–6](non-frw-anec-counterexamples.md) summarizes v1 and review refinements, not independent proof. In particular its §5.1 slope shortcut needs qualification: for $u=ez^2$, $\partial_r\Phi_E=-24e^2z^4<0$ if $e>0$, so only the **subtracted** tail test in §3 reduces to $r=1$. Its §5.2 shifted sign is proved here in (8)–(9); its sufficient DEC range is not assumed. No simultaneous small-and-slow counterexample, Friedmann classification, warp application or claim about a proof pipeline follows.
+
+**Specification.** [Challenge](../proofs/anec-wedge-bag/Challenge.lean#L278) lines 278–280 state `MasterConjecture.wedge_bag_acomplete`: for all real $\alpha<0$, $-\alpha\le\beta$, `¬ MC (T_anomW α β) A_complete`. The specification's placeholder is not the proof. Lines 19–64 define (1); 103–134 require an all-real affine line, nonzero null tangent and exclusion of absolutely continuous future timelike curves, timelike almost everywhere. Lines 158–191 impose smooth Lorentz signature, timelike time differential, conservation, all sixteen components of the field equation and integrability of the **effective total** contraction. Lines 209–214 and 225–237 use one positive conformal pullback (no bijectivity requirement) and causal-vector WEC for a conserved residual, not a source equation. Lines 270–272 demand a global affine solution with each specified nonzero null initial velocity, not an extra `IsNull` clause for each solution; metric compatibility and uniqueness propagate nullness and nonvanishing. Lines 243–265 define the unused Cauchy test.
 
 **Proof map.** [Main](../proofs/anec-wedge-bag/src/Main.lean#L64) lines 64–130 choose the cap parameter and assemble [BagK1](../proofs/anec-wedge-bag/src/Lemmas/BagK1.lean#L1545) (`R1_ok`–`R3_ok`, `reg2`, `bag_kernel`) and [BagC1](../proofs/anec-wedge-bag/src/Lemmas/BagC1.lean#L645) (`bag_profile`). [BagBase](../proofs/anec-wedge-bag/src/Lemmas/BagBase.lean#L1353) reproduces the first 272 specification lines, proves pullback identities and reduces radial curvature, conservation and WEC through line 1736. [BagGeo](../proofs/anec-wedge-bag/src/Lemmas/BagGeo.lean#L139) supplies (2), `null_complete` (842), `acomplete_gB` (1081) and `achronal_gB` (1182). [BagWb](../proofs/anec-wedge-bag/src/Lemmas/BagWb.lean#L41) links the jets (41, 218, 374), signs (449), stress (704), line (759) and scaling (961). The Bernstein replication, extension checks, §5 and literature comparisons are analytical, not further root clauses.
 
-**Evidence order.** The earlier [174/175 kernel](https://github.com/benbromhead/alcubierre_metric/blob/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-wedge-bag-k1/receipts.json) matches `BagK1` by solution digest. The project description records independent statement audit AuditI 1983 (internal report, not a receipt). Recorded UTC on 12 December 2026: creation 09:45:45 → submission 216 at 09:49:19 → [plain 188 and paranoid 190](../proofs/anec-wedge-bag/receipts.json) finished 09:51:34 and 09:58:09, both accepted, exit 0. Both bind these SHA-256 values:
+In `BagK1` lines 11–46 the definition of `PhiY` is $Y$, **not** $z^2Y$ as in the comment. `BagWb` 41–49 gives the three layer coefficients $-\Phi_E/z^4,\Phi_N/(\sigma^2z^2),-2Y/\sigma^2$. Its 759–775 uses precisely §4's crossing with $a_*=1$; §4 explains the normalization change.
+
+**Evidence order and credit.** The [register](../../DISCOVERIES.md) attributes A07i.4 to M2Open's cap and SmallC's potential (Claude Fable 5.2), then SmallC's signs, BagC1's profile, BagC2's tensors and SmallC's chart and assembly (Claude Opus 5.5). The earlier [174/175 kernel](https://github.com/benbromhead/alcubierre_metric/blob/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-wedge-bag-k1/receipts.json) matches `BagK1` by solution digest. The register reports stub assembly 335 superseded by 408 and `BagC1` `6dca2c13…` replaced by `28e14e76…`; AuditI 1983 is an internal statement audit, not a receipt. Reported UTC on 12 December 2026: creation 09:45:45 → submission 216 at 09:49:19 → [plain 188 and paranoid 190](../proofs/anec-wedge-bag/receipts.json) finished 09:51:34 and 09:58:09, both accepted, exit 0. Both bind these SHA-256 values:
 
 | File | SHA-256 |
 |---|---|
 | `Challenge.lean` | `ec84440db22fb61d43d144ed0a98979d5d66a5e90a4d50a487e60d28cd756fa6` |
 | `src/Main.lean` | `b39da0791dcf89601561bb1b3491e43935b836729430c8c39ab2ef158eab2bf3` |
 
-The intact challenge and reconstructed sources, including all five proof modules and `Statements`, matched the [export hashes](../proofs/anec-wedge-bag/SHA256SUMS). [Comparator](../proofs/anec-wedge-bag/comparator.json): `Challenge` versus `Main`, only this target, nanoda enabled, permitted axioms `propext`, `Classical.choice`, `Quot.sound`. Lean `v4.35.0`; [manifest](../proofs/anec-wedge-bag/lake-manifest.json) has eight transitive revisions and Mathlib `inputRev` `v4.35.0`, resolved to `56a005855ea17e0b0958f73ec801ae140b0a1679` matching the Lake pin and recorded export HEAD. The build sidecar matched. Receipts are local records, not historical hashes of imports or caches. The [public proof snapshot checked](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs) contained the kernel but not this root bundle. The linked full export was internal-only at inspection, not publicly replayable there; no ordered public history of original proof revisions was established. See [replay limitations](../proofs.md). No independent comparator rerun or human specialist sign-off.
+**Public inputs, not a replay.** At the [v1 inspection snapshot](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs) only the kernel was present: the full export was then internal-only and not replayable there. The [later immutable export](https://github.com/benbromhead/alcubierre_metric/tree/7fb3248f41302c46b0f9eca8e2d8ab02288767e6/research/proofs/anec-wedge-bag) now exposes the exact [Challenge](https://github.com/benbromhead/alcubierre_metric/blob/7fb3248f41302c46b0f9eca8e2d8ab02288767e6/research/proofs/anec-wedge-bag/Challenge.lean) and [proofs](https://github.com/benbromhead/alcubierre_metric/tree/7fb3248f41302c46b0f9eca8e2d8ab02288767e6/research/proofs/anec-wedge-bag/src). All twelve inputs matched [SHA256SUMS](../proofs/anec-wedge-bag/SHA256SUMS), comparing public blob IDs to the local bytes for the five long modules and hashing those bytes; the public receipt file SHA-256 is `6455f352eff6a5ef419c6f63998f71a240423f22c4d9fd5484d0ea20e29007bf`. The [path history](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?path=research/proofs/anec-wedge-bag) shows the export at 10:22:01 UTC, not the original ordered development history.
+
+[Comparator](../proofs/anec-wedge-bag/comparator.json): `Challenge` versus `Main`, only this target, nanoda enabled, permitted axioms `propext`, `Classical.choice`, `Quot.sound`. The receipts report nanoda and Lean default, with `leanchecker-paranoid`, `lean4lean`, `con-leche` and `con-ron` additionally in 190. [Lean](../proofs/anec-wedge-bag/lean-toolchain) `v4.35.0`; [manifest](../proofs/anec-wedge-bag/lake-manifest.json) SHA-256 `8861e9d593aa1d50da49f44d338afbf3ac03d0f45376d03a5c9fa8ed959f5cec` has eight resolved transitive revisions and Mathlib input tag `v4.35.0` resolved to `56a005855ea17e0b0958f73ec801ae140b0a1679`, matching [Lake](../proofs/anec-wedge-bag/lakefile.toml) and recorded export HEAD. The build sidecar matched. This does not resolve historical dependency warnings or authenticate original imports, caches or checker builds. See [replay limitations](../proofs.md). Original revision evidence, exact comparator/checker versions and independent clean replay remain outstanding.
+
+**Revision record.** [Correctness](null-complete-bag.review.md) and [physical relevance](null-complete-bag.review2.md) assessed v1 SHA-256 `726fe599f13f7e589e7a2f16f1f331262d0459a50c2c5b15234b04187e10fa07`. BagMath and BagPhysics (GPT-6.3 Astra) contributed the analytical DEC and split tests respectively, not the original chart or new formal clauses. These assessments are not reviews of v2. Fresh same-digest mathematical and physical checks and independent human QFT-on-curved-spacetime specialist review are required before submission.
 
 ## References
 
@@ -200,3 +338,9 @@ The intact challenge and reconstructed sources, including all five proof modules
 3. N. Graham and K. D. Olum, [Achronal averaged null energy condition](https://arxiv.org/pdf/0705.3193v2#page=2).
 4. A. Bachelot, [Waves in the Witten Bubble of Nothing and the Hawking Wormhole](https://arxiv.org/pdf/1601.03682v3#page=30).
 5. M. R. Mehdizadeh, A. H. Ziaie and F. S. N. Lobo, [Trace anomaly contributions to semi-classical wormhole geometries](https://arxiv.org/pdf/2509.04049v2#page=3).
+6. N. Pinamonti, [Conformal generally covariant quantum field theory: The scalar field and its Wick products](https://arxiv.org/pdf/0806.0803v2#page=6).
+7. D. Urban and K. D. Olum, [Averaged null energy condition violation in a conformally flat spacetime](https://arxiv.org/pdf/0910.5925v2#page=7).
+8. G. J. Galloway, E. Ling and J. Sbierski, [Timelike completeness as an obstruction to $C^0$-extensions](https://arxiv.org/pdf/1704.00353#page=1).
+9. L. Parker and J. Z. Simon, [Einstein Equation with Quantum Corrections Reduced to Second Order](https://arxiv.org/pdf/gr-qc/9211002v1#page=9).
+10. F. S. N. Lobo and M. A. Oliveira, [Wormhole geometries in $f(R)$ modified theories of gravity](https://arxiv.org/pdf/0909.5539#page=2).
+11. S. W. Hawking, T. Hertog and H. S. Reall, [Trace anomaly driven inflation](https://arxiv.org/pdf/hep-th/0010232#page=7).

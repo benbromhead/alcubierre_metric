@@ -1,0 +1,32 @@
+{
+  "project": "common-gap-static-branches",
+  "accepted": [
+    {
+      "project_id": "common-gap-static-branches",
+      "id": 331,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "84da30a0c436bb594ce0b7b960e74b3c8eaab96994c1fb12c54a367e11e9d204",
+      "solution_sha256": "68e0c78af45cc9528aa0c5548a024738aa1c68861afb67c2dd7024fc75459dd8",
+      "started_at": 1797126771.6503544,
+      "finished_at": 1797126891.9701788,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "84da30a0c436bb594ce0b7b960e74b3c8eaab96994c1fb12c54a367e11e9d204",
+    "src/Main.lean": "68e0c78af45cc9528aa0c5548a024738aa1c68861afb67c2dd7024fc75459dd8",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "7e10703c358e535bd0cc813d43c9fb5bdf802b63fddcc535a32cf42a46b48ebb",
+    "lakefile.toml": "26df845ddf0248bde5b46be2439369234cdc4fef538a7533fd2f72cfe0ad0e87",
+    "lake-manifest.json": "383927645ce68d7d061cc55211820fa20a1db1f54bd7f2b4c043f8eeae21d09f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

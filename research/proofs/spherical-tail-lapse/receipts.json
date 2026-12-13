@@ -1,0 +1,32 @@
+{
+  "project": "spherical-tail-lapse",
+  "accepted": [
+    {
+      "project_id": "spherical-tail-lapse",
+      "id": 290,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "6c81141571c0f5084ae9d7c8cd4e02157d92931ad4c1642157f49e69283d58eb",
+      "solution_sha256": "c0691d853ebdd85d07533d4ca9549d5540287658191048c541c2d6a7c09b8e06",
+      "started_at": 1797107271.9503431,
+      "finished_at": 1797107311.0146506,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "6c81141571c0f5084ae9d7c8cd4e02157d92931ad4c1642157f49e69283d58eb",
+    "src/Main.lean": "c0691d853ebdd85d07533d4ca9549d5540287658191048c541c2d6a7c09b8e06",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "cabc2cd5af41da5e5ad1d043f7df157ec35acd886dde4de2c4ebceb7251b87dd",
+    "lakefile.toml": "f12ae5e4b75ab91131ca03e5fa6c11189136d08e9bb2743fea9c17f73fb35b41",
+    "lake-manifest.json": "9130d089a5fb5baca1220e7be7907ce0de1cca30effa44de5b01a7594d5270c2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

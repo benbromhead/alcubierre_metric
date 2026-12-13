@@ -1,0 +1,32 @@
+{
+  "project": "spherical-shell-division",
+  "accepted": [
+    {
+      "project_id": "spherical-shell-division",
+      "id": 321,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "ebc944d6c7aa417edb40ef1796bb5ec590773fedbb32b38cd162455a89dc9b74",
+      "solution_sha256": "b6ba31312374f56bdf77999d7783f30ce272f9f419f07a53816c5d83b5a0a975",
+      "started_at": 1797109858.4282367,
+      "finished_at": 1797109939.1119978,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "ebc944d6c7aa417edb40ef1796bb5ec590773fedbb32b38cd162455a89dc9b74",
+    "src/Main.lean": "b6ba31312374f56bdf77999d7783f30ce272f9f419f07a53816c5d83b5a0a975",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "666e7afc1382b8982dcb2a0506329344fb683a86eb119bc186f3ffcfe66ac80f",
+    "lakefile.toml": "b7cb783a11c3456b6d7864f21605c1c0ebf0f981c7a79cc908986f808315a442",
+    "lake-manifest.json": "920eb395f588aff24f3cf2bc620288dd1f2aa46789bc33942d09fa083fa1c315",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

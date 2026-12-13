@@ -1,0 +1,32 @@
+{
+  "project": "multiplet-exterior-kernel",
+  "accepted": [
+    {
+      "project_id": "multiplet-exterior-kernel",
+      "id": 303,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "cd16e8964416b134709441ee6258cc784be7c692482d8c9996ba5c1237f9d1a6",
+      "solution_sha256": "6ce8058d62eca77ed39e6453aa73d5b562f48cccd19d55fa59393c9973133bd4",
+      "started_at": 1797108465.3821268,
+      "finished_at": 1797108602.1708713,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "cd16e8964416b134709441ee6258cc784be7c692482d8c9996ba5c1237f9d1a6",
+    "src/Main.lean": "6ce8058d62eca77ed39e6453aa73d5b562f48cccd19d55fa59393c9973133bd4",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "3547ffdc2aacfc5083cfa2ab1ba8dc92d73a18259c59b1ea9313454b63b38d8a",
+    "lakefile.toml": "ca29ddf10d63b874854a57de4b76afa191f6af58f29975ac884a713b65615f25",
+    "lake-manifest.json": "6abd9d63a4780a82099110abb23100bc36893e421afb28ccb5ccd511574ef27f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}
