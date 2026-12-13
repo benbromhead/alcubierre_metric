@@ -202,6 +202,7 @@ Text /tmp/r2_336/chal.lean sha256 334107f84c350849d9e4814cadd52e8b698424ef4c96f0
 
 ## H33. HANDOVER (AuditH, 22:05; request budget reached; task #154 released `open`)
 State of every item I own:
+1. `anec-effective-coupling-wide2`: final source PASS (H21), axioms [propext, Classical.choice, Quot.sound] (H21); **paranoid id 161 RUNNING** since 20:16 (log <workspaces>/.verify/anec-effective-coupling-wide2/comparator-paranoid-1797059655-3765197c.log: lean-default, leanchecker-paranoid, lean4lean, nanoda accepted; con-leche running at 22:00, con-ron after). Successor: poll ONCE with `proof_verify --project-id anec-effective-coupling-wide2 --verification-id 161`; never restart it.
 2. Paranoid queue (all plain-accepted, final source PASS by me; run one at a time AFTER 161 ends; > 2k lines, not light): `anec-m2gh-wedge` (plain 164, Main sha 4e6f1ddd…), `anec-corner-nec-gh` (plain 166, Main sha 9a5b4b52…), `anec-m2gh-dswave` (plain 176, Main sha cf13a546…). Re-fetch and compare sha before each run.
 3. `anec-small-bent-pos` (statement SOUND H32): SmallF submitting at 22:00; needs final-source re-check (compare with /tmp/r2_336/chal.lean sha 334107f8…; Main 392 lines) and paranoid (light).
 4. Paranoid done (all 6 kernels, exit 0): small-complete-3 132, small-bdd 133, m2gh-u3-ode 136, wgh-full 140, m2gh-u3-all 142, small-bdd-2 138, small-lorentz 145, m2-gh-6 148, frw-rigidity-kernels 152, small-planeq 159, m2-gh-7 167, m2-corner-w 168, small-avg 169, m2gh-wec-gap 171, wedge-bag-k1 175.
