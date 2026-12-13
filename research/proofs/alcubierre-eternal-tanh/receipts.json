@@ -1,0 +1,32 @@
+{
+  "project": "alcubierre-eternal-tanh",
+  "accepted": [
+    {
+      "project_id": "alcubierre-eternal-tanh",
+      "id": 349,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "2df88561ae96795f33b04e9d15c35c27efaa4bd794a3ac55b4e841f00e6da715",
+      "solution_sha256": "ccbd74560d50bd33fc0113007b1952b546ffab9508f00a8e12dc20fd1cf5a414",
+      "started_at": 1797129466.3692951,
+      "finished_at": 1797129545.9555056,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "2df88561ae96795f33b04e9d15c35c27efaa4bd794a3ac55b4e841f00e6da715",
+    "src/Main.lean": "ccbd74560d50bd33fc0113007b1952b546ffab9508f00a8e12dc20fd1cf5a414",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "310696f71f37346bb0cc3720d5add85bb18fa7b5335b6ddc3c97782cd082129d",
+    "lakefile.toml": "d1d80de77e79c5fe6ebfb6599358a01fe31d41f1310100f172555c24f49ccc3d",
+    "lake-manifest.json": "1503b83a2b54b38c1488248fac88eec72d84f632eec3c1cd88b19a35dc5852c2",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

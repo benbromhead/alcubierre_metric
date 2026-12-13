@@ -1,0 +1,32 @@
+{
+  "project": "exterior-signal-calibrations",
+  "accepted": [
+    {
+      "project_id": "exterior-signal-calibrations",
+      "id": 332,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "f31ff9aab45cfc08e7da6fd52e62e77ae3769df7c19d6379d50efffa2b774759",
+      "solution_sha256": "5a5713018c254fce3ed305195a9acc26975427edc7c16809080ded85eee4e9ee",
+      "started_at": 1797127118.9775343,
+      "finished_at": 1797127258.2045698,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "f31ff9aab45cfc08e7da6fd52e62e77ae3769df7c19d6379d50efffa2b774759",
+    "src/Main.lean": "5a5713018c254fce3ed305195a9acc26975427edc7c16809080ded85eee4e9ee",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "51025818d6c2ace85c24ec3141cd1069e6ffdce825704039d21ebd907255dc2f",
+    "lakefile.toml": "dac2ca504930f757bd01378d9e474f5806b6321b822e062b54064c36914ad457",
+    "lake-manifest.json": "aef0c2e75e08faa5255489591611d37da8bcf4943d816086530e989e574f1765",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

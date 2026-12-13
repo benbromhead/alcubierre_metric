@@ -1,0 +1,32 @@
+{
+  "project": "complete-pulse-axis-averages",
+  "accepted": [
+    {
+      "project_id": "complete-pulse-axis-averages",
+      "id": 356,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "dbbf89f545e3ae159386050fd179a6d6f58dc4b75b9aca0298c41e64e9736001",
+      "solution_sha256": "11df3e31351587cb25fad3016fb53b547e0b0d6cba1cecee690911a968ad7be8",
+      "started_at": 1797130228.0488508,
+      "finished_at": 1797130287.6552112,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "dbbf89f545e3ae159386050fd179a6d6f58dc4b75b9aca0298c41e64e9736001",
+    "src/Main.lean": "11df3e31351587cb25fad3016fb53b547e0b0d6cba1cecee690911a968ad7be8",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "3979698de17efa17e1367a34ce0e45e8e6552b73b9e5c0d8bb49713590e7a386",
+    "lakefile.toml": "75aabcc7375457bdbe94d02887a54fd3434383b85316ca6ae3ad7d0d9fa89793",
+    "lake-manifest.json": "04327299c7fb9d75856755bc61124371f314acb9ff854deb5656225b626f048d",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "project": "flat-slice-scalar-flux",
+  "accepted": [
+    {
+      "project_id": "flat-slice-scalar-flux",
+      "id": 353,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "e55c32463373cff48325c9e0d3f52525471c15fd284c33884a021d292384ab3c",
+      "solution_sha256": "2eade4978c042f54d3fd144f7bf2727a1f6246b2816120907d5f26fc6eed3b11",
+      "started_at": 1797129864.0528133,
+      "finished_at": 1797129910.2497182,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "e55c32463373cff48325c9e0d3f52525471c15fd284c33884a021d292384ab3c",
+    "src/Main.lean": "2eade4978c042f54d3fd144f7bf2727a1f6246b2816120907d5f26fc6eed3b11",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "50bfa2826634c5e27eb390c22360a2264bd302aa89df9529dcec4601cb5ad90b",
+    "lakefile.toml": "687bd2554f37560053e229227e76fb47478f63fc19d7da3573f8ca01d164f998",
+    "lake-manifest.json": "3738781316df81920473c6608bec6f8debd7b7200aa68262cf451c4d1f800cd3",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

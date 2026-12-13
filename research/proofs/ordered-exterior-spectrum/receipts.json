@@ -1,0 +1,32 @@
+{
+  "project": "ordered-exterior-spectrum",
+  "accepted": [
+    {
+      "project_id": "ordered-exterior-spectrum",
+      "id": 341,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "d07dba2a6e8a26f631840b13f44c824748267d27b71e28362045795ee333bd91",
+      "solution_sha256": "8b855ca549e6d7c55aa43010c573f23cbfb80a3117615fa04d90d69873fcc7ab",
+      "started_at": 1797128877.2245786,
+      "finished_at": 1797128929.4443927,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "d07dba2a6e8a26f631840b13f44c824748267d27b71e28362045795ee333bd91",
+    "src/Main.lean": "8b855ca549e6d7c55aa43010c573f23cbfb80a3117615fa04d90d69873fcc7ab",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "8ff0025501f780f913d7d5079873f898a87e87391cf75ce08e7853022843fa70",
+    "lakefile.toml": "6e3d376d07de62d536e585503c5bce5d54cfb9f9a5ee41c788754fe5122cc608",
+    "lake-manifest.json": "47d17bd4c8cdc062ed11af22287e0b3d7fbc8b8aaba302708e2331c093ba4c7f",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

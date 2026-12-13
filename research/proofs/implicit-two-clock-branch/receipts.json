@@ -1,0 +1,32 @@
+{
+  "project": "implicit-two-clock-branch",
+  "accepted": [
+    {
+      "project_id": "implicit-two-clock-branch",
+      "id": 329,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "9bb9e5fb755794cae2c436a6f7605cd46f342ebba70df8e523435b1183f961b6",
+      "solution_sha256": "25b1de74e71725ffb65fc5c763cc817f851a4c4d1edab38fc1fe69f14d5c34ba",
+      "started_at": 1797110347.225391,
+      "finished_at": 1797110386.2758813,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "9bb9e5fb755794cae2c436a6f7605cd46f342ebba70df8e523435b1183f961b6",
+    "src/Main.lean": "25b1de74e71725ffb65fc5c763cc817f851a4c4d1edab38fc1fe69f14d5c34ba",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "01ae69ac6bdcdc96f9347e7dc22509e87c056464e9d93423811a52fbc7adcf8a",
+    "lakefile.toml": "0a136ff44a1a3e8dd5391c3714612aedb1d9a3ec0352ebac652ee39f59556dfa",
+    "lake-manifest.json": "845b325dab7fee2e096c1e0756c6cf5d7bcd8e73ade38dc7d9a1ea8d6142421c",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

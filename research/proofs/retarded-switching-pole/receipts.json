@@ -1,0 +1,32 @@
+{
+  "project": "retarded-switching-pole",
+  "accepted": [
+    {
+      "project_id": "retarded-switching-pole",
+      "id": 325,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "8c05c9ff2975df99d833d42957cf641cb9b3c65fa9ceac1fcd256f8d5e19f6f6",
+      "solution_sha256": "79f97cd9ff07c097790a021b826edd62ae84a1dc97fa949756e10f8193f1e9d9",
+      "started_at": 1797110281.4203382,
+      "finished_at": 1797110326.475568,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "8c05c9ff2975df99d833d42957cf641cb9b3c65fa9ceac1fcd256f8d5e19f6f6",
+    "src/Main.lean": "79f97cd9ff07c097790a021b826edd62ae84a1dc97fa949756e10f8193f1e9d9",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "599cbb776e787987ae5f3eef6cec0a311036c6135f4f022e5c25d38a3b85ce09",
+    "lakefile.toml": "a43ce2cd18df24eb41625588c8eabf9da64d67417bc107c017c4177fbf236475",
+    "lake-manifest.json": "dd19afbe61641bb8bb4be8602622383e6f0edb0080279b1206beed379f8e9d57",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

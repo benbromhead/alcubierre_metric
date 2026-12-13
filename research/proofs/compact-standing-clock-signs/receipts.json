@@ -1,0 +1,32 @@
+{
+  "project": "compact-standing-clock-signs",
+  "accepted": [
+    {
+      "project_id": "compact-standing-clock-signs",
+      "id": 348,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "7dd8772e06b8681c7eb65a8c3aa3aa12dade6f08ef3c84cfda9694518376dea6",
+      "solution_sha256": "11e977aad3cbf4421c2d406407a89a46fb32b9bc822dad245ff1d973b55b3080",
+      "started_at": 1797129307.952617,
+      "finished_at": 1797129376.9042976,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "7dd8772e06b8681c7eb65a8c3aa3aa12dade6f08ef3c84cfda9694518376dea6",
+    "src/Main.lean": "11e977aad3cbf4421c2d406407a89a46fb32b9bc822dad245ff1d973b55b3080",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "df643a24c51345e75246659080fe492c8726a4c3fd66df8abd5b5ac810f55f6e",
+    "lakefile.toml": "473242c2f0b68cdec2f9001683524797251c25d8d4d21856e513485e17f528ca",
+    "lake-manifest.json": "cc00d87566f0f09c3cdd2d91a4324fcee89b84b51fac993b4ccac844e9196a83",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

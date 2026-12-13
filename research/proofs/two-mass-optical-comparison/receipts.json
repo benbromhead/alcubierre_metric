@@ -1,0 +1,32 @@
+{
+  "project": "two-mass-optical-comparison",
+  "accepted": [
+    {
+      "project_id": "two-mass-optical-comparison",
+      "id": 334,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "b2edf79cc5d08672ca1b82449b9717bedfae26f7b08458ca887860ca4b5b4531",
+      "solution_sha256": "170147648c0ea03b78eb0fd9ccef9d0a69483c091373efde46e342dece8e8aaa",
+      "started_at": 1797127560.8314588,
+      "finished_at": 1797127703.2382686,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "b2edf79cc5d08672ca1b82449b9717bedfae26f7b08458ca887860ca4b5b4531",
+    "src/Main.lean": "170147648c0ea03b78eb0fd9ccef9d0a69483c091373efde46e342dece8e8aaa",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "2630a7bb01881798ee3b6fcf7c98736e0828fdc10ad9d6df161778b7101aaccd",
+    "lakefile.toml": "d5636f883c1b0933439b6af6f6bb402e41782379b2a04ae4d76a13a97d9e6e66",
+    "lake-manifest.json": "b0ff308c0baaf738b27d0dd644a44ef36caa54590bc30edc8791298ba22dd277",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

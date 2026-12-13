@@ -1,0 +1,32 @@
+{
+  "project": "conserved-paired-charges",
+  "accepted": [
+    {
+      "project_id": "conserved-paired-charges",
+      "id": 336,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "d2b829f9f4019fd657d39acb00c905cb346af4c8c6dbc3ca008550c1407d633e",
+      "solution_sha256": "541a5535ed9a1e54d977ee8f252e6b70bfe4340373a7689e8973c3d57121285c",
+      "started_at": 1797127940.561501,
+      "finished_at": 1797128076.750723,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "d2b829f9f4019fd657d39acb00c905cb346af4c8c6dbc3ca008550c1407d633e",
+    "src/Main.lean": "541a5535ed9a1e54d977ee8f252e6b70bfe4340373a7689e8973c3d57121285c",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "95590d05ce4c74d27cf13b5c3147cfc1fae69922da97f49ae30fcffed673d03d",
+    "lakefile.toml": "8baa012a5238883956956a3b14377e5fdae373a5c4268c3cc59ca3ecde51f8b3",
+    "lake-manifest.json": "f1ed21e5acd92fbcb559120b234c69f98bd72a75003ecf8489dc014b84cdc106",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

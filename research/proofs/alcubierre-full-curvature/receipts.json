@@ -1,0 +1,32 @@
+{
+  "project": "alcubierre-full-curvature",
+  "accepted": [
+    {
+      "project_id": "alcubierre-full-curvature",
+      "id": 338,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "b6067dc28a32669496e8aa57f05b3240085484b2d3f6174b4f01ea4c2a72cd2d",
+      "solution_sha256": "51299abceae0b8f068c857d5772b0f49e9a16ce4a7d29f102ed3142d4054d341",
+      "started_at": 1797128403.751673,
+      "finished_at": 1797128532.7937157,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "b6067dc28a32669496e8aa57f05b3240085484b2d3f6174b4f01ea4c2a72cd2d",
+    "src/Main.lean": "51299abceae0b8f068c857d5772b0f49e9a16ce4a7d29f102ed3142d4054d341",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "71a1a6cba8883e6990067ec322f36659ac62ad071a44b18c47c9ad55039a1109",
+    "lakefile.toml": "8e7f3ec44037a128414e895dae3e818fbfa1cc7be21e1839af586cd8101e83d2",
+    "lake-manifest.json": "4def985b8782fe03259a4e756c1c21a82321cb696f46bd29ee233e39957f2bc5",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

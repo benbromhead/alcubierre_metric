@@ -1,0 +1,32 @@
+{
+  "project": "alcubierre-affine-ends",
+  "accepted": [
+    {
+      "project_id": "alcubierre-affine-ends",
+      "id": 357,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "485e42504c20f2f8a43c5db0964d5c0393bdf8585461ce2743ac655f89a53039",
+      "solution_sha256": "0ba28665e01d4aa6b9c5e12ef62a53083fbc7030c7e7361f737e9e7c12a19a21",
+      "started_at": 1797130395.6054113,
+      "finished_at": 1797130505.9803987,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "485e42504c20f2f8a43c5db0964d5c0393bdf8585461ce2743ac655f89a53039",
+    "src/Main.lean": "0ba28665e01d4aa6b9c5e12ef62a53083fbc7030c7e7361f737e9e7c12a19a21",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "a2062d4dc434890a24e7370420cd7c04605c5d60648b75f5f173ffc8f15b63ea",
+    "lakefile.toml": "51a52043454e5cd4c78e810286fd9c9586b542b7692d3a3838388e915e4d0015",
+    "lake-manifest.json": "0749667527ec837b2b9c2dc33db51ae2bdc99171f6d42b4120badd3ea86b5803",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

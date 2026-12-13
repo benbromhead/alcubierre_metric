@@ -1,0 +1,32 @@
+{
+  "project": "alcubierre-tilt-rigidity",
+  "accepted": [
+    {
+      "project_id": "alcubierre-tilt-rigidity",
+      "id": 333,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "438c0ccd9e25e937359a69a5f6ec399b613ce565d861ed399786f614d9e0029b",
+      "solution_sha256": "4a664d0d3ed5b4026537ef60ae38418570f85fc089521d2ab8ea8347bd4e3dd8",
+      "started_at": 1797127414.8422582,
+      "finished_at": 1797127556.4249701,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "438c0ccd9e25e937359a69a5f6ec399b613ce565d861ed399786f614d9e0029b",
+    "src/Main.lean": "4a664d0d3ed5b4026537ef60ae38418570f85fc089521d2ab8ea8347bd4e3dd8",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "402f0f32e066d9889579147894e3304c2c0709264d4c41e1ec338bd3e7a0fea1",
+    "lakefile.toml": "7dae707f8f0465a2a593e8007f0c2763868f930be703a330307a4179f4ae5cde",
+    "lake-manifest.json": "c6425eab3586232b5ebcc8b4f88c0a83b4e7ba234be02d9376ee0c9b791010be",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

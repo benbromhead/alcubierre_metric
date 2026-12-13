@@ -1,0 +1,32 @@
+{
+  "project": "elastic-thin-interface",
+  "accepted": [
+    {
+      "project_id": "elastic-thin-interface",
+      "id": 340,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "9377937e99c5c642a381e3de7d7408758a8b6fb66a5359f0654a3afefe83d7c1",
+      "solution_sha256": "348e7ff7f34f22eb858a963b6ed9ab14c5968e6d80741a2886360a242e470edb",
+      "started_at": 1797128807.4962401,
+      "finished_at": 1797128877.0936205,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "9377937e99c5c642a381e3de7d7408758a8b6fb66a5359f0654a3afefe83d7c1",
+    "src/Main.lean": "348e7ff7f34f22eb858a963b6ed9ab14c5968e6d80741a2886360a242e470edb",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "63d162938a4e6ee31161c9ac1e2b5d7f9bce82f6f5649851a2f22cb0184a86cc",
+    "lakefile.toml": "4f0ff144a4369bf3b56e6fd1cfae805a5f4c4690ac31794d39270c28ff7c67b4",
+    "lake-manifest.json": "6aaf46e6d8cc47de9303bb93a550f413aff17e3140eb3e66ce97edf1fc55a91c",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

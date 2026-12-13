@@ -1,0 +1,32 @@
+{
+  "project": "compact-scalar-clock-window",
+  "accepted": [
+    {
+      "project_id": "compact-scalar-clock-window",
+      "id": 337,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "b0f44c2ee51800809ac2e142776c0b99196d7eeb22a1f66d44b18f7357788dd6",
+      "solution_sha256": "5a52307cccd76286284120d89cd9afc712c7f09a4cb5dde6ff617a0ae0207bf6",
+      "started_at": 1797128180.0323231,
+      "finished_at": 1797128317.8848956,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "b0f44c2ee51800809ac2e142776c0b99196d7eeb22a1f66d44b18f7357788dd6",
+    "src/Main.lean": "5a52307cccd76286284120d89cd9afc712c7f09a4cb5dde6ff617a0ae0207bf6",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "8e46f8970e5f9a1fa567a6af37b780139dcd6bbd45b21e814345bb4a4e35a24a",
+    "lakefile.toml": "d1e572a5307ae324df1f83c3066c0639bc1c5de867d6cc5d83eb5e86964d3854",
+    "lake-manifest.json": "f4cccc6cb124cf465395399e24e9a4b41c7065aba4f8a6a038e99730188f8eb8",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

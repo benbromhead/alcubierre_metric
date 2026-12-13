@@ -1,0 +1,32 @@
+{
+  "project": "af-curvature-jet-rigidity",
+  "accepted": [
+    {
+      "project_id": "af-curvature-jet-rigidity",
+      "id": 319,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "4db56c19ce33dde1d6eea5e5fd54514cb5e6fedac5b9bab6421e2fe4c5e9a66f",
+      "solution_sha256": "6c3121704eed58e71ec6963b50f34356b25d41410444f4de53a3acc498774730",
+      "started_at": 1797109676.867911,
+      "finished_at": 1797109831.1987836,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "4db56c19ce33dde1d6eea5e5fd54514cb5e6fedac5b9bab6421e2fe4c5e9a66f",
+    "src/Main.lean": "6c3121704eed58e71ec6963b50f34356b25d41410444f4de53a3acc498774730",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "98a7f50960fd0cf011c2c903c95d54c84ed6979f48e54f93197a7377b948ea5f",
+    "lakefile.toml": "32bd9aa95b156bbd658fe2e6a4dfb298f98a78f2910e5f2e0ab0110a85255b88",
+    "lake-manifest.json": "f7fcbf2c41596f46c57507842a6b97c83a3e7e5fe7c905ec7b439b2085497973",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}
