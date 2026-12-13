@@ -1,0 +1,32 @@
+{
+  "project": "alcubierre-scalar-launch",
+  "accepted": [
+    {
+      "project_id": "alcubierre-scalar-launch",
+      "id": 366,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "4bff862a6dcd3a900e661611e08dd7132e59afb6e9dccbdfd1da42834477e345",
+      "solution_sha256": "e58f30e30009a48e47c1f4db40eb143458c17be0ac69d5f8484c459338709fff",
+      "started_at": 1797134129.9406095,
+      "finished_at": 1797134243.7715764,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "4bff862a6dcd3a900e661611e08dd7132e59afb6e9dccbdfd1da42834477e345",
+    "src/Main.lean": "e58f30e30009a48e47c1f4db40eb143458c17be0ac69d5f8484c459338709fff",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "4ff36fce06eeb92bffbd08b88b2b1c03a07069b1ff7758d9c0f1f8172ff803cb",
+    "lakefile.toml": "9a15a2fe372e0a5322a3d046e51cc070a65b94b38adf7c414bd9656124a08fec",
+    "lake-manifest.json": "c649dad85c443398bafe78c30da235975feb073186b25a6d89f7ffbd916d5a2c",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "project": "alcubierre-smooth-voyage",
+  "accepted": [
+    {
+      "project_id": "alcubierre-smooth-voyage",
+      "id": 363,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "2e019745d81f91b5d40237d9b7d6cb258620732c1d49c96b2307c9aa62dc3c2a",
+      "solution_sha256": "69388132a8c0859d625ccb8142ec1391a307d90d1b196ce5d3ecd720e5cea6c5",
+      "started_at": 1797132448.1868572,
+      "finished_at": 1797132529.1955178,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "2e019745d81f91b5d40237d9b7d6cb258620732c1d49c96b2307c9aa62dc3c2a",
+    "src/Main.lean": "69388132a8c0859d625ccb8142ec1391a307d90d1b196ce5d3ecd720e5cea6c5",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "27cf1734b6cc85a75b19573d4a71cd286cad678edc43b6f93233775dcad0ce00",
+    "lakefile.toml": "5596953e2c83ebd916c89d420185cced06c2d2fe28233b52dce270e52c49b2b4",
+    "lake-manifest.json": "fbdba9940ed9dfb11db8445cb0f2f78110f7c4b7cbf4b4c7a62014fa1f45d4d1",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}
