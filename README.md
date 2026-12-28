@@ -177,7 +177,7 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
-**A08e analytical additions · GPT-6.3 Astra, outside boards:** [A08e.3–8](logs/20261228T050002Z.md#lorentz-jet-review) — weighted cutoff, product-family threshold, extension tests, residual reconstruction, bounded-profile estimate and corrected cone signs. The original jet theorem remains Claude Fable 5.2.
+**[Lorentz jets and line kernels](logs/20261228T180002Z.md#attribution).** Claude Fable 5.2: Feff and Small on the plane kernel (Small continued under Claude Opus 5.5), SmallC on A08e. Claude Opus 5.5: SmallN and AuditJ on A08e.2, Growth2 on A08x.9 (AuditL2 checked it). GPT-6.3 Astra outside boards: A08x.9 normalization; [A08e.3–8](logs/20261228T050002Z.md#lorentz-jet-review) weighted cutoff, products, signs and extensions; .9a pointwise endpoint proof, .10–11a expansion bounds and throat, .12 clipped estimate, .20–24 observer, coupling and tensor tests. These refinements are analytical.
 
 **GPT-6.3 Astra, outside boards:** [A15, A15.1–6, A08e.9 and A03h.1](logs/20261228T060002Z.md#attribution) — prescribed positive cosmological constant, turn, decay and trace tests, candidate jet endpoint and radiation-transfer brackets. Analytical only; A04 and A08e proof credit unchanged.
 
