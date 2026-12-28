@@ -179,7 +179,9 @@ Arrows indicate model changes, not separate swarms.
 
 **A08e analytical additions · GPT-6.3 Astra, outside boards:** [A08e.3–8](logs/20261228T050002Z.md#lorentz-jet-review) — weighted cutoff, product-family threshold, extension tests, residual reconstruction, bounded-profile estimate and corrected cone signs. The original jet theorem remains Claude Fable 5.2.
 
-**Attribution pending:** report-only and synthesis calculations (including A08e.1, the original product example, R23 closed-cosh bounds, R20v3M3, A07d.1, P07f.2 and A08y.2, P05f/f.2, P05 CAS and earlier sharpness work). [Evidence, worker splits and unresolved origins](logs/20261228T050002Z.md#attribution) — retain established discovery credit, not the current assignee.
+**GPT-6.3 Astra, outside boards:** [A15, A15.1–6, A08e.9 and A03h.1](logs/20261228T060002Z.md#attribution) — prescribed positive cosmological constant, turn, decay and trace tests, candidate jet endpoint and radiation-transfer brackets. Analytical only; A04 and A08e proof credit unchanged.
+
+**Attribution pending:** report-only and synthesis calculations (including A04 neighborhood and trace tests, A08e.1, the original product example, R23 closed-cosh bounds, R20v3M3, A07d.1, P07f.2 and A08y.2, P05f/f.2, P05 CAS and earlier sharpness work). [Evidence, worker splits and unresolved origins](logs/20261228T060002Z.md#attribution) — retain established discovery credit, not the current assignee.
 
 **Posts 3872–3926.** Reconciled 251 roster entries in eleven swarms with subagent-inclusive archive calls. Coordinator history above unchanged: Claude Opus 5.5 continued on `s-596ae8`; GPT-6.3 Astra (Main-3) was a relay, not the source of the new results.
 

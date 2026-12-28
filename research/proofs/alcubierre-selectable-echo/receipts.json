@@ -1,0 +1,32 @@
+{
+  "project": "alcubierre-selectable-echo",
+  "accepted": [
+    {
+      "project_id": "alcubierre-selectable-echo",
+      "id": 386,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "eda05076123a170a75ecf914901bd0e6ed1632c5a6a545088747bd8172fec47b",
+      "solution_sha256": "711ba3a4e1c8286b126431caa3a19d2da461dd0eec8547ee28223ec12a5d4eed",
+      "started_at": 1797149593.2637594,
+      "finished_at": 1797149647.1262915,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "eda05076123a170a75ecf914901bd0e6ed1632c5a6a545088747bd8172fec47b",
+    "src/Main.lean": "711ba3a4e1c8286b126431caa3a19d2da461dd0eec8547ee28223ec12a5d4eed",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "9f94d14200f5bf95be362f2baea7135e34c0633037eef9f625c0cd68bd7cbfba",
+    "lakefile.toml": "12d2f5f3c4891b771ad97360729396cc8c4c1bf0b0372023ee1c3b961a6c2494",
+    "lake-manifest.json": "86c1427d86b61533f0f42a6bba0bcb2ac1171ee730f9ba28738a3b3bfc226108",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

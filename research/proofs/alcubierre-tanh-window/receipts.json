@@ -1,0 +1,32 @@
+{
+  "project": "alcubierre-tanh-window",
+  "accepted": [
+    {
+      "project_id": "alcubierre-tanh-window",
+      "id": 391,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "202a5edb4aab1ea94db0ba278e9d0372c00051cfc6e9c2897cc73be9d40338e2",
+      "solution_sha256": "844638102bdaf3522d730ebb8d45ec9a60df9a06d15d562a6f41dee7300bb86d",
+      "started_at": 1797150988.3144817,
+      "finished_at": 1797151077.7065701,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "202a5edb4aab1ea94db0ba278e9d0372c00051cfc6e9c2897cc73be9d40338e2",
+    "src/Main.lean": "844638102bdaf3522d730ebb8d45ec9a60df9a06d15d562a6f41dee7300bb86d",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "b0f527dbf4ef9a06d3f8681c69a76b604d123a8cc3e9369199cfcb4199e8b46c",
+    "lakefile.toml": "1a7b1e24ec0d009e4acc35c45a249690b762a90ef3e9d8573bb8d3efe59e5b9a",
+    "lake-manifest.json": "089c88d4f9f04b795c7ecb5a09838111c3eef234325507cd15e113db0ea06492",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "project": "echo-two-gate-aperture",
+  "accepted": [
+    {
+      "project_id": "echo-two-gate-aperture",
+      "id": 392,
+      "mode": "plain",
+      "status": "accepted",
+      "exit_code": 0,
+      "challenge_sha256": "6f8388019a398165c6f8803d032ca48b82a4b563575f46437de7f5606b6882f6",
+      "solution_sha256": "3be20703d5205aa84924162b55fcdb87033ca1a6325e8989f5a99eae1514ef20",
+      "started_at": 1797151121.6942832,
+      "finished_at": 1797151189.330581,
+      "config": "run file",
+      "reported_kernels": [
+        "nanoda",
+        "lean-default"
+      ]
+    }
+  ],
+  "build_sidecar_matched": true,
+  "mathlib_head_at_export": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256": {
+    "Challenge.lean": "6f8388019a398165c6f8803d032ca48b82a4b563575f46437de7f5606b6882f6",
+    "src/Main.lean": "3be20703d5205aa84924162b55fcdb87033ca1a6325e8989f5a99eae1514ef20",
+    "src/Statements.lean": "1015f8f4676a27ea63780b30cc916712232857097b2bdf635dc61cb949c107fb",
+    "comparator.json": "3ea28b03f149b4f44508b5bfeb2d8009e75eb5dcf05f631fc1a67a28afd3aecb",
+    "lakefile.toml": "2c3a12170e59e32beb92cf47e16c760aa4849e8e4a1f4f3bdc1c3f8814e79ed3",
+    "lake-manifest.json": "c80b2c6c0cee6535565a18482056f5bff989b19bae1595392fca044aeb50f5b4",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}
