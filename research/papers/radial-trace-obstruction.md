@@ -2,18 +2,30 @@
 
 ## Abstract
 
-Can an exact local four-dimensional trace equation hold on every sphere of a stationary, constant-velocity, unit-lapse, flat-slice radial Alcubierre wall along one travel axis? In this short technical note we show that for a prescribed residual consisting of the scalar curvature, the Weyl square with nonzero constant coefficient $c$, arbitrary constant multiples of the Euler scalar and $\Box R$, and arbitrary terms affine in $\cos^2\theta$, the answer is no. At some radius $s>0$ (depending on the coefficients), the quadratic coefficient in $\cos^2\theta$—equivalently twice a three-angle second difference—has the strict sign of $c$. The difference isolates a nonnegative square and a radial derivative whose flux vanishes at both ends, yielding a conformal-anomaly trace corollary for any nonzero net Weyl coefficient without integrating a fourth derivative or assuming monotonicity. We also summarize analytical extensions (outside the Lean receipt) closing noncancellation for arbitrary additional $\gamma R^2$ terms and giving uniform lower bounds on the angular trace error of compact $C^4$ transitions. The result excludes only this exact pointwise trace equation on this restricted metric class; it does not rule out general sources, establish an effective-field-theory discrepancy above higher-curvature truncation errors, or construct a quantum state. The metric-to-invariant reduction is checked by hand and by an accompanying zero-dependency exact-rational Python script, not certified in Lean.
+Consider a four-dimensional, constant-velocity Alcubierre metric with unit lapse, flat slices and a stationary comoving radial shift along one axis. The shift starts at zero and tends to a nonzero constant, with its first three squared-radius derivatives tending to zero. For the prescribed trace residual $R+cC^2+eE_4+h\Box R$ plus arbitrary terms affine in $\cos^2\theta$, the quadratic coefficient in $\cos^2\theta$ has the strict sign of $c$ on **some** sphere for every constant $c\ne0$ and arbitrary constants $e,h$. A three-angle difference isolates a square and a derivative with zero endpoint flux. This excludes an exact conformal trace equation even at weak curvature: for one real conformal scalar, $c/\ell_P^2=1/(240\pi)$, $h=0$, a rational wall of scale $10^6\ell_P$ has difference $5.53\times10^{-29}\ell_P^{-2}$ at one sphere while its global Planck-normalized curvature and first two relative derivative measures are all below $0.002$. A literal $\gamma R^2$ addition can destroy the sign, but not the exclusion. We give uniform error bounds for compact $C^4$ transitions. Neither general sources nor effective-theory truncation errors are ruled out. The archived Lean result concerns reduced formulas without $\gamma R^2$; the tensor derivation, extensions and physical application are separate.
 
 ## 1. Statement
 
-In units with light speed and $8\pi G_{\rm N}$ equal to one, consider
+Use signature $(-+++)$ and light speed one. The geometric calculation uses no gravitational coupling; we restore it explicitly when comparing stresses.
 
 $$
 g=-dt^2+(dx-b(s)\,dt)^2+dy^2+dz^2,\qquad
 s=x^2+y^2+z^2,\quad u=x^2,\quad w=s-u.
 $$
 
-Here **stationary** means independent of comoving time; we do not require $\partial_t$ to be everywhere timelike. The constant-speed [Alcubierre metric](https://arxiv.org/abs/gr-qc/0009013) with laboratory shift in the line element $dX-vf\,dt$ gives this form by $x=X-vt$, $b(s)=v(f(\sqrt{s})-1)$. On a sphere $s>0$, let $z_*=u/s=\cos^2\theta$ for polar angle $\theta$ from the travel axis. All radial derivatives below are in **squared** radius $s$. Throughout, $G_{ab}$ denotes the Einstein tensor and $G_{\rm N}$ Newton's constant.
+Here **stationary** means independent of comoving time; we do not require $\partial_t$ to be everywhere timelike. Specializing Alcubierre [1, (6)–(8)] to constant velocity $v$, the laboratory form $dX-vf\,dt$ gives $x=X-vt$, $b(s)=v(f(\sqrt{s})-1)$. We allow general profiles, not just [1]'s shape.
+
+| Symbol | Meaning |
+|---|---|
+| $s,u,w$ | Squared radial, axial and transverse distances; primes on wall data differentiate in $s$ |
+| $\theta,z_*$ | Polar angle from the travel axis and $z_*=u/s=\cos^2\theta$ for $s>0$ |
+| $b,L;\ p,q,j,k$ | Dimensionless shift and tail; successive derivatives of dimensions length to powers $-2,-4,-6,-8$ |
+| $P,T,F,U,A$ | $p^2,bq,bp+2(T+P)u$ and the constant and linear coefficients of $R$ in $u$ |
+| $I,J,C^2,E_4,B$ | Riemann, Ricci and Weyl contractions, Euler scalar and $\Box R$; all of dimension length$^{-4}$ |
+| $D,D_\gamma;\ c,e,h,\gamma$ | Scalar residuals of dimension length$^{-2}$; coefficients of $C^2,E_4,B,R^2$ of dimension length$^2$ |
+| $m,n$ | Affine additions $m+nu$, with dimensions length$^{-2}$ and length$^{-4}$ |
+| $G_{ab},G_{\rm N},\kappa,\ell_P$ | Einstein tensor, Newton constant, $8\pi G_{\rm N}$ and $\sqrt{\hbar G_{\rm N}}$ |
+| $\ell,\sigma$ | Profile length and dimensionless squared radius $s/\ell^2$; unscaled examples use unit length |
 
 A wall consists of five real functions on $\mathbb R$ with pointwise derivatives
 
@@ -28,7 +40,7 @@ b(0)=0,\qquad b(s)\to L\in\mathbb R\setminus\{0\},\qquad
 p(s),q(s),j(s)\to0\qquad(s\to+\infty).
 $$
 
-There is no continuity or decay condition on $k$. The wall hypotheses alone do **not** imply asymptotic curvature decay: for example, $b(s)=1-\sin(s)/s$ (smoothly extended at $s=0$) satisfies them while axial $R(s,s)=8\sin s+o(1)$. As a smooth compact-transition example, let $H(t)=e^{-1/t}$ for $t>0$ and zero otherwise. All right derivatives vanish at zero since exponential decay dominates every power of $1/t$. Then
+There is no continuity or decay condition on $k$. Formulas given only for $s\ge0$ and smooth near zero can be continued to all negative arguments by a cutoff within that neighborhood. The wall hypotheses alone do **not** imply asymptotic curvature decay: $b(s)=1-\sin(s)/s$ (smoothly filled at zero) satisfies them while axial $R(s,s)=8\sin s+o(1)$ by (2). As a smooth compact-transition example, let $H(\xi)=e^{-1/\xi}$ for $\xi>0$ and zero otherwise. All right derivatives vanish at zero since exponential decay dominates every power of $1/\xi$. Then
 
 $$
 b(s)=-2\frac{H(s-1)}{H(s-1)+H(2-s)}
@@ -61,7 +73,9 @@ Thus $D$ cannot vanish at all three angles on every sphere. For each coefficient
 
 ## 2. From the metric to the reduced formulas (hand derivation and runnable CAS check)
 
-This section is **not certified in Lean**. Every identity below—from the four-dimensional metric and Christoffel symbols through the orthonormal Riemann/Ricci components, $R$, $I$, $J$, $\Box R$, and the Einstein components used in §5.2 and Appendix A—is independently checked by exact multivariate rational arithmetic in [`../alcubierre/verify_p05_invariants.py`](../alcubierre/verify_p05_invariants.py) (zero external dependencies; run `python3 research/alcubierre/verify_p05_invariants.py`), which is a computer-algebra check distinct from Lean kernel certification. Use the orthonormal frame $e_0=\partial_t+b\partial_x$, $e_i=\partial_i$ for $i=1,2,3$ along $x,y,z$. Define $R_{abcd}=g(e_a,([\nabla_c,\nabla_d]-\nabla_{[e_c,e_d]})e_b)$, $R_{bd}=R^a{}_{bad}$, where $\nabla_c=\nabla_{e_c}$. Write $b_i=\partial_i b$, $S_{ij}=(b_i\delta_{1j}+b_j\delta_{1i})/2$, $\Omega_{ij}=S_{ij}-b_i\delta_{1j}$. The only nontrivial brackets are $[e_0,e_i]=-b_i e_1$. The Koszul formula gives
+The [companion calculation](../alcubierre/verify_p05_invariants.py) uses coordinate Christoffel symbols to check the resulting frame components and contractions, not the intermediate frame derivation below (§6). Neither route is part of the Lean theorem.
+
+Use the orthonormal frame $e_0=\partial_t+b\partial_x$, $e_i=\partial_i$ for $i=1,2,3$ along $x,y,z$. Define $R_{abcd}=g(e_a,([\nabla_c,\nabla_d]-\nabla_{[e_c,e_d]})e_b)$, $R_{bd}=R^a{}_{bad}$, where $\nabla_c=\nabla_{e_c}$. Write $b_i=\partial_i b$, $S_{ij}=(b_i\delta_{1j}+b_j\delta_{1i})/2$, $\Omega_{ij}=S_{ij}-b_i\delta_{1j}$. The only nontrivial brackets are $[e_0,e_i]=-b_i e_1$. The Koszul formula gives
 
 $$
 \nabla_0e_0=0,\quad \nabla_i e_0=S_{ij}e_j,\quad
@@ -168,7 +182,7 @@ The scalar drop alone does not locate the signed witness, nor does the sign reve
 
 ## 4. Analytical extensions (outside receipt 114)
 
-The results in this section are **analytical** (with algebraic identities and polynomial integrals checked by exact rational arithmetic in [`../alcubierre/verify_p05_invariants.py`](../alcubierre/verify_p05_invariants.py)) and are **not** part of Lean receipt 114. They retain the same stationary, constant-velocity, unit-lapse, one-axis wall setup.
+These are hand proofs under §1's hypotheses, strengthened in §4.3. Section 6 specifies which algebraic steps have companion checks.
 
 ### 4.1 Regularity control (`P05b.1`)
 
@@ -178,7 +192,7 @@ $$
 b(s)=\frac{s}{1+s}+\frac{\cos(\pi s^2)-1}{(1+s)^{7/2}}
 $$
 
-extends smoothly through zero with $b(0)=0$, $b(s)\to 1$, and $p,q,j\to 0$ (each derivative of the oscillatory factor costs at most one factor of $s$), yet $k(s)=16\pi^4\sqrt{s}\cos(\pi s^2)+O(s^{-1/2})$ is unbounded at even integers. Avoiding any integration or continuity assumption on $k$ in §3 is therefore essential.
+extends smoothly through zero with $b(0)=0$, $b(s)\to 1$, and $p,q,j\to 0$. Each derivative falling on the oscillatory factor costs at most one power of $s$. Four differentiations of its phase give the leading term $(2\pi s)^4\cos(\pi s^2)/(1+s)^{7/2}$; all other oscillatory product terms are $O(s^{-3/2})$ or smaller. Thus $k(s)=16\pi^4\sqrt{s}\cos(\pi s^2)+O(s^{-1/2})$ is unbounded along even integers. Section 3 requires neither boundedness nor integrability of $k$.
 
 ### 4.2 Adding a literal $\gamma R^2$ trace term (`P05f`–`P05f.3`)
 
@@ -188,101 +202,224 @@ $$
 K=\frac{2\,\delta_s D_\gamma}{cs^2}=\tfrac{16}{3}T^2+r_\gamma A^2-4\tau\mathcal{F}'.
 $$
 
-Although the *universal sign* $c\,\delta_s D_\gamma>0$ fails in general for $r_\gamma<0$, noncancellation ($K\not\equiv0$) holds for **every** $\gamma,h\in\mathbb R$ and $c\ne0$:
+**Noncancellation.** For every $\gamma,h\in\mathbb R$ and $c\ne0$, $K\not\equiv0$. Positive $K$ is equivalent to $c\,\delta_s D_\gamma>0$; this stronger existential sign can fail when $r_\gamma<0$. A literal square in the trace is not the finite action subtraction of §5.1.
 
-- **Direct ranges (`P05f`):** For $r_\gamma\ge0$, $r_\gamma A^2\ge0$ preserves §3's proof ($K>0$ somewhere). Using $(bp^3)'=P^2+3TP$, the exact decompositions
-  $$A^2=64T^2+4P^2+32(bp^3)'=100T^2-36(T+P/3)^2+40(bp^3)'$$
-  absorb $(bp^3)'$ into the vanishing-endpoint flux and yield $K<0$ somewhere for $r_\gamma\le -1/12$ and $K>0$ somewhere for $-4/75\le r_\gamma<0$. For $\tau=0$, **every** $r_\gamma\in\mathbb R$ retains $K>0$ somewhere: $|b|^{3/4}|p|$ vanishes at $0$ and $\infty$ without vanishing identically, so at a positive interior maximum $(b^3p^4)'=\frac12 b^2p^3 A=0$ gives $A=0$ and $T=-3P/4\ne0$, leaving $K=\frac{16}{3}T^2>0$.
-- **Weighted proof closing the gap $-1/12<r_\gamma<-4/75$, $\tau\ne0$ (`P05f.1`):** Restrict to the last connected component of $\{s>0:b(s)\ne0\}$ (where $b=0$ at the left endpoint and $b\to L\ne0$ at $+\infty$). For $m>0$, $n=m+1$, and $w=|b|^m$, set
-  $$
-  \begin{aligned}
-  J_w&=\tfrac13\big[96r_\gamma-4\tau m(6+8n)\big],\qquad
-  \mathcal{G}=w\big[-4\tau\mathcal{F}+4\tau m\,bpA+J_w bp^3\big],\\
-  C_w&=\tfrac{16}{3}+64r_\gamma-32\tau m,\qquad
-  B_w=r_\gamma(36-32n)-4\tau mn(4-\tfrac{8}{3}n).
-  \end{aligned}
-  $$
-  Then $wK=\mathcal{G}'+w(C_w T^2+B_w P^2)$ identically, with $\mathcal{G}\to0$ at both ends of the component.
-  - If $\tau<0$, choosing $m=1/8$ gives $C_w=\frac{16}{3}+64r_\gamma-4\tau>0$ and $B_w=-\frac{9}{16}\tau>0$, forcing $K>0$ somewhere.
-  - If $\tau>0$, choosing $m=(\frac{16}{3}+64r_\gamma)/(32\tau)>0$ sets $C_w=0$. If $B_w\ne0$, $K$ attains the sign of $B_w$ somewhere. If $B_w=0$ as well, any one-sided sign of $K$ makes $\mathcal{G}$ monotone and hence identically zero, giving $bA'=mpA+J_w p^3/(4\tau)$; for $X=(T,P)^{\mathsf T}$ this is the linear system $X'=(\log|b|)' M_w X$ with
-    $$M_w=\begin{pmatrix}m-\tfrac32 & \tfrac18\big(6m+J_w/(4\tau)\big)\\ 2 & 0\end{pmatrix}.$$
-    Thus $\exp(-M_w\log|b|)X$ is constant on the component; since $X\to0$ and $b\to L\ne0$ as $s\to\infty$, invertibility forces $p\equiv0$ on the component, impossible. Hence **both signs** of $K$ occur when $C_w=B_w=0$ (for example, $r_\gamma=-4/63$ at $\tau=1/10, 25/126, 1$ yields $B_w>0$, $B_w=0$ with $m=1/5$, and $B_w<0$, respectively).
-- **Failure of universal positive sign (`P05f.2`) and two-sign region (`P05f.3`):** For $c=1$, $\tau=-1$, perturbing $b_0(s)=s/(1+s)$ at the unique positive simple zero $s_0=3/8$ of $A=(6-16s)/(1+s)^4$ by $-(s-s_0)^4\chi((s-s_0)/\epsilon)$ leaves jets through order 3 fixed at $s_0$ while shifting $k(s_0)$ by $-24$, giving $K_0(s_0)=\frac{16}{3}T^2+4\mathcal{F}'=-2735573760/214358881<0$; since $K_0<0$ for large $s$ and $A^2$ is bounded away from zero off a neighborhood of $s_0$, sufficiently negative $r_\gamma$ makes $K<0$ everywhere. Conversely, setting $m=5/4$ in the weighted identity gives $B_w+\frac{9}{16}C_w=3$ and
-  $$wK=\big(\mathcal{G}-\tfrac12 C_w wbp^3\big)'+w\big[C_w(T+\tfrac34 P)^2+3P^2\big],\qquad C_w=\tfrac{16}{3}+64r_\gamma-40\tau,$$
-  forcing $K>0$ somewhere whenever $C_w\ge0$ (hence **both signs** occur for $r_\gamma\le -1/12$ and $\tau\le \frac{2}{15}+\frac{8}{5}r_\gamma$).
+**Direct ranges.** For $r_\gamma\ge0$ the witness from (1) still works. For negative ratios use $(bp^3)'=P^2+3TP$ to write
 
-As noted in §5.1, adding a finite $\alpha\int\sqrt{-g}R^2$ action term in [Asorey, Gorbar and Shapiro, Eqs. (6), (10), (15)–(18)](https://arxiv.org/html/hep-th/0307187v1#S2.E15) shifts the $\Box R$ coefficient $h$ (by $12\alpha$ under their covariant-metric minus variation) rather than adding a literal $\gamma R^2$ to the trace; the $\gamma R^2$ results above therefore treat a separate nonconformal modification and do not exhaust general nonconformal matter.
+$$
+A^2=64T^2+4P^2+32(bp^3)'=100T^2-36(T+P/3)^2+40(bp^3)'.
+$$
+
+In either expression the total derivative combines with $-4\tau\mathcal F'$ into a derivative of a function vanishing at both ends. A remainder of one weak sign, strict somewhere, forces that strict sign of $K$ somewhere: otherwise the flux is monotone and hence constant by §3. For $r_\gamma\le-1/12$ the first remainder is $(16/3+64r_\gamma)T^2+4r_\gamma P^2\le0$, strict wherever $p\ne0$. For $-4/75\le r_\gamma<0$ the second is $(16/3+100r_\gamma)T^2-36r_\gamma(T+P/3)^2\ge0$, strict where $A<0$ since $T<-3P/4$ there. This includes both threshold equalities.
+
+If $\tau=0$, **every** ratio gives $K>0$ somewhere. The continuous function $|b|^{3/4}|p|$ vanishes at zero and tends to zero at infinity but is positive somewhere (otherwise $(b^2)'=0$). Its positive maximum is attained inside a sufficiently large finite interval. There $b,p\ne0$, so stationarity of $|b^3p^4|$ gives $(b^3p^4)'=b^2p^3A/2=0$. Hence $T=-3P/4$ and $K=3P^2>0$.
+
+**Weighted argument in the gap $-1/12<r_\gamma<-4/75$, $\tau\ne0$.** The zero set of $b$ on $[0,\infty)$ is closed, contains zero and is bounded since $L\ne0$. Let $s_b$ be its last point. On $(s_b,\infty)$ choose $\mu>0$, $\nu=1+\mu$, $\omega=|b|^\mu$, and put
+
+$$
+\begin{aligned}
+J_\mu&=\tfrac13[96r_\gamma-4\tau\mu(6+8\nu)],\\
+\mathcal G&=\omega[-4\tau\mathcal F+4\tau\mu\,bpA+J_\mu bp^3],\\
+C_\mu&=\tfrac{16}{3}+64r_\gamma-32\tau\mu,\qquad
+B_\mu=r_\gamma(36-32\nu)-4\tau\mu\nu(4-\tfrac83\nu).
+\end{aligned}
+$$
+
+Since $\omega'/\omega=\mu p/b$, the $bpA'$ contributions in $\mathcal G'/\omega$ cancel, leaving
+$-4\tau\mathcal F'+4\tau\mu(T+\nu P)A+J_\mu(3TP+\nu P^2)$.
+The mixed coefficient in $K-\mathcal G'/\omega$ is $96r_\gamma-4\tau\mu(6+8\nu)-3J_\mu=0$, so
+
+$$
+\omega K=\mathcal G'+\omega(C_\mu T^2+B_\mu P^2). \tag{6}
+$$
+
+At $s_b$ the jets through $j$ are continuous and $b=0$; at infinity $p,q,j\to0$ and $b\to L$. Thus $\mathcal G$ tends to zero at each end. No differentiation of $\omega$ at a zero is needed. Also $p$ cannot vanish throughout this component, by its unequal limiting shift values.
+
+* If $\tau<0$, take $\mu=1/8$. Then $C_\mu=16/3+64r_\gamma-4\tau>0$, $B_\mu=-9\tau/16>0$, forcing $K>0$ somewhere.
+* If $\tau>0$, take $\mu=(16/3+64r_\gamma)/(32\tau)>0$, so $C_\mu=0$. When $B_\mu\ne0$, (6) forces its strict sign somewhere.
+* If both coefficients vanish, either weak sign of $K$ throughout the component would force $\mathcal G\equiv0$ by monotonicity. Then $bA'=\mu pA+J_\mu p^3/(4\tau)$. Using $8bT'=bA'-12pT$ and $bP'=2pT$ gives, for $\mathbf Y=(T,P)^{\mathsf T}$,
+
+$$
+\mathbf Y'=(\log|b|)'M_\mu\mathbf Y,\qquad
+M_\mu=\begin{pmatrix}\mu-\tfrac32 & (6\mu+J_\mu/(4\tau))/8\\ 2 & 0\end{pmatrix}.
+$$
+
+The derivative of $\exp(-M_\mu\log|b|)\mathbf Y$ is zero, without dividing by $p$ or requiring $b$ to be monotone. At infinity the matrix exponential has a finite invertible limit and $\mathbf Y\to0$. Thus the constant is zero and invertibility at each interior point gives $p\equiv0$, a contradiction. **Both signs** occur in this case. For instance at $r_\gamma=-4/63$, the stated $C_\mu=0$ choice for $\tau=1/10,25/126,1$ gives respectively $B_\mu>0,=0,<0$, with $\mu=1/5$ at equality.
+
+**Failure of a universal positive witness.** Work in unit lengths with $c=1,\tau=-1$. Define $K_{\rm base}=16T^2/3+4\mathcal F'$ using the *perturbed* wall below, so $K=K_{\rm base}+r_\gamma A^2$. Start with $b_0=s/(1+s)$, for which $A_0=(6-16s)/(1+s)^4$ has the single simple zero $s_0=3/8$. Take a smooth cutoff $0\le\chi\le1$ supported in $(-1,1)$, one near zero, and set
+
+$$
+b=b_0-(s-s_0)^4\chi((s-s_0)/\epsilon).
+$$
+
+Choose a closed interval about $s_0$ inside $(0,1)$ on which $A_0'$ is strictly negative. For sufficiently small $\epsilon$ the support lies inside this interval and the changes in derivatives of order $i\le3$ are $O(\epsilon^{4-i})$ uniformly. Thus $A'$ remains negative there. The jets through order three at $s_0$ are unchanged; in particular $A(s_0)=0$, still the only zero. The change in $k(s_0)$ is $-24$, so $4\mathcal F'$ changes by $-768(3/11)^3$ there and
+
+$$
+K_{\rm base}(s_0)=-2735573760/214358881<0.
+$$
+
+Fix this wall. By continuity $K_{\rm base}<0$ on an open neighborhood $\mathcal U$ of $s_0$ inside $(0,1)$. **On the tail** $s\ge2$ the unperturbed expressions $T=-2s/(1+s)^4$ and $\mathcal F'=(-192s^3+344s^2-80s)/(1+s)^8$ give
+$$
+(1+s)^8K_{\rm base}=-768s^3+(1376+64/3)s^2-320s<0.
+$$
+Thus every negative $r_\gamma$ works there and on $\mathcal U$, even though $A^2\to0$ at infinity. **Only on the compact remainder** $\mathcal C=[0,2]\setminus\mathcal U$ do we use $\min_{\mathcal C}A^2>0$. Taking
+$r_\gamma=-1-\max_{\mathcal C}\max(0,K_{\rm base})/\min_{\mathcal C}A^2$
+gives $K<0$ there too. This disproves the positive-sign extension, not noncancellation.
+
+**A further two-sign region.** In (6) take $\mu=5/4$. Then $B_\mu+9C_\mu/16=3$ and $(\omega bp^3)'=\omega(3TP+\nu P^2)$, giving
+
+$$
+\omega K=(\mathcal G-\tfrac12 C_\mu\omega bp^3)'
++\omega[C_\mu(T+\tfrac34 P)^2+3P^2],\qquad C_\mu=\tfrac{16}{3}+64r_\gamma-40\tau.
+$$
+
+Again both endpoint limits of the flux are zero. Even at $C_\mu=0$ the last square forces a positive witness. Thus both signs occur for $r_\gamma\le-1/12$ and $\tau\le2/15+8r_\gamma/5$. This is sufficient, not a complete sign classification.
 
 ### 4.3 Quantitative error lower bounds on compact $C^4$ transitions (`P05g`–`P05g.1`)
 
-At fixed $s$, minimizing $\max_{z_*\in\{0,1/2,1\}}|D_\gamma(s,sz_*)|$ over arbitrary affine additions $m(s)+n(s)u$ yields $|c|s^2|K(s)|/8$ (since $|\delta_s D_\gamma|=|c|s^2|K|/2$ has weight sum $4$, with equality for the Chebyshev residual $\frac18 cs^2 K(8z_*^2-8z_*+1)$).
+At fixed $s>0$, minimizing $\max_{z_*\in\{0,1/2,1\}}|D_\gamma(s,sz_*)|$ over the two affine coefficients gives exactly $|c|s^2|K(s)|/8$. Indeed $|\delta_sD_\gamma|=|c|s^2|K|/2$ and the absolute weights sum to four. Equality is attained by leaving the residual $cs^2K(8z_*^2-8z_*+1)/8$: the quadratic coefficient is unchanged and the parenthesis alternates $1,-1,1$. Its magnitude is at most one throughout $[0,1]$, so the same optimum holds over all angles, including the zero-error case $K=0$.
 
-Now let $b\in C^4(\mathbb R)$ vanish on $[0,s_1]$ and equal $L\ne0$ on $[s_2,\infty)$ for $0<s_1<s_2$, with $W=s_2-s_1$, $x=(s-s_1)/W\in[0,1]$, and $y(x)=b(s_1+Wx)/L$ (note that [Rodal's](https://arxiv.org/html/2512.20738v1#S6) $\tanh$ profile is not compactly supported). Let bars denote $T,P,A,\mathcal{F},K$ formed from $y$ in $x$, so $K=L^4\bar K/W^4$, and let $\mathcal{E}=\sup_{s\in[s_1,s_2],\,z_*\in\{0,1/2,1\}}|D_\gamma(s,sz_*)|$. Integrating $s^{-2}\mathcal{E}\ge |c||K|/8$ over $[s_1,s_2]$ via $\int_0^1(s_1+Wx)^{-2}\,dx=1/(s_1 s_2)$ gives
+Suppose $b\in C^4(\mathbb R)$ vanishes on $[0,s_1]$ and equals $L\ne0$ on $[s_2,\infty)$, $0<s_1<s_2$. Set $W=s_2-s_1$, $\xi=(s-s_1)/W$, $Y(\xi)=b(s_1+W\xi)/L$. Thus $Y(0)=0$, $Y(1)=1$, and its first four derivatives vanish at both ends. Bars denote expressions formed from $Y$ with derivatives in $\xi$. Then $T,P,A$ scale by $L^2/W^2$, $\mathcal F$ by $L^4/W^3$, and $K=L^4\bar K/W^4$. Let $\mathcal E$ be the supremum of $|D_\gamma|$ on the transition at the three samples. Integrating $\mathcal E/(s_1+W\xi)^2\ge |c|L^4|\bar K|/(8W^4)$ on the unit interval gives
 
 $$
-\mathcal{E}\ge\frac{|c|\,s_1 s_2\,L^4}{8W^4}\int_0^1|\bar K(x)|\,dx.
+\mathcal E\ge\frac{|c|s_1s_2L^4}{8W^4}\int_0^1|\bar K|\,d\xi. \tag{7}
 $$
 
-Because $\bar{\mathcal{F}}(0)=\bar{\mathcal{F}}(1)=0$, the $\Box R$ flux drops out of $\int_0^1\bar K\,dx$:
+This uses $\int_0^1(s_1+W\xi)^{-2}d\xi=1/(s_1s_2)$, not integrability of arbitrary affine additions. It is automatic if $\mathcal E=\infty$.
 
-- **Explicit $h$-independent bounds (`P05g`):** Integration by parts and Cauchy–Schwarz give $\int_0^1\bar T=-\int_0^1\bar P\le -1$ and $\int_0^1\bar T^2\ge1$. Thus for $r_\gamma\ge0$ (in particular $\gamma=0$), $\int_0^1\bar K\ge\frac{16}{3}$, yielding the shape- and $h$-independent lower bound
-  $$\mathcal{E}\ge\frac{2|c|\,s_1 s_2\,L^4}{3(s_2-s_1)^4}$$
-  (for the scaled §1 compact witness with $L=-2$, $s_1=\ell^2$, $s_2=2\ell^2$ and $\gamma=0$, this gives $\mathcal{E}\ge 64|c|/(3\ell^4)$). Similarly, $\int_0^1\bar K\ge\frac{16}{3}+84r_\gamma$ on $[-4/75,0]$ (interpolating to $\int_0^1\bar K\ge\frac{64}{75}$ at $r_\gamma=-4/75$), and $\int_0^1\bar K\le 4r_\gamma<0$ for $r_\gamma\le -1/12$. For the explicit $C^4$ polynomial transition $y'(x)=630x^4(1-x)^4$, $y(0)=0$, exact integration confirms $\int_0^1\bar T^2=1030323504/73465381$, $\int_0^1\bar A^2=68274476256/73465381$, $\int_0^1\bar{\mathcal{F}}'=0$, and $\int_0^1\bar K|_{r_\gamma=-4/75}=2726107776/108037325>64/75$.
-- **All coefficient ratios (`P05g.1`):** For $\tau\ne0$ and $\delta=\min\big(\frac16,|\tau|/(12+169|r_\gamma|)\big)$, working backwards from $x=1$ to the first point where $|y''|=\delta$ gives $|y'|\le\delta$, $\frac12\le y\le\frac32$, $|\bar A|\le 13\delta$, $\frac{16}{3}\bar T^2\le 12\delta^2$, and $|\bar A|\ge 3\delta$ at the hit; integrating $4\tau\bar{\mathcal{F}}'=\frac{16}{3}\bar T^2+r_\gamma\bar A^2-\bar K$ and $\bar A'=\bar{\mathcal{F}}/y^2$ from $x=1$ yields $3\delta\le 4\sup|\bar{\mathcal{F}}|\le[(12+169|r_\gamma|)\delta^2+\int_0^1|\bar K|]/|\tau|$, hence $\int_0^1|\bar K|\ge 2|\tau|\delta$. For $\tau=0$, maximizing $|y|^{3/4}|y'|$ gives $\bar A=0$, $|y'|\ge\frac47$, and $\bar K=3(y')^4$, yielding $\mathcal{E}\ge\frac{3|c|s_1^2 L^4(4/7)^4}{8W^4}$ for any $r_\gamma$.
+**Bounds independent of $h$.** In the signed integral both $\bar{\mathcal F}$ and $Y(Y')^3$ have zero boundary differences. Write $\int$ for integration over $[0,1]$. Integration by parts gives $\int\bar T=-\int\bar P$, with $\int\bar P\ge(\int Y')^2=1$ and $\int\bar T^2,\int\bar P^2\ge1$. Applying the two decompositions of §4.2 gives
+
+$$
+\begin{array}{ll}
+\int\bar K\ge16/3 & (r_\gamma\ge0),\\
+\int\bar K\ge16/3+84r_\gamma & (-4/75\le r_\gamma\le0),\\
+\int\bar K\le4r_\gamma\int\bar P^2\le4r_\gamma<0 &(r_\gamma\le-1/12).
+\end{array}
+$$
+
+Indeed, at $-4/75$ the integral is $(48/25)\int(\bar T+\bar P/3)^2\ge(48/25)(2/3)^2=64/75$; interpolate linearly to zero ratio. At $-1/12$ the $\bar T^2$ coefficient in the first decomposition vanishes but the $\bar P^2$ term remains. Since $\int|\bar K|\ge|\int\bar K|$, for $r_\gamma\ge0$ (7) implies
+
+$$
+\mathcal E\ge\frac{2|c|s_1s_2 L^4}{3(s_2-s_1)^4}.
+$$
+
+For the scaled §1 example $L=-2$, $s_1=\ell^2$, $s_2=2\ell^2$ this is $64|c|/(3\ell^4)$. It bounds the uniform size of any omitted correction required to cancel the samples, not a measured maximum. As an algebraic example, $Y'=630\xi^4(1-\xi)^4$, $Y(0)=0$ integrates to $Y(1)=1$ and joins the constants in $C^4$. Termwise integration gives $\int\bar T^2=1030323504/73465381$, $\int\bar A^2=68274476256/73465381$, $\int\bar{\mathcal F}'=0$ and at $r_\gamma=-4/75$, $\int\bar K=2726107776/108037325$.
+
+**Absolute bounds for every ratio.** For $\tau\ne0$ set $\eta=\min(1/6,|\tau|/(12+169|r_\gamma|))$. Starting at $\xi=1$ move backwards to the first hit $|Y''|=\eta$. It exists: otherwise $Y'(1)=0$ gives $|Y'(\xi)|\le\eta(1-\xi)$ and $1\le\eta/2$. On the terminal interval up to this hit, $|Y'|\le\eta$ and $|Y-1|\le\eta/2$, in particular $1/2\le Y\le3/2$. Thus $|\bar A|\le12\eta+6\eta^2\le13\eta$, $16\bar T^2/3\le12\eta^2$, while at the hit $|\bar A|\ge4\eta-6\eta^2\ge3\eta$. Integrate $4\tau\bar{\mathcal F}'=16\bar T^2/3+r_\gamma\bar A^2-\bar K$ from the flat end, then $\bar A'=\bar{\mathcal F}/Y^2$ there. Both primitives vanish at $1$ and the interval has length at most one, so
+
+$$
+3\eta\le4\sup_{\rm terminal}|\bar{\mathcal F}|
+\le\frac{(12+169|r_\gamma|)\eta^2+\int|\bar K|}{|\tau|}.
+$$
+
+Hence $\int|\bar K|\ge2|\tau|\eta$ in (7). This estimate degenerates as $\tau\to0$.
+
+For $\tau=0$ put $M=\max|Y|\ge1$. Integrating the derivative of $|Y|^{7/4}$ from zero to a point attaining $M$ gives $\max |Y|^{3/4}|Y'|\ge4M^{7/4}/7$. This positive maximum is interior. There $|Y'|\ge4M/7$, $\bar A=0$ by §4.2 and $\bar K=3(Y')^4$. The fixed-sphere estimate, using $s\ge s_1$, gives $\mathcal E\ge3|c|s_1^2L^4(4/7)^4/(8W^4)$ for any $r_\gamma$. No monotonicity, absence of overshoot or sharpness of the integrated bounds is assumed.
 
 ## 5. Conformal trace corollary, limits, and comparison
 
 ### 5.1 Conformal trace corollary and physical scales
 
-The trace basis is motivated by the four-dimensional conformal anomaly ([Duff, hep-th/9308075, Eqs. (21)–(25), (30)–(31)](https://arxiv.org/pdf/hep-th/9308075); [Asorey, Gorbar and Shapiro, hep-th/0307187, Eqs. (6)–(15)](https://arxiv.org/pdf/hep-th/0307187); [Mottola and Vaulin, gr-qc/0604051, Eqs. (3.4)–(3.6b)](https://arxiv.org/pdf/gr-qc/0604051)). With $c_{\rm light}=1$, $\kappa=8\pi G_{\rm N}$ and $\ell_P^2=\hbar G_{\rm N}$, tracing the semiclassical equation $G_{ab}+\Lambda g_{ab}=\kappa(T^Q_{ab}+T^{\rm add}_{ab})$ gives $R-4\Lambda+\kappa\operatorname{tr}(T^Q+T^{\rm add})=0$. Under the standard free-field conformal trace
+Assume a **smooth** wall spacetime and an admissible renormalized state (e.g. Hadamard) obeying the following pointwise trace prescription. The bare wall jets do not justify this assumption. Tracing $G_{ab}+\Lambda g_{ab}=\kappa(T^Q_{ab}+T^{\rm add}_{ab})$ and multiplying by $-1$ gives $R-4\Lambda+\kappa\operatorname{tr}(T^Q+T^{\rm add})=0$. Use the gravitational part of the conformal trace [2, (21)–(25), (30)–(31); 3, (3.4)–(3.6b)]:
 
 $$
-\operatorname{tr}T^Q=\frac{\hbar}{(4\pi)^2}\left(w C^2-a_E E_4+d_B\Box R\right),
+\operatorname{tr}T^Q=\frac{\hbar}{(4\pi)^2}(w_C C^2-a_E E_4+d_B\Box R),\qquad
+(c,e,h)=\frac{\ell_P^2}{2\pi}(w_C,-a_E,d_B).
 $$
 
-with $120w=N_s+6N_D+12N_v$ and $360a_E=N_s+11N_D+62N_v$ for $N_s$ massless real conformal scalars, $N_D$ Dirac fermions and $N_v$ Maxwell vectors, one obtains $D=0$ with
+For free massless real conformal scalars (coupling $1/6$), four-component Dirac fields and Maxwell fields, respectively,
+$120w_C=N_s+6N_D+12N_v$ and $360a_E=N_s+11N_D+62N_v$.
+In [3]'s notation, restoring $\hbar$ in their coefficients, $h=\kappa(b''_{\rm MV}-2b'_{\rm MV}/3)$; extra background gauge terms are not assumed. The least nonempty ordinary field content gives $c=\ell_P^2/(240\pi)$ and $e=-\ell_P^2/(720\pi)$, one scalar. The theorem needs no positive lower threshold on $|c|$ or speed and postulates no variable effective Newton coupling.
 
+**Subtraction convention.** Define $T_{ab}=-2(\delta S/\delta g^{ab})/\sqrt{-g}$. Adding $+\alpha\int\sqrt{-g}R^2\,d^4x$ to the **matter** action gives $\Delta h=-12\kappa\alpha$. Indeed under $\delta g_{ab}=2\psi g_{ab}$, $\delta R=-2\psi R-6\Box\psi$; thus $\delta S_{\rm ct}=-12\alpha\int\sqrt{-g}\,R\Box\psi\,d^4x=\int\sqrt{-g}\,\psi\,\Delta\operatorname{tr}T\,d^4x$ for compactly supported $\psi$. Integrating by parts twice gives the stated sign. Asorey, Gorbar and Shapiro [4, (6), (9)–(10), (12)–(15)] instead use a **minus** variation against the **covariant** metric and report $+12\alpha$ in their trace. Neither convention adds a literal $\gamma R^2$ to the trace.
+
+**Corollary.** If $-4\Lambda+\kappa\operatorname{tr}T^{\rm add}=m(s)+n(s)u$, the trace equation is $D=0$. By (1) it cannot hold on every sphere for nonzero net $c$, whatever the constant Euler and box coefficients. A freely chosen quadratic angular coefficient can cancel the projection; a prescribed non-affine source need not do so. This is not a classification of nonconformal matter, a quantum state construction, or an exclusion of approximate or reduced-order solutions.
+
+### 5.2 Amplitude, derivatives and error scale
+
+Define $\mathcal R_i$ as the global supremum of absolute frame components of $\nabla^i\mathrm{Riem}$ for $i=0,1,2$ in §2's frame. Test simultaneously
 $$
-(c,e,h)=\frac{\ell_P^2}{2\pi}(w,-a_E,d_B)
+d^2\mathcal R_0,\qquad d\mathcal R_1/\mathcal R_0,\qquad d^2\mathcal R_2/\mathcal R_0,\qquad
+d=\max(\ell_P,\sqrt{|c|},\sqrt{|e|},\sqrt{|h|},\sqrt{|\gamma|}).
+$$
+These are relative to **global** amplitude, not pointwise ratios at zeros or bounds over arbitrary boosts. Dilation $b(s)=b_{\rm unit}(s/\ell^2)$ scales $\mathcal R_i$ by $\ell^{-2-i}$ and $K$ by $\ell^{-8}$. For fixed coefficient ratios the three-angle signal at fixed $\sigma$ therefore scales as $|c|/\ell^4$.
+
+Here are conservative component bounds. At unit length let $D_i$ bound all order-$i$ ordinary spatial derivatives of $b$ for $1\le i\le4$, and $D_0=\max(1,\sup|b|)$. By §2 each curvature component has at most one Hessian in absolute coefficient sum (possibly multiplied by $b$) and at most four gradient products: in $R_{0ijk}$ the common Hessian terms cancel. Thus bounds for curvature and its first two ordinary derivatives are
+$$
+U_0=D_0D_2+4D_1^2,\quad U_1=D_0D_3+9D_1D_2,\quad
+U_2=D_0D_4+10D_1D_3+9D_2^2 .
+$$
+The connection and its spatial derivative are bounded by $D_1,D_2$. The frame derivative costs at most $D_0$ times a spatial derivative by stationarity. Counting four connection slots, then five, each summed over four indices, yields
+$$
+\mathcal R_0\le U_0,\quad \mathcal R_1\le V_1=D_0U_1+16D_1U_0,\quad
+\mathcal R_2\le D_0[D_1U_1+D_0U_2+16(D_2U_0+D_1U_1)]+20D_1V_1 .
 $$
 
-whenever $-4\Lambda+\kappa\operatorname{tr}T^{\rm add}$ is affine in $u=s\cos^2\theta$ on each sphere. The finite $\int\sqrt{-g}R^2$ action counterterm ambiguity shifts only $h$ (not a literal $\gamma R^2$ trace term), so arbitrary $d_B\in\mathbb R$ is covered automatically.
+* **Rational wall.** Differentiating $1-(1+\sigma)^{-1}$ with each dimensionless coordinate bounded by $\sqrt{1+\sigma}$ gives $(D_0,\ldots,D_4)=(1,2,10,72,696)$ as upper bounds. Hence $1\le\ell^2\mathcal R_0\le26$ (use $R_{0313}$ at zero), $\ell^3\mathcal R_1\le1084$, $\ell^4\mathcal R_2\le60000$. For one scalar, $h=\gamma=0$, $d=\ell_P$ and $\ell=10^6\ell_P$, the three tests are at most $2.6\times10^{-11},0.001084,6\times10^{-8}$. At $\sigma=1$ the shift is $1/2$, $p=1/(4\ell^2)$ and $\delta_sD=c/(24\ell^4)\simeq5.53\times10^{-29}\ell_P^{-2}$, a sample, not an extremum. One of the three residual magnitudes is at least a quarter of this difference.
+* **Compact walls.** For §1's $L=-2$ transition at $\sigma=3/2$, $b=-1$, $p=-4/\ell^2$, $q=0$, giving axial $R=208/\ell^2$, $R_{0101}=-104/\ell^2$ and equatorial $G_{00}=-24/\ell^2$. For §4.3's polynomial with the same plateaus $p=-315/(64\ell^2)$ at the midpoint and $q=0$. Both have $\ell^2\mathcal R_0\ge104$. For explicit upper bounds put $D_0=2$, $D_i=8192^i$ for $1\le i\le4$. To see sufficiency, Cauchy's derivative estimate on $|\zeta-\xi|=\xi/2$ gives $|H^{(i)}(\xi)|\le i!(2/\xi)^i e^{-1/(2\xi)}\le(i!)^2 4^i$ for $\xi>0$. The denominator $H(\xi)+H(1-\xi)\ge e^{-2}$ on $[0,1]$. Differentiating its product with the quotient $Y$ gives $|Y^{(i)}|\le(i!)^2 128^i$ by induction: after dividing by $(i!)^2 4^i$ the bound is $e^2(1+2\sum_{a=0}^{i-1}32^a)\le32^i$ for $i\ge1$. The polynomial satisfies the same bounds by expansion (for $i=1$ use $630/256$). Thus $|d^i b_{\rm unit}/d\sigma^i|\le2(1024)^i$ up to order four. For $\sigma\le2$ the spatial chain rule gives coefficient sums at most $4^i$ (at fourth order $64+96+12$), proving the stated $D_i$. Consequently $\ell^2\mathcal R_0\le6(8192)^2$, $\ell^3\mathcal R_1\le118(8192)^3$, $\ell^4\mathcal R_2\le3010(8192)^4$. Even these loose bounds put all three tests below $10^{-5}$ at $\ell=10^{18}d$. The polynomial is only a $C^4$ test, not a smooth field background.
+* **Other tails.** For each fixed small bump of §4.2, derivatives through order four are bounded on the changed compact interval and the rational tail is unchanged, so the same dilation powers give simultaneous smallness for fixed coefficients. In contrast neither oscillatory control admits these global bounds. At unit scale the axial scalar in §1 has $s$-derivative $8\cos s+O(1/s)$; in §4.1 its leading derivative is $64\pi^3\sqrt{s}\sin(\pi s^2)+O(s^{-1/2})$ by (2). Multiplying by $2\sqrt{s}$ gives an unbounded axial frame derivative in both cases, hence unbounded $\mathcal R_1$ at every fixed scale.
 
-**Corollary (scoped).** On any smooth four-dimensional stationary, constant-velocity, unit-lapse, flat-slice radial Alcubierre wall along one axis satisfying the wall endpoint hypotheses, the **exact** pointwise trace equation $R-4\Lambda+\kappa\operatorname{tr}(T^Q+T^{\rm add})=0$ with the anomaly trace above, net $c\ne0$ (e.g., $c=\ell_P^2/(240\pi)$ for one real conformal scalar), arbitrary $e,h\in\mathbb R$, and $\operatorname{tr}T^{\rm add}$ affine in $\cos^2\theta$ cannot hold on every sphere.
+These are finite-order kinematic tests. A logarithmic derivative bound into a flat plateau would be different: a uniform first-derivative bound proportional to the local tensor norm would propagate zero by Grönwall's inequality along spatial curves. No omitted-term estimate is supplied by smallness alone; (7) is a necessary error scale, not a comparison with a computed effective-theory remainder.
 
-### 5.2 Scope limits
+### 5.3 Stresses and global geometry
 
-- **Prescribed exact equation, not EFT or general sources:** Here the residual is **prescribed**, not derived from a renormalized quantum state on a curved wall. Any additional trace with a $\cos^4\theta$ harmonic can cancel (5). Moreover, rescaling a smooth wall by $s\mapsto s/\ell^2$ at macroscopic thickness $\ell\gg\ell_P$ makes curvature and covariant derivatives simultaneously small in Planck units while $|\delta_s D|=O(|c|/\ell^4)$ (for $b=\sigma/(1+\sigma)$ at $\sigma=1$, $h=0$, one scalar and $\ell=10^6\ell_P$, $\delta_s D=c/(24\ell^4)\approx 5.53\times 10^{-29}\ell_P^{-2}$; for the scaled compact witness of §4.3, $\mathcal{E}\ge 64|c|/(3\ell^4)$). Thus (1) excludes an *exact* trace solution, but does **not** prove an effective-field-theory obstruction above omitted higher-curvature truncation errors.
-- **Energy conditions:** On every nontrivial wall, the axial null contractions $G(e_0\pm e_1,e_0\pm e_1)=\pm 4p$ imply that the total geometric tensor $G/\kappa$ violates NEC, WEC, DEC, and SEC globally at changing axial points. By contrast, all four energy conditions for $T^Q$ and for the residual tensor $G-\kappa T^Q$ are **undetermined** by a scalar trace equation alone; no matter realization is implied.
-- **Stationarity and metric subclass:** The proof gives no time-dependent extension (the frame derivatives and stationary $\Box R$ in (4) require time independence; a separate reduced axial front–back parity test for time-dependent pulses is formalized in [`alcubierre-axial-trace`](../proofs/alcubierre-axial-trace/), plain receipt 172) and does not cover non-unit lapse, non-flat spatial slices, or non-radial shift profiles.
+At an axial point with $p\ne0$, $G(e_0\pm e_1,e_0\pm e_1)=\pm4p$. One sign violates the null energy condition (NEC); the weak, dominant and strong conditions (WEC, DEC, SEC) also imply NEC by timelike limits. Such a point exists for each wall by Appendix A.1. “Fails” means failure somewhere, not for every observer. The cosmological term drops out on null vectors.
 
-### 5.3 Prior work
+| Tensor on each nontrivial example | NEC | WEC | DEC | SEC |
+|---|---|---|---|---|
+| Geometric total $G/\kappa$ or $(G+\Lambda g)/\kappa$ | fails | fails | fails | fails |
+| Quantum $T^Q$ specified only by trace | unknown | unknown | unknown | unknown |
+| Residual $(G+\Lambda g)/\kappa-T^Q$ | unknown | unknown | unknown | unknown |
+| Independently postulated $T^{\rm add}$ with affine trace | unknown | unknown | unknown | unknown |
 
-- [Rodal, *Gen. Relativ. Gravit.* 55, 134 (2023)](https://link.springer.com/article/10.1007/s10714-023-03182-9) (checked on [arXiv:2512.20738v1, HTML §6 Eqs. (19)–(23)](https://arxiv.org/html/2512.20738v1#S6); PDF Eqs. (9)–(12), Appendix A) gives closed expressions for the Einstein trace, trace-adjusted Ricci square and Weyl square; his $G,r_1,I$ correspond here to $-R,J-R^2/4,C^2$, respectively. [Mattingly et al., arXiv:2010.13693](https://arxiv.org/abs/2010.13693) also compute constant-speed Alcubierre invariants, and [Varieschi and Burstein, arXiv:1208.3706, Eqs. (3)–(9)](https://arxiv.org/pdf/1208.3706) instead vary a Weyl action to obtain a Bach equation rather than this trace law. The curvature invariants themselves are not the contribution claimed here, and the $h=0$ projection follows readily from those published formulas plus nontriviality; the distinctive step here is handling **arbitrary constant $h$** via the vanishing-endpoint flux $\Phi$ in (5) (and the uniform compact-transition bounds of §4.3).
-- [Lobo and Visser, gr-qc/0406083, Eqs. (11)–(12) and Appendix A](https://arxiv.org/pdf/gr-qc/0406083) obtain the negative Eulerian density and orthonormal Einstein components; $p=v f'(\sqrt{s})/(2\sqrt{s})$ reproduces their density and axial $2p$ after relabeling axes and restoring $8\pi G_{\rm N}$. [Santiago, Schuster and Visser, *Phys. Rev. D* 105, 064038 (2022), arXiv:2105.03079](https://arxiv.org/abs/2105.03079) establish NEC/WEC/DEC/SEC violation for generic warp drives across all observers. [Rodal, arXiv:2512.18008, §4.2, Fig. 6](https://arxiv.org/html/2512.18008v1#S4.F6) identifies a type-IV axial cut for his Alcubierre example; the interval result in Appendix A.1 uses $p(r)\ne0$ and makes no claim on flat plateaus, while non-circularity reconciles it with [Martín-Moruno and Visser, *Phys. Rev. D* 103, 124003 (2021)](https://arxiv.org/pdf/2102.13551).
-- [Pfenning and Ford, *Class. Quantum Grav.* 14, 1743 (1997), gr-qc/9702026](https://arxiv.org/abs/gr-qc/9702026) constrain Alcubierre wall thickness and total negative energy via flat-space quantum inequalities. [Hiscock, gr-qc/9707024, Eqs. (17)–(24)](https://arxiv.org/pdf/gr-qc/9707024) studies a two-dimensional conformal field in a stationary, asymptotically empty state and finds a freely falling divergence at a superluminal horizon (Eqs. (23)–(24)). [Finazzi, Liberati and Barceló, arXiv:0904.0141](https://arxiv.org/abs/0904.0141) study dynamical superluminal bubbles and growing stress near the front white horizon. Neither a horizon, a speed threshold, nor a worldline quantum inequality enters (5).
+Here $G-\kappa T^Q$ when $\Lambda=0$ is a geometrized **residual tensor**, not realized matter. No full conserved source follows from $D$ or the mode scalar. The table does not posit an admissible quantum state on a rough wall.
 
-A targeted search for competing results on Alcubierre curvature invariants, conformal trace equations and semiclassical backreaction found no equivalent signed three-angle inequality with arbitrary $h$ and affine trace additions (nor the uniform error bounds of §4.3). This is a limited comparison, not a claim of priority.
+**Domain.** On the full $\mathbb R^4$ chart $g^{tt}=-1$ and every future causal curve has $|d\mathbf x/dt-b\hat x|\le1$. The bounded shift gives a spatial limit at any finite endpoint in $t$, allowing continuation. Thus the slices are Cauchy. A restriction to a flat plateau can satisfy $D=0$ for $m=n=0$, but extends to the displayed wall; there (1) forces a nonzero sample in the transition. Likewise a single angular cut can be canceled by $m$ and tests no three-angle relation. Global hyperbolicity alone does not decide affine completeness.
+
+**Complete examples.** For the rational wall, $|b|<1$ and $(1-b^2)^{-1}\le1+\sigma$. Along an affinely parametrized geodesic $\Gamma$, stationarity and metric compatibility give constants $E_{\rm geo}=-g(\partial_t,\dot\Gamma)=(1-b^2)\dot t+b\dot x$ and $\varepsilon_{\rm geo}=g(\dot\Gamma,\dot\Gamma)$. Thus
+$$
+\dot x^2+(1-b^2)(\dot y^2+\dot z^2)=E_{\rm geo}^2+(1-b^2)\varepsilon_{\rm geo}.
+$$
+Thus spatial speed grows at most linearly in spatial radius, so positions and spatial velocities stay bounded on finite affine intervals, and then so does $\dot t$. The smooth geodesic ODE continues every geodesic. The same argument applies to the small bump (still $0\le b<1$) and §4.1: there $-1/2<b\le\sigma/(1+\sigma)$, using $1-\cos(\pi\sigma^2)\le\pi^2\sigma^4/2$ up to $1/2$ and $2/(1+\sigma)^{7/2}$ as the perturbation bound thereafter. These full spacetimes admit no proper connected smooth isometric extension: a sufficiently short geodesic in a convex normal neighborhood across a boundary would have to exit a geodesically complete open image. For the rational profile and sufficiently small bump, $b$ is increasing. The left-going axial null ray $dx/dt=b(x^2)-1$ is achronal: $t+\int_0^x [1-b(\lambda^2)]^{-1}d\lambda$ is constant there and strictly increases along every future timelike curve since $b(s)\ge b(x^2)$.
+
+**Incomplete examples.** For either monotone $-2$ compact transition, at $x=\ell\sqrt{3/2},\,y=z=0$ the null Killing orbit of $\mathcal T=\partial_t=e_0+e_1$ satisfies $\nabla_{\mathcal T}\mathcal T=b_x\mathcal T$ by $\nabla_{\mathcal T}\mathcal T=-\nabla(g_{tt})/2$. Here $b_x=2xp<0$, so the affine increment is proportional to $e^{b_xt}dt$, integrable at future infinity. On that entire fixed-$x$ plane $b\le-1$, so future timelike crossings require $dx/dt<0$: the orbit is achronal. Its Ricci contraction $4p$ becomes proportional to $4p e^{-2b_xt}$ on the affine tangent and diverges at the finite end. This excludes a regular $C^2$ continuation of that geodesic, not every extension of the spacetime. By contrast replacing $-2$ by $0<|L|<1$ on either transition makes $(1-b^2)^{-1}$ uniformly bounded and gives completeness by the preceding argument.
+
+For the §1 sine tail at $x=\ell\sqrt\pi$, $y=z=0$, $b=1$, $p=1/(\pi\ell^2)$, so $\mathcal T=e_0-e_1$, $b_x>0$: the analogous orbit is past incomplete with affine Ricci divergence from $-4p$. It is **not** achronal. A future timelike path can travel along increasing $x$ to the sphere $s=5\pi\ell^2/2$, traverse it slowly to the opposite pole since $|b|<1$ there, and return along increasing $x$ to the starting spatial point (on axial legs take $dx/dt=b+1/2$). None of these arguments asserts an averaged null energy result or requires completeness for (1).
+
+### 5.4 Prior work and scope
+
+Rodal [5] gives the closest invariant calculation. His $G,r_1,I$ are $-R,J-R^2/4,C^2$, with **no** extra $1/4$ in $r_1$. At constant velocity $f_{ti}=-vf_{Xi}$ in laboratory coordinates, so $vf_i=b_i$ and $v(vff_{Xi}+f_{ti})=b\,b_{xi}$. These substitutions in the derivative expressions apply beyond the illustrated $\tanh$ profile, which has no exact flat ends as required by §4.3. The $h=0$ projection follows readily from such expressions and nontriviality; the step here is the vanishing-endpoint flux for arbitrary constant $h$ and the compact error estimates. Mattingly et al. [6] also compute constant-speed invariants; Varieschi and Burstein [7] instead vary a Weyl action and obtain a Bach tensor equation.
+
+Lobo and Visser [8] give the Eulerian density and Einstein components: relabeling their travel axis $z$ and using $vf'(\sqrt s)/\sqrt s=2p$ reproduces the axial mixed time-space entry before raising the time index. Santiago, Schuster and Visser [9] discuss Alcubierre NEC violation and a broader localized warp-drive argument; the present axial test needs no spatial falloff of curvature. Rodal [10] reports a type-IV axial cut for his profile, not a theorem on flat plateaus. Appendix A addresses circularity [11,12].
+
+Pfenning and Ford [13] use a locally flat quantum inequality and a wall approximation to estimate thickness and negative energy. Hiscock [14] uses a stationary asymptotically empty state in two dimensions; (21)–(22) alone use singular coordinates, while (23)–(24) test the freely falling divergence at a superluminal horizon. Finazzi, Liberati and Barceló [15] instead find growing white-horizon stress in a dynamical $1+1$ model. No horizon, superluminal speed or sampling inequality enters (5). The comparison is limited, not a priority claim. Time dependence changes the frame derivatives and (4); no result here covers pulses, non-unit lapse, non-flat spatial slices or non-radial shifts.
 
 ## 6. Verification boundary
 
-Two distinct verification layers apply to this note:
+**Public reduced statement and solution.** The [pinned export](https://github.com/benbromhead/alcubierre_metric/tree/c0f2604c0872542d0eaf5c492eb22633361be664/research/proofs/alcubierre-mode-trace) supplies [Challenge](../proofs/alcubierre-mode-trace/Challenge.lean), [Main](../proofs/alcubierre-mode-trace/src/Main.lean), `src/Statements.lean` (imports Mathlib), the toolchain, Lake file, lock, comparator configuration, checksums and [receipt](../proofs/alcubierre-mode-trace/receipts.json). The seven public input hashes agree with the export map. Challenge and Main share the first 73 lines: `mode`, `Wall` (two-sided `HasDerivAt` including zero), `restPossible`, `riemSq`, `ricSq`, `scalar`, `density`, `boxR`, `residual`. These are the formulas in Appendix A and (2)–(4), **not** tensor definitions in Lean.
 
-1. **Lean formal root (reduced formulas only):** The formal project [`alcubierre-mode-trace`](../proofs/alcubierre-mode-trace/) (replay guide: [`research/proofs.md`](../proofs.md)) names the conjunction `WarpSource.subvacuum_and_source_obstruction` (`Challenge.lean:75–88`, `src/Main.lean:260–277`). The existing **plain** comparator receipt **114** ([`receipts.json`](../proofs/alcubierre-mode-trace/receipts.json)) records `accepted`, exit code `0`, with `nanoda` and `lean-default`:
+`WarpSource.subvacuum_and_source_obstruction` (Challenge 75–88, Main 260–277) asserts the mode neighborhoods and positive integral, existence of the **unit-scale** $0$ and $-2$ plateaus, then for every wall the changing-interval consequences, scalar drop and coefficient-dependent (1). The challenge ends the specification with `sorry`; Main supplies the proof. Plain receipt 114 records `accepted`, exit 0, reported `nanoda` and `lean-default`, binding:
 
-   | File | SHA-256 |
-   |---|---|
-   | `Challenge.lean` | `58000d582398f62225f7d95e3ded90cd6f60aedf943a4216fc4ce335fef7a7fd` |
-   | `src/Main.lean` | `33f686992db6bbdd682e6a1ab744cefb6900ed1a31df25fa965c8303d6b73fab` |
+| File | SHA-256 |
+|---|---|
+| `Challenge.lean` | `58000d582398f62225f7d95e3ded90cd6f60aedf943a4216fc4ce335fef7a7fd` |
+| `src/Main.lean` | `33f686992db6bbdd682e6a1ab744cefb6900ed1a31df25fa965c8303d6b73fab` |
 
-   Submission 147 reports zero errors and zero sorries; the listed axioms are `propext`, `Classical.choice`, `Quot.sound`. The receipt's `sorry` warning concerns the frozen challenge statement. The archived inputs (`lean-toolchain`: `leanprover/lean4:v4.35.0`, `lakefile.toml`, `lake-manifest.json`, `comparator.json`, `SHA256SUMS`) preserve the historical warning that the manifest `inputRev` (`v4.35.0`) differed from the `lakefile.toml` commit pin (`56a005855ea17e0b0958f73ec801ae140b0a1679`). This is a record of that local acceptance, **not** an independent clean replay or a paranoid check.
-2. **Runnable exact-rational CAS script (outside Lean):** [`../alcubierre/verify_p05_invariants.py`](../alcubierre/verify_p05_invariants.py) (zero external dependencies; run `python3 research/alcubierre/verify_p05_invariants.py`) independently verifies the metric-to-invariant reduction (§2), the quadratic obstruction and rational witness (§3), the algebraic identities and polynomial integrals of §4 (`P05b.1`, `P05f–f.3`, `P05g–g.1`), and the Appendix A Frobenius 4-form and mode map. Computer-algebra execution is explicitly distinct from Lean kernel certification.
+`comparator.json` selects that single target from Challenge and Main, enables Nanoda and allows `Classical.choice`, `Quot.sound`, `propext`. The toolchain is `leanprover/lean4:v4.35.0`. Mathlib's resolved `rev`, Lake request and export HEAD all equal `56a005855ea17e0b0958f73ec801ae140b0a1679`; the lock also pins eight inherited packages. Its `inputRev` is the tag `v4.35.0`, not the Lake request string. Preserve the historical manifest warning: agreement at export does not attest to the historical cache. See the [replay guide](../proofs.md) for isolated comparison, not a manifest update. Raw attempt logs and historical build environment are internal-only, not replayable from this export. This is neither a fresh independent replay nor a paranoid check.
 
-The Lean-checked result begins with explicit scalar formulas (2)–(4), the density and block equations, and the mode function. It does **not** certify the passage from the metric to those formulas (§2), the analytical extensions (§4), the non-circularity check (Appendix A.1), a physical trace law (§5), or a universal source obstruction. No human specialist review in quantum field theory on curved spacetime has been performed.
+**Chronology.** The [historical report](radial-trace-obstruction.review3.md) records partial attempts 144–145, refuted strategy 146, submitted proof 147 and plain acceptance 114 in that order; failed attempts are not exported proofs. The three [initial](radial-trace-obstruction.review.md), [correctness](radial-trace-obstruction.review2.md) and [physics](radial-trace-obstruction.review3.md) reports concern manuscript `8156af88`, before `a7debb75`, then `176cf824` with companion script, then this revision. Earlier verdicts do not transfer. Independent same-revision review and human specialist review in curved-spacetime QFT remain distinct from automated checks.
+
+**Companion calculation.** From the repository root, `python3 research/alcubierre/verify_p05_invariants.py` uses the standard library, **with assertions enabled**, and needs the two exported Lean files for its final hash check. [Script](../alcubierre/verify_p05_invariants.py) SHA-256: `ddf014203d5d2d5cca7963863b9e0f7775b48d91db1989a11f5d6592daec0a6f`. The following describes source coverage, not a new execution:
+
+* `verify_metric_and_obstruction` differentiates the full coordinate metric using $\partial_i b=2x_ip$ and successive jets, forms Christoffels and curvature, transforms all four slots and contracts with signature signs. It compares the independent meridian entries, scalar contractions, divergence-form box, density, axial block, null contractions, quadratic coefficients, (5), rational samples and Frobenius coefficient using exact polynomial or rational arithmetic. The macroscopic number and mode substitution are **floating-point samples**, not symbolic integration or a normalization check.
+* `verify_p05f_extensions` checks polynomial identities including (6) after clearing $b$, the matrix algebra, selected coefficient cases, the jet **at** $s_0$ and the shifted square. It does not establish endpoint limits, matrix uniqueness, bump support, the tail or the compact remainder.
+* `verify_p05g_and_p05b1` checks alternation at three points, the polynomial integrals and selected constants exactly. It samples oscillatory derivatives at $100,10000$ in floating point. It does not prove minimax optimality, the general inequalities, first-hit existence or asymptotics. `verify_lean_hashes_match_paper` compares two source digests, not proof validity.
+
+Neither the metric bridge nor §§4–5, the circularity argument, or a quantum interpretation of the mode is certified by receipt 114.
 
 ## Appendix A. Additional bundled conjuncts in receipt 114
 
-The frozen Lean theorem `WarpSource.subvacuum_and_source_obstruction` bundles two logically independent conjuncts alongside Theorem (1) and the scalar drop. They are separated here so the main text remains focused on the angular trace obstruction without altering the frozen root.
+The frozen theorem also includes the unit-scale plateau existence described in §1 and the two statements below. Their witnesses need not coincide with those of (1) or the scalar drop.
 
 ### A.1 Equatorial density and axial Einstein block
 
@@ -292,22 +429,44 @@ $$
 \rho(r,0)\le -s_1\left(\frac{b(s_2)-b(s_1)}{s_2-s_1}\right)^2<0.
 $$
 
-On the **axis** at that same squared radius, the mixed Einstein tensor $G^a{}_b$ has a decoupled $(0,1)$ block with rows $(0,-2p)$ and $(2p,0)$. The real equations $-2p\ell=\lambda t$, $2pt=\lambda\ell$ imply $2p(t^2+\ell^2)=0$, impossible for $t\ne0$. This rules out a timelike eigenvector there (Hawking–Ellis type IV at $p(r)\ne0$). The density bound is on the **equator**, not at that axial point, and neither assertion identifies the witness of (1).
+On the **axis** at that same squared radius, the mixed Einstein tensor $G^a{}_b$ has a decoupled $(0,1)$ block with rows $(0,-2p)$ and $(2p,0)$. The real eigenvector equations $-2p v^1=\lambda v^0$, $2p v^0=\lambda v^1$ imply $2p((v^0)^2+(v^1)^2)=0$, impossible for $v^0\ne0$. Thus no timelike eigenvector exists there; the pair $\pm2ip$ with real transverse block gives Hawking–Ellis type IV at $p(r)\ne0$. The density bound is **equatorial**, not at that axial point, and neither assertion identifies the witness of (1).
 
-This axial block does **not** conflict with [Martín-Moruno and Visser, *Phys. Rev. D* 103, 124003 (2021), §3.5, Eqs. (3.40)–(3.53)](https://arxiv.org/pdf/2102.13551), whose on-axis type-I conclusion starts from a circular block metric. In cylindrical coordinates $(t,x,\varrho,\phi)$ with $s=x^2+\varrho^2$, the Killing one-forms $K^\flat=(b^2-1)dt-b\,dx$ and $Z^\flat=\varrho^2 d\phi$ satisfy
+Martín-Moruno and Visser [11] start their on-axis type-I computation with a circular block metric. In cylindrical coordinates $(t,x,\varrho,\phi)$ with $s=x^2+\varrho^2$, the Killing one-forms $\mathcal T^\flat=(b^2-1)dt-b\,dx$ and $Z^\flat=\varrho^2 d\phi$ satisfy
 
 $$
-K^\flat\wedge Z^\flat\wedge dK^\flat = 2\varrho^3(1+b^2)p\,dt\wedge d\phi\wedge d\varrho\wedge dx,
+\mathcal T^\flat\wedge Z^\flat\wedge d\mathcal T^\flat
+=2\varrho^3(1+b^2)p\,dt\wedge d\phi\wedge d\varrho\wedge dx.
 $$
 
-which is nonzero arbitrarily close to the changing axis even for a subluminal wall with $|b|<1$, violating circularity in a neighborhood (compare [Babichev and Mazza, Eq. (1)](https://arxiv.org/html/2505.08880v3#S2.E1)).
+This is nonzero arbitrarily close to a changing axial point even when $|b|<1$, violating the neighborhood condition [12, (1a)]. Vanishing on the axis alone does not restore the hypothesis.
 
 ### A.2 Independent scalar mode conjunct
 
 An independent conjunct concerns only the scalar mode function (named `mode` in `Challenge.lean`)
 
 $$
-\mathcal{M}_{a,\varphi}(\theta)=\frac{a^2-a\cos(\theta-\varphi)}{1+a^2/2}.
+\mathcal{M}_{a,\varphi}(\vartheta)=\frac{a^2-a\cos(\vartheta-\varphi)}{1+a^2/2}.
 $$
 
-For every $0<a<1$ and real $\varphi$, $\mathcal{M}_{a,\varphi}<0$ and $\mathcal{M}_{a,\varphi+\pi}>0$ near $\theta=\varphi$, by evaluation there and continuity. Integrating the cosine over one period gives $\int_{\varphi}^{\varphi+2\pi}\mathcal{M}_{a,\varphi}\,d\theta=2\pi a^2/(1+a^2/2)>0$ (the frozen statement certifies positivity of the integral). This phase variable has no connection to the polar angle $\theta$ of §1, and the calculation neither prepares a quantum state nor supplies a source for the wall. In flat-space quantum optics/QFT, [Kuo and Ford, gr-qc/9304008, Eqs. (2.15)–(2.16)](https://arxiv.org/pdf/gr-qc/9304008) obtain the same cosine phase dependence for a vacuum-plus-two-particle state under $\epsilon=a/\sqrt{2}$ and $2\theta_{\rm KF}=\theta-\varphi$; because the intermediate bilinear expression and the displayed final line of (2.16) in that version differ by a factor of two, we compare phase structure only and do not rely on an unexamined absolute normalization.
+For every $0<a<1$ and real $\varphi$, $\mathcal M_{a,\varphi}<0$ and $\mathcal M_{a,\varphi+\pi}>0$ near the **same** phase $\vartheta=\varphi$, by evaluation and continuity. Integrating the cosine gives $\int_{\varphi}^{\varphi+2\pi}\mathcal M_{a,\varphi}\,d\vartheta=2\pi a^2/(1+a^2/2)>0$; the frozen conclusion is positivity, not the value. The phase is unrelated to the polar angle.
+
+Compare only the interference signs in Kuo and Ford [16]. For their flat vacuum-plus-two-particle state put $\epsilon_{\rm KF}=a/\sqrt2$, $2\theta_{\rm KF}=\vartheta-\varphi$. Substituting (2.12)–(2.14) into the intermediate line of (2.16) gives $2K_{00}^{\rm KF}\mathcal M_{a,\varphi}$, whereas its displayed final line gives $K_{00}^{\rm KF}\mathcal M_{a,\varphi}$. Both factors are positive for the mode. No absolute stress normalization or curved-wall source is inferred.
+
+## References
+
+1. M. Alcubierre, [*The warp drive: hyper-fast travel within general relativity*](https://arxiv.org/pdf/gr-qc/0009013), (6)–(8).
+2. M. J. Duff, [*Twenty years of the Weyl anomaly*](https://arxiv.org/pdf/hep-th/9308075), (21)–(25), (30)–(31) and the field counts following (31).
+3. E. Mottola and R. Vaulin, [*Macroscopic Effects of the Quantum Trace Anomaly*](https://arxiv.org/pdf/gr-qc/0604051), (3.4)–(3.6b).
+4. M. Asorey, E. V. Gorbar and I. L. Shapiro, [*Universality and Ambiguities of the Conformal Anomaly*](https://arxiv.org/pdf/hep-th/0307187), (6), (9)–(10), (12)–(15).
+5. J. Rodal, [*Gen. Relativ. Gravit.* **55**, 134 (2023)](https://doi.org/10.1007/s10714-023-03182-9) ([metadata](https://api.crossref.org/works/10.1007/s10714-023-03182-9)). Equations checked in [arXiv:2512.20738v1 HTML](https://arxiv.org/html/2512.20738v1#S6), (3), (9)–(12), (16), §6 (19)–(23); [PDF](https://arxiv.org/pdf/2512.20738v1), Appendix A (A1)–(A5). Journal text and numbering unchecked.
+6. B. Mattingly et al., [arXiv:2010.13693](https://arxiv.org/pdf/2010.13693), §4, (15) and discussion of invariant plots.
+7. G. U. Varieschi and Z. Burstein, [arXiv:1208.3706](https://arxiv.org/pdf/1208.3706), (3)–(9).
+8. F. S. N. Lobo and M. Visser, [gr-qc/0406083](https://arxiv.org/pdf/gr-qc/0406083), (11)–(12), (A11)–(A14).
+9. J. Santiago, S. Schuster and M. Visser, [arXiv:2105.03079](https://arxiv.org/pdf/2105.03079), §7.1 and §7.4, (7.30)–(7.34) and subsequent localization argument.
+10. J. Rodal, [arXiv:2512.18008v1](https://arxiv.org/pdf/2512.18008v1), §4.2, Fig. 6a,c and “Axis of motion cut”.
+11. P. Martín-Moruno and M. Visser, [arXiv:2102.13551](https://arxiv.org/pdf/2102.13551), §3.5, (3.40)–(3.41), (3.50)–(3.53).
+12. E. Babichev and J. Mazza, [arXiv:2505.08880v3](https://arxiv.org/html/2505.08880v3#S2.E1), (1a)–(1b).
+13. M. J. Pfenning and L. H. Ford, [gr-qc/9702026](https://arxiv.org/pdf/gr-qc/9702026), (22)–(23), (25)–(29).
+14. W. A. Hiscock, [gr-qc/9707024](https://arxiv.org/pdf/gr-qc/9707024), (17)–(24).
+15. S. Finazzi, S. Liberati and C. Barceló, [arXiv:0904.0141](https://arxiv.org/pdf/0904.0141), §IV B, (82)–(83) and following discussion.
+16. C.-I. Kuo and L. H. Ford, [gr-qc/9304008](https://arxiv.org/pdf/gr-qc/9304008), (2.11)–(2.16).
