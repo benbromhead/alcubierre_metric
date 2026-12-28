@@ -1,12 +1,14 @@
 # Negative achronal null average with a de Sitter cap and an exactly flat exterior
 
-A07i.4 · R22 · Version 2
+A07i.4 · R22 · Version 3
 
 ## Abstract
 
-For every $\alpha<0$ and $r=\beta/|\alpha|\ge1$, we give a smooth conformally flat metric on one unrestricted $\mathbb R^4$ chart with Minkowski image $\sigma=|\mathbf x|^2-T^2>-1$. **Every nonzero null initial datum** gives a two-sided complete affine geodesic. The residual $D=G-Q$ of the prescribed local tensor $Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ obeys the weak energy condition everywhere. Yet the **Einstein-side effective total** $G$, including the finite curvature term, has a strictly negative, absolutely convergent average on a complete achronal crossing line. Moving that gravitational term back to the left gives a **positive** average of the residual plus the putative field stress in the nonnegative box prescription of §5. This analytical distinction does not establish a matter realization or a scheme-independent violation.
+For every $\alpha<0$ and $r=\beta/|\alpha|\ge1$, we give a smooth conformally flat metric on one unrestricted $\mathbb R^4$ chart with Minkowski image $\sigma=|\mathbf x|^2-T^2>-1$. **Every nonzero null initial datum** gives a two-sided complete affine geodesic. The residual $D=G-Q$ of the prescribed local tensor $Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ obeys the weak energy condition everywhere. Yet the **Einstein-side effective total** $G$, including the finite curvature term, has a strictly negative, absolutely convergent integral on a complete achronal crossing line.
 
-The de Sitter curvature radius at the neck is $3\sqrt{|\alpha|/8}/2$. There $|\alpha R|=803/75$, $|\beta R^x{}_x|=801r/50$, the algebraic null factor is negative and the coefficient-scaled relative normal Hessian exceeds $10.7r$. Neither small amplitude nor slow variation holds. The cap threshold is existential, at most $1/50000$. The formal result tests null completeness; Cauchy time, completeness of all geodesics and inextendibility are separate analytical conclusions.
+The distinction between stresses matters. In the free-field prescription of §5, $0\le a_q\le\beta$, the field term $Q_q$ alone also has **negative** crossing integral. Moving the finite gravitational term back to the left leaves $D+Q_q$ with **positive** crossing integral: it obeys the null energy condition everywhere but violates the weak and dominant conditions at the neck. All three integrals vanish on constant-$\sigma$ lines. These split results are analytical, not a matter realization or a scheme-independent violation.
+
+The de Sitter slice radius at the neck is $3\sqrt{|\alpha|/8}/2$. There $|\alpha R|=803/75$, $|\beta R^x{}_x|=801r/50$, the algebraic null factor reaches $-578/225-64r/9$ and the coefficient-scaled relative normal Hessian exceeds $10.7r$. Neither small amplitude nor slow variation holds. The residual sign proof supplies an existential cap threshold at most $1/50000$. The formal result tests null completeness; Cauchy time, completeness of all geodesics and inextendibility are separate analytical conclusions.
 
 ## 1. Statement and distinction from the Cauchy example
 
@@ -37,19 +39,23 @@ $$
 | $\mathcal R,Y$ | $L^2R$, $u-zu'/2$, dimensionless |
 | $m_i,h_i,d_i$ | mixed entries of $\mathrm{Ric},\nabla^2R,D$ multiplied by $L^2,L^4,L^2$ respectively; $i=x,\parallel$ (normal, slice) |
 | $E,p,N;\Phi_E,\Phi_N$ | dimensionless residual density, normal pressure and sum **after multiplication by $L^2$**; $z^4 E,z^4 N$ |
+| $\Pi,\Delta_D,\chi_i,j_i$ | $z^4p$, $2\Phi_E-\Phi_N$, $z^i u^{(i)}$, $z^i S^{(i)}/S$ |
+| $T_i,\delta_B,\xi_B,d_B,j_B$ | Taylor polynomial for the exponential, comparison margin, Bernstein coordinate, degree and coefficient index |
 | $s,n,a_*$ | Minkowski line parameter, its tangent and $\eta(X_0,n)$ |
 | $\lambda,k,\ell$ | physical affine parameter, $dX/d\lambda$, formal affine parameter |
 | $P,h,C_*$ | rescaled velocity, squared affine speed in $g/L^2$, radial first integral (§4) |
-| $f,F,\nu$ | scalar factor, algebraic null Ricci factor, isotropic Schouten coefficient (§5) |
+| $f,F,f_g,\nu$ | residual scalar factor, residual null Ricci multiplier, shifted gravitational action derivative, isotropic Schouten coefficient (§5) |
 | $\ell_P,\alpha_0,a_q,Q_q$ | Planck length, dimensionless finite action coupling, field box coefficient in length squared, local field term in curvature units |
 | $n_0,n_D,n_1,E_4$ | real conformal scalar, Dirac and vector counts, Euler density |
-| $v,\mu,M,B$ | absolute radial speed, layer measure and its two dimensionless moments (§5) |
+| $\kappa,\mathcal T,\mathcal T_0,\mathcal N_0$ | $a_q/A$, shifted sum $D+Q_q$, its value at $\kappa=0$ on the same metric, scaled normal null contraction of $\mathcal T_0$ |
+| $v,\mu,M,B,C$ | absolute radial speed, layer measure and its mass, scalar and field-comparison moments (§5.1) |
+| $d_S,\xi$ | $-l$ before the cutoff; arbitrary tangent vector, null when projecting the field equation |
 
 Primes denote $d/dz$ (including on $\theta(z-2)$); $W_\sigma,W_{\sigma\sigma}$ refer to the Minkowski invariant. Except for the physical scales and affine normalizations, the coordinates and profile quantities are dimensionless.
 
 **Theorem.** For the coefficients in the abstract there exist a smooth time-oriented Lorentzian chart with one smooth conformal pullback, smooth symmetric conserved $G,D$ satisfying (1) and $D(\xi,\xi)\ge0$ for every causal vector $\xi$, and a complete achronal null geodesic with $G(k,k)\in L^1(d\lambda)$ and $\int G(k,k)\,d\lambda<0$. The chart is null geodesically complete.
 
-The [A07i chart in R20, §2](cauchy-chart-counterexamples.md#2-a-spacelike-normal-and-de-sitter-slices-a07i) already gives this coefficient range and certified residual WEC with Cauchy time. A fixed-normal null geodesic of its planar de Sitter slice has finite past affine length proportional to $\int_{-\infty}^0\exp(\tau_{\rm planar})\,d\tau_{\rm planar}$. Restoring the full slices there changes the topology to $\mathbb R^2\times S^2$. **This is not that extension:** we change the potential even at the neck ($|\alpha R|=803/75$ instead of $32/3$), fill one side and make the other exactly flat outside the layer. The [A07i.1 scans](../../DISCOVERIES.md) at $r=1,27/8,10$ sampled a different interpolation; they prove no interval of signs. The point here is to join an all-ratio sign proof to an all-data completeness proof, not to enlarge the coefficient range.
+The [A07i chart in R20, §2](cauchy-chart-counterexamples.md#2-a-spacelike-normal-and-de-sitter-slices-a07i) already gives this coefficient range and certified residual WEC with Cauchy time. A fixed-normal null geodesic of its planar de Sitter slice has finite past affine length proportional to $\int_{-\infty}^0\exp(\tau_{\rm planar})\,d\tau_{\rm planar}$. Restoring the full slices there changes the topology to $\mathbb R^2\times S^2$. **This is not that extension:** we change the potential even at the neck ($|\alpha R|=803/75$ instead of $32/3$), fill one side and make the other exactly flat outside the layer. The [A07i.1 scans](../../logs/011-hourly-reconciliation-2026-12-12-utc-posts-15151643.md#L26) at $r=1,27/8,10$ sampled a different interpolation; they prove no interval of signs. Neither the pressure polynomials, state assumptions nor integral signs of R20 are inputs here. The gain is an all-data completeness proof, not a larger coefficient range.
 
 ## 2. The cap, throat and flat side
 
@@ -119,21 +125,21 @@ $$
 
 and take the coefficients of $q,q^2$ in (5). Their slopes in $r$ for $\Phi_N$ are $16ez^2(2-zl),16(2-zl)$, and for $\Phi_E$ are $-16ez^2(1+zl),8(1-2zl)$, all nonnegative. It suffices to test $r=1$ after setting aside the nonnegative pure term.
 
-For clarity the following finite rational certificate gives the details of that test. Write $T_i(y)=\sum_{k=0}^i y^k/k!$. Each row bounds $a+jS$ below by the margin $m$: use the two indicated endpoints for $S$ by affinity, and both endpoints of the $e$ range in the last row. The exponential bounds follow from Taylor's formula, including $T_4(3)>16$.
+Write $T_i(y)=\sum_{j_T=0}^i y^{j_T}/j_T!$. Each row bounds $a+jS$ below by the margin $\delta_B$: use the two indicated endpoints for $S$ by affinity, and both endpoints of the $e$ range in the last row. The exponential bounds follow from Taylor's formula, including $T_4(3)>16$.
 
-| $w$ | $e$ in this calculation | $m$ | endpoints for $S$ | multipliers for the two tests |
+| $w$ | $e$ in this calculation | $\delta_B$ | endpoints for $S$ | multipliers for the two tests |
 |---|---|---|---|---|
 | $[0,1/2]$ | $0$ | 0 | $T_3(-y),1/T_4(y)$ | $b^9,b^{10}T_4(y)$ |
 | $[1/2,3/2]$ | $0$ | 1 | $0,1/T_2(y)$ | $b^6,b^8T_2(y)$ |
 | $[3/2,20)$ | $0,1/50000$ | 0 | $0,1/16$ | $b^6,b^6$ |
 
-For each endpoint $q$ expand the listed multiplier times $a-m+jq$ as a polynomial in $w$. Here are exact replication instructions for the coefficient comparisons, not a grid test. On each interval $[c,d]$ (close the last one **after** clearing denominators), expand the polynomial at $w=c+(d-c)v$ as $\sum_{i=0}^n p_i v^i$, using its actual degree. Accept the interval if
+For each endpoint $q$ expand the listed multiplier times $a-\delta_B+jq$ as a polynomial in $w$. On each interval $[c,d]$ (close the last one **after** clearing denominators), expand at $w=c+(d-c)\xi_B$ as $\sum_{i=0}^{d_B} p_i \xi_B^i$, using the actual degree. Accept the interval if
 
 $$
-\sum_{i=0}^k p_i\binom{k}{i}/\binom{n}{i}\ge0\quad(0\le k\le n);
+\sum_{i=0}^{j_B} p_i\binom{j_B}{i}/\binom{d_B}{i}\ge0\qquad(0\le j_B\le d_B);
 $$
 
-otherwise bisect and repeat on both halves. These are the coefficients in the nonnegative Bernstein basis $\binom nk v^k(1-v)^{n-k}$. In order $N$ then $E$, lower then upper endpoint within each, the degrees and accepted interval counts are:
+otherwise bisect and repeat on both halves with exact rationals. These are the coefficients in the nonnegative Bernstein basis $\binom{d_B}{j_B}\xi_B^{j_B}(1-\xi_B)^{d_B-j_B}$, not values at sample points. In order $N$ then $E$, lower then upper endpoint within each, the degrees and accepted interval counts are:
 
 | Row | Degrees | Counts |
 |---|---|---|
@@ -190,10 +196,10 @@ a_q=\frac{\ell_P^2}{360\pi}(n_0+6n_D+12n_1),\qquad
 $$
 Their flat Robertson–Walker conformal-vacuum **density** uses $+3H^4=-H^{(3)}_{tt}$ here ($H$ is the expansion rate). Their action has $\alpha_0R^2/2$, contributing $+\alpha_0H^{(1)}$ on the stress side before normalization. Their (2.15) symbols are not our coefficients. This maps conventions, not a state theorem for the cap.
 
-Keep $D$ fixed and put $Q_q=-a_qH^{(1)}/6-\beta H^{(3)}$. Since $\alpha=-A$, the finite gravitational term in $Q$ is $(A+a_q)H^{(1)}/6$. Moving it back to the left gives
+Keep $D$ and the metric fixed and put $Q_q=-a_qH^{(1)}/6-\beta H^{(3)}$, $\kappa=a_q/A$. Nonnegative species counts in (7) give $0\le\kappa\le r$; the geometric theorem does not require an integer spectrum. Since $\alpha=-A$, the finite gravitational term in $Q$ is $(A+a_q)H^{(1)}/6$. Moving it back to the left gives
 $$
-D+Q_q=G-\frac{A+a_q}{6}H^{(1)},\qquad
-\int(D+Q_q)_{kk}\,d\lambda
+\mathcal T:=D+Q_q=G-\frac{A+a_q}{6}H^{(1)},\qquad
+\int\mathcal T_{kk}\,d\lambda
 =\int[1+(A+a_q)R/3]G_{kk}\,d\lambda. \tag{8}
 $$
 Indeed $H^{(1)}_{kk}=2\,d^2R/d\lambda^2-2RG_{kk}$ on an affine null line; the first derivative vanishes on both constant-curvature ends. All these contractions vanish on constant-$\sigma$ lines. On crossings they have compact affine support. We now prove that (8) is **strictly positive** for every crossing if $a_q\ge0$.
@@ -233,9 +239,31 @@ $$
 Consequently
 $$
 B\ge\frac{8(4/9)(5/2)}{z_0^3(3/2)}\,\frac{29}{60}
--\frac{8(4U_M+2)}{50000}>0.847,\qquad B/M>1.0984 .
+-\frac{8(4U_M+2)}{50000}>0.8478,\qquad B/M>1.1177 .
 $$
-These rational estimates sharpen the lower bound in the [v1 physical report, R22P1](null-complete-bag.review2.md); no quadrature or numerical step threshold is used. This proves the sign of (9) even at $a_q=0$. It does not assert pointwise positivity, a sign for $Q_q$ alone, or the same conclusion for arbitrary negative box prescriptions. For example if $a_q=-A$ no shift occurs.
+The ratio uses the exact bounds, not the rounded displays. These estimates sharpen [R22P1](null-complete-bag.review2.md); no quadrature or numerical choice of $\epsilon_0$ is used. They prove the sign of (9) even at $a_q=0$. Removing the shift would require $a_q=-A$, not zero.
+
+**Field term alone.** On a layer $H^{(3)}_{kk}=(m_x/3-m_\parallel)G_{kk}/L^2=-2uG_{kk}/(L^2 z^2)$ by (1). Using the same affine boundary term as in (8), put $C=16\int (u/z^2)\,d\mu$ per branch. Then
+$$
+\int (Q_q)_{kk}\,d\lambda
+=\frac{2|a_*|}{L}\sum_{\rm in,out}(\kappa B-r C),\qquad
+\frac{C-B}{8}=\int_{z_0}^{z_c}\frac{(4u+zu')Y}{z^5v}\,dz . \tag{10}
+$$
+In particular the sign does not follow by subtracting two positive integrals. We prove $C>B$ directly for this cap.
+
+* On $0<w\le1/4$, $4u+zu'=(4-zd_S)S>(12/25)S$ since $d_S<2.01$. Combine $Y\ge5S/2$ and $1/v\ge2/(3\sqrt w)$ **before** using $S^2(z_0/z)^5\ge1-(21/5+10/3)w$, by the same convexity estimate as above. The contribution to $(C-B)/8$ exceeds
+$$
+\frac{(12/25)(5/2)}{(3/2)z_0^5}\left(1-\frac{21/5+10/3}{12}\right)>0.039 .
+$$
+* Up to $w=9/20$ the remaining contribution is nonnegative since $z\le39/20$, $d_S<2.01$ and the step is zero. Thereafter $4u+zu'\ge(4-zd_S)S$ and $0\le Y\le(1+zd_S/2)S$, including the **actual** step. Thus the negative part of their product is at most $z^2(d_SS)^2/2$, since $(zd_S-4)(1+zd_S/2)\le(zd_S)^2/2$.
+* For $b>0$, $d_SS\le (11/4)\exp(-2w)$: maximize $b^{-2}\exp(-1/b)$ at $1/b=2$, use $\exp(1)>8/3$ and $\exp(1/20)\le20/19$. With $v>3/5$ and $\exp(9/5)\ge T_6(9/5)>6$, the entire negative part of the integral in (10) is at most
+$$
+\frac{(11/4)^2}{2(39/20)^3(3/5)}
+\int_{9/20}^\infty\exp(-4w)\,dw
+<\frac{(11/4)^2}{2(39/20)^3(3/5)\cdot24}<0.036 .
+$$
+
+Hence $C>B>M>0$ on **each** branch. On every crossing, (10) is strictly negative for $0\le\kappa\le r$, whereas (9) is strictly positive for all $\kappa\ge0$. The residual alone has positive integral by subtraction, and $Q=G-D$ has negative integral. These are integrals of specified tensors; calling $\mathcal T$ a matter sum would require both a source for $D$ and a state and prescription giving $Q_q$.
 
 ### 5.2. Scheme and state assumptions
 
@@ -245,11 +273,11 @@ For a massless conformally coupled real scalar there is a conditional state comp
 $$
 \omega_{2,g}(p_1,p_2)=\frac{\omega_{2,\eta}(p_1,p_2)}{\Omega(p_1)\Omega(p_2)} .
 $$
-Here $p_1,p_2$ are spacetime points. The identity conformal map preserves time and space orientation with the induced choices. Pinamonti [6, pp. 6–8, Lemmas 2.1–2.4] gives conformal wave and causal propagator transport (field weight one, test weight three) and preservation of the microlocal spectrum condition; positivity follows by smearing with the transformed tests. The factor is smooth and positive on the open domain, not bounded at its missing pole. Use the **local** transformation law of Urban–Olum [7, (28)–(32)], not the bounded compact deformation assumptions of their (5)–(7). With zero initial renormalized Minkowski stress, $\bar H=-H^{(3)}$, $\bar I=H^{(1)}$ and $\gamma_{\rm UO}=-2\beta_{\rm UO}=1/(2880\pi^2)$ give $a_q=\beta$ for these scalars after normalization. This candidate supplies neither the finite gravitational term nor a source for $D$.
+Here $p_1,p_2$ are spacetime points. The identity conformal map preserves time and space orientation with the induced choices. Pinamonti [6, pp. 3–8, Definitions 1.1–1.2, Lemmas 2.1–2.4] gives conformal wave and causal propagator transport (field weight one, test weight three) and preservation of the microlocal spectrum condition. The volume change gives a factor $\Omega^3$ on each compactly supported test smeared against the original distribution, preserving positivity. The factor is smooth and positive on the open domain, not bounded at its missing pole. Use the **local** mixed-tensor transformation of Urban–Olum [7, (28)–(32), Ricci signs (34)–(35)], not the bounded compact deformation assumptions of their (5)–(7). With zero initial renormalized Minkowski stress, $\bar H=-H^{(3)}$, $\bar I=H^{(1)}$ and $\gamma_{\rm UO}=-2\beta_{\rm UO}=1/(2880\pi^2)$ give $a_q=\beta$ for these scalars after normalization. This candidate supplies neither the finite gravitational term nor a source for $D$. We do not infer a state for spinors or vectors from scalar transport.
 
 ### 5.3. Pointwise conditions and the residual
 
-Entries are global; “no” requires only one violation. The last two rows use (7) with nonnegative field counts. A positive integral in (9) is not a pointwise energy condition.
+Entries are global; “no” requires only one violation. The $Q_q$ row uses $0\le\kappa\le r$ as in (7), the $\mathcal T$ row only $\kappa\ge0$. A positive integral in (9) is not a pointwise energy condition.
 
 | Tensor | NEC | WEC | DEC | SEC |
 |---|---|---|---|---|
@@ -257,13 +285,89 @@ Entries are global; “no” requires only one violation. The last two rows use 
 | $Q$ | no | no | no | no |
 | $D$ | yes | yes | no for $1\le r\le8$; not decided here above 8 | no |
 | $Q_q$ | no | no | no | no |
-| $D+Q_q$ | undetermined | undetermined | undetermined | no |
+| $\mathcal T=D+Q_q$ | yes | no | no | no |
 
 At the neck $G_{kk}<0$ on the crossing and $Q_{kk}\le G_{kk}$. All four conditions imply NEC by continuity. To check $Q_q$ take a null vector with unit normal component and unit timelike slice component in a physical orthonormal frame. Multiply its contraction by $L^2z_0^4$. By (5) the result is
 $$
 \frac{a_q}{A}\,\frac83 z_0^4\big[\mathcal R(m_x-m_\parallel)-h_x+h_\parallel\big]-32r uY .
 $$
-At the neck $u=1$, $Y>5/2$, $h_\parallel=0$ and the coefficient of $a_q/A$ is less than 17 by the jets below. Since $0\le a_q/A\le r$, this is negative. On the cap $H^{(1)}=0$ and $D+Q_q=G=-3\epsilon g/L^2$, violating SEC.
+At the neck $u=1$, $Y>5/2$, $h_\parallel=0$ and the coefficient of $\kappa$ is $2039221853/128000000<17$ by the jets in §5.4. Since $0\le\kappa\le r$, this contraction is negative.
+
+**Shifted density and pressure.** Put $\mathcal T_0=G-AH^{(1)}/6$, so $\mathcal T=(1+\kappa)\mathcal T_0-\kappa G$. Evaluate (5) with its **polynomial parameter** $r$ set to zero to obtain $\mathcal T_0$, not a new solution with ratio zero. The actual $r$, cap, step and metric do not change. In units $L^2z^4$ let $\mathcal N_0$ be its normal-minus-slice mixed entry; slice symmetry reduces all its null tests to this one, since the contraction equals this coefficient times the squared orthonormal normal component divided by $L^2z^4$.
+
+At the neck, write $\chi_i=z^i u^{(i)}$; then $\chi_1=-2403/800$, $\chi_2=(9/4)[(801/400)^2-1/4000]$. Equation (5) gives $\mathcal N_0=598141853/128000000$, scaled pressure $-3z_0^2-24+6\chi_1^2$ and hence scaled density $-2395148947/128000000$. The corresponding $G$ density is $z_0^2(1+\chi_1)=-14427/3200$. Thus for a physical unit timelike slice vector $e_t$,
+$$
+L^2z_0^4\,\mathcal T(e_t,e_t)=
+-\frac{2395148947+1818068947\kappa}{128000000}<0 . \tag{11}
+$$
+This rules out WEC and DEC. On the cap $H^{(1)}=0$ and $\mathcal T=G=-3\epsilon g/L^2$, violating SEC. Neither witness rules out NEC.
+
+**Shifted null test: constant-step regions and baseline.** Since $G$ is nonpositive on nulls by §4, it suffices to prove $\mathcal N_0\ge0$. Use §3's pressure identity with $\Pi=z^4p$ evaluated at polynomial parameter zero. For $u=S+ez^2$ before the cutoff define
+$$
+\begin{aligned}
+L_b&=-2b^2-1,\qquad D_b=3z^2(L_b^2-2b)+3zL_b b^2-12b^4,\\
+P_1&=-3z^2 b^4+8(1-ez^2)D_b-48ez^2 b^4+24ez^3 L_b b^2,\\
+P_2&=-8D_b-24b^4+6z^2 L_b^2 .
+\end{aligned}
+$$
+These are the coefficients of $S,S^2$ in $b^4\Pi$; the pure term is $-3ez^4 b^4$. Its contribution to $\mathcal N_0$ is zero. With $z=z_c-b$ throughout, differentiate **also** the $z$ factors:
+$$
+U_i=\frac{(4b^2-4zb-izL_b)P_i+zb^2\,dP_i/db}{3}
+\quad(i=1,2),\qquad
+b^6\mathcal N_0/S=U_1+S U_2 . \tag{12}
+$$
+
+For independent replication form $U_1-b^6\delta_B+qU_2$ at each §3 endpoint $q$ for $S$. Multiply by the §3 multiplier **divided by $b^6$**, cancel and take actual degree. Use the same Bernstein formula with strict positivity, bisecting at midpoints. The columns below are lower then upper endpoint; depth zero denotes the whole interval. All input decimals in this proof denote exact rationals.
+
+| $w$ | $e$ in (12) | $\delta_B$ | Degrees | Accepted intervals | Maximum depth |
+|---|---|---|---|---|---|
+| $[0,1/2]$ | $0$ | $0$ | 15, 17 | 2, 2 | 1 |
+| $[1/2,3/2]$ | $0$ | $4z^5$ | 11, 15 | 1, 1 | 0 |
+| $[3/2,20)$ | $0$ | $0$ | 9, 9 | 7, 7 | 6 |
+| $[3/2,20)$ | $1/50000$ | $0$ | 11, 11 | 7, 7 | 6 |
+
+The last two rows interpolate in $e$ by affinity. This proves the constant-step cases and gives $\mathcal N_0[S]\ge4z^5S$ on $[2,3]$ **only before restoring the step**. At and beyond the cutoff use the pure profile, not division by $S$.
+
+**Shifted null test: restoring the step.** In the following estimates $t_s$ is the step argument, not chart time. Reflection $\theta(1-t_s)=1-\theta(t_s)$ reduces absolute derivative bounds to $0<t_s\le1/2$. Write
+$$
+g_s=\theta(1-\theta),\quad p_s=t_s^{-2}+(1-t_s)^{-2},\quad
+q_s=2t_s^{-3},\quad d_s=6[t_s^{-4}+(1-t_s)^{-4}].
+$$
+Here $\theta$ denotes the **value** at $t_s$. Differentiating $\theta=[1+\exp(1/t_s-1/(1-t_s))]^{-1}$ gives derivatives
+$$
+g_s p_s,\quad g_s[\partial_{t_s}p_s+(1-2\theta)p_s^2],\quad
+g_s[d_s+3(1-2\theta)p_s\partial_{t_s}p_s+(1-6g_s)p_s^3].
+$$
+Since $-q_s\le\partial_{t_s}p_s\le0$, $0\le1-2\theta\le1$ and $-1/2\le1-6g_s\le1$, their absolute values are bounded componentwise by
+$$
+g_s\big(p_s,\ \max(q_s,p_s^2),\
+\max(d_s+p_s^3,\ 3p_sq_s+p_s^3/2)\big).
+$$
+
+* On $(0,1/4]$, $p_s\le(10/9)t_s^{-2}$, $d_s\le(164/27)t_s^{-4}$ and $g_s\le\exp(4/3-1/t_s)$. For $i=4,5,6$ maximize $\exp(-1/t_s)t_s^{-i}$ at $1/t_s=i$. Thus $g_st_s^{-i}\le i^i/T_{12}(i-4/3)<18,80,440$, respectively. For lower powers use $t_s\le1/4$ with the fourth moment.
+* On each successive interval cut by $1/4,27/100,3/10,7/20,1/2$, evaluate the decreasing $p_s,q_s,d_s$ at the left. At the right put $U_s=T_{12}(1/t_s-1/(1-t_s))$. Use $g_s\le U_s/(1+U_s)^2$ throughout, since $U_s\ge1$ and the exponential decreases with $t_s$.
+* In order, the five third-derivative bounds are below $836,777,750,677,515$. The first two derivatives are bounded by $4,32$ on all five intervals. Including endpoints by smoothness gives the convenient uniform triple $(4,32,850)$.
+
+To propagate these errors independently of the pressure computation, expand (5):
+$$
+\begin{aligned}
+\mathcal N_0={}&96u^2-72u\chi_1-8u\chi_2+8u\chi_3-(2z^2+128)u\\
+ &+12\chi_1^2+4\chi_1\chi_2+(z^2+56)\chi_1+8\chi_2-8\chi_3 . \tag{13}
+\end{aligned}
+$$
+On $2\le z\le3$, $1/22<S<3/8$: use $1\le y<3.05$ and $\exp(3.05)\le T_{12}(3.05)+(3.05)^{13}/[13!(1-3.05/14)]<22$. By the product rule the additions to $(u,\chi_1,\chi_2,\chi_3)$ from $ez^2\theta(z-2)$ have absolute values at most
+$$
+ez^5(1/8,\ 5/4,\ 81/4,\ 952).
+$$
+For example the last bound uses $6(4)/z^2+6(32)/z+850$. Along the straight segment between these two jets the absolute entries are at most $(0.4,2,8,32)$: use the jet in §3 with $|l|<2.01$, $b\ge18.5$, $z^i\exp(-2w)\le2^i\exp(-1)$ for $0\le i\le3$, then add the displayed errors. The four absolute partial derivatives of (13) are therefore bounded by $(700,180,16,8)$, using $0\le u<1$ in the last entry. The mean-value estimate gives
+$$
+\left|\mathcal N_0[u_e]-\mathcal N_0[S]\right|
+\le (700/8+180\cdot5/4+16\cdot81/4+8\cdot952)ez^5
+\le\frac{3301}{20000}z^5<\frac4{22}z^5 .
+$$
+This is smaller than the baseline. Null contractions vanish on the cap and flat exterior. Hence $\mathcal T$ satisfies NEC everywhere. This estimate uses only $e\le1/50000$ for the switch error; it neither assigns that value to the WEC threshold $\epsilon_0$ nor requires shrinking it. The proof of $G_{kk}\le0$ still uses the sign lemma for the actual witness.
+
+**Residual conditions.**
 
 For $D$ the principal pressures in scaled units are $(p,-E,-E)$, so given WEC the dominant and strong tests require $N\le2E$ and $N\ge2E$, respectively. At the neck (5) gives $z_0^4(N-2E)=1284759747/128000000-(8015/250)(r-1)$, excluding DEC below $5388439747/4103680000$ but **not** making that a sufficient threshold. Near the outgoing cutoff both polynomials have leading term $8z^3 S/b^6$ from $-8z^3 S'''$, hence $N/E\to1$ and SEC fails. The exterior is flat with zero residual, excluding any strictly positive global density floor.
 
@@ -288,11 +392,18 @@ then require a critical point of the potential. Uniqueness of this regular syste
 
 ### 5.4. Coupling and simultaneous scale test
 
-For null $n$, (1) gives $D(n,n)=F\operatorname{Ric}(n,n)-\nabla^2 f(n,n)$, with $f=1-\alpha R/3$ and $F=f-4\beta\nu$ when the Schouten tensor $(\mathrm{Ric}-Rg/6)/2$ is $\nu g$ plus a rank-one term. Here $\nu=u/(2L^2z^2)$ on the layers and $\epsilon/(2L^2)$ on the cap. Thus
+For null $\xi$, (1) gives $D(\xi,\xi)=F\operatorname{Ric}(\xi,\xi)-\nabla^2 f(\xi,\xi)$, with $f=1-\alpha R/3$ and $F=f-4\beta\nu$ when the Schouten tensor $(\mathrm{Ric}-Rg/6)/2$ is $\nu g$ plus a term of rank at most one. Here $\nu=u/(2L^2z^2)$ on the layers and $\epsilon/(2L^2)$ on the cap. Thus
 $$
 f=1+16u/z^2+8u'/z,\qquad f_{\min}=-578/225,\qquad F_{\min}=-578/225-64r/9 .
 $$
 Both minima occur at the neck. The step adds $32e\theta+8ez\theta'\ge0$ to $f$. For $u=S$ its derivative has the sign of $z^2(d_S^2-2/b^3)-zd_S-4$. For $b\ge1$ use $d_S\le3$, $d_S^2-2/b^3\ge4$; for $b<1$ use $d_S^2-2/b^3-d_S=2+b^{-2}[(b^{-1}-1)^2+2]>0$ and $z>20$. Also $(u/z^2)'=-2Y/z^3\le0$. On the cap $f=1+32\epsilon$ and $F=f-16r\epsilon$; both return to one in the flat region. Neither admits a positive floor. These are algebraic diagnostics, not propagators or a stability test. Compare Lobo–Oliveira [10, (1)–(2), (19)–(20)]: their Jordan-frame matter equation has the action derivative multiplying Ricci, not our additional $-4\beta\nu$. A positive-divisor argument cannot be continued through our zero.
+
+In contrast, after moving the finite term left, the curvature part of the gravitational action in units of $1/(16\pi G_{\rm N})$ is $R+8\pi\ell_P^2\alpha_0R^2=R+(A+a_q)R^2/6$. Its derivative and minimum for $\kappa\ge0$ are
+$$
+f_g=1+(A+a_q)R/3=1+(1+\kappa)(f-1),\qquad
+\min f_g=1-\frac{803}{225}(1+\kappa).
+$$
+The minimum follows from monotonicity in $f$ and is again at the neck. This is the weight in (8), not $F$; it coincides with $f$ as a function only at $\kappa=0$. It also crosses zero before the flat exterior. The shift restores neither a positive gravitational divisor nor a controlled perturbative expansion.
 
 At the neck $u'=-801/400$, $u''=(801/400)^2-1/4000$, $\mathcal R=-803/600$, $m_x=-801/400$, $\mathcal R_x=0$ and $h_x=\mathcal R_{xx}=-u'\mathcal R'/2=114956761/64000000$. In a slice-adapted orthonormal frame with unit normal $e_x=L^{-1}\partial_x$,
 $$
@@ -300,9 +411,13 @@ $$
 \max(A,\beta)\left|\frac{\nabla^2R(e_x,e_x)}{R}\right|
 =\frac{344870283r}{32120000}>10.7r .
 $$
-The local variation length $|R/\nabla^2R(e_x,e_x)|^{1/2}$ is about $0.3052\sqrt A$. Thus the joint test requiring $|\alpha R|,|\beta\lambda_{\rm Ric}|\le9/11$ for every real mixed Ricci eigenvalue $\lambda_{\rm Ric}$ and $\max(A,\beta)|\nabla^2R(e_i,e_j)|\le0.1|R|$ throughout this frame fails **both** parts already here. Moreover on approach to the outgoing flat join, $\mathcal R\sim-3S/(zb^2)$ and the leading second derivative multiplies this by $b^{-4}$, since $S'/S=-2-b^{-2}$ and $V\to1$. Thus $|\mathcal R_{xx}/\mathcal R|\sim b^{-4}$ even before the zero. Absolute derivatives vanish at the join, but no finite global relative tolerance works.
+The local variation length $|R/\nabla^2R(e_x,e_x)|^{1/2}$ is about $0.3052\sqrt A$. Thus the joint test requiring $|\alpha R|,|\beta\lambda_{\rm Ric}|\le9/11$ for every real mixed Ricci eigenvalue $\lambda_{\rm Ric}$ and $\max(A,\beta)|\nabla^2R(e_i,e_j)|\le0.1|R|$ throughout this frame fails **both** parts already here, hence also for the stricter $10^{-2}$ Hessian tolerance. Moreover on approach to the outgoing flat join, $\mathcal R\sim-3S/(zb^2)$, $S'/S=-2-b^{-2}$ and $V\to1$. Thus $|\mathcal R_x/\mathcal R|\sim b^{-2}$ and $|\mathcal R_{xx}/\mathcal R|\sim b^{-4}$ even before the zero. Absolute derivatives vanish at the join, but no finite global relative tolerance works.
 
-With scalars alone choose $\alpha_0=n_0(1+1/r)/(17280\pi^2)$, giving $L^2/\ell_P^2=n_0/(2880\pi r)$. At the neck $|R|\ell_P^2<1$ needs $n_0>19272\pi r/5$; adding $|R^x{}_x|\ell_P^2<1$ requires $n_0>28836\pi r/5$. These are local tests, not global bounds. Neither large field counts nor a cap radius $L/\sqrt\epsilon\ge\sqrt{50000}L$ soften the coefficient-scale failures. At fixed $r$ the neck curvature diverges as $A\to0$. We solve the exact fourth-order law, not the perturbatively expandable branch selected by Parker–Simon [9, pp. 9–11, discussion after (2.9) and example (2.10)–(2.13)]. We do not use their later radiation correction. No fluctuation control or self-consistent sub-Planckian semiclassical system is established. This is not a disproof of Graham–Olum's Condition 1 [3, pp. 2–3].
+With scalars alone, $\alpha_0=0$ gives $\alpha=\beta>0$, outside the wedge. Instead choose $\alpha_0=n_0(1+1/r)/(17280\pi^2)$, giving $L^2/\ell_P^2=n_0/(2880\pi r)$. At the neck $|R|\ell_P^2<1$ needs $n_0>19272\pi r/5$; adding $|R^x{}_x|\ell_P^2<1$ requires $n_0>28836\pi r/5$ (at $r=31/9$, at least $62408$ scalars).
+
+For comparison, **pure vectors only** in the $-18$ prescription of [2] at $\alpha_0=0$ give $a_q=\alpha=-n_1\ell_P^2/(20\pi)$, $r=31/9$, $L^2/\ell_P^2=n_1/(160\pi)$. The stronger neck test is $1602\pi/(5n_1)<1$, or $n_1\ge1007$. Here $\kappa=-1$, so $\mathcal T=G$ and $Q_q=Q$: both fail all four pointwise tests and have negative crossing integrals. This is not the nonnegative prescription in the table and is not a vector state construction. With $+12$ and the same zero counterterm one has $\alpha>0$ instead.
+
+These are local Planck tests, not global bounds. Neither large field counts nor a cap radius $L/\sqrt\epsilon\ge\sqrt{50000}L$ soften the coefficient-scale failures. At fixed $r$ the neck curvature diverges as $A\to0$. We solve the exact fourth-order law, not the perturbatively expandable branch selected by Parker–Simon [9, pp. 9–11, discussion after (2.9) and example (2.10)–(2.13)]. We do not use their later radiation correction. No fluctuation control or self-consistent semiclassical system with curvature well below the Planck scale is established. This is not a disproof of Graham–Olum's Condition 1 [3, pp. 2–3].
 
 ## 6. Comparisons and formal record
 
@@ -310,7 +425,7 @@ Grisa–Pujolàs [2, (2.2)–(2.4), (2.11)–(2.12)] already use a maximally sym
 
 Bachelot [4, §I p. 2; §VII, (VII.2)–(VII.7)] gives the Lorentzian Hawking wormhole with de Sitter throat, conformal flatness, crossing light rays and a negative null contraction. Reversing the line-element sign and taking the neck radius to be $L$ gives $Z=\sqrt{1+x^2}$, hence $u=z^{-2}$, $\mathcal R=0$. With our Ricci convention (rather than importing his $\bar R\bar g/2-\overline{\mathrm{Ric}}$), $m_x-m_\parallel=-4/z^4$; the residual null factor $1-16r/z^4$ is positive far out. Residual NEC therefore fails there. His two asymptotically flat ends do not supply the filled chart. Mehdizadeh, Ziaie and Lobo [5, pp. 3–4, (1)–(10)] use a static Morris–Thorne ansatz and set the classical term to zero after (8). Their trace $\tilde\lambda C^2-\tilde\alpha E_4$ has Euler coefficient $8\pi G_{\rm N}\tilde\alpha=\beta/2$ in our units, not our $\alpha$; it does not prescribe our box term or full residual test. No equivalent result was identified in these comparisons; this is not a priority claim.
 
-**Scope within the series.** [A02 §§7–8](small-curvature.md) already covers this wedge analytically with residual WEC and DEC on a restricted lens (formal NEC only). R20 adds a certified WEC throat with Cauchy time; R22 adds the single-chart all-null-data result. The [Track B synthesis, §§3–6](non-frw-anec-counterexamples.md) summarizes v1 and review refinements, not independent proof. In particular its §5.1 slope shortcut needs qualification: for $u=ez^2$, $\partial_r\Phi_E=-24e^2z^4<0$ if $e>0$, so only the **subtracted** tail test in §3 reduces to $r=1$. Its §5.2 shifted sign is proved here in (8)–(9); its sufficient DEC range is not assumed. No simultaneous small-and-slow counterexample, Friedmann classification, warp application or claim about a proof pipeline follows.
+**Scope within the series.** [A02 §§7–8](small-curvature.md) already covers this wedge analytically with residual WEC and DEC on a restricted lens (formal NEC only). R20 adds a certified WEC throat with Cauchy time; R22 adds the single-chart all-null-data result. This is a technical companion to the [Track B synthesis, R24 v3](non-frw-anec-counterexamples.md) (`14b99da4…`), not another classification. The older synthesis (`56685ec5…`) is superseded. The current §5.1 subtracts the pure tail correctly ($\partial_r\Phi_E[ez^2]=-24e^2z^4$), (24)–(25) retain $|a_*|$ and the zero lines, and §5.2 distinguishes the possible smaller threshold for DEC. It reports the shifted density failure but keeps global shifted NEC open in §7.2. Equations (11)–(13) and the switch estimate here address that analytical question; (10) is a separate field-only comparison. Neither changes a synthesis verdict or formal receipt. No simultaneous small-and-slow counterexample, Friedmann classification, warp application or claim about a proof pipeline follows.
 
 **Specification.** [Challenge](../proofs/anec-wedge-bag/Challenge.lean#L278) lines 278–280 state `MasterConjecture.wedge_bag_acomplete`: for all real $\alpha<0$, $-\alpha\le\beta$, `¬ MC (T_anomW α β) A_complete`. The specification's placeholder is not the proof. Lines 19–64 define (1); 103–134 require an all-real affine line, nonzero null tangent and exclusion of absolutely continuous future timelike curves, timelike almost everywhere. Lines 158–191 impose smooth Lorentz signature, timelike time differential, conservation, all sixteen components of the field equation and integrability of the **effective total** contraction. Lines 209–214 and 225–237 use one positive conformal pullback (no bijectivity requirement) and causal-vector WEC for a conserved residual, not a source equation. Lines 270–272 demand a global affine solution with each specified nonzero null initial velocity, not an extra `IsNull` clause for each solution; metric compatibility and uniqueness propagate nullness and nonvanishing. Lines 243–265 define the unused Cauchy test.
 
@@ -318,7 +433,9 @@ Bachelot [4, §I p. 2; §VII, (VII.2)–(VII.7)] gives the Lorentzian Hawking wo
 
 In `BagK1` lines 11–46 the definition of `PhiY` is $Y$, **not** $z^2Y$ as in the comment. `BagWb` 41–49 gives the three layer coefficients $-\Phi_E/z^4,\Phi_N/(\sigma^2z^2),-2Y/\sigma^2$. Its 759–775 uses precisely §4's crossing with $a_*=1$; §4 explains the normalization change.
 
-**Evidence order and credit.** The [register](../../DISCOVERIES.md) attributes A07i.4 to M2Open's cap and SmallC's potential (Claude Fable 5.2), then SmallC's signs, BagC1's profile, BagC2's tensors and SmallC's chart and assembly (Claude Opus 5.5). The earlier [174/175 kernel](https://github.com/benbromhead/alcubierre_metric/blob/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-wedge-bag-k1/receipts.json) matches `BagK1` by solution digest. The register reports stub assembly 335 superseded by 408 and `BagC1` `6dca2c13…` replaced by `28e14e76…`; AuditI 1983 is an internal statement audit, not a receipt. Reported UTC on 12 December 2026: creation 09:45:45 → submission 216 at 09:49:19 → [plain 188 and paranoid 190](../proofs/anec-wedge-bag/receipts.json) finished 09:51:34 and 09:58:09, both accepted, exit 0. Both bind these SHA-256 values:
+The switch in `BagK1` lines 27–36 is exactly (3): see the [resolved Mathlib definitions](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/SmoothTransition.lean#L40) at lines 40–41 and 147–148. This matters for the derivative bounds, not merely endpoint smoothness.
+
+**Evidence order and credit.** The [attribution record](../../logs/001-discovery-attribution.md#L137) credits M2Open's cap and SmallC's potential (Claude Fable 5.2), then SmallC's signs, BagC1's profile, BagC2's tensors and SmallC's chart and assembly (Claude Opus 5.5). The earlier [174/175 kernel](https://github.com/benbromhead/alcubierre_metric/blob/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-wedge-bag-k1/receipts.json) matches `BagK1` by solution digest. The [assembly record](../../logs/015-complete-charts-and-pulse-sources.md#L26) reports stub assembly 335 superseded by 408 and `BagC1` `6dca2c13…` replaced by `28e14e76…`; AuditI 1983 is an internal statement audit, not a receipt. [Reported chronology](null-complete-bag.review2.md#L67), UTC on 12 December 2026: creation 09:45:45 → submission 216 at 09:49:19 → [plain 188 and paranoid 190](../proofs/anec-wedge-bag/receipts.json) finished 09:51:34 and 09:58:09, both accepted, exit 0. Both bind these SHA-256 values:
 
 | File | SHA-256 |
 |---|---|
@@ -329,7 +446,11 @@ In `BagK1` lines 11–46 the definition of `PhiY` is $Y$, **not** $z^2Y$ as in t
 
 [Comparator](../proofs/anec-wedge-bag/comparator.json): `Challenge` versus `Main`, only this target, nanoda enabled, permitted axioms `propext`, `Classical.choice`, `Quot.sound`. The receipts report nanoda and Lean default, with `leanchecker-paranoid`, `lean4lean`, `con-leche` and `con-ron` additionally in 190. [Lean](../proofs/anec-wedge-bag/lean-toolchain) `v4.35.0`; [manifest](../proofs/anec-wedge-bag/lake-manifest.json) SHA-256 `8861e9d593aa1d50da49f44d338afbf3ac03d0f45376d03a5c9fa8ed959f5cec` has eight resolved transitive revisions and Mathlib input tag `v4.35.0` resolved to `56a005855ea17e0b0958f73ec801ae140b0a1679`, matching [Lake](../proofs/anec-wedge-bag/lakefile.toml) and recorded export HEAD. The build sidecar matched. This does not resolve historical dependency warnings or authenticate original imports, caches or checker builds. See [replay limitations](../proofs.md). Original revision evidence, exact comparator/checker versions and independent clean replay remain outstanding.
 
-**Revision record.** [Correctness](null-complete-bag.review.md) and [physical relevance](null-complete-bag.review2.md) assessed v1 SHA-256 `726fe599f13f7e589e7a2f16f1f331262d0459a50c2c5b15234b04187e10fa07`. BagMath and BagPhysics (GPT-6.3 Astra) contributed the analytical DEC and split tests respectively, not the original chart or new formal clauses. These assessments are not reviews of v2. Fresh same-digest mathematical and physical checks and independent human QFT-on-curved-spacetime specialist review are required before submission.
+**Independent replication.** For the analytical check, derive (5) from the two sectional curvatures $u'/(2z)$ and $u/z^2$ in $L$ units. Independently differentiate $\Pi$ with $z\chi_i'=i\chi_i+\chi_{i+1}$ to recover (13). To bypass (12), substitute the §3 jet and the pure quadratic directly in (13), replacing $S$ by a formal amplitude. Evaluate at amplitudes $0,1,-1$: half the difference of the last two values is the linear coefficient, half their sum minus the first is the quadratic coefficient. Multiply both by $b^6$ and compare with $U_1,U_2$. Repeat the exact endpoint and bisection tests, then the five derivative cells and mean-value bound separately. The [earlier integer calculation, §4](null-complete-bag.review3.md#4-independent-runnable-calculation) uses tensor entries instead of pressure; its switch-row encoded margin is eight times $4z^5$. For (9)–(10), use the absolute branch Jacobians, keep the upper endpoint in $M$, and check the two rational estimates for $(C-B)/8$ without fitting an exponential or choosing a step threshold.
+
+For formal replication use the immutable export above. Compare every input's SHA-256 to both exported maps (`SHA256SUMS` digest `3ce2939639b6aa2760db0d18ac914b34763f1a29b0cef83e99e5deba416b0f02`); compare the two target hashes and read `Challenge` separately from `Main`. The nine direct public files, including `src/Statements.lean`, maps and configuration, and five [module blob IDs](https://api.github.com/repos/benbromhead/alcubierre_metric/contents/research/proofs/anec-wedge-bag/src/Lemmas?ref=7fb3248f41302c46b0f9eca8e2d8ab02288767e6) matched the local export. The maps describe the export; each receipt binds only the Challenge/Main pair. An independent reproducer should freeze the resolved revisions, not moving branch names, document the manifest warning, record exact toolchain and checker builds and compare clean plain and paranoid outputs, including axioms, target, hashes and exit statuses. This historical run is not replayable from the public files alone.
+
+**Revision record and hold.** [Correctness](null-complete-bag.review.md) and [physical relevance](null-complete-bag.review2.md) assessed v1 SHA-256 `726fe599f13f7e589e7a2f16f1f331262d0459a50c2c5b15234b04187e10fa07`. BagMath and BagPhysics (GPT-6.3 Astra) contributed the analytical DEC and split tests respectively, not the original chart or new formal clauses. [Correctness 3](null-complete-bag.review3.md) and [physics 4](null-complete-bag.review4.md) assessed v2 `92c06febe012f0f0b0d47de0494b1af9d32c9a033bfc421cc7941460ebaa72f7`. Both found the negative shifted density; only the former proposed the global null proof. See [v2 dispositions](../../logs/045-review-null-complete-bag.md) and the [pressure check](../../logs/20261228T080002Z.md#L115) for the analytical refinements A07i.4e–g (GPT-6.3 Astra). Version 3 adds the cap-specific field integral, develops the shifted pointwise proof (§§5.1, 5.3), and separates the action derivative and indices (§§1, 3, 5.4). Neither older pair reviewed these changes. **Hold submission** for fresh independent mathematical and physical checks on one digest, original provenance and clean replay, and independent human QFT-on-curved-spacetime specialist review.
 
 ## References
 
