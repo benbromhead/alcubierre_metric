@@ -2,32 +2,38 @@
 
 ## Abstract
 
-On a conformally flat $\mathbb R^4$ chart, prescribe $T^Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ and require the conserved residual $G-T^Q$ to obey the pointwise null energy condition. We show that the **total** source $G$ has nonnegative affine integral on every complete achronal null geodesic with integrable contraction, for every admitted solution, exactly when $\alpha=\beta=0$. At any other pair the contraction can be strictly negative everywhere on such a line and absolutely integrable. Reversing the causal type of a warped base reverses both coefficients in the residual inequality. Flat cosmologies and static planes then cover all but two lines in coefficient space; an open round hemisphere and a static anti-de Sitter patch supply the missing rays.
+On a conformally flat $\mathbb R^4$ chart, prescribe $T^Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ and require the conserved residual $G-T^Q$ to obey the pointwise null energy condition. We ask when **all** admitted solutions have nonnegative affine integral of the **total** source $G$ on every two-sided complete achronal null geodesic with integrable contraction. This universal statement holds **if and only if** $\alpha=\beta=0$. At any other pair the contraction can be strictly negative everywhere on such a line and absolutely integrable. Reversing the causal type of a warped base reverses both coefficients in the residual inequality. Flat cosmologies and static planes cover all but two lines in coefficient space. A round hemisphere and a static wall with Poincaré-patch $\mathrm{AdS}_3$ fibres supply the missing cases.
 
-Only the chosen geodesic must be complete. The static charts are not globally hyperbolic; the full round extension is globally hyperbolic but is not the chart in the theorem. The examples are not perturbatively small. On the curved $\alpha=0$ construction (20), $\lvert\beta R\rvert\in[27/2,18)$, the relative second derivative of the Ricci splitting in units of $\lvert\beta\rvert$ has supremum $6$, and the null-Ricci multiplier has infimum $-2$ even though the scalar action derivative is $1$. Every recipe fails both scale tests and has negative null-Ricci multiplier somewhere. This is an exact local-law classification, not a quantum-state construction or a disproof of semiclassical achronal ANEC.
+Only the chosen line must be complete. Both curved charts are incomplete and not globally hyperbolic. The line remains achronal in each natural extension; the full round cosmology is globally hyperbolic, neither static geometry is. In (17), (20) and both homogeneous choices, the scalar curvature and relative second derivative of the Ricci splitting each exceed the unit cutoff on the coefficient scale, and the null-Ricci multiplier is negative somewhere. In (20) at $\alpha=0$, $\lvert\beta R\rvert\in[27/2,18)$, $\lvert\beta\rvert\sup|Y''/Y|=6$ and $\inf J=-2$ despite $f_R=1$. In an equal-positive-coefficient cosmology, moving the first local term to the gravitational side leaves a **positive** right-hand-side average. This is an exact local-law classification, not a quantum-state construction or a disproof of semiclassical achronal ANEC.
+
+[Exact statement](../proofs/anec-m2-iff/Challenge.lean) · [Proof of the classification](#completion-of-the-proof-of-theorem-1) · [Evidence and replay limits](#7-formal-certificate-and-verification-boundaries)
 
 ## 1. The question and its scope
 
 In a self-consistent energy condition the tensor being averaged must source the very metric that determines the null geodesic. Graham and Olum [1, Condition 1] proposed an achronal version of this principle for semiclassical gravity, with the domain of validity of that theory explicitly in view. Here we ask a narrower mathematical question about a specified local curvature law, but we allow **all** its solutions in the chart class below. This second choice matters: no additional criterion selects a perturbative branch, bounds the curvature, or restricts the global causal structure beyond the stated hypotheses.
 
-The distinction between the total and residual sources makes the problem nontrivial. Prescribing a metric fixes the total source $G$ by the Einstein equation. It also fixes the only possible residual tensor $S_{\rm res}=G-T^Q$ after the anomaly term is subtracted. To obtain a counterexample one must make this difference nonnegative in **every** null direction at **every** point, while the original tensor has a negative average on a complete achronal ray. We solve these two sign problems simultaneously.
+Prescribing a metric fixes the total source $G$ by the Einstein equation. It also fixes the only possible residual tensor $S_{\rm res}=G-T^Q$. A counterexample needs this difference nonnegative in **every** null direction at **every** point, while $G$ has a negative average on a two-sided complete achronal null geodesic. We solve these sign problems simultaneously. The hemisphere and the wall with Poincaré-patch $\mathrm{AdS}_3$ fibres lose other geodesics at their cuts (§6.3). The wall is not four-dimensional anti-de Sitter space: its two sectional curvatures differ by $\varepsilon Y\ne0$.
 
 ### 1.1. Conventions, notation, and statement
 
-Use Einstein units for stress (absorb $8\pi G_{\rm N}$) on $\mathbb R^4$ with coordinates $(t,x,y,z)$. The [FRW synthesis, §§1–4](frw-classification.md) compares more restrictive cosmological hypotheses. Here the additional static sign and the global chart constructions are essential to the full-plane question.
+Use Einstein units for stress (absorb $8\pi G_{\rm N}$) on $\mathbb R^4$ with coordinates $(t,x,y,z)$. For the flat and closed cosmologies, our $(w,F,f_R,J,S_{\rm res})$ are $(a,U,f,F,D)$ in the [FRW synthesis, §§1, 3.3](frw-classification.md#33-comparison-map). Its [§5.3, (9)–(10)](frw-classification.md#53-scheme-before-scale) denotes our full action coefficient $\eta$ by $\kappa$, and counts $2N_D$ Majorana fields. Here $\kappa$ is the gravitational conversion factor. The static sign and the global chart constructions distinguish the present question from the cosmological comparison.
 
 | Symbol | Meaning |
 | --- | --- |
 | $g,m$ | Lorentzian metric on $\mathbb R^4$ and Minkowski metric $\operatorname{diag}(-1,1,1,1)$ |
 | $\alpha,\beta$ | anomaly coefficients (dimension length squared); signed pair $(A,B)=(\varepsilon\alpha,\varepsilon\beta)$ |
-| $T^Q,S,S_{\rm res}$ | local anomaly tensor (1), total stress $G$, and conserved residual tensor $G-T^Q$ |
+| $T^Q,S,S_{\rm res},S_{\rm tr}$ | local term (1), total stress $G$, conserved residual $G-T^Q$, and right-hand side after transfer of the first term (§6.1) |
+| $N_s,N_D,N_v,v_{\rm vec},n_E$ | real scalar, Dirac and Maxwell counts, vector weight in $\alpha$, weighted count in $\beta$ |
+| $\eta,I_2$ | coefficient of the full Lorentzian matter-action addition and the integrated scalar curvature squared |
 | $\varepsilon,j$ | base sign ($\varepsilon=1$ cosmological, $-1$ static) and slice index ($j=0$ flat, $1$ curved) |
 | $w,H,u,X,Y,F$ | warp factor and warped-product invariants (5); note $R=6\varepsilon F$ ($F$ is not the effective coupling) |
-| $\Pi,N$ | residual base component $(S_{\rm res})_{rr}$ in (10) and null coefficient in (7) |
+| $\mathsf P_{rr},\Pi,N$ | general base component in (9), residual base component in (10), residual null coefficient in (7) |
 | $f_R,J$ | scalar-sector coupling $1-\alpha R/3=1-2AF$ and effective null-Ricci coupling $f_R-2BX$ |
 | $h,\mu,p$ | flat asymptotic rate, transition rate and ratio $\mu/h$ |
 | $K,C$ | curved inverse squared central radius $w_0^{-2}$ and squared rate $c^2$ |
-| $\nu,\xi$ | inverse variation length ($\mu$ flat, $c$ curved) and $\tanh^2(\nu r)$ |
+| $h_\infty,\nu,\xi,z_\star$ | positive limiting rate ($h$ or $c$), inverse variation length ($\mu$ or $c$), $\tanh^2(\nu r)$ and $1-\xi$ |
+| $b_\star,x_c,q_c$ | $Bh^2$ flat, $K/C$ curved, $(B+5A)/(B-A)$ in (20) |
+| $\psi,V$ | reconstructed scalar in Einstein units and its potential |
 | $\ell_{\rm P},\kappa,D_\star$ | Planck length, $8\pi G_{\rm N}$ and $\max(\lvert\alpha\rvert,\lvert\beta\rvert)$ |
 | $\theta,\lambda,k$ | conformal base parameter, affine parameter (11), and null tangent $d\Gamma/d\lambda$ |
 
@@ -78,11 +84,11 @@ $$
 **Field counts and finite terms.** Take $\hbar=c_{\rm light}=1$, $\ell_{\rm P}^2=G_{\rm N}$. In Hawking, Hertog and Reall [12, (2.3)–(2.9)] the physical trace on a conformally flat background is $d_{\rm HHR}\Box R-a_{\rm HHR} E_4$. Matching $(\kappa d_{\rm HHR},2\kappa a_{\rm HHR})$ for $N_s$ real conformal scalars, $N_D$ massless Dirac fermions (two Majorana fields per Dirac field) and $N_v$ Maxwell vectors gives, allowing a shift,
 
 $$
-\alpha=\frac{\ell_{\rm P}^2}{360\pi}(N_s+6N_D+vN_v)+\Delta\alpha,\qquad
+\alpha=\frac{\ell_{\rm P}^2}{360\pi}(N_s+6N_D+v_{\rm vec}N_v)+\Delta\alpha,\qquad
 \beta=\frac{\ell_{\rm P}^2}{360\pi}(N_s+11N_D+62N_v),
 $$
 
-where $v=+12$ or $-18$ in the dimensional or zeta/point-splitting prescriptions **quoted in** [12, after (2.8)], not universal regulator rules. Gao, Anderson and Link [5, (2.13a,b), (4.1)–(4.3)] use $+12$, the same first tensor and the opposite third tensor with compensating sign; their closed cosmological state split allows an additional radiation term. No nonempty such list gives $\beta\le0$.
+where $v_{\rm vec}=+12$ or $-18$ in the dimensional or zeta/point-splitting prescriptions **quoted in** [12, after (2.8)], not universal regulator rules. Gao, Anderson and Link [5, (2.13a,b), (4.1)–(4.3b)] use $+12$, the same first tensor and the opposite third tensor with compensating sign. Their closed homogeneous isotropic state split allows radiation in addition to the conformal vacuum; matching the trace alone cannot fix this traceless term. No nonempty such list gives $\beta\le0$. The signed $B$ used in the reduction is not a field count.
 
 Fix the Lorentzian matter-side convention $T^{\rm phys}_{ab}=-2(\delta W/\delta g^{ab})/\sqrt{-g}$. For $I_2=\int\sqrt{-g}\,R^2\,d^4x$, variation and integration by parts give
 
@@ -92,9 +98,15 @@ $$
 $$
 
 Thus $W\mapsto W+\eta I_2$ adds $2\eta H^{(1)}$ before absorption:
-$\Delta\alpha=-12\kappa\eta=-96\pi G_{\rm N}\eta$, $\Delta\beta=0$. For the half-coefficient action $\eta I_2/2$ this shift halves. Independently, under $\delta g_{ab}=2\sigma g_{ab}$ with compact support, $\delta R=-2\sigma R-6\Box\sigma$ gives $\delta I_2=-12\int\sqrt{-g}\,\sigma\Box R\,d^4x$. Compare the **negative** Weyl derivative in [10, (12)–(15)]; we do not import the sign of a Euclidean action coefficient from [12].
+$\Delta\alpha=-12\kappa\eta=-96\pi G_{\rm N}\eta$, $\Delta\beta=0$. For the half-coefficient action $\eta I_2/2$ the shift is $-48\pi G_{\rm N}\eta$: compare the single stress coefficient in Carlson et al. [21, (2.9a)–(2.13)] with that half normalization. Independently, under $\delta g_{ab}=2\sigma g_{ab}$ with compact support, $\delta R=-2\sigma R-6\Box\sigma$ gives $\delta I_2=-12\int\sqrt{-g}\,\sigma\Box R\,d^4x$. Compare the **negative** Weyl derivative in [10, (12)–(15)]; we do not import the sign of a Euclidean action coefficient from [12].
 
-At fixed $\eta$, switching $+12\to-18$ lowers $\alpha$ by $G_{\rm N}N_v/(12\pi)$. Increasing $\eta$ by $N_v/(1152\pi^2)$ emulates that change at fixed prescription; **decreasing** it by this amount compensates the switch at fixed $\alpha$. Moving a finite term across the field equation requires the corresponding gravitational adjustment. The theorem fixes the split: changing $\alpha$ alone changes the residual being tested.
+At fixed $\eta$, switching $+12\to-18$ lowers $\alpha$ by $G_{\rm N}N_v/(12\pi)$. Increasing $\eta$ by $N_v/(1152\pi^2)$ emulates that change at fixed prescription; **decreasing** it by this amount compensates the switch at fixed $\alpha$.
+
+**Changing the law versus changing sides.** At fixed $g$ and fixed Einstein operator, replacing $\alpha$ by $\alpha+\delta\alpha$ changes the required residual by $+\delta\alpha\,H^{(1)}/6$. Its NEC must be retested. In contrast, moving the entire first term to the left **without changing the solution or residual** gives
+$$
+G+\frac{\alpha}{6}H^{(1)}=S_{\rm res}-\beta H^{(3)}=:S_{\rm tr}.
+$$
+This is the same equation with a different gravitational operator, not the $\alpha=0$ Einstein law. A change of subtraction at fixed physics likewise requires compensation. Theorem 1 averages $G$, not $S_{\rm tr}$ or $S_{\rm res}$. Section 6.1 evaluates all three on one line.
 
 A stress tensor is smooth, symmetric and covariantly conserved, $\nabla^a S_{ab}=0$. The law $\mathcal T_{\alpha,\beta}(g)$ requires conformal flatness as above and admits stress tensors $S$ of the form
 
@@ -128,15 +140,23 @@ In fact, at every nonzero pair there is a witness for which $S(k,k)<0$ at every 
 
 ### 1.2. Relation to earlier results
 
-Flanagan and Wald [2, §I.C, especially (1.9)–(1.10)] study reduced perturbations about Minkowski space and transverse smearing; (3) is unsmeared and unreduced. Urban and Olum [3, §III, (37)–(42)] exhibit a negative anomalous average on a prescribed background, not a test of $G-T^Q$. For general context see the review [13]. The primary equations in the historical papers [4, 11, 14–16] were inaccessible in this comparison and remain unchecked; we draw no priority or detailed matching conclusion from them.
+Graham and Olum [1, pp. 2–3, Condition 1 and following discussion] require a self-consistent semiclassical solution and envisage curvature well below the Planck scale. Flanagan and Wald [2, §I.C, (1.9)–(1.12)] study reduced perturbations about Minkowski space with transverse smearing; (3) is unsmeared and unreduced. Urban and Olum [3, §III, (37)–(42)] obtain a negative average to second order in small amplitudes for a prescribed localized conformal transformation, not a test of $G-T^Q$. For general background only see [13].
 
-Parker and Simon [17, (3.5)–(3.11)] reduce a radiation and cosmological-constant equation to first order in $\hbar$, explicitly dividing by the scale-factor velocity in deriving (3.8). We retain the full derivatives even at zero velocity. The closed de Sitter continuation in [12, (2.27)–(2.28)] has $cw_0=1$, hence $Y=0$, unlike §5. Santos et al. [18, (6)–(10)] distinguish matter from effective focusing by dividing by the action derivative. For $\beta=0$ moving (1) to the left gives the metric Lagrangian $R-\alpha R^2/6$ with derivative $f_R$. Division requires a nonzero derivative, and preserving inequality signs requires positivity. In §4's recipes $f_R>1$ for signed $A<0$, whereas $A>0$ gives a negative centre value. With $\beta\ne0$ the null multiplier is instead $J$ (§6).
+**Which solutions are retained?** Simon [16, p. 3730, end of §V and §VI] distinguishes quantum origin from the separate requirement that corrections be small: in the latter interpretation radically different branches must be excluded. In his homogeneous isotropic, particle-free calculation [20, p. 1954, (6)–(9)], the two brackets in (9) are $2HF'-YF$ and $X^2$ here: substitute $F=w''/w+X$, $Y=w''/w-X$ and $X'=2HY$. For a cosmology (10) below gives
+$$
+\Pi/3=X-\alpha(2HF'-YF)-\beta X^2.
+$$
+With the cosmological constant represented by $\Pi=\Lambda$, the dictionary **in that equation** is $\alpha=6(\alpha_{\rm S}+\beta_{\rm S})$, $\beta=-\gamma_{\rm S}$. It is not an identification of individual tensor definitions. For positive $\Lambda$, closed slices, no matter and coefficients of order $\hbar$, requiring perturbative expandability removes the derivative correction to first order: [20, pp. 1957–58, (30)–(38)] gives $\widetilde\Lambda=\Lambda(1-\gamma_{\rm S}\Lambda/3)$ and a cosh solution with $C=K=\widetilde\Lambda/3$. Likewise the closed continuation in [12, (2.27)–(2.28)] has $cw_0=1$, hence $Y=0$; pole regularity fixes the radiation integration constant to half their counterterm parameter [12, (2.16) and text after (2.18)]. Neither calculation selects the $C>K$ profiles in §5.
+
+Parker and Simon [17, v1, pp. 13–14, (3.4)–(3.11)] use the opposite third base component, $+3X^2$, and reduce a radiation plus $\Lambda$ equation to first order in $\hbar$, explicitly dividing by the scale-factor velocity in deriving (3.8). We retain the full derivatives even at zero velocity. In their rescaled radiation example, expanding the minus term in (3.12) via (3.13) gives $-\widetilde\alpha_3/\widetilde a_0^6$ at first order, whereas (3.14) prints a plus [17, v1, pp. 15–16]. We use neither correction; the journal text remains unchecked.
+
+**Focusing versus a matter inequality.** Compare the undivided Jordan-frame equation of Santos et al. [18, (6)–(10)]: the null projection has both an action derivative multiplying Ricci and a Hessian. Their inequalities assume a positive derivative; (15a) displays $R=-6H^2(1-q_{\rm dec})$, opposite to our flat cosmological sign for deceleration $q_{\rm dec}=-ww''/(w')^2$ where defined. In our conventions at $\beta=0$ the transferred operator comes from $R-\alpha R^2/6$ with derivative $f_R$. Division needs $f_R\ne0$ and preserving an inequality needs $f_R>0$. In (17), $f_R>1$ for $A<0$, but the centre value is negative for $A>0$. For $\beta\ne0$, $J$ in §6 is a null multiplier, not in general an action derivative.
 
 For the spatially flat Friedmann–Robertson–Walker (FRW) examples the negative **total** average agrees with Burwig and Easson [6, (3)–(5); 7, Theorem 1, (3.4)–(3.5)]. These nonstatic cosmologies have bounded curvature, complete Euclidean slices and two-sided null completeness; [7] treats independent endpoint limits without our $L^1$ premise. Indeed $H/w\to0$ here, so (13) gives $-2\int H^2/w\,dr$ by parts. The additional question is compatibility with (2).
 
 The pairing of flat or closed cosmologies with Minkowski- or anti-de Sitter-sliced domain walls has a precedent in the Einstein–scalar correspondence of Skenderis and Townsend [8, (2)–(6)]. Here the sign change concerns two local curvature coefficients in an inequality, not a scalar potential.
 
-**The static plane calculation.** Nakayama [9, PDF Eqs. (2), (6)–(7)] considered the same metric $dr^2+e^{2f(r)}(-dt^2+dy^2+dz^2)$, writing $A(r)$ for our $f=\log w$. His tensor $I$ is $H^{(1)}$, and his mixed-component difference is
+**The static plane calculation.** Nakayama [9, PDF Eqs. (2), (6)–(7)] considered the same metric $dr^2+e^{2f(r)}(-dt^2+dy^2+dz^2)$, writing $A(r)$ for our $f=\log w$. The **expanded** $I$ in his (6) is $H^{(1)}$; we do not use its variational label to choose the action sign in §1.1. His mixed-component difference is
 
 $$
 I^t{}_t-I^r{}_r=12P_f,\qquad
@@ -152,6 +172,8 @@ $$
 This agrees with our static flat reduction $N=-(2+4\beta(f')^2)f''-2\alpha P_f$ at $\alpha=0$ with $a$ in the slot of $\beta$. This is only a match of **reduced equations**. Matching the displayed trace $+aE_4$ [9, (10)] to $-\beta E_4/2$ would give $\beta=-2a$; matching a local $2a\bar H$ with $\bar H=-H^{(3)}$ [9, (11)–(12)] would give $\beta=2a$. We neither infer a common normalization nor propose a correction to [9, (15)]. All signs below follow from (1).
 
 Nakayama obtains monotonicity of a modified holographic $c$-function [9, Eqs. (17)–(18)] under his flow and counterterm assumptions. Our flat static profiles instead have $f'$ of both signs. We retain the higher-derivative coefficient as a free parameter and ask for the affine integral on a complete achronal null line. The contribution here is the full coefficient cover with the residual NEC and the global checks on those lines, not the individual geometries, the static differential polynomial or the negative FRW averages.
+
+**Historical limits.** Anderson's erratum [22, p. 2695, correction to (3.3)] sets the lower integration limit at the beginning of the universe. It limits finiteness of that probability among asymptotically classical solutions to the time-symmetric bounce, which exists for **his** $\beta/\alpha>3$. This integral is not (3); we have not identified his coefficients with ours. The original equations in Anderson I and II [4, 23], Brown and Cassidy [11], Fischetti, Hartle and Hu [14] and Starobinsky [15] remain unchecked. No priority claim follows from these comparisons.
 
 ## 2. A common calculation for four geometries
 
@@ -229,14 +251,14 @@ $$
 
 The term $-2RR_{ab}/3$ adds $8\varepsilon FY$ to this coefficient, leaving $4\varepsilon XY$. All multiples of $g$ drop out. This proves (7). At each point a null vector with $v^r=1$ exists: take a fibre vector of $\gamma$-norm squared $\varepsilon/w^2$. Null vectors tangent to a Lorentzian fibre merely saturate the inequality.
 
-For conservation, write a tensor of this block form as $P=q_0 g+n\,dr^2$, with $\Pi:=P_{rr}=-\varepsilon q_0+n$. Here $\Pi$ denotes a coordinate component (equal to energy density when $\varepsilon=1$ and radial pressure when $\varepsilon=-1$). The connection above gives
+For conservation, write a general tensor of this block form as $\mathsf P=q_0 g+n\,dr^2$, with $q_0,n$ functions of $r$ and $\mathsf P_{rr}=-\varepsilon q_0+n$. The connection above gives
 
 $$
-\nabla^a P_{ai}=0,\qquad \nabla^aP_{ar}=-\varepsilon(\Pi'+3Hn).
+\nabla^a\mathsf P_{ai}=0,\qquad \nabla^a\mathsf P_{ar}=-\varepsilon((\mathsf P_{rr})'+3Hn).
 \tag{9}
 $$
 
-In fact, in the base component the derivative of $q_0 g$ gives $q_0'$, while the divergence of $n\,dr^2$ gives $-\varepsilon(n'+3Hn)$ since $\Box r=-3\varepsilon H$ and $\nabla_{\partial_r}dr=0$. For $G$ we have $\Pi=3X$, $n=-2Y$, so (9) vanishes. For $S_{\rm res}$, $n=N$ and
+In fact, in the base component the derivative of $q_0 g$ gives $q_0'$, while the divergence of $n\,dr^2$ gives $-\varepsilon(n'+3Hn)$ since $\Box r=-3\varepsilon H$ and $\nabla_{\partial_r}dr=0$. For $G$ we have $G_{rr}=3X$, $n=-2Y$, so (9) vanishes. For $S_{\rm res}$, $n=N$; write $\Pi=(S_{\rm res})_{rr}$, the cosmological density or static radial pressure. Then
 
 $$
 \Pi=3X+A(3FY-6HF')-3BX^2.
@@ -470,7 +492,7 @@ $$
 \lambda(r)=\frac{w_0}{c}\sinh(cr).
 $$
 
-In particular $w\ge w_0$ and $|\theta|<\pi/(2w_0 c)<\pi/2$. Thus even the round ray fits inside a single open hemisphere for its entire affine life. Here
+In particular $w\ge w_0$ and $|\theta|<\pi/(2w_0 c)<\pi/2$. Thus the round null line stays inside a single open hemisphere for its entire affine life. Here
 
 $$
 H=cT,\quad u=K(1-\xi),\quad X=K+(C-K)\xi,
@@ -563,17 +585,41 @@ The second test compares derivatives along that direction, not arbitrary boosted
 
 By (8), $|R|=6F$ with $F=h^2[p+(2-p)\xi]$ flat and $F=K(3+\xi)$ curved at $C=2K$. Both $f_R$ and $J$ are affine in $\xi$; their infima are the smaller of the centre and limiting end values. A strict minimum only at $\xi=1$ in the closed interval is not attained on the chart.
 
-| Recipe family | $\sup\lvert R\rvert$ | $\nu^2$ | $J(0)$ | $\lim_{\lvert r\rvert\to\infty}J$ |
+| Family | $\sup\lvert R\rvert$ | $\sup\lvert Y''/Y\rvert$ | $\inf f_R$ | $\inf J$ |
 | --- | --- | --- | --- | --- |
-| Flat | $6h^2\max(p,2)$ | $p^2h^2$ | $1-2Aph^2$ | $1-(4A+2B)h^2$ |
-| Curved, $C=2K$ | $24K$ | $2K$ | $1-(6A+2B)K$ | $1-(8A+4B)K$ |
+| Flat | $6h^2\max(p,2)$ | $4p^2h^2$ | $1-2h^2\max(Ap,2A)$ | $1-2h^2\max(Ap,2A+B)$ |
+| Curved, $C=2K$ | $24K$ | $8K$ | $1-2K\max(3A,4A)$ | $1-2K\max(3A+B,4A+2B)$ |
 
-For $f_R$ omit just the displayed $B$ terms at **fixed geometry**. In (17) with $A>0$, (15) implies $2Aph^2\ge1/(3-p)>1$; for $A<0$, $f_R>1$ everywhere. A zero of either multiplier is tested by linear interpolation on $[0,1)$, not by division. For example, the homogeneous curved choice $A/B=1/28$ gives $f_R=(1-2\xi)/7$ and a finite zero at $\xi=1/2$. On the flat $A<0$ recipe $J$ starts positive yet must become negative by the integral below.
+The relative first derivative has supremum $\sup|Y'/Y|=2\nu$. These pointwise ratios are **not** the ratios of sup norms in the [FRW comparison, §5.1](frw-classification.md#51-a-joint-diagnostic-and-reproducible-bounds). Before multiplication by the respective length scales those are $\|Y'\|_\infty/\|Y\|_\infty=4\nu/(3\sqrt3)$ and $\|Y''\|_\infty/\|Y\|_\infty=2\nu^2$, by maximizing $2\nu\sqrt\xi(1-\xi)$ and $2\nu^2|3\xi-1|(1-\xi)$. The largest absolute mixed Ricci eigenvalue is $3(X+Y)$, of supremum $3h^2\max(1,p)$ flat or $3C$ curved. Our $D_\star$ does not vanish at $\alpha=0,\beta\ne0$.
 
-- In (17), $2<p<4$ and $2|A|p|3-p|h^2\ge1$, hence $D_\star\sup |R|>3$ and $4D_\star\mu^2>4$. In (20), $B>0$ and $-1/5<A/B<1$ give $D_\star=B$. Writing $a_\star=A/B$, one has $BK=1/[2(1+5a_\star)]+1/[4(1-a_\star)]\ge(7+2\sqrt{10})/24$ by Cauchy–Schwarz with denominators $1+5a_\star,5(1-a_\star)$. Both $24BK$ and $8BK$ exceed one. Even for arbitrary $C>K$ in (19), $C(B-A)\ge1/2$ forces $D_\star C\ge1/4$ and $D_\star\sup |R|=12D_\star C\ge3$.
-- For (20) with $\alpha=0$, $K=3/(4|\beta|)$, so $|\beta R|=\frac92(3+\xi)\in[27/2,18)$: **18 is an unattained supremum**. Here $4|\beta|c^2=6$, $f_R=1$ and $J\in(-2,-1/2]$.
-- The homogeneous flat choice gives $|\alpha R|=48-12\xi$, $4|\alpha|\mu^2=256/3$, $\min f_R=-15$ and, for equal positive coefficients, $\inf J=-17$. The homogeneous curved choice gives $|\beta R|=24(3+\xi)\in[72,96)$ and $4|\beta|c^2=32$. Thus none of the recipes passes even one of the two tests.
-- For nonempty counts in §1.1 write $n_E=N_s+11N_D+62N_v$. With $\alpha$ tuned to zero, (20) gives $(\ell_{\rm P}^2\sup|R|,\ell_{\rm P}^2\sup|Y''/Y|)=(18,6)360\pi/n_E$. Both are below one only for $n_E>6480\pi$. For $N_s$ scalars alone without the shift the homogeneous flat pair is $(48,256/3)360\pi/N_s$. More generally multiply each coefficient-scaled diagnostic by $\ell_{\rm P}^2/D_\star$ to obtain its Planck value. Large multiplicity does not lower the anomaly-scaled ratios on these fixed-ratio branches.
+**Flat profiles.** In (17), $2<p<4$ and $2|A|p|3-p|h^2\ge1$, hence $D_\star\sup |R|>3$ and $4D_\star\mu^2>4$. For $A>0$, $2Aph^2\ge1/(3-p)>1$, so $f_R$ starts negative; for $A<0$, $f_R>1$ everywhere.
+
+Even for arbitrary rates satisfying (15) the two tests cannot hold together. For $A>0$, $p(3-p)\le9/4$ forces $D_\star h^2\ge2/9$ at the centre; for $A<0$, $p>3$ forces $Bh^2>1/2$ at the limiting end. Either way the amplitude exceeds one. **The derivative alone can be small.** In fixed length units, $A=B=1$, $h^2=2$, $p=1/5$ give
+$$
+(L_0,L_1)=(62/25,46/25),\qquad
+(D_\star\sup |R|,4D_\star\mu^2)=(24,8/25),\qquad
+(\inf f_R,\inf J)=(-7,-11).
+$$
+Keeping $A=B=1$ but taking $h^2=1/p$ gives brackets $10-4p,4/p+8p-14$, positive for sufficiently small $p>0$, and diagnostics $12/p,4p$. This separates slow variation from small curvature, not a simultaneous counterexample.
+
+**Curved profiles.** Put $x_c=K/C\in(0,1)$. For arbitrary rates in (19), add the centre inequality $2C[(2+x_c)A+x_c B]\ge1$ to $(2+x_c)$ times the end inequality $2C(B-A)\ge1$. Thus
+$$
+BC\ge\frac{3+x_c}{4(1+x_c)}>\frac12,\qquad
+D_\star\sup|R|=12D_\star C>6,\qquad 4D_\star C>2.
+$$
+The first bound is sharp at fixed $x_c$ **allowing equality**: $AC=(1-x_c)/(4(1+x_c))$, $BC=AC+1/2$ make both brackets vanish. Then $N=0$, $\Pi=3C(1-BC)>0$ by (9)–(10), and $S_{\rm res}=-\varepsilon\Pi g$. The infima are $1-4AC=2x_c/(1+x_c)>0$ for $f_R$ but $1-4AC-2BC=-6AC<0$ for $J$. This is not de Sitter ($Y>0$), nor is it a strict scalar example.
+
+For (20) set $q_c=(B+5A)/(B-A)>0$. Direct substitution gives
+$$
+AK=\frac{(q_c-1)(q_c+2)}{24q_c},\qquad
+BK=\frac{(q_c+5)(q_c+2)}{24q_c},\qquad
+(M_0,M_1)=(q_c,4/q_c).
+$$
+Here $D_\star=B$, $24BK=q_c+7+10/q_c\ge7+2\sqrt{10}$, and $8BK$ is one third of that amplitude. The multiplier decreases from $J(0)=-(2q_c^2-q_c+2)/(6q_c)<0$ to the unattained infimum $-(q_c^2+q_c+2)/(2q_c)$. At $\alpha=0$, $K=3/(4|\beta|)$, so $|\beta R|=\frac92(3+\xi)\in[27/2,18)$: **18 is an unattained supremum**. Here $4|\beta|c^2=6$, $f_R=1$ and $J\in(-2,-1/2]$.
+
+**Homogeneous alternatives.** The flat choice gives $|\alpha R|=48-12\xi$, $4|\alpha|\mu^2=256/3$, $\min f_R=-15$ and $J$ interpolates from $-15$ to $-11-6B/A$. A finite zero occurs exactly for $B/A<-11/6$. The curved choice gives $|\beta R|=24(3+\xi)\in[72,96)$, $4|\beta|c^2=32$ and $J$ decreasing from $-7-24A/B<-3$ to $-15-32A/B$. Here $f_R=1-8(A/B)(3+\xi)$ has a finite zero exactly for $1/32<A/B\le1/24$; the lower boundary gives only a tail zero. For example $A/B=1/28$ gives $f_R=(1-2\xi)/7$. The strict endpoint distinction matters for any proposed division.
+
+Thus (17), (20) and both homogeneous choices fail **each** cutoff. No conclusion about all small, slowly varying solutions outside these profiles follows. In Planck units multiply the two coefficient-scaled diagnostics by $\ell_{\rm P}^2/D_\star$. For nonempty counts in §1.1 write $n_E=N_s+11N_D+62N_v$. With $\alpha$ tuned to zero, (20) gives $(\ell_{\rm P}^2\sup|R|,\ell_{\rm P}^2\sup|Y''/Y|)=(18,6)360\pi/n_E$, both below one exactly for $n_E>6480\pi$. For $N_s$ scalars alone without a shift the homogeneous flat pair is $(48,256/3)360\pi/N_s$, requiring $N_s>30720\pi$. Neither threshold means “well below”; large multiplicity does not lower the anomaly-scaled ratios on these fixed-ratio branches.
 
 There is also a sign obstruction independent of the chosen cutoff. On (12), with $R_{kk}=R_{ab}k^ak^b=-2Y/w^2$, (7) gives
 
@@ -582,7 +628,14 @@ $$
 \frac{df_R}{d\lambda}=-\frac{2AF'}{w},\qquad J=f_R-2BX.
 $$
 
-The derivative vanishes at both ends; $J$ and $N/Y$ are bounded, so (13) gives absolute integrability of all terms. Integrating yields $\int J R_{kk}\,d\lambda=\int N/w^2\,d\lambda>0$. Thus $J<0$ somewhere on every strict recipe. This is not necessarily a zero crossing, a measurement of Newton's constant or a stability test.
+The derivative vanishes separately at both ends; $J$ and $N/Y$ are bounded, so (13) gives absolute integrability of all terms. For strictly positive brackets, $\int J R_{kk}\,d\lambda=\int N/w^2\,d\lambda>0$. Thus $J<0$ somewhere, even for flat (17) at $A<0$ where $J(0)=f_R(0)>1$. A crossing is not required in general. This is neither a measurement of Newton's constant nor a stability test.
+
+**Which average changes sign?** In the transferred equation of §1.1 the null projection is $(S_{\rm tr})_{kk}=f_R R_{kk}-d^2f_R/d\lambda^2$. The Hessian again integrates to zero, with absolute convergence since $f_R$ too is bounded. In the homogeneous flat cosmology at $\alpha=\beta>0$, $Ah^2=Bh^2=3$ and $p=8/3$, so $f_R=-15+4\xi$, $J=-15-2\xi$. Dividing either integral by $\mathcal I=\mathcal I(G,\Gamma)<0$ in (14) weights the corresponding multiplier by $(1-T^2)^{3/16}\,dT$ on $(-1,1)$, normalized to unit mass. The integral of the derivative of $T(1-T^2)^{19/16}$ vanishes, giving $1-(27/8)\langle T^2\rangle=0$. Consequently
+$$
+\frac{\mathcal I(S_{\rm tr},\Gamma)}{\mathcal I}=-15+4\frac8{27}=-\frac{373}{27},\qquad
+\frac{\mathcal I(S_{\rm res},\Gamma)}{\mathcal I}=-15-2\frac8{27}=-\frac{421}{27}.
+$$
+Both numerators are **positive**. This is a comparison of specified tensors on the same solution, not an order reduction, and not evidence for a physical source with attractive gravity: $f_R<0$ throughout.
 
 ### 6.2. Spatially flat cosmology alone
 
@@ -602,9 +655,9 @@ Now $H(t_0)>0$ bounds $H$ below by $H(t_0)$ throughout the past, and $H(t_0)<0$ 
 
 **Cosmologies.** The round chart cuts the spatial sphere at the equator. A point sufficiently close to that face can reach it along an outward null ray during a compact cosmic-time interval, hence in finite affine time. A small causal diamond between two events at the same nearby spatial point can contain a sequence approaching the omitted equator: choose half the conformal time separation larger than the distance to the face. Thus the chart is incomplete and not globally hyperbolic despite (12).
 
-On $\mathbb R\times S^3$ the same great-circle ray is achronal. Each segment has $\Delta\theta<\pi/(cw_0)<\pi$, equal to its spherical distance below the antipodal cut. An absolutely continuous timelike shortcut would have spatial length strictly less than that distance. In both this extension and the Euclidean-slice cosmology, a causal curve has spatial speed at most one in conformal time. A finite interior endpoint in time would give a spatial limit by completeness, hence continuation. Cosmic time slices are therefore Cauchy.
+On $\mathbb R\times S^3$ the same great-circle line is achronal. Each future segment has $\Delta\theta<\pi/(cw_0)<\pi$, equal to its spherical distance below the antipodal cut. An absolutely continuous timelike shortcut would have spatial length strictly less than that distance. In both this extension and the Euclidean-slice cosmology, a causal curve has spatial speed at most one in conformal time. A finite interior endpoint in time would give a spatial limit by completeness, hence continuation. Cosmic time slices are therefore Cauchy. This argument uses complete spatial slices, not just the finite width of the conformal strip.
 
-**Static charts.** The flat conformal image is a finite-width spatial slab since $w(r)\ge2^{-h/\mu}e^{h|r|}$. The curved image is a spatial wedge of opening $\pi/(cw_0)<\pi$. Both have unrestricted time, so the omitted-face diamond argument applies to both. But finite optical distance does not imply finite affine time. The flat slab is complete as shown below. In the curved chart, at fixed $r,z$, a fibre null geodesic $t=e^y$ reaches $e^y=\infty$ in finite affine parameter proportional to $\int^\infty d(e^y)/(e^y)^2$; nullity cancels the base acceleration.
+**Static charts.** The flat conformal image is a finite-width spatial slab since $w(r)\ge2^{-h/\mu}e^{h|r|}$. The curved image is a spatial wedge of opening $\pi/(cw_0)<\pi$. Both have unrestricted time, so diamonds can accumulate at the omitted optical faces at finite spatial distance. This obstructs global hyperbolicity, not necessarily affine completeness: the flat slab is complete as shown below. A **different** escape occurs at the Poincaré horizon. At fixed $r,z$, the fibre null geodesic $t=Z=e^y$ reaches $Z=\infty$ in finite affine parameter proportional to $\int^\infty dZ/Z^2$; nullity cancels the base acceleration. In the quadric below it reaches $(0,1,0,0)$ for $z=0$, not the timelike conformal boundary.
 
 Extend that fibre to the universal cover of unit $\mathrm{AdS}_3$. In global coordinates its metric is $\sec^2\rho(-d\tau^2+d\rho^2+\sin^2\rho\,d\varphi^2)$, $0\le\rho<\pi/2$, $\tau\in\mathbb R$. To see the embedding, write $Z=e^y$ and on the unit quadric in signature $(-,-,+,+)$ take
 
@@ -614,13 +667,13 @@ Q=\left(\frac{1+Z^2+z^2-t^2}{2Z},\frac tZ,\frac zZ,
 =(\sec\rho\cos\tau,\sec\rho\sin\tau,\tan\rho\cos\varphi,\tan\rho\sin\varphi).
 $$
 
-Differentiation recovers both fibre metrics. The patch $Q_1+Q_4>0$ lifts with $\tau=0$ at the centre event of (12); the ray has $\rho=0,\tau=\theta$. Dividing the extended spacetime metric by $w^2\sec^2\rho$ leaves $-d\tau^2$ plus the spatial metric
+Differentiation recovers both fibre metrics. The patch $Q_1+Q_4>0$ lifts with $\tau=0$ at the centre event of (12); the chosen line has $Q=(\cos\theta,\sin\theta,0,0)$, hence $\rho=0,\tau=\theta$. Dividing the extended spacetime metric by $w^2\sec^2\rho$ leaves $-d\tau^2$ plus the spatial metric
 
 $$
 d\rho^2+\sin^2\rho\,d\varphi^2+\cos^2\rho\,d\theta^2.
 $$
 
-This is the pullback from the unit sphere under $(\sin\rho\,e^{i\varphi},\cos\rho\,e^{i\theta})$. Spatial paths between ray endpoints have length at least their spherical distance $|\Delta\theta|<\pi$, excluding timelike shortcuts even after extension. Diamonds still accumulate at $\rho=\pi/2$ at fixed $\theta$, so global hyperbolicity fails.
+This is the pullback from the unit sphere under $(\sin\rho\,e^{i\varphi},\cos\rho\,e^{i\theta})$. Spatial paths between two points on the line have length at least their spherical distance $|\Delta\theta|<\pi$. A future timelike path has spatial length strictly less than $\Delta\tau=|\Delta\theta|$ in the increasing direction, impossible even after extension. Unwrapping time is essential. Diamonds still accumulate at $\rho=\pi/2$ at fixed $\theta$, so global hyperbolicity fails.
 
 **Completeness and inextendibility.** Both natural extensions preserve (7)–(10) and every local energy test by constant slice curvature; neither extension is assumed in Theorem 1. For any geodesic of constant squared speed $E$, reparametrize its fibre by $d\sigma_f/d\lambda=w^{-2}$. The fibre equation gives a geodesic of $\gamma$ with constant squared speed $E_f$, and
 
@@ -630,7 +683,7 @@ $$
 
 With $w\ge w_*>0$, both $\dot r$ and $\dot\sigma_f$ stay bounded. Over finite parameter intervals the base stays in a compact interval, so the base acceleration stays bounded, and a complete fibre geodesic has position and velocity limits at any finite fibre parameter. Hence the geodesic continues. This applies to every causal type for the two flat models and both extensions: the quadric geodesic equation $d^2Q/d\sigma_f^2=E_f Q$ has global solutions which lift to the cover.
 
-These complete models have no proper smooth extension: a convex normal neighbourhood at a boundary point would supply a geodesic exiting in finite parameter. For the smooth, time-oriented, globally hyperbolic full cosmologies, timelike completeness also implies $C^0$-inextendibility [19, Theorem 1]. Continuous inextendibility of the complete static models remains unchecked. This cover does not classify the plane under global hyperbolicity.
+These complete models have no proper smooth extension into a connected spacetime of the same dimension: join an interior point to a boundary point in a convex normal neighbourhood of the latter and take the first exit at finite parameter. For the smooth, time-oriented, globally hyperbolic full cosmologies, timelike completeness also implies $C^0$-inextendibility [19, Theorem 1]. Continuous inextendibility of the complete static models remains unchecked. Neither extension changes the selected affine integral or the local residual realization. This cover does not classify the plane under global hyperbolicity.
 
 ### 6.4. Energy conditions and a scalar reconstruction
 
@@ -652,25 +705,56 @@ $$
 
 For each test quadratic $a_2\xi^2+a_1\xi+a_0$, check $0,1$ and also $-a_1/(2a_2)$ if $a_2>0$ and the vertex is interior. A negative limit already fails at finite $r$. These are exact global tests, not samples.
 
-For flat rows define $b_\star=Bh^2$, $\Pi_0=3Ah^4p^2$, $N_0=h^2pL_0$. Entries below are necessary and sufficient for the **residual** on the indicated recipes, not a classification over arbitrary solutions.
+For flat rows define $b_\star=Bh^2$, $\Pi_0=3Ah^4p^2$, $N_0=h^2pL_0$. The residual tests below are necessary and sufficient **only on the indicated profiles**. “No” means failure somewhere; “?” means not determined by the hypotheses, not failure. The last two rows concern general solutions of (2) with $G=S$, not a claim of pointwise violations on all such solutions.
 
-| Recipe | NEC | WEC | DEC | SEC |
+| Tensor and case | NEC | WEC | DEC | SEC |
 | --- | --- | --- | --- | --- |
-| Flat (17) or homogeneous, cosmology | yes | $b_\star\le1$ | $b_\star\le1$ | $b_\star\ge1$ and $3N_0\ge2\Pi_0$ |
-| Flat (17) or homogeneous, static | yes | $b_\star\ge1$ and $N_0\ge\Pi_0$ | $A<0$ | $b_\star\le1$ |
-| Curved (20), $A=0$, cosmology / static | yes / yes | no / yes | no / no | yes / no |
-| Curved (20), $B=-9A$, or homogeneous curved, cosmology / static | yes / yes | no / yes | no / yes | yes / no |
+| $G$ or $T^Q$, all witnesses with $Y>0,N\ge0$ | no | no | no | no |
+| All three tensors, Minkowski control | yes | yes | yes | yes |
+| Residual, flat (17) or homogeneous, cosmology | yes | $b_\star\le1$ | $b_\star\le1$ | $b_\star\ge1$ and $3N_0\ge2\Pi_0$ |
+| Residual, flat (17) or homogeneous, static | yes | $b_\star\ge1$ and $N_0\ge\Pi_0$ | $A<0$ | $b_\star\le1$ |
+| Residual, curved (20) or homogeneous, cosmology | yes | no | no | yes |
+| Residual, curved (20), static | yes | $q_c\le4/3$ or $q_c\ge2$ | $q_c\le5-\sqrt{17}$ or $q_c\ge5+\sqrt{17}$ | no |
+| Residual, homogeneous curved, static | yes | yes | yes | no |
+| Residual, curved equality in §6.1, cosmology / static | yes / yes | yes / no | yes / no | no / yes |
+| $S_{\rm tr}$, equal-positive homogeneous flat cosmology | yes | yes | yes | no |
+| Residual, general law | yes | ? | ? | ? |
+| $G$ or $T^Q$, general law | ? | ? | ? | ? |
 
-Indeed for the positive affine bracket $L=(1-\xi)L_0+\xi L_1$ in (15), $\Pi_\xi=-3h^2L/2$ and $N=h^2p(1-\xi)L$. Both $3N-2\Pi$ and $N-\Pi$ are concave if $L$ increases, decreasing otherwise ($p>2$). For $A<0$, $\Pi$ starts negative and decreases. For $A>0$, $p<3$ and $2\Pi_0-N_0=h^2p[2+(4p-6)Ah^2p]>0$; $2\Pi-N$ is concave if $L$ decreases, decreasing otherwise. These endpoint checks give the flat rows. At $A=0$ in (20), $\Pi/K=3/4-3\xi/2-9\xi^2/4$ and $N/K=(1-\xi)(1+3\xi)$, so $(N-\Pi)/K=1/4+7\xi/2-3\xi^2/4>0$ but $(N-2\Pi)(0)<0$. In the last row $\Pi(0)/K=3(1+3AK-BK)<0$ (respectively $AK=-3/20,BK=27/20$ or $|AK|<2/3,BK=4$) and $\Pi$ decreases.
+**Flat choices.** With $L=(1-\xi)L_0+\xi L_1>0$, $\Pi_\xi=-3h^2L/2$, $N=h^2p(1-\xi)L$ and $\Pi_\infty=3h^2(1-b_\star)$. For $p>2$, both $3N-2\Pi$ and $N-\Pi$ are concave if $L$ increases, decreasing otherwise. For $A<0$, $\Pi$ starts negative and decreases. For $A>0$, $p<3$ and $2\Pi_0-N_0=h^2p[2+(4p-6)Ah^2p]>0$; $2\Pi-N$ is concave if $L$ decreases, decreasing otherwise. These endpoint checks give the flat rows. For $S_{\rm tr}$ the same computation at fixed geometry omits $B$, giving bracket $26/3+64\xi$, limiting density $3h^2$ and hence DEC but not SEC. The remaining model term $-\beta H^{(3)}$ fails all four globally since its null coefficient is $-4BXY<0$ away from the centre.
 
-**What can be realized?** All explicit choices have strictly positive brackets even at the limiting endpoint. Define $\psi'=\sqrt N$ and $V(\psi(r))=\varepsilon(\Pi-N/2)$. Then
+The slow countercase $p=1/5$ is **outside** those flat rows. There $(\Pi_0,N_0)/h^2=(6/25,62/125)$ and $\Pi_\infty<0$. For $m_\star=1,3$,
+$$
+(m_\star N-2\Pi)_\xi/h^2=(3-m_\star p)L+m_\star p(1-\xi)L_\xi.
+$$
+Both derivatives are positive since $L\ge46/25$ and $L_\xi=-16/25$, and both tests start positive. For $h^2=1/p$ at sufficiently small positive $p$, $L$ is positive and increasing, so the derivatives are again positive and $N_0-2\Pi_0=h^2p(4-4p)>0$. In both cases the residual passes NEC and SEC but not WEC or DEC cosmologically; statically it passes NEC, WEC and DEC but not SEC.
+
+**Curved choices.** For (20), write $M=q_c(1-\xi)+4\xi/q_c$. Then
+$$
+N/K=(1-\xi)M,\qquad \Pi_\xi/K=-3M/2,\qquad
+\frac{\Pi_0}{K}=\frac{q_c^2+10q_c-8}{4q_c},\qquad
+\frac{\Pi_\infty}{K}=-\frac{q_c^2-5q_c+10}{2q_c}<0.
+$$
+Thus cosmological WEC and static SEC fail. The cosmological SEC expression has derivative $3K(1-\xi)M_\xi$ of fixed sign and positive endpoints (centre value $K[5(q_c-1)^2+3]/(2q_c)$). Static DEC reduces to the centre since $(N-2\Pi)_\xi/K=2M+(1-\xi)M_\xi>0$ and $(N_0-2\Pi_0)/K=(q_c^2-10q_c+8)/(2q_c)$. For static WEC,
+$$
+(N-\Pi)/K=-\Pi_\infty/K-2z_\star/q_c+(q_c-4/q_c)z_\star^2/4.
+$$
+For $q_c\le\sqrt8$ this is minimized at $z_\star=1$ with value $(3q_c-4)(q_c-2)/(4q_c)$. Otherwise the vertex gives $[q_c^2-5q_c+10-8/(q_c^2-4)]/(2q_c)>0$, since the quadratic is at least $15/4$ and the subtraction is below $2$. This proves the thresholds, including equality; $A=0$ gives $q_c=1$, $B=-9A$ gives $2/5$. In the homogeneous curved choice $BK=4$, $|AK|<2/3$, so $\Pi_0/K=3(1+3AK-BK)<0$ and $\Pi$ decreases. The separate equality row follows from the constant multiple of $g$ found in §6.1.
+
+**What can be realized?** For (17), (20) and the homogeneous choices both brackets are strictly positive, including the limiting endpoint. Define $\psi'=\sqrt N$ and $V(\psi(r))=\varepsilon(\Pi-N/2)$. Then
 
 $$
 d\psi\otimes d\psi-g\big[(\nabla\psi)^2/2+V\big]
 =N\,dr^2+\varepsilon(N-\Pi)g=S_{\rm res}.
 $$
 
-Since $\psi'\ne0$, (9) yields $V_{,\psi}=-\varepsilon(\psi''+3H\psi')=\Box\psi$. Inversion gives a smooth potential on the open field range. At either end, $N$ is $e^{-2\nu|r|}$ times an analytic function of $e^{-2\nu|r|}$ positive at zero. Consequently $\psi$ has a finite limit and differs from it by an analytic function of $e^{-\nu|r|}$ with nonzero linear term. The potential thus extends smoothly past both limits. This constructs an engineered canonical scalar **for the residual of each profile**, not a fixed universal potential, a stability result, a source for $T^Q$ or a compatible Hadamard state. It does not refute [1].
+Since $\psi'\ne0$, (9) yields $V_{,\psi}=-\varepsilon(\psi''+3H\psi')=\Box\psi$. Inversion gives a smooth potential on the open field range. At either end, $N$ is $e^{-2\nu|r|}$ times an analytic function of $e^{-2\nu|r|}$ positive at zero. Consequently $\psi$ has a finite limit and differs from it by an analytic function of $e^{-\nu|r|}$ with nonzero linear term. The potential thus extends smoothly past both limits. Differentiating before taking the limits, $\psi''/\psi'\to\mp\nu$, $\psi'''/\psi'\to\nu^2$, $H\to\pm h_\infty$ and $H'\to0$ as $r\to\pm\infty$, so
+$$
+V_{,\psi}\to0,\qquad
+V_{,\psi\psi}=-\varepsilon\left(\frac{\psi'''}{\psi'}+3H'+3H\frac{\psi''}{\psi'}\right)
+\longrightarrow\varepsilon\nu(3h_\infty-\nu).
+$$
+For cosmological $p=7/2$ this gives $-7h^2/4$, versus $8h^2/9$ at $p=8/3$. These are potential curvatures, not a mode or stability calculation. This constructs a canonical scalar **for the residual of each strict profile**, not a fixed universal potential, a source for $T^Q$ or a compatible Hadamard state. It does not refute [1].
 
 ## 7. Formal certificate and verification boundaries
 
@@ -687,9 +771,11 @@ Here `A_true` imposes no additional admissibility predicate, `T_anom` encodes (1
 
 **Definition map.** In `Challenge.lean`, lines 13–64 define the four coordinates, partial derivatives, connection, Riemann and Ricci contractions, Hessian, box and (1). Lines 103–134 require the affine equations on all reals, nonzero null velocity, componentwise absolutely continuous competitors with the strict inequalities almost everywhere, and the whole-line integral. Lines 154–173 impose smoothness, pointwise congruence to Minkowski signature, timelike $dt$, symmetry and conservation. Lines 181–221 give all sixteen equations, the universal quantifiers and `Integrable` premise, trivial admissibility, the all-null test, one map with factor evaluated on the **domain**, and both stress requirements. The target at 253–258 contains a `sorry`; the separate solution at `src/Main.lean` 6094–6114 proves the first conjunct via `clause_N1`, `clause_A3`, `clause_H3` and `MC_anom_zero`.
 
-**Evidence in order.** The local receipts report acceptance, exit zero, on 11 December 2026 UTC: plain **67** (21:57) then paranoid **71** (22:05). The [public export](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-m2-iff) backfilled statement and solution together on 12 December, not a public statement-first record. The [toolchain](../proofs/anec-m2-iff/lean-toolchain) is Lean `v4.35.0`; the [Lake request](../proofs/anec-m2-iff/lakefile.toml), [resolved manifest](../proofs/anec-m2-iff/lake-manifest.json) and exported Mathlib HEAD agree on `56a005855ea17e0b0958f73ec801ae140b0a1679`, although `inputRev` is `v4.35.0`. The [comparator configuration](../proofs/anec-m2-iff/comparator.json) permits `propext`, `Classical.choice`, `Quot.sound`. See [replay instructions and limits](../proofs.md): the export does not authenticate historical caches or resolve the historical manifest warning. No independent clean replay is claimed.
+The public files agree through line 242 and on the target at Challenge 253–257 and Main 6094–6098. The smooth affine system upgrades differentiability of position and velocity to smoothness. A competitor specified only on the compact interval extends constantly outside it, preserving the almost-everywhere tests. No cosmological, radiation or global hyperbolicity condition enters through unused definitions.
 
-The [first report](anomaly-classification.review.md) identifies a prior draft `52415e1b`, not a separate public revision in the [file history](https://github.com/benbromhead/alcubierre_metric/commits/main/research/papers/anomaly-classification.md). The [first public text](https://github.com/benbromhead/alcubierre_metric/blob/09bb91e90f4167d3df0c4f1a0dae35d97789fbaa/research/papers/anomaly-classification.md) was already `a0352f9f`, reviewed in [report 2](anomaly-classification.review2.md), [report 3](anomaly-classification.review3.md) and [report 4](anomaly-classification.review4.md). The [next revision](https://github.com/benbromhead/alcubierre_metric/blob/fdf8f323260ff7f56a8db2a3943a09c16c9a701b/research/papers/anomaly-classification.md) was `fd5c12dc`, the predecessor of this text. No earlier verdict transfers. Separate correctness and physical assessments on matching bytes and human QFT-on-curved-spacetime review are required before submission.
+**Evidence and replay limits.** The internal record orders a failed declaration audit **84** (return $-15$, with a manifest warning), successful submission **85**, then **67** plain and **71** paranoid, both accepted with exit zero. The [public export](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-m2-iff) backfilled statement and solution together, not a public statement-first record. The seven [input hashes](../proofs/anec-m2-iff/SHA256SUMS) include the `Statements` import, [toolchain](../proofs/anec-m2-iff/lean-toolchain) Lean `v4.35.0`, [Lake request](../proofs/anec-m2-iff/lakefile.toml), [manifest with nine resolved revisions](../proofs/anec-m2-iff/lake-manifest.json) and [comparator configuration](../proofs/anec-m2-iff/comparator.json). Requested and resolved Mathlib and the reported export HEAD agree on `56a005855ea17e0b0958f73ec801ae140b0a1679`, although `inputRev` is `v4.35.0`. The comparator selects `Challenge` versus `Main` for `MasterConjecture.m2_iff`, enables nanoda and permits only `propext`, `Classical.choice`, `Quot.sound`. The receipts bind the statement and solution, not an authenticated historical dependency cache. The original execution and pre-export ordering are internal-only, not replayable from this archive. The manifest warning remains unresolved; see [replay instructions and limits](../proofs.md). No independent clean replay is claimed.
+
+**Reproducing the reduction.** For the [preceding text](https://github.com/benbromhead/alcubierre_metric/blob/8eb2cebf6fa5f09ac602d1fbb603c5d2125ad4bc/research/papers/anomaly-classification.md), [correctness report §7](anomaly-classification.review5.md#7-independent-executable-check) supplies a standalone exact coordinate calculation: run its Python block on standard input with `python3 -` and assertions enabled. It differentiates all four diagonal metrics with free warp derivatives and compares blocks, trace and divergences to §2; its `S` means the residual. The [second calculation, §8](anomaly-classification.review6.md#8-independent-executable-check) uses fourth-order metric jets at selected points and midpoint quadrature of the two transferred ratios. These samples are not bounds. The [version history](https://github.com/benbromhead/alcubierre_metric/commits/main/research/papers/anomaly-classification.md) and [earlier source comparisons](anomaly-classification.review5.md#6-formal-boundary-chronology-and-dispositions) document the order of prior drafts and reports. No previous verdict transfers; separate correctness and physical assessments on matching bytes and human QFT-on-curved-spacetime review remain necessary before submission.
 
 **Scope.** Only the biconditional is claimed here from the first conjunct. The unified signed reduction, strict pointwise negativity, evaluations (14) and (18), Lemma 3 necessity, homogeneous alternative and §6 (including both extensions) are analytical arguments, not additional receipt claims.
 
@@ -704,13 +790,17 @@ The [first report](anomaly-classification.review.md) identifies a prior draft `5
 7. N. L. Burwig and D. A. Easson, [Affine ANEC selects the closed FRW branch for geodesically complete cosmology](https://arxiv.org/pdf/2605.18965v2), arXiv:2605.18965.
 8. K. Skenderis and P. K. Townsend, [Hidden supersymmetry of domain walls and cosmologies](https://arxiv.org/pdf/hep-th/0602260v2), arXiv:hep-th/0602260.
 9. Y. Nakayama, [Does anomalous violation of null energy condition invalidate holographic c-theorem?](https://arxiv.org/pdf/1211.4628v1), arXiv:1211.4628, PDF equation numbers.
-10. M. Asorey, E. V. Gorbar and I. L. Shapiro, [Universality and Ambiguities of the Conformal Anomaly](https://arxiv.org/pdf/hep-th/0307187), arXiv:hep-th/0307187, §2, Eqs. (12)–(15).
+10. M. Asorey, E. V. Gorbar and I. L. Shapiro, [Universality and Ambiguities of the Conformal Anomaly](https://arxiv.org/pdf/hep-th/0307187v1), arXiv:hep-th/0307187v1, §2, Eqs. (12)–(15).
 11. L. S. Brown and J. P. Cassidy, [Stress tensors and their trace anomalies in conformally flat space-time](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.16.1712), *Physical Review D* **16**, 1712 (1977).
-12. S. W. Hawking, T. Hertog and H. S. Reall, [Trace anomaly driven inflation](https://arxiv.org/pdf/hep-th/0010232), *Physical Review D* **63**, 083504 (2001).
+12. S. W. Hawking, T. Hertog and H. S. Reall, [Trace anomaly driven inflation](https://arxiv.org/pdf/hep-th/0010232v4), *Physical Review D* **63**, 083504 (2001), arXiv:hep-th/0010232v4.
 13. E.-A. Kontou and K. Sanders, [Energy conditions in general relativity and quantum field theory](https://arxiv.org/abs/2003.01815), *Classical and Quantum Gravity* **37**, 193001 (2020), arXiv:2003.01815.
 14. M. V. Fischetti, J. B. Hartle and B. L. Hu, [Quantum effects in the early universe. I. Influence of trace anomalies on homogeneous, isotropic, classical geometries](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.20.1757), *Physical Review D* **20**, 1757 (1979).
 15. A. A. Starobinsky, [A new type of isotropic cosmological models without singularity](https://doi.org/10.1016/0370-2693(80)90670-X), *Physics Letters B* **91**, 99 (1980).
-16. J. Z. Simon, [Higher-derivative Lagrangians, nonlocality, problems, and solutions](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.41.3720), *Physical Review D* **41**, 3720 (1990).
+16. J. Z. Simon, [Higher-derivative Lagrangians, nonlocality, problems, and solutions](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1990.pdf#page=11), *Physical Review D* **41**, 3720 (1990), p. 3730.
 17. L. Parker and J. Z. Simon, [Einstein equation with quantum corrections reduced to second order](https://arxiv.org/pdf/gr-qc/9211002v1), *Physical Review D* **47**, 1339 (1993).
 18. J. Santos, J. S. Alcaniz, M. J. Rebouças and F. C. Carvalho, [Energy conditions in $f(R)$-gravity](https://arxiv.org/pdf/0708.0411v2), *Physical Review D* **76**, 083513 (2007).
 19. G. J. Galloway, E. Ling and J. Sbierski, [Timelike completeness as an obstruction to $C^0$-extensions](https://arxiv.org/pdf/1704.00353v4), *Communications in Mathematical Physics* **359**, 937 (2018).
+20. J. Z. Simon, [No Starobinsky inflation from self-consistent semiclassical gravity](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1992.pdf#page=2), *Physical Review D* **45**, 1953 (1992), pp. 1954, 1957–58.
+21. E. D. Carlson, P. R. Anderson, J. R. Einhorn, B. Hicks and A. J. Lundeen, [Future singularities if the universe underwent Starobinsky inflation in the past](https://arxiv.org/pdf/1607.01699v5#page=13), arXiv:1607.01699v5, (2.9a)–(2.13).
+22. P. Anderson, [Erratum to [4]](https://journals.aps.org/prd/pdf/10.1103/PhysRevD.28.2695.2), *Physical Review D* **28**, 2695 (1983), lower correction, (3.3).
+23. P. Anderson, [Effects of quantum fields on singularities and particle horizons in the early universe. II](https://doi.org/10.1103/PhysRevD.29.615), *Physical Review D* **29**, 615 (1984).
