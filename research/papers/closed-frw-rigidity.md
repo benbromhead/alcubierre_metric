@@ -1,8 +1,12 @@
 # A two-end scalar calibration for closed Friedmann cosmology (A07d)
 
-**Abstract.** Let $v$ have four derivatives on $-\pi/2\le p<\eta<q\le\pi/2$. In a prescribed, unreduced local curvature model, assume $\alpha\le0$, the residual null inequality $N\ge0$ everywhere on the strip, the strict pointwise bound $(2\beta+4\alpha)\Xi<3$ (automatic for $\beta\le-2\alpha$), and $B(p^+)=B(q^-)=0$ in the sense of limits. A signed derivative identity forces $v=h\cos\eta$. For $v=1/a>0$ and full unit round spatial sections this is closed de Sitter, **possibly cut in time**. A zero profile limit at an interior end rules out such a cut; the two limits of $B$ alone do not. The full solution saturates geometric averaged null energy on complete achronal rays. For one vector in the unshifted $-18$ convention and $h\ell_P=10^{-3}$, the joint curvature amplitude is $1.91\times10^{-7}$ (rounded), curvature derivatives vanish and $\min F>0.99999995$. Yet for every admitted nonempty unshifted field list the residual supplies **more than $21/52$** of the total density. This is conditional rigidity, not vacuum selection, a state construction or a general averaged energy theorem.
+## Abstract
 
-**Scope · v3.** This is the detailed scalar argument for the closed entry in the [FRW synthesis](frw-classification.md) and [Track A](frw-anec-classification.md), not a second classification. §1 states exactly the three parts of the exported A07d result. §§2–5 give the physical reduction, extensions, comparisons and tests by hand. The separate A07j result is identified where used. §6 records the primary comparisons; §7 distinguishes public inputs from a replay.
+Let $v$ have four derivatives on $-\pi/2\le p<\eta<q\le\pi/2$. In an unreduced local curvature model, assume $\alpha\le0$, the residual null inequality $N\ge0$ everywhere, $(2\beta+4\alpha)\Xi<3$ pointwise (automatic for $\beta\le-2\alpha$), and both one-sided limits of $B$ zero. A signed derivative identity forces $v=h\cos\eta$. For $v=1/a>0$ and full unit round spatial sections this is closed de Sitter, **possibly cut in time**. A zero profile limit at an interior end excludes that cut; the two limits of $B$ alone do not.
+
+Separately, for smooth positive $a$ on the entire cosmic axis, conformal duration at most $\pi$, $\alpha<0$, $\beta>0$ and global residual NEC, we obtain full de Sitter analytically under residual WEC through $\beta/|\alpha|=17/6$, or amplitude $A\le9/11$ through $51/2$. No end regularity is assumed in these tests. The full solution saturates geometric averaged null energy on complete achronal lines. For one unshifted $-18$ vector and $h\ell_P=10^{-3}$, $A\simeq1.91\times10^{-7}$, curvature derivatives vanish and $\min F>0.99999995$. For every nonempty unshifted field list admitted by the **strict** scalar test on a positive cosine, the residual supplies more than $21/52$ of the density. Neither rigidity nor the coupling sign selects a vacuum.
+
+**Scope · v4.** This is the scalar argument supporting the closed entry in the [FRW synthesis](frw-classification.md) and [Track A](frw-anec-classification.md), not a second classification. §1 states the three A07d clauses. §§2–5 distinguish the separate A07j result from the analytical reduction, extensions and tests. §6 compares primary sources; §7 distinguishes public inputs from replay.
 
 | Symbol | Meaning throughout |
 |---|---|
@@ -16,7 +20,10 @@
 | $W,\Xi,r,N,Q,B$ | defect, coordinate quadratic, derivative auxiliary, residual null scalar, quartic primitive, boundary expression (§1) |
 | $l,\lambda,J$ | null tangent, affine parameter, conserved spatial momentum magnitude |
 | $S_X,A,D_i(L)$ | supremum of $X$, joint amplitude, relative variation on length $L$ (§3) |
-| $b,\chi,s,B_s,Q_s$ | $-\alpha$, $\beta/b$ when $b>0$, shift parameter, shifted boundary expression and bracket (§3) |
+| $b,\chi,c_*,s,B_s,Q_s$ | $-\alpha$, ratios $\beta/b,C/b$ for $b>0$, shift parameter, shifted boundary expression and bracket (§3) |
+| $\delta,\Lambda,y$ | lower bound on $F$, prescribed source cosmological constant, $\beta h^2$ |
+| $n_s,n_M,n_v,\kappa$ | real scalar, Majorana and vector counts; full source-action coefficient of $R^2$ |
+| $L_0,x$ | example length unit and $\eta^2$ in §5 |
 
 ## 1. Scalar theorem and proof
 
@@ -188,13 +195,7 @@ $$
 
 Use $L=\sqrt{|\alpha|},\sqrt{|\beta|},\ell_P$ separately, omitting zero lengths. Assign zero variation to $Y\equiv0$; otherwise require a finite nonzero denominator, not a quotient at individual zeros. Test $A\le9/11$ **and** both $D_i(L)\le1/10$ on all indicated lengths, not just small Planck curvature. These are chosen diagnostics, not an effective-theory error bound. For locally symmetric examples all covariant curvature derivatives vanish as well.
 
-**Regular-strip implication (A07d.2, analytical).** Suppose both ends regular, $\alpha<0$, $\beta>0$, and global residual NEC. Then $2\beta S_X\le A$. Indeed at an attained maximum of $X$, $\dot X=2HY=0$. If $H\ne0$ then $Y=0$; otherwise $\ddot X/2=\dot H(\dot H-X)\le0$ implies $Y\ge-X$. Either way $\lambda_s\ge2X$. For a nonattained supremum maximize $X-\epsilon\sqrt{1+t^2}$ in fixed time units. The maximizing points escape to the ends with $X\to S_X>0$, $|\dot X|\le\epsilon$, $\ddot X\le\epsilon$. Since $v\to0$, $H^2\to S_X$ and $Y\to0$. This proves the bound (the maximum argument itself did not need NEC). For $\chi>2$,
-
-$$
-C\Xi\le6A(1-2/\chi).
-$$
-
-Thus $A\le9/11$ gives the **strict** test for $2<\chi<36/7$; at $36/7$ this estimate gives only the weak test of §1. For $\chi\le2$ the strict test is automatic. No optimality, irregular-end result or derivative control follows.
+**Equality at a turn.** In (5) pass to the limit in the **two-point** Lipschitz inequality, including the zero endpoints. If $X=S_X$ at $H=0$, then $v=\sqrt{S_X}$ there. The limiting angle $\arcsin(v/\sqrt{S_X})$ reaches $\pi/2$, requiring at least $\pi/2$ on each side. Thus the strip is full and the peak is at zero. The lower bound from that peak and upper bounds from the ends coincide at $\pi/2-|\eta|$, so $v=\sqrt{S_X}\cos\eta$ on both halves. No differentiation at the peak or single-bounce assumption is needed. This concerns a **global** maximum of $X$, not a local turn.
 
 **A07j compared, not merged.** The separate [shifted statement](../proofs/anec-m2-gh-7/Challenge.lean#L62) uses any real $s$, $b=-\alpha\ge0$, and
 
@@ -209,18 +210,79 @@ $$
 
 Use $vW'=vTW-Y$ to differentiate. At $s=0$, $Q_0=1-C\Xi/3$. The shifted result requires $Q_s>0$, both **shifted** limits zero, the same strip, jets and global $N\ge0$. Regular ends give the limits since $v^2T=O(v)$, not the bracket. Its two algebraic tests are: for $d_s=6bs-2bs^2-C>0$ take $k_s\ge\max(2C-2bs,C/3+(C/3+2bs)^2/d_s)$ and require $k_sX<1$; or at $s=1/2$ require $C\ge9b/8$, both $X,v^2(1+T^2)\le S$ and $(2C-b/2)S<1$. These are sufficient, not necessary.
 
-For comparison, the following **hand argument** additionally assumes regular ends and residual WEC ($\rho_D,N\ge0$), $\beta>b>0$. It gives $S_X\le1/(\beta-b)$. At a maximum with $H=0$ use $YU=(Y+X)^2-X^2$ in (4); at another maximum $Y=0$, $H\dot U=H\dot Y\le0$, giving even $X\le1/\beta$. In the escaping sequence above, $H\dot U=\ddot X/2-\dot H Y+4H^2Y$ has nonpositive upper limit, so the latter bound also applies there.
+### 3.1. Automatic end control (analytical)
 
-For $2<\chi\le2.49$, take $s=9/20$, $c_s=C/b=2\chi-4\in(0,0.98]$. In the first test the two entries divided by $b$ are $2c_s-2s$ and $c_s/3+(c_s/3+2s)^2/(6s-2s^2-c_s)$. The denominator is positive; both functions are convex and strictly below $1+c_s/2=\chi-1$ at both endpoints (the second is $34817/23670<1.49$ at the right). Hence the WEC bound suffices. **If also** $S_X\le1/\beta$, take $s=1/2$: on $0.98\le c_s\le9/8$ the same convex comparison is now with $\chi=2+c_s/2$ (both entries below $2$ at each end). From $\chi=41/16$ up to but excluding $17/6$, the second test with $S=S_X$ follows from (5) and $2C-b/2<\beta$. The extra supremum bound does not follow just from a maximum at $H=0$. For $\chi\ge17/6$ a noncosine under the regular hypotheses must have $bS_X\ge1/(4\chi-17/2)$ by that same test, not a lower bound on $\sup(v/\cos\eta)^2$. No numerical search is an exclusion or a sharp threshold here.
+For §§3.1–3.2 take **smooth positive $a$ on $t\in\mathbb R$, full unit round slices, $\int_{\mathbb R}dt/a\le\pi$, $b=-\alpha>0$, and $N\ge0$ everywhere**, with no radiation transfer. Translate conformal time into the indicated strip. A complete achronal null geodesic implies the height bound (§4). These are not assumptions about arbitrary scalar jets.
 
-| Regime in the shared FRW map | Additional hypotheses and conclusion |
+**Bounded $X$ suffices.** Suppose $S_X<\infty$. Both $v$ limits vanish by Lipschitz continuity and infinite cosmic tails. In fixed time units, expanding (4) and completing a square gives
+$$
+ \ddot Y+3H\dot Y\le -6Y^2+\big[(CX-1)/b+4(H^2-v^2)\big]Y\le M_1
+$$
+for a finite $M_1\ge0$. On every unit interval the **signed** integral of $Y=\dot H-v^2$ has absolute value at most $M_2=2\sqrt{S_X}+S_X$. Continuity gives a point with $|Y|\le M_2$ in each of $[t-3,t-2]$ and $[t-1,t]$. Between them the mean value theorem gives $|\dot Y|\le2M_2$ somewhere. Integrating $(a^3\dot Y)^{\displaystyle\cdot}\le M_1a^3$ forward from there bounds $\dot Y(t)$ above by $(2M_2+3M_1)e^{9\sqrt{S_X}}$, since $|H|\le\sqrt{S_X}$. Time reversal gives the lower bound. Comparing again with the last unit interval bounds $Y$. The ends are therefore regular, including both $B_s$ limits for any fixed $s$. This is boundedness, not slow variation.
+
+Here are three ways to get bounded $X$ without assuming regular ends.
+
+* **Amplitude.** If $U\le M$ for some $M>0$ (in particular if $A<\infty$), then $\dot H\le M-2H^2$. A value $|H|>\sqrt M$ leads, orienting time to make $H$ negative, to finite-time blowup by integrating $\dot H\le-H^2$. Thus $|(\log v)^{\displaystyle\cdot}|\le\sqrt M$, and $\pi\ge\int_t^{t+1}v\,dt\ge v(t)e^{-\sqrt M}$.
+* **Coupling.** For $C>0$, $F\ge\delta$ implies $CS_X\le1-\delta$. At any strict excess orient time so $H\ge0$. Then $2bY\ge CX-1+\delta>0$, $\dot H=Y+v^2>0$, $\dot X=2HY\ge0$ sustain the excess. A positive lower bound on $\dot H$ eventually implies $\dot H\ge CH^2/(4b)$ by the same inequality, impossible on a half-line. In particular $\delta\ge1$ is impossible.
+* **Residual WEC, $\beta>0$.** First, $X>1/\beta$ forces $Y<0$. Otherwise start at $X_0>1/\beta$, $Y\ge0$ and orient to $H\ge0$. While $X\ge X_0$, $Y\ge0$, (4) and $\rho_D\ge0$ give
+  $$
+  2H\dot U\ge Y(Y+2X)+\mu_0 X^2,\qquad \mu_0=(\beta-1/X_0)/b>0.
+  $$
+  Thus $H>0$, $\dot X\ge0$, and at $Y=0$ one has $\dot Y=\dot U>0$, preventing exit. For $w_0=Y/X$, $\dot w_0=\dot U/X-2Hw_0(2+w_0)$. On $0\le w_0\le d_1$ this is at least $[\mu_0/2-2d_1(2+d_1)]\sqrt X$; take $d_1>0$ small. Eventually $w_0\ge d_1$ permanently, so $\dot H\ge d_1 H^2$, impossible.
+
+  Now at any $X>2/\beta$ orient to contraction. Until $H=0$, $X$ and $v$ cannot decrease, so finite conformal duration forces a turn (possibly immediate). There $v_0^2>2/\beta$. On either side at distance $d\le\pi/4$, while $X>1/\beta$, $v''+v=-Y/v>0$. Variation of constants from the turn with kernel $\sin(d-\xi)$ gives $v\ge v_0\cos d$, preventing first exit. An end within that distance would have finite cosmic time. All such turns lie in the compact interior interval $[p+\pi/4,q-\pi/4]$ if any exist. Their bounded $v_0^2$ bounds every initial $X>2/\beta$.
+
+### 3.2. Sufficient tests on the whole axis (analytical)
+
+With $S_X<\infty$ and $\beta>0$, a noncosine has no global $X$ maximum at $H=0$ by the two-point argument. At any other maximum $Y=0$ and $H\dot U=H\dot Y\le0$. If the supremum is not attained, maximize $X-\epsilon\sqrt{1+t^2}$. Comparison with each fixed time gives $X\to S_X$; maximizers escape compact sets, $|\dot X|\le\epsilon$, $\ddot X\le\epsilon$. There $v\to0$, $H^2\to S_X>0$, $Y\to0$ and
+$$
+ H\dot U=\ddot X/2-\dot H Y+4H^2Y,\qquad \limsup H\dot U\le0
+$$
+by §3.1. Thus the Ricci eigenvalues give $3\beta S_X\le A$, and under WEC (4) gives $0\le3S_X(1-\beta S_X)$, hence $\beta S_X\le1$. On a cosine these bounds follow directly. This strengthens the earlier $2\beta S_X\le A$ estimate.
+
+**Amplitude and WEC.** Either **WEC with $\chi\le17/6$** or **$A\le9/11$ with $\chi\le51/2$** forces the full cosine. For $\chi\le2$ use (2). For $2<\chi<41/16$, (5) gives $C\Xi\le12(1-2/\chi)\beta S_X<3$ in both cases. For $\chi\ge41/16$ expand
+$$
+\begin{aligned}
+ Q_{1/2}={}&1-(2C-b/2)S_X+bv^2/2\\
+ &+(4C/3-3b/2)[S_X-v^2(1+T^2)]\\
+ &+(2C/3+b)(S_X-X)+(C/3+b)W^2 .
+\end{aligned}
+$$
+Here $C\ge9b/8$; the last two lines are nonnegative by (5). The product $(2C-b/2)S_X=(4-17/(2\chi))\beta S_X$ is at most one in the respective ranges, using $\beta S_X\le1$ or $3/11$. The interior term $bv^2/2>0$ handles equality, so (6) excludes a noncosine. In fact $A\le3/4$ works for **all** $\chi>0$. The product bound here is on $S_X$, not on the possibly smaller $\sup(v/\cos\eta)^2$.
+
+**Coupling floors.** For $c_*=C/b>0$ it suffices instead that $F\ge\delta_*(c_*)$ globally, where
+$$
+\delta_*(c_*)=
+\begin{cases}
+(18+14c_*)/(99-4c_*),&0<c_*\le9/8,\\
+(2c_*-1)/(4c_*-1),&c_*\ge9/8 .
+\end{cases}
+$$
+Both give $5/14$ at the join and stay below $1/2$. The second range follows from §3.1 and the displayed $Q_{1/2}$ expansion. In the first take $s=9c_*/(18+2c_*)$. Then $d_s/(bc_*)=(36+c_*)(9/2-c_*)/(9+c_*)^2>0$. Completing the square in $vT$ gives
+$$
+ Q_s\ge 1-b(2c_*-2s)v^2-b k_*u^2,\quad
+ k_*=\frac{c_*}3+\frac{(c_*/3+2s)^2}{d_s/b}=\frac{c_*(99-4c_*)}{81-18c_*}.
+$$
+Here $k_*>2c_*-2s$ (the difference has numerator $c_*(162+63c_*+32c_*^2)$ over $(81-18c_*)(9+c_*)$). Since $bk_* S_X\le1$ and $v>0$, the bracket is strictly positive even at the threshold. Thus in both ranges the shifted test applies. A half-unit floor also follows directly from §3.1, (5) and the weak argument of §1.
+
+These sufficient floors are not claimed sharp. Mere $F>0$ gives $CS_X\le1$, insufficient for the first algebraic test alone: writing $\tau_s=s/c_*$, its second coefficient divided by $C$ is
+$$
+ \tfrac13+(1/3+2\tau_s)^2/(6\tau_s-1-2c_*\tau_s^2)>11/9
+$$
+when $d_s>0$, since $(1/3+2\tau_s)^2-8(6\tau_s-1)/9=(2\tau_s-1)^2$. The infimum is approached at $\tau_s=1/2$, $c_*\downarrow0$. This is a limitation of the bound, not a necessity theorem. All end, equality and threshold deductions in §§3.1–3.2 are by hand, **not** relaxations of the strict exported clauses.
+
+### 3.3. Comparison with the shared FRW map
+
+Only for $k=+1$ use the tangent calibration. In the other rows substitute $X=H^2+k/a^2$, $Y=\dot H-k/a^2$, $U=Y+2X$, $F=1-2\alpha U-2\beta X$ and $N=-2FY+2\alpha(\ddot U-H\dot U)$; the Ricci eigenvalue formulas are unchanged. Here $\chi$ is the ratio called $\varrho$ in [Track A](frw-anec-classification.md), never the vector weight.
+
+| Regime | Hypotheses and conclusion |
 |---|---|
-| Flat comparison, A08a | Complete ray in the full flat chart, global residual NEC and either $\beta\ge0,F>0$ or $A\le9/11$: static. Not the closed conclusion. |
-| Closed, $\alpha\le0$ | Strip, both $B$ limits, global residual NEC: cosine if $\beta\le-2\alpha$ (including negative $\beta$), otherwise with the strict test. Neither WEC nor a coupling floor is a premise. |
-| Closed, $\alpha<0,\beta>0$ | Regular ends and NEC: the amplitude implication above; regular WEC: the separate shifted estimates. The [positive-coupling examples](positive-coupling.md) do not turn $F>0$ alone into rigidity. |
-| Other sign, A09b | On all cosmic time, $\alpha>0$, arbitrary spatial curvature and $\beta$, $F>0,N\ge0$ where $Y>0$ imply $Y\le0$; at $\alpha=0$ this is algebraic. The distinct flat monotonicity clause needs **global** $N\ge0$ and $\beta+9\alpha\le0$. |
+| Full flat, A08a | Smooth positive $a$ on all cosmic time, a two-sided complete null geodesic, global residual NEC and either $\beta\ge0,F>0$ everywhere or $A\le9/11$: static. |
+| Closed, $\alpha\le0$ | Strip, global residual NEC and either $C\Xi<3$ with both $B$ limits zero or $Q_s>0$ with both $B_s$ limits zero: cosine, possibly cut. Only the first A07j algebraic test uses $X$ alone. |
+| Closed, $\alpha<0,\beta>0$ | On the whole-axis strip of §3.1 the amplitude, WEC or positive floor **bounds above** suffice. [Positive-coupling examples](positive-coupling.md) show that mere positivity does not suffice in general. |
+| Other sign, A09b | On all cosmic time, $\alpha\ge0$, arbitrary $k,\beta$, $F>0,N\ge0$ where $Y>0$ imply $Y\le0$ (algebraic at zero). The separate flat monotonicity clause needs **global** $N\ge0$ and $\beta+9\alpha\le0$. |
 
-See the [shared results map](frw-classification.md) for the other hypotheses. Global hyperbolicity alone is not the strip or the two end conditions. Nothing here settles unrestricted geometries, the negative-$\beta$ flat positive-coupling question without further hypotheses, or the general joint small-and-slow question.
+Global hyperbolicity alone supplies neither the height nor the end hypotheses. These tests do not classify WEC with positive $F$ throughout $17/6<\chi<7$, unrestricted geometries or the general joint small-and-slow problem.
 
 ## 4. Geometry, sources and physical scales
 
@@ -232,7 +294,7 @@ $$
 
 The whole round sphere matters. On a strip of height $q-p\le\pi$ every interior null segment projects to a great-circle arc of length $\Delta\eta<\pi$, equal to spherical distance. A future timelike competitor parametrized by $\eta$ has speed below one almost everywhere, hence cannot cover that distance. For height above $\pi$ there are arcs longer than the cut distance and timelike shortcuts. Removing an angular chart boundary by taking the full sphere creates no shortcut below the threshold. On the full sphere each constant-$\eta$ slice is Cauchy: bounded spatial speed gives a limiting point at any interior endpoint, allowing continuation. This global hyperbolicity holds even for time cuts.
 
-With $a\,dt/d\lambda=1$, $d\lambda=a^2d\eta$ and $\lambda=h^{-2}\tan\eta+\mathrm{const}$. On $(-\pi/4,\pi/4)$ both $B$ limits vanish but both $v$ limits are $h/\sqrt2$, and the affine span is $2/h^2$. On $(-\pi/2,0)$ only the pole gives an infinite tail and a zero $v$ limit. Every shorter strip has at least one interior end: imposing a zero limit there excludes a positive solution. The cuts are incomplete, with a smooth continuation through each finite end to the full positive cosine, preserving all local signs and bounds below. Their images are proper open subsets, not proper inclusion maps (a convergent sequence meeting the missing boundary and its limit is compact in the extension).
+With $a\,dt/d\lambda=1$, $d\lambda=a^2d\eta$ and $\lambda=h^{-2}\tan\eta+\mathrm{const}$. On $(-\pi/4,\pi/4)$ both $B$ limits vanish but both $v$ limits are $h/\sqrt2$, and the affine span is $2/h^2$. On $(-\pi/2,0)$ only the pole gives an infinite tail and a zero $v$ limit. Every shorter strip has at least one interior end: imposing a zero limit there excludes a positive solution. The cuts are incomplete and extend smoothly to the full positive cosine with the same curvature bounds and, **for $K=0$**, the same tensor signs. Their images are proper open subsets, not proper inclusion maps (a convergent sequence meeting the missing boundary and its limit is compact in the extension).
 
 On the full strip $t\in\mathbb R$, $a\ge1/h$. Along **any** affine geodesic the spatial equation gives constant $J=a^2|dx/d\lambda|_\gamma$ and $(dt/d\lambda)^2=J^2/a^2-g(d\gamma_{\rm geo}/d\lambda,d\gamma_{\rm geo}/d\lambda)$ with constant norm. Bounded velocities, compact spatial slices and bounded $t$ on finite affine intervals give continuation by the geodesic equation. Thus the spacetime, not merely a coordinate patch, is geodesically complete. A proper connected same-dimensional $C^2$ isometric extension would admit a short geodesic in a convex normal neighborhood from inside to a boundary point. Completeness and uniqueness preclude a first exit at finite parameter. No claim about rougher extensions is needed. $R_{ll}=-2Y(l^t)^2=0$ on every cosine domain; only the full solution supplies two infinite tails and a complete achronal line with zero geometric affine integral. The identical scale function on **flat** slices has $Y=\dot H>0$, not this saturation [6].
 
@@ -253,7 +315,17 @@ $$
 \mathrm{DEC}:w\ge0,\ d_0+w/3\ge0;\qquad \mathrm{SEC}:w\ge0,\ w\ge d_0.
 $$
 
-In particular the residual fails all four for $K>0$. These tests extend through the cuts with the same formula; $w=\pm Kh^4\cos^4\eta$ tends to zero at the poles. Neither curvature diagnostics nor $F$ change. For unspecified states the individual signs and even applicability of the split are unknown. **Conditional state comparison:** if a conformally transported Einstein-static-universe ground state on the unit closed slices yields a de Sitter invariant stress on the full cosine, and the state transport, conservation, trace and finite renormalizations agree with (3), the difference there is invariant and traceless, hence zero. Carrying this $K=0$ to other profiles additionally requires the same conformal state prescription and transformation law. That chain is not established here; neither the trace nor a flat cosh example selects it. Compare [8,11].
+The residual fails all four for $K>0$. For general $K$ the **formulas**, not necessarily the verdicts, extend: $w=\pm Kh^4\cos^4\eta$ tends to zero at the poles. At $\alpha=\beta=0$, $K=-12/h^2$, residual SEC requires $12\cos^4\eta\ge3$, true on $(-\pi/4,\pi/4)$ but false near either pole. Neither $F$ nor curvature diagnostics change.
+
+**Why negative transfer matters.** Here is an analytical changed-law control, not a state claim. Take $\alpha=\beta=0$, $h\ell_P=10^{-3}$, $\varepsilon=10^{-3}$, $z_c=\cos\eta$, $v=hz_c(1+\varepsilon z_c^4)$ on the full strip, $K=-6\varepsilon/h^2$. Then
+$$
+Y=4\varepsilon h^2 z_c^4(1+\varepsilon z_c^4)(6z_c^2-5),\qquad W=-4\varepsilon h\sin\eta\,z_c^4.
+$$
+At zero $G$ (also the original residual) fails NEC, hence all four global tests. The original zero model passes all four; the shifted negative radiation fails all four. The shifted residual obeys DEC: $-2Y+4|K|v^4/3\ge0$ since $(1+\varepsilon z_c^4)^3\ge6z_c^2-5$, and $\rho-P=6X+2Y+2|K|v^4/3>0$ since $X\ge h^2$, $|Y|\le20\varepsilon(1+\varepsilon)h^2$. Thus NEC and WEC hold too, but SEC fails near the poles. Both tails diverge in cosmic and affine time; bounded $v$ gives completeness and $C^2$-inextendibility as above. The lines are achronal and $\int R_{ll}\,d\lambda=-2\int Y\,d\eta=-2\int W^2d\eta<0$ by the vanishing $vW$ limits.
+
+Here $f=F=1$, $A=0$, $|R|\ell_P^2<3\times10^{-5}$ by $v\le1.001h$, $|u|\le1.005h$. For $Y/(4\varepsilon h^2)$ the norm is at least one, and the first two conformal derivatives are bounded by 57 and 300, by summing the absolute coefficients of each power $z_c^n$ weighted by $n,n^2$ respectively. Thus $D_1(\ell_P)<0.058$, $D_2(\ell_P)<0.00037$; both curvature coefficient lengths vanish. The joint curvature test passes in either split. **Only the shifted residual** obeys NEC; the stipulated $N\ge0$ fails.
+
+**State scope.** For unspecified states the individual signs and even applicability of the split are unknown. If a conformally transported Einstein-static ground state yields a de Sitter invariant stress on the full cosine with the same conservation, trace and finite renormalizations as (3), the difference is invariant and traceless, hence zero. Carrying $K=0$ to other profiles additionally requires the same state prescription and transformation law. Neither the field-specific global representation and vacuum identification nor the compatible renormalized stress transport is proved here. Compare [8,11].
 
 **Coefficients and scales.** For real massless conformally coupled scalars, Majorana fermions and vectors with counts $(n_s,n_M,n_v)$, matching **only** the conformally flat trace $-a_E E_4+d_E\Box R$ gives $8\pi G_N(d_E,2a_E)$ before a finite shift [7,8]:
 
@@ -261,9 +333,11 @@ $$
 (\alpha,\beta)=\frac{\ell_P^2}{360\pi}(n_s+3n_M-18n_v,\ n_s+11n_M/2+62n_v)+(\Delta\alpha,0).\tag{7}
 $$
 
-For $I_2=\int\sqrt{-g}R^2$ and variation in $g^{ab}$, $\delta I_2/\delta g^{ab}=-\sqrt{-g}H^{(1)}_{ab}$. A Lorentzian **source** action $\kappa I_2$ contributes $2\kappa H^{(1)}$ before absorbing $8\pi G_N$. Thus $-\Delta\alpha/6=16\pi G_N\kappa$, or $\Delta\alpha=-48\pi G_N\alpha_0$ for $\kappa=\alpha_0/2$ [9,11]. Moving terms across the equation requires the compensating change. The alternative vector weight $+12$ raises $\alpha$ by $30n_v\ell_P^2/(360\pi)$ with $\beta$ unchanged; it does not yield the same examples without a shift. One unshifted real scalar gives equal positive coefficients, outside $\alpha\le0$. No nonempty list in (7) has $\beta\le0$.
+Dirac fields double the Majorana entries. For $I_2=\int\sqrt{-g}R^2$, $\delta I_2/\delta g^{ab}=-\sqrt{-g}H^{(1)}_{ab}$. A Lorentzian **source** action $\kappa I_2$ contributes $2\kappa H^{(1)}$ before absorbing $8\pi G_N$. Thus $\Delta\alpha=-96\pi G_N\kappa$, or $-48\pi G_N\alpha_0$ for $\kappa=\alpha_0/2$ [9,11]. Reassigning terms across the equation requires compensation. The alternative vector weight $+12$ raises $\alpha$ by $30n_v\ell_P^2/(360\pi)$; $\kappa=n_v/(1152\pi^2)$ offsets this change. Without compensation every nonempty $+12$ list loses $\alpha\le0$ admission, yet at fixed $h,\beta$ the $K=0$ cosine stress is unchanged: $H^{(1)}=0$. A real scalar alone gives equal positive entries. All nonempty lists have $\beta>0$; unshifted $-18$ lists with $\alpha<0$ have $\chi\ge31/9>17/6$, so the WEC range by itself excludes none of them.
 
-With $\Delta\alpha=0$, (7) implies $\alpha/\beta\ge-9/31$, so $C\ge26\beta/31$ and $\beta h^2<31/52$. Thus $\rho_D/\rho_G=1-\beta h^2>21/52$. The pure local model branch $D=0$ needs $\beta h^2=1$ and therefore $\alpha/\beta<-3/8$ for admission. It has $A>9/2$ despite zero derivatives, $F=-1-4\alpha/\beta>1/2$, and $R\ell_P^2=4320\pi/(n_s+11n_M/2+62n_v)$ if (7) is used with a shift. Many species can lower Planck curvature without lowering the unit $\beta h^2$. In [8]'s large-rank notation $\beta=N_{\rm rank}^2G_N/(4\pi)$ and $\alpha/\beta=2\alpha_{\rm HHR}$ **by the trace**, so that vacuum radius passes the strict test only for $\alpha_{\rm HHR}<-3/16$.
+For **nonempty unshifted lists and positive cosines admitted by §1's strict test**, $\alpha/\beta\ge-9/31$, hence $C\ge26\beta/31$ and $y=\beta h^2<31/52$. Thus $\rho_D/\rho_G=1-y>21/52$. By contrast the pure local branch $D=0$ requires $y=1$, so strict admission requires $\alpha/\beta<-3/8$. Then $A>9/2$ despite zero derivatives, $F=-1-4\alpha/\beta>1/2$, and $R\ell_P^2=4320\pi/(n_s+11n_M/2+62n_v)$ if (7) is used with a shift. Many species can lower Planck curvature without lowering $y$. In [8]'s large-rank notation $\beta=N_{\rm rank}^2G_N/(4\pi)$ and $\alpha/\beta=2\alpha_{\rm HHR}$ **by the trace**, so that vacuum radius passes the strict test only for $\alpha_{\rm HHR}<-3/16$.
+
+**Fixed source, two branches.** Prescribe $D=-\Lambda g$, $\beta>0$, $K=0$. Then $y(1-y)=\beta\Lambda/3$. For the unshifted vector ratio and $\beta\Lambda=297/400$, **both** $y=9/20,11/20$ pass: $Ch^2=26y/31<1/2$, $F=1-26y/31$, $f=1+36y/31$. Both have $A=108y/31>9/11$ with zero variation. As $\beta\downarrow0$ at fixed positive $\Lambda$, only the lower branch has $h^2\to\Lambda/3$; the upper diverges. Positive $F$ and the calibration do not enforce perturbative branch selection [11,15].
 
 For one unshifted vector $\chi=31/9$. Write $e=(h\ell_P)^2/(360\pi)$. Then $\alpha h^2=-18e$, $\beta h^2=62e$, $C\Xi=312e$, $A=216e$, $\min f=1+72e$, $\min F=1-52e$, $2\beta X=124e$. At $h\ell_P=10^{-3}$, $R\ell_P^2=1.2\times10^{-5}$ and $2\beta X\simeq1.0964\times10^{-7}$. At $10^{-2}$, $R\ell_P^2=0.0012$ and $A<2\times10^{-5}$. Both satisfy the joint test on the entire spacetime and all cuts. These are evaluations of constants, not sampled extrema or bounds on omitted quantum effects.
 
@@ -284,7 +358,18 @@ Both static strips have $R\ell_P^2=6(\ell_P/L_0)^2$, covariantly constant curvat
 | No bracket | $T^Q$ | $(9/8,3/8)$ | yes | yes | yes | yes |
 | No bracket | $D$ | $(15/8,-11/8)$ | yes | yes | yes | no |
 
-**Local sign separation.** Take $\alpha=-1$, $\beta=2$, $v=1-\eta^2+\eta^4$. At $\eta=0$, $C=0$, $Y=1$, $r'=-16$, $N=26$, yet $R_{ll}/(l^t)^2=-2$. This is a local test, not a two-end solution. On $|\eta|<1/100$, put $x=\eta^2$. Then $Y=1-12x+11x^2-10x^3-x^4$ decreases in $x$, $0.998<Y\le1$, $1\le X\le1.0004$, $|H|\le0.02$. Thus $\inf F=1+2Y|_{x=10^{-4}}>2.996$, $f=1+2U>6.99$, and $18\le A<18.01$. Differentiating the polynomial gives $|Y'|\le0.24$, $-24\le Y''<-23.98$, whence $|\dot Y|\le0.24$, $24\le\|\ddot Y\|_\infty<24.1$ (use $\ddot Y=v^2Y''+vuY'$). In particular $D_1(L)\le0.24 L/L_0$, $24(L/L_0)^2\le D_2(L)<24.1(L/L_0)^2$. Small Planck curvature by scaling $L_0$ cannot fix the failures on the coefficient lengths. Substitution in $r'=v^2Y''-2vuY'-4(u^2+vz)Y$ gives $-16.1<r'<-15.9$, so $N>25$ and (4) gives $-13<\rho_D<-11$. The center values below are **not extrema**; the signs follow on the whole indicated interval from these bounds and $\rho_G=3X$, $\rho_G+P_G=-2Y$.
+**Local sign separation.** Take $\alpha=-1$, $\beta=2$, $v=1-\eta^2+\eta^4$. At zero, $C=0$, $Y=1$, $r'=-16$, $N=26$, yet $R_{ll}/(l^t)^2=-2$. With $x=\eta^2$ the exact polynomials are
+$$
+ X=1+2x-13x^2+14x^3+x^4,\quad Y=1-12x+11x^2-10x^3-x^4,\quad
+ R=18-48x-90x^2+108x^3+6x^4.
+$$
+On $|\eta|<1/100$, $X$ increases in $x$ from 1 to below $1.0004$; $Y,R$ decrease and $Y>0.998$. Thus $A=18$ (both weighted Ricci magnitudes are below 13). With $x_e=10^{-4}$, $\inf F=1+2Y(x_e)>2.996$, $\inf f=1+R(x_e)/3>6.99$, $\sup 2\beta X=4X(x_e)$, all **unattained**. Differentiating gives $|\dot Y|\le0.24$, $|\ddot Y+24|<0.023$ using $\ddot Y=v^2Y''+vuY'$. The end limit of $|\dot Y|$ exceeds $0.239$ and $\ddot Y(0)=-24$. Hence
+$$
+0.239<D_1(L)L_0/L\le0.24,\qquad 24\le D_2(L)(L_0/L)^2<24.1.
+$$
+Both coefficient lengths $L_0,\sqrt2L_0$ fail the variation test however small $18(\ell_P/L_0)^2$ becomes.
+
+The table gives **attained** center extrema and signs throughout the cut. For reproduction, use $r'=v^2Y''-2vuY'-4(u^2+vz)Y$, (4), $P_D=N-\rho_D$, $P_G=-2Y-3X$ and subtraction for $T^Q$. In row order, density then pressure, the linear coefficients in $x$ are $(6,18,84,-348,-78,366)$. For each polynomial $\sum c_i x^i$, summing $\sum_{i\ge2}|c_i|x_e^{i-1}$ gives upper bounds $(0.004,0.002,0.036,0.212,0.040,0.210)$ respectively. These bounds give four strict minima and two strict maxima and keep $25.9<N<26.1$, $-13<\rho_D<-11$. In particular $T^Q$ violates NEC and $D$ satisfies SEC.
 
 | Tensor | $(\rho,P)$ at zero | NEC | WEC | DEC | SEC |
 |---|---|---|---|---|---|
@@ -292,7 +377,9 @@ Both static strips have $R\ell_P^2=6(\ell_P/L_0)^2$, covariantly constant curvat
 | $T^Q$ | $(15,-43)$ | no | no | no | no |
 | $D$ | $(-12,38)$ | yes | no | no | yes |
 
-The cut has finite affine tails and achronal arcs. $B$ is strictly increasing there by (2), so both zero limits are impossible. The positive polynomial extends to all real $\eta$ as a metric profile (not a single tangent strip). At $\eta=1$, $Y=-11$, $F=-21$, $r'=560$, $N=-1582$; residual NEC fails. Each tensor therefore fails each **global** condition somewhere. The extended cylinder is globally hyperbolic but has timelike shortcuts for long arcs, $\inf F=-\infty$, unbounded curvature amplitude and no finite variation diagnostic. Both $\int d\eta/v$ and $\int d\eta/v^2$ converge at infinity. The spacetime is incomplete yet $C^2$-inextendible: $R\sim-6\eta^8$ diverges at either end, while every bounded closed conformal-time slab with full sphere is compact. A sequence approaching a new boundary point would have to escape every such slab. This obstruction is different from completeness.
+The cut has finite affine tails and achronal arcs. By (2), $B$ increases strictly, precluding two zero limits. The positive polynomial extends to all real $\eta$ as a metric profile, not a single tangent strip. At $\eta=1$, $Y=-11$, $F=-21$, $f=-1$, $r'=560$, $N=-1582$. Thus each tensor fails each **global** condition somewhere. Now $F\to-\infty$ but $f\to+\infty$; its minimum is $1+R(x_*)/3$ at $\eta=\pm\sqrt{x_*}$, where $8x_*^3+108x_*^2-60x_*-16=0$ has exactly one positive root (one sign change, opposite values in sign at 0 and 1). The amplitude is unbounded and the relative variation diagnostic undefined. The cylinder remains globally hyperbolic but long arcs have timelike shortcuts. Since $v\sim\eta^4$, cosmic and null tails are finite. This incomplete spacetime is nevertheless $C^2$-inextendible: $R\sim+6\eta^8$ at both ends, whereas any sequence approaching a new regular boundary point must escape every compact closed time slab with full sphere.
+
+**Realization and scale checks.** On each positive-$N$ cut a canonical homogeneous scalar in absorbed units realizes this particular residual: set $\dot\phi=\sqrt N$, $V(\phi(t))=\rho_D-N/2$. Invertibility and conservation give the scalar equation. The static potentials are $2,13/8$ respectively; the polynomial gives $V=-25$ at the center and cannot continue this realization through $N<0$. This is not one common potential or a realization of $T^Q$. By trace alone, $n$ copies of $(18,0,1)$ in (7) give the second static pair at $L_0^2=16n\ell_P^2/(27\pi)$; $n$ vectors give the polynomial pair at $L_0^2=31n\ell_P^2/(360\pi)$ with $\Delta\alpha=-13n\ell_P^2/(360\pi)$.
 
 ## 6. Primary comparisons
 
@@ -308,14 +395,16 @@ The contribution at issue is (2) for the specified residual with two limits. The
 8. [Hawking, Hertog and Reall](https://arxiv.org/pdf/hep-th/0010232v4#page=7), (2.6)–(2.11), (2.16)–(2.19), (2.22), (2.27)–(2.28): Dirac counts, $-18$ versus $+12$, dimensionless Euclidean counterterm. Pole regularity fixes **their** integration constant to $\alpha_{\rm HHR}/2$ (no extra radiation); the sphere continues to closed cosh. Neither this choice nor their vacuum radius follows from our two limits.
 9. [Carlson et al.](https://arxiv.org/pdf/1607.01699v5#page=12), (2.5)–(2.15): flat conformal vacuum plus dark energy, opposite third tensor, $+12$ vector weight and a half coefficient in the action. Their effective pair maps to $8\pi(-6\alpha_{\rm C},6\beta_{\rm C})$ for $G_N=1$.
 10. [Urban and Olum](https://arxiv.org/pdf/0910.5925v2#page=7), (27)–(33), (41)–(42): transformed excited state versus geometric violation from Minkowski. Their scalar $\gamma_{\rm UO}=-2\beta_{\rm UO}>0$ gives equal positive entries here. Discarding an integrated Hessian boundary term is not a pointwise operation.
-11. [Gao, Anderson and Link](https://arxiv.org/pdf/2308.11040v1#page=9), (2.13a,b), (4.1)–(4.5): same first tensor, opposite third, closed conformal vacuum plus radiation, $+12$ convention and explicit closed de Sitter values. A state prescription is additional to conservation and trace.
-12. [Parker and Simon](https://arxiv.org/pdf/gr-qc/9211002v1#page=14), §3.1 (3.6)–(3.11): first-order reduction in $\hbar$ with radiation and $\Lambda$, dividing by nonzero $\dot a$ at (3.8). We retain all derivatives through turning points; no numerical equivalence of reduced equations is assumed.
-13. [Santos et al.](https://arxiv.org/pdf/0708.0411v2#page=3), (6)–(8), (15a): metric Jordan-frame equation, positive derivative and separate matter and Hessian tests, opposite displayed flat scalar sign. In our convention $\beta=0$ corresponds to $R-\alpha R^2/6$, $D_{ll}=fR_{ll}-\nabla^2 f(l,l)$. A sign on the sum does not give both signs. The trace $-R-\alpha\Box R$ gives scalar mass squared $-1/\alpha$ for nonzero $\alpha$, positive in our negative-$\alpha$ regime, not a stability proof.
+11. [Gao, Anderson and Link](https://arxiv.org/pdf/2308.11040v1#page=9), (2.13a,b), [§4 (4.1)–(4.6b) and following paragraph](https://arxiv.org/pdf/2308.11040v1#page=14): same first tensor, opposite third with compensating sign. For their specified closed conformal vacuum the full stress matches (3) at $\Delta\alpha=0$ in the $+12$ convention with $\beta=8\pi G_N\beta_q$; classical radiation is separate. With no radiation their two roots agree with §4. They reject the divergent plus branch by the classical limit, not by a calibration.
+12. [Parker and Simon](https://arxiv.org/pdf/gr-qc/9211002v1#page=14), §3.1 (3.6)–(3.11): first-order reduction in $\hbar$ with radiation and $\Lambda$, dividing by nonzero $\dot a$ at (3.8). We retain all derivatives through turns. In §3.2 expanding (3.12) gives a negative $\widetilde\alpha_3/\widetilde a_0^6$ term rather than the plus in (3.14) of v1; we use neither correction. The [journal text](https://doi.org/10.1103/PhysRevD.47.1339) was inaccessible; its sign is unchecked.
+13. [Santos et al.](https://arxiv.org/pdf/0708.0411v2#page=3), (6)–(8), (15a): metric Jordan equation, positive Lagrangian derivative and separate matter and Hessian tests, opposite displayed flat scalar sign. With $\beta=0$ our $R-\alpha R^2/6$ gives $D_{ll}=fR_{ll}-\nabla^2 f(l,l)$ without division by $f$. One sign on the combination does not give both signs. In $-R-\alpha\Box R=\mathrm{tr}\,D$, $-1/\alpha$ for $\alpha\ne0$ is a mass-squared parameter of the homogeneous trace operator **with trace source fixed**, e.g. linearizing about constant curvature. Defining $D$ freely gives an identity, not an autonomous mode spectrum or stability theorem.
 14. [Cesar e Silva and Shapiro](https://arxiv.org/pdf/2402.18785#page=5), (6)–(9): the gauge trace term produces $a^{-4}\log(a/a_0)$ alongside a radiation integration constant. This is not the purely local gravitational law (3).
-15. Simon [1990](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1990.pdf#page=11), p. 3730, end of §V and §VI, distinguishes quantum corrections from a required small perturbation; [1991](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1991.pdf#page=6), p. 3313, discusses expandable linearized solutions about flat space. In [1992](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1992.pdf#page=2), pp. 1954, 1957–58, (6)–(9), (30)–(38), the particle-free first-order homogeneous equation (9) matches the $tt$ coefficients here with $\alpha=6(\alpha_S+\beta_S)$, $\beta=-\gamma_S$. For matterless $k=1$, $\Lambda>0$, the expandable branch has $\widetilde\Lambda=\Lambda(1-\gamma_S\Lambda/3)$ at that order; the derivative coefficients drop out. This is not a prescription for our unrestricted residual or for retaining the extra vacuum branch.
+15. Simon [1990](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1990.pdf#page=11), p. 3730, end of §V and §VI, distinguishes quantum corrections from a required small perturbation; [1991](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1991.pdf#page=6), p. 3313 (18)–(24), treats expandable linearized solutions about flat space. In [1992](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1992.pdf#page=2), pp. 1954–55, 1957–58, (6)–(10), (30)–(38), the brackets in the particle-free homogeneous equation (9) are $2H\dot U-YU$ and $X^2$, giving $\alpha=6(\alpha_S+\beta_S)$, $\beta=-\gamma_S$ by the $tt$ equation. At $\Lambda=0$, (10) has $y=1$; the expandable prescription discards it. For $k=1$, $\Lambda>0$, (37)–(38) instead give closed cosh with $\widetilde\Lambda=\Lambda(1-\gamma_S\Lambda/3)$ through first order, not a solution rule for arbitrary residuals.
 16. [Starobinsky 1981](http://jetpletters.ru/ps/1520/article_23236.pdf#page=1), pp. 438–39, (1)–(4) and text after (2): opposite signature, photon weights $k_2=62,k_3=-18$, scales $360\pi/(G_Nk_2)$ and $-360\pi/(G_Nk_3)$ corresponding to $1/\beta,-1/\alpha$ for that unshifted example. The perturbation calculation includes nonlocal polarization, not our scalar premise.
 
-**Unchecked originals.** Full equations were not accessible here for [Fischetti–Hartle–Hu](https://doi.org/10.1103/PhysRevD.20.1757), Anderson [I](https://doi.org/10.1103/PhysRevD.28.271) and [II](https://doi.org/10.1103/PhysRevD.29.615) (publisher PDF access denied), or [Starobinsky 1980](https://doi.org/10.1016/0370-2693%2880%2990670-X) (landing page only). The later paper [16] is not a substitute. No overlap inference from abstracts.
+17. [Anderson, erratum to I](https://journals.aps.org/prd/pdf/10.1103/PhysRevD.28.2695.2), p. 2695, lower entry: (3.3) starts at the beginning time. The corrected finite-probability statement singles out the time-symmetric bounce among asymptotically classical solutions, existing for **their** $\beta/\alpha>3$. This is not a threshold for our residual inequality.
+
+**Unchecked originals.** Full equations were not accessible here for [Fischetti–Hartle–Hu](https://doi.org/10.1103/PhysRevD.20.1757), Anderson [I](https://doi.org/10.1103/PhysRevD.28.271) and [II](https://doi.org/10.1103/PhysRevD.29.615) (publisher PDF access denied), or [Starobinsky 1980](https://doi.org/10.1016/0370-2693%2880%2990670-X). Neither [16] nor [17] substitutes for the corresponding original. No coefficient identification or overlap judgment from abstracts.
 
 ## 7. Formal evidence, chronology and limits
 
@@ -334,4 +423,4 @@ The [public snapshot](https://github.com/benbromhead/alcubierre_metric/tree/e23b
 
 Public path history shows [v1 and first report together](https://github.com/benbromhead/alcubierre_metric/tree/6d93a11d64c2200623842ef7c4efa9b20094d338/research/papers) (06:17, draft SHA-256 `4e1524e1be2763b73382406f0decedd0758e1c27c6bfd7ce13f094160efabeb7`), [reports 2–3](https://github.com/benbromhead/alcubierre_metric/tree/73387c733b9058afaade6408544d7c2d2ec32cac/research/papers) on v1 (08:25), [A07d Challenge and Main backfilled together](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-m2-gh-6) (09:11), then [v2](https://github.com/benbromhead/alcubierre_metric/blob/fdf8f323260ff7f56a8db2a3943a09c16c9a701b/research/papers/closed-frw-rigidity.md) (19:14, `410906ff82525a26350dec7e8b19b077cc27db8bab2dba06b206f6235fec5406`), the source of v3. This does not authenticate a public challenge-first sequence. The pre-backfill history, raw runs and historical checker/dependency bytes are internal-only or unavailable, not publicly replayable as a historical execution. Use the [isolated replay instructions](../proofs.md) with the project slug above for a fresh comparison, not a build of `Main` alone. No independent clean replay is claimed.
 
-Earlier reports do not review these bytes. Separate correctness and physical-relevance reports with independently run calculations on the same digest are required after revision. **Hold external submission pending independent human review by a QFT-on-curved-spacetime specialist.**
+**Revision boundary.** The subsequent v3 (`6d64882e35691862b11a75adb4efcab3ea05eb1eed143bfe08a6930b365c44be`) received [correctness](closed-frw-rigidity.review4.md) and [physics](closed-frw-rigidity.review5.md) objections, notably to §5's sign and extrema. This v4 incorporates their two-point comparison and develops the [whole-axis estimates](../../logs/20261228T130002Z.md#automatic-end-control) analytically. Neither the prior reports nor the scalar receipts cover these revised arguments. Separate correctness and physical-relevance reports with independently run calculations on the same digest are required. **Hold external submission pending independent human review by a QFT-on-curved-spacetime specialist.**
