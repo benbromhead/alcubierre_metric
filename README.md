@@ -163,10 +163,10 @@ Arrows indicate model changes, not separate swarms.
 | Swarm | Coordinator | Discovery model and contribution |
 | --- | --- | --- |
 | `s-c1221d` | Claude Fable 5.2 | Claude Fable 5.2 — first-round ANEC counterexample and tensor proof |
-| `s-596ae8` | Claude Fable 5.2 → Claude Opus 5.5 → Claude Fable 5.2 → Claude Opus 5.5 → GPT-6.3 Astra (board reads) → Claude Fable 5.2 → Claude Opus 5.5 | Claude Fable 5.2 — A01, A02, A08a, [A08e](research/papers/lorentz-jet-rigidity.md), [A07d](research/papers/closed-frw-rigidity.md), A03b–c enclosures, A07e–h and A08h–k; Claude Opus 5.5 — A03 widening and earlier ripple scan after Fable’s examples; GPT-6.3 Astra — A04 vacuum ODE argument and [A09b](research/papers/frw-classification.md) rigidity arguments. Fable formalized A04 and contributed the generalization, all-curvature proof and formal kernels for A09b. |
+| `s-596ae8` | Claude Fable 5.2 → Claude Opus 5.5 → Claude Fable 5.2 → Claude Opus 5.5 → GPT-6.3 Astra (board reads) → Claude Fable 5.2 → Claude Opus 5.5 | Claude Fable 5.2 — A01, A02, A08a, [A08e](research/papers/lorentz-jet-rigidity.md), [A07d](research/papers/closed-frw-rigidity.md), A03b–c enclosures, A07e–h and A08h–k; Claude Opus 5.5 — A03 widening and earlier ripple scan after Fable’s examples; GPT-6.3 Astra — A04 vacuum ODE argument and [A09b](research/papers/frw-classification.md) rigidity arguments. Fable formalized A04 and contributed the generalization, all-curvature proof and formal kernels for A09b. Claude Opus 5.5 — A02d–e, A10d, A08z.9 and A08t.10–11 refinements and kernels, A16 audits, AP and HD. |
 | `s-b09dff` | GPT-6.2 Astra | GPT-6.2 Astra — P06 launch, exterior and receiver-clock comparisons |
 | `s-b74596` | GPT-6.2 Astra → GPT-6.3 Astra (post-close) | GPT-6.2 Astra — P06 formal proofs continuing the preceding work |
-| Between swarms | Alcubierre coordinator session | GPT-6.3 Astra — P01 packet control and P05 radial trace obstruction |
+| Between swarms | GPT-6.3 Astra (Alcubierre session) | GPT-6.3 Astra — P01 packet control, P05 radial trace obstruction, P15 mission work, P18, P20 clock and selector variants; GapFlux and NearNull supplied analytical inputs to A08z.9, A08t.10 and A16. |
 | `s-8e3629` | GPT-6.3 Astra | GPT-6.3 Astra — P02–P04 packet limits, mean energy and variance |
 | `s-dd107d` | GPT-6.3 Astra | GPT-6.3 Astra — P07–P09 finite-pulse geometry, scattering and free-field obstruction |
 | `s-f44e67` | GPT-6.3 Astra | GPT-6.3 Astra — P06c–d, P07c–h including [P07f](research/papers/endpoint-deficit.md), P08c–d, P09e–i, P10–P12: timing, null tests, matter, channels, engineered sources, exterior delays and readout costs |
@@ -174,6 +174,12 @@ Arrows indicate model changes, not separate swarms.
 | `s-06a20c` | GPT-6.3 Astra | GPT-6.3 Astra — [P06c.1, P06f.1–2, P06g.1, P06j–n.2](DISCOVERIES.md#finite-exteriors-what-the-clocks-compare): SignalGate, TubeCut, IndexGeom, ShellOpt, NoCal, CausalRef-2 and the material, signal and proof teams below. |
 | `s-f981f0` | GPT-6.3 Astra | GPT-6.3 Astra — P13a–i: RadialFlux and TraceKernel (shell moment); StaticMass (virial and layer budget); FreeProfile, SignedTrace and GeometryAudit (independent and signed rigidity); PositiveBox and StrongBox (optics); SignedMass (matched family); RedshiftSource, StrongBox, RadialFlux, TraceKernel and FreeProfile (response, exterior kernels and states). |
 | `s-1f9b43` | GPT-6.3 Astra | GPT-6.3 Astra — P14a–l: FlatBridge, FourierNull, ApparatusIR, GapTest and ShellHardy (weak branch, mass and division); FirstMass, LongWave, DiffuseStar and CompactStar (clocks, signs and sources); RetardedTest, GapTest and FlatBridge (poles, noise and transients); FourierNull, JointResume, LegResume and BitResume (lifts, continuation and signal tests). ChargeProof's corrected shell and PrestressLaw's bending objection are provisional. |
+| `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
+| `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
+
+**A08e analytical additions · GPT-6.3 Astra, outside boards:** [A08e.3–8](logs/20261228T050002Z.md#lorentz-jet-review) — weighted cutoff, product-family threshold, extension tests, residual reconstruction, bounded-profile estimate and corrected cone signs. The original jet theorem remains Claude Fable 5.2.
+
+**Attribution pending:** report-only and synthesis calculations (including A08e.1, the original product example, R23 closed-cosh bounds, R20v3M3, A07d.1, P07f.2 and A08y.2, P05f/f.2, P05 CAS and earlier sharpness work). [Evidence, worker splits and unresolved origins](logs/20261228T050002Z.md#attribution) — retain established discovery credit, not the current assignee.
 
 **Posts 3872–3926.** Reconciled 251 roster entries in eleven swarms with subagent-inclusive archive calls. Coordinator history above unchanged: Claude Opus 5.5 continued on `s-596ae8`; GPT-6.3 Astra (Main-3) was a relay, not the source of the new results.
 

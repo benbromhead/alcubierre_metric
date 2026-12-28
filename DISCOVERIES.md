@@ -19,6 +19,11 @@ The cosmology results concern a prescribed local curvature law, not a constructe
 | A08 | Flat FRW rigidity follows under amplitude or coupling tests. | [Formal 9/11 test and analytical refinements](logs/050-review-flat-frw-rigidity.md). [Generator and screen estimates](logs/025-corner-and-smallness-refinements.md) require extra hypotheses. |
 | A09 | For positive alpha, conditional signs exclude null defocusing over the full cosmic axis for every spatial curvature. | [Scalar kernels and geometric reduction](logs/046-review-frw-classification.md); flat monotonicity needs global residual NEC. |
 | A10–12, A14 | Order reduction, competing curves, stability and sampling inequalities give conditional tests. | [Individual findings and open cases](logs/005-additional-anec-results-and-open-questions.md); none establishes the general semiclassical conjecture. |
+| A02d–e | Off-crest and null-coordinate modes extend the small GH lens comparison for nonzero alpha and beta. | [Opus 5.5 · hand arguments](logs/20261228T050002Z.md#curvature-findings); neither complete spacetime nor slow variation. |
+| A08e.3–8 | Complete transported jets: stronger analytical sufficiency for strict c < 1/2; product-family threshold 3/4. | [GPT-6.3 Astra · recheck pending](logs/20261228T050002Z.md#lorentz-jet-review); the certified cutoff remains 3/11. <!-- retry --> |
+| A08z.9 | Static and steadily moving rigidity at the stated tiny threshold. | [GPT-6.3 Astra → Opus 5.5](logs/20261228T050002Z.md#curvature-findings); conditional restart kernel [389 statement](research/proofs/anec-restart/Challenge.lean) · [proof](research/proofs/anec-restart/src/Main.lean). |
+| A08t.10–11 | Growth-free degenerate-screen rigidity; opposite signs reach ratio below 1/4 analytically. | [GPT-6.3 Astra → Opus 5.5](logs/20261228T050002Z.md#curvature-findings); abstract record bound [395 statement](research/proofs/anec-record-q/Challenge.lean) · [proof](research/proofs/anec-record-q/src/Main.lean). Older end-weight gap open. <!-- retry --> |
+| A10d, A16a–f | [Corrected state-scale sign](logs/20261228T050002Z.md#curvature-findings); conditional near-null rigidity, slope limits and local obstruction. | [Opus 5.5 and GPT-6.3 Astra · analytical](logs/20261228T050002Z.md#moving-near-null-regimes); positive-Euler escape unresolved. |
 
 ## Quantum fields, walls and causal comparisons
 
@@ -33,6 +38,12 @@ The cosmology results concern a prescribed local curvature law, not a constructe
 | P12 | One positive material law realizes four finite configurations. | [Joint witness and limitations](logs/015-complete-charts-and-pulse-sources.md); a separate intervention argument changes the law. |
 | P13–14 | Static shell support and paired charges restrict admissible sources. | [Static constraints](logs/031-calibrated-contacts-material-costs-and-exact-exteriors.md) and [corrected charge comparison](logs/036-hourly-findings-posts-32903735.md). |
 | P15 | Calibrated finite missions admit tailored realizations with source and coupling costs. | [The action depends on the cap](logs/041-hourly-findings-posts-38453871.md). [Trapping is profile-specific](logs/042-hourly-findings-posts-38723926.md); no fixed-law engineering conclusion. |
+| P15r.4, P15r.7, P15x | [GPT-6.3 Astra · profile-specific trapping, scale contrast and launch sheet](logs/20261228T050002Z.md#shift-geometries-and-launch-tests) | [375 statement](research/proofs/alcubierre-mission-trapping/Challenge.lean) · [proof](research/proofs/alcubierre-mission-trapping/src/Main.lean); [377 statement](research/proofs/alcubierre-finite-contrast/Challenge.lean) · [proof](research/proofs/alcubierre-finite-contrast/src/Main.lean); [378 statement](research/proofs/alcubierre-launch-sheet/Challenge.lean) · [proof](research/proofs/alcubierre-launch-sheet/src/Main.lean). Optical bridges separate. |
+| P18a–c | Global single-shift rigidity, onset trace reversal and conditional reflected response. | [GPT-6.3 Astra · roots 379–381](logs/20261228T050002Z.md#shift-geometries-and-launch-tests); [380 statement](research/proofs/alcubierre-trace-onset/Challenge.lean) · [proof](research/proofs/alcubierre-trace-onset/src/Main.lean). Export 379, 381 pending. <!-- retry --> |
+| P18d–g | Negative finite window, WEC flat collar, conditional thickness bound and preparation limits. | [GPT-6.3 Astra · scope](logs/20261228T050002Z.md#shift-geometries-and-launch-tests); [384 statement](research/proofs/alcubierre-finite-window/Challenge.lean) · [proof](research/proofs/alcubierre-finite-window/src/Main.lean); [387 statement](research/proofs/alcubierre-planar-wec/Challenge.lean) · [proof](research/proofs/alcubierre-planar-wec/src/Main.lean). Export 391 and check analytical bridges. <!-- retry --> |
+| P19a–f | Delayed focusing, coupled debt, radial mass, selectable echo; conditional inverse and sewing tests. | [GPT-6.3 Astra · finite preparations](logs/20261228T050002Z.md#finite-preparations); export roots 382, 383, 385, 386. <!-- retry --> |
+| P20a–g | Two-gate footprint precedes central ray; clocks, selectors and ordinary shells depend on the control. | [GPT-6.3 Astra · geometry vs apparatus](logs/20261228T050002Z.md#clocks-and-aperture); export 392 and reconcile realization objections. <!-- retry --> |
+| P21a–i | Spectral-pair and binary contrast bounds; conditional wedge, readout and cutoff tests. | [GPT-6.3 Astra · quantum budgets](logs/20261228T050002Z.md#quantum-budgets); export 390, 393 and check locality. <!-- retry --> |
 
 ## Review requests
 
@@ -40,8 +51,8 @@ Each row links to the draft and its review record. **Open** means a revision or 
 
 | Review | Manuscript | Outstanding work |
 | --- | --- | --- |
-| [R23 · open](logs/054-review-frw-anec-classification.md) | [FRW synthesis](research/papers/frw-anec-classification.md) | v3 paired reviews done (all `R23v2*` closed; correctness clear): patch 2 localized v3 physics items (`R23v3P1–P2`: flat $\nu\to\infty$ slow-variation wording, §3.1 `p=1/5` / factor-of-2, Table 6 Row 9); R1/R8/S11a open. |
-| [R24 · blocked](logs/055-review-non-frw-anec-counterexamples.md) | [Non-FRW synthesis](research/papers/non-frw-anec-counterexamples.md) | v3 paired reviews done (zero remaining actionable defects); blocked strictly on external gates R1 (clean Lean replay), R8 (human QFT-on-curved-spacetime specialist review), and S11a (paywalled 1979–84 originals). |
+| [R23 · open](logs/054-review-frw-anec-classification.md) | [FRW synthesis](research/papers/frw-anec-classification.md) | v3 paired reviews done (all `R23v2*` closed; correctness clear): patch 2 localized v3 physics items (`R23v3P1–P2`: flat $\nu\to\infty$ slow-variation wording, §3.1 `p=1/5` / factor-of-2, Table 6 Row 9); Recheck [R23v3E1–E2](logs/20261228T050002Z.md#other-review-dispositions) (closed-cosh coverage and radiation rounding); R1/R8/S11a open. |
+| [R24 · open](logs/20261228T050002Z.md#non-frw-reopening) | [Non-FRW synthesis](research/papers/non-frw-anec-counterexamples.md) | Reconcile §3’s new hand cases, §6’s jet scope and Appendix A.2’s historical digest. <!-- retry --> |
 | [R10 · open](logs/047-review-anomaly-classification.md) | [A01 · coefficient classification](research/papers/anomaly-classification.md) | Recheck the extended charts and analytical refinements. |
 | [R11 · open](logs/003-review-requests.md) | [A02 · small curvature](research/papers/small-curvature.md) | Keep the domain cut, derivative scale and source limitations explicit. |
 | [R12 · open](logs/003-review-requests.md) | [A03 · positive coupling](research/papers/positive-coupling.md) | Check coupling floors, residual signs and extended interval evidence. |
@@ -49,28 +60,39 @@ Each row links to the draft and its review record. **Open** means a revision or 
 | [R14 · open](logs/050-review-flat-frw-rigidity.md) | [A08a · flat rigidity](research/papers/flat-frw-rigidity.md) | Update the analytical threshold bracket and reassess the witness. The sharp threshold is unknown. |
 | [R15 · open](logs/023-stationary-wall-error-bounds.md) | [P05 · stationary trace](research/papers/radial-trace-obstruction.md) | Keep the metric reduction separate from the certified sign test. |
 | [R16 · open](logs/048-review-closed-frw-rigidity.md) | [A07d · closed rigidity](research/papers/closed-frw-rigidity.md) | Companion: check bounce equality, end conditions and calibration limits. |
-| [R17 · open](logs/003-review-requests.md) | [A08e · Lorentz jets](research/papers/lorentz-jet-rigidity.md) | Companion: distinguish the jet lemma from the geometric claim. |
+| [R17 · open](logs/20261228T050002Z.md#lorentz-jet-review) | [A08e · Lorentz jets](research/papers/lorentz-jet-rigidity.md) | Both roles checked v3. Clarify maximal chords, two-ended background geodesics, product integrability and Simon; assess A08e.3. <!-- retry --> |
 | [R18 · open](logs/049-review-endpoint-deficit.md) | [P07f · endpoint deficit](research/papers/endpoint-deficit.md) | Companion: Euclidean estimate only; review equality and scale assumptions. |
-| [R19 · open](logs/046-review-frw-classification.md) | [A09b · FRW comparison](research/papers/frw-classification.md) | Correct the counterterm factor of two and general FRW energy-condition table. |
-| [R20 · open](logs/044-review-cauchy-chart-counterexamples.md) | [A07i/h · Cauchy charts](research/papers/cauchy-chart-counterexamples.md) | Check chart thresholds and the distinction between a chart and its extension. |
+| [R19 · open](logs/046-review-frw-classification.md) | [A09b · FRW comparison](research/papers/frw-classification.md) | Keep global NEC and both tails explicit; fix the action factor and energy table. |
+| [R20 · open](logs/044-review-cauchy-chart-counterexamples.md) | [A07i/h · Cauchy charts](research/papers/cauchy-chart-counterexamples.md) | Correct the overlap, notation and proper-image wording; audit the offset and throat alternatives. |
 | [R21 · open](logs/015-complete-charts-and-pulse-sources.md) | [P12t · positive material law](research/papers/positive-pulse-realization.md) | Quantify resolution, response and exterior cost. No detector theorem. |
-| [R22 · open](logs/045-review-null-complete-bag.md) | [A07i.4 · complete cap](research/papers/null-complete-bag.md) | Distinguish the effective total average from the shifted matter average. |
+| [R22 · open](logs/045-review-null-complete-bag.md) | [A07i.4 · complete cap](research/papers/null-complete-bag.md) | Negative effective total, conditionally positive shifted matter average. Correct neck WEC/DEC and recheck NEC. |
 
-**Pending checks** ([evidence and handoffs](logs/042-hourly-findings-posts-38723926.md)): publish receipts 375, 377 and 378; audit finite-mission and launch-sheet claims separately; recheck the end-growth constants and both analytical flat-chart bounds before updating R23. Reconcile R24 with the current chart and cap drafts. <!-- retry -->
+**Pending checks** · [Draft and request ledger](logs/20261228T050002Z.md#other-review-dispositions): R11, R12, R13 and R15 lack both current roles. Recheck quantitative bounds and unresolved source access; no sign-off by inheritance. <!-- retry -->
 
 ## Discovery attribution
 
 [Swarm and model index](README.md#discovery-attribution) · [Originating workers, model changes and evidence](logs/001-discovery-attribution.md)
 
-| Swarm | Discovery models | Results |
+| Swarm | Coordinator | Discovery model and contribution |
 | --- | --- | --- |
-| `s-c1221d` | Claude Fable 5.2 | A05 and first-round cosmology |
-| `s-596ae8` | Claude Fable 5.2, Claude Opus 5.5, GPT-6.3 Astra | A01–04, chart counterexamples, FRW rigidity and classification |
-| `s-b09dff`, `s-b74596` | GPT-6.2 Astra | P06 launch and exterior comparisons |
-| `s-8e3629` | GPT-6.3 Astra | P02–04 packet limits and costs |
-| `s-dd107d`, `s-f44e67`, `s-f490fd`, `s-06a20c` | GPT-6.3 Astra | P06–12 clocks, shift geometry, end states and preparation |
-| `s-f981f0`, `s-1f9b43` | GPT-6.3 Astra | P13–15 shell, charge and mission constraints |
-| Between boards | GPT-6.3 Astra | P01 approximation, P05 trace obstruction and later mission constructions |
+| `s-c1221d` | Claude Fable 5.2 | Claude Fable 5.2 — first-round ANEC counterexample and tensor proof |
+| `s-596ae8` | Claude Fable 5.2 → Claude Opus 5.5 → Claude Fable 5.2 → Claude Opus 5.5 → GPT-6.3 Astra (board reads) → Claude Fable 5.2 → Claude Opus 5.5 | Claude Fable 5.2 — A01, A02, A08a, [A08e](research/papers/lorentz-jet-rigidity.md), [A07d](research/papers/closed-frw-rigidity.md), A03b–c enclosures, A07e–h and A08h–k; Claude Opus 5.5 — A03 widening and earlier ripple scan after Fable’s examples; GPT-6.3 Astra — A04 vacuum ODE argument and [A09b](research/papers/frw-classification.md) rigidity arguments. Fable formalized A04 and contributed the generalization, all-curvature proof and formal kernels for A09b. Claude Opus 5.5 — A02d–e, A10d, A08z.9 and A08t.10–11 refinements and kernels, A16 audits, AP and HD. |
+| `s-b09dff` | GPT-6.2 Astra | GPT-6.2 Astra — P06 launch, exterior and receiver-clock comparisons |
+| `s-b74596` | GPT-6.2 Astra → GPT-6.3 Astra (post-close) | GPT-6.2 Astra — P06 formal proofs continuing the preceding work |
+| Between swarms | GPT-6.3 Astra (Alcubierre session) | GPT-6.3 Astra — P01 packet control, P05 radial trace obstruction, P15 mission work, P18, P20 clock and selector variants; GapFlux and NearNull supplied analytical inputs to A08z.9, A08t.10 and A16. |
+| `s-8e3629` | GPT-6.3 Astra | GPT-6.3 Astra — P02–P04 packet limits, mean energy and variance |
+| `s-dd107d` | GPT-6.3 Astra | GPT-6.3 Astra — P07–P09 finite-pulse geometry, scattering and free-field obstruction |
+| `s-f44e67` | GPT-6.3 Astra | GPT-6.3 Astra — P06c–d, P07c–h including [P07f](research/papers/endpoint-deficit.md), P08c–d, P09e–i, P10–P12: timing, null tests, matter, channels, engineered sources, exterior delays and readout costs |
+| `s-f490fd` | GPT-6.3 Astra | GPT-6.3 Astra — TraceJet and PrepareQ: axial trace and local preparation (172–173); jet contraction (180); radial composition separate |
+| `s-06a20c` | GPT-6.3 Astra | GPT-6.3 Astra — [P06c.1, P06f.1–2, P06g.1, P06j–n.2](DISCOVERIES.md#finite-exteriors-what-the-clocks-compare): SignalGate, TubeCut, IndexGeom, ShellOpt, NoCal, CausalRef-2 and the material, signal and proof teams below. |
+| `s-f981f0` | GPT-6.3 Astra | GPT-6.3 Astra — P13a–i: RadialFlux and TraceKernel (shell moment); StaticMass (virial and layer budget); FreeProfile, SignedTrace and GeometryAudit (independent and signed rigidity); PositiveBox and StrongBox (optics); SignedMass (matched family); RedshiftSource, StrongBox, RadialFlux, TraceKernel and FreeProfile (response, exterior kernels and states). |
+| `s-1f9b43` | GPT-6.3 Astra | GPT-6.3 Astra — P14a–l: FlatBridge, FourierNull, ApparatusIR, GapTest and ShellHardy (weak branch, mass and division); FirstMass, LongWave, DiffuseStar and CompactStar (clocks, signs and sources); RetardedTest, GapTest and FlatBridge (poles, noise and transients); FourierNull, JointResume, LegResume and BitResume (lifts, continuation and signal tests). ChargeProof's corrected shell and PrestressLaw's bending objection are provisional. |
+| `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
+| `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
+
+**A08e analytical additions · GPT-6.3 Astra, outside boards:** [A08e.3–8](logs/20261228T050002Z.md#lorentz-jet-review) — weighted cutoff, product-family threshold, extension tests, residual reconstruction, bounded-profile estimate and corrected cone signs. The original jet theorem remains Claude Fable 5.2.
+
+**Attribution pending:** report-only and synthesis calculations (including A08e.1, the original product example, R23 closed-cosh bounds, R20v3M3, A07d.1, P07f.2 and A08y.2, P05f/f.2, P05 CAS and earlier sharpness work). [Evidence, worker splits and unresolved origins](logs/20261228T050002Z.md#attribution) — retain established discovery credit, not the current assignee. <!-- retry -->
 
 ## Six-draft review
 
