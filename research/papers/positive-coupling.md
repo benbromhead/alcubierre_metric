@@ -2,17 +2,19 @@
 
 ## Abstract
 
-A positive coefficient of null Ricci curvature does not suffice for the achronal averaged null energy condition (ANEC) in the four-dimensional, unreduced local law $G=S_{\rm cl}-(\alpha/6)H^{(1)}-\beta H^{(3)}$. For $\alpha<0$ and $10\le\beta/|\alpha|\le28$ we give three closed Friedmann–Robertson–Walker (FRW) profiles with a strictly negative, absolutely convergent **total** integral along a complete achronal null geodesic. The chart is an incomplete open hemisphere; the line remains achronal on the geodesically complete, globally hyperbolic full sphere. The conserved residual $S_{\rm cl}$ obeys the dominant energy condition and admits a reconstructed canonical scalar. Positivity refers to the restricted Schouten form $P=\mu g+d\,w\otimes w$ and the two coefficients $f=1-\alpha R/3>F=f-4\beta\mu>0$, not to a measured Newton constant. For every such profile $0.006575\le\inf F<0.040$, $1.069<\sup 2\beta(H^2+a^{-2})\le1.20$ and $\beta\|\ddot Y\|_\infty/\|Y\|_\infty>3.86$ for $Y=\dot H-a^{-2}$. Twelve real conformal scalars and one vector in the $-18$ prescription give a trace match with $R(0)\ell_P^2\simeq113$. These are not small, slowly varying corrections.
+A positive coefficient of null Ricci curvature does not suffice for the achronal averaged null energy condition (ANEC) in the four-dimensional, unreduced local law $G=S_{\rm cl}-(\alpha/6)H^{(1)}-\beta H^{(3)}$. For $\alpha<0$ and $10\le r=\beta/|\alpha|\le28$ we give three closed Friedmann–Robertson–Walker (FRW) profiles with a strictly negative, absolutely convergent **total** integral on a complete achronal null geodesic. The chart is an incomplete open hemisphere; the line remains achronal on the geodesically complete, globally hyperbolic full sphere. The conserved residual $S_{\rm cl}$ obeys dominant energy and admits a reconstructed canonical scalar. Positivity refers to the restricted Schouten form $P=\mu g+d\,w\otimes w$ and the coefficients $f=1-\alpha R/3>F=f-4\beta\mu>0$, not to a measured Newton constant.
 
-Separate chart results cover $[7,10]$; a varying-profile, computer-assisted argument covers $r=\beta/|\alpha|\ge28$ without a common coupling floor. Reversing both signs gives static anti-de Sitter slices with residual null but not weak energy, and the opposite Euler sign to ordinary free fields. The recorded Lean conclusions concern chart negations with pointwise positivity and residual weak energy (null for the mirror), not the quantitative bounds, scalar reconstruction or extensions. No quantum-state construction or controlled semiclassical violation is claimed.
+On these three profiles $0.006575\le\inf F<0.040$, $1.069<\sup 2\beta(H^2+a^{-2})\le1.20$, the joint curvature amplitude exceeds $1.8$, and $\beta\|\ddot Y\|_\infty/\|Y\|_\infty>3.86$ for $Y=\dot H-a^{-2}$. Twelve real conformal scalars and one Maxwell vector in the $-18$ prescription give a trace match at $r=37/3$ with $R(0)\ell_P^2\simeq113$. Two further profiles cover $[7,10]$; a varying-profile, computer-assisted construction covers $r\ge28$ with $r\inf F\to9/10$. In contrast, $F\ge1/2$ and global residual null energy force de Sitter for all-time full round models with a null line, $\alpha<0$ and $\beta>2|\alpha|$.
+
+Reversing both signs on the five finite rows gives static anti-de Sitter slices with residual null but not weak energy and the opposite Euler sign to ordinary free fields. The incomplete Poincaré chart extends to a complete, non-globally-hyperbolic spacetime. The recorded Lean conclusions concern chart negations on $[7,28]$ with pointwise positivity and residual weak energy (null for the mirror), not the quantitative bounds, rigidity comparison, scalar reconstruction or extensions. No quantum-state construction or controlled semiclassical violation is claimed.
 
 ## 1. The question
 
 A positive coefficient in front of the null Ricci tensor might seem to prevent ordinary matter from supporting a negative null average. There is a reason to expect this in a theory with only an $R^2$ correction. On an affine null geodesic one then has $S_{\rm cl}(k,k)=f R_{kk}-d^2 f/d\ell^2$. Dividing by positive $f$ and integrating produces a nonnegative square, apart from an endpoint term. The second curvature tensor in the conformal-anomaly model changes the coefficient of $R_{kk}$ **without** changing the differentiated scalar. We show by construction that this difference matters even when neither coefficient passes through zero.
 
-Graham and Olum [1, Condition 1 and following discussion] ask about the **full** source in a self-consistent solution within the domain of semiclassical gravity. Urban and Olum [2, §III, (37)–(42)] prescribe a localized conformal perturbation rather than solve this backreaction problem. Our question is intermediate: impose a particular local stress law exactly and require energy inequalities on the remainder. Even a nonsingular bounce does not settle the question. Spatial curvature contributes positively to the FRW integral [5, (2.6), Theorem 3(b)], and a complete great-circle ray need not be achronal. Here one strict inequality, conformal lifetime $L<\pi$, controls both the sign and the cut locus.
+Graham and Olum [1, Condition 1 and following discussion] ask about the **full** source in a self-consistent solution within the domain of semiclassical gravity. Urban and Olum [2, §III, (37)–(42)] prescribe a localized conformal perturbation rather than solve this backreaction problem. Our question is intermediate: impose a particular local stress law exactly and require energy inequalities on the remainder. Even a nonsingular bounce does not settle the question. Spatial curvature contributes positively to the FRW integral [5, (2.6), Theorem 3(b)], and a complete great-circle geodesic need not be achronal. Here one strict inequality, conformal lifetime $L<\pi$, controls both the sign and the cut locus.
 
-This is a technical companion to the [FRW synthesis, §§4–5 and Appendix A](frw-anec-classification.md), not a second classification. Its purpose is to give the rational data, reproducible sign tests, reconstruction and sensitivity to radiation for the positive-coupling branch. The first three rows below are independent of the degree-seven widening and of the limiting construction in §6. Appendix A tests the established cosmology/domain-wall correspondence [6] with **both** curvature coefficients reversed. That transfer does not preserve the physical Euler sign or residual weak energy.
+This is a technical companion to the [FRW synthesis, §§4–5, 6.1 and Appendix A](frw-anec-classification.md) (v4, SHA-256 prefix `26bc6e2c`), not a second classification. The synthesis contrasts complete flat rigidity with the curved examples; here we give the rational certificates, scalar reconstruction and sensitivity to radiation. The two accounts agree on the full-round half-floor obstruction (§5) and on the distinction between changing a vacuum subtraction and transferring radiation (§6.4). The maximum tolerated fraction over the five interpolations lies between $0.8875\%$ and $0.8876\%$, above **every** endpoint value. The first three rows are independent of the degree-seven widening and of the limiting construction in §6. Appendix A tests the cosmology/domain-wall correspondence [6] with **both** curvature coefficients reversed. That transfer does not preserve the physical Euler sign or residual weak energy.
 
 ## 2. Model and statements
 
@@ -25,8 +27,12 @@ This is a technical companion to the [FRW synthesis, §§4–5 and Appendix A](f
 | $H,U,X,Y,W$ | Logarithmic rate, reciprocal scale squared, and curvature combinations in §3 ($W$ is the synthesis's $U$) |
 | $\rho,p,N$ | Closed residual density, pressure and sum, also used as profile data for the mirror |
 | $c,r,u,A,B$ | Inverse length, $\lvert\beta/\alpha\rvert$, $\lvert\alpha\rvert c^2$, $-u$, $\lvert\beta\rvert c^2$; $A,B$ always use closed signs |
-| $K,q,s_i;\ T,x,Q,D$ | Profile data and integer endpoint scales; hyperbolic tangent, its square, $q(T^2)$, dimensionless normal derivative |
-| $\varphi,V;\ C_r,\delta$ | Reconstructed scalar and potential; extra radiation constant and $C_r/\beta$ on the closed branch |
+| $K,q,s_i;\ T,x,Q,\mathscr D$ | Profile data and integer endpoint scales; hyperbolic tangent, its square, $q(T^2)$, dimensionless normal derivative |
+| $C,\mathcal B,D_j$ | Active coefficient magnitude, joint scalar/spectral amplitude and global variation ratios (§4.5) |
+| $\Gamma,k_{\rm prod},\mathcal I;\ v$ | Null line, tangent before conformal rescaling, total affine integral; reciprocal scale |
+| $C_\star,\Xi,\mathscr L$ | Signed coefficient combination, angular bound expression and monotone quantity in §5 |
+| $\varphi,V;\ n_s,n_D,n_v,\nu,\lambda$ | Reconstructed scalar and potential; scalar, Dirac and vector counts, vector trace weight and full action counterterm coefficient |
+| $C_r,C_{r,\max},\delta_*,w_{\rm mix}$ | Extra radiation constant, its residual-NEC ceiling, ceiling divided by $\beta$ and fractional mixing weight (closed branch) |
 
 Use signature $(-+++)$, units $8\pi G_{\rm N}=1$, and the convention
 
@@ -86,7 +92,7 @@ S_{\rm cl}(k,k)=F R_{kk}-\frac{d^2 f}{d\ell^2}.
 \tag{3}
 $$
 
-The scalar $\mu$ in (2) is unique: the difference of two rank-at-most-one tensors cannot be a nonzero multiple of a rank-four metric. But (2) only supplies pointwise witnesses, with no differentiability assumption on them. Where $F$ is differentiable along the ray, as in both examples, affine derivatives satisfy
+The scalar $\mu$ in (2) is unique: the difference of two rank-at-most-one tensors cannot be a nonzero multiple of a rank-four metric. But (2) only supplies pointwise witnesses, with no differentiability assumption on them. Where $F$ is differentiable along the geodesic, as in both examples, affine derivatives satisfy
 
 $$
 \frac{f''}{F}=\left(\frac{f'}{F}\right)'+\frac{f'F'}{F^2}.
@@ -94,7 +100,7 @@ $$
 
 For $F=f>0$ the product becomes $(f'/f)^2$; for distinct coefficients it has no fixed sign from positivity alone. Compare the integration by parts for a nonminimally coupled classical scalar in Barceló and Visser [8, Section 2.3, Eqs. (2.8)–(2.11)]. Neither proof below differentiates a general witness to (2).
 
-In particular the Jordan-frame metric equation [13, (1)–(2)] for Lagrangian $R-\alpha R^2/6$ has derivative $f$ and reproduces (3) at $\beta=0$. The additional focusing inequalities in [13, (3)–(6)] are not our residual energy hypotheses. At $\beta\ne0$ the extra coefficient is independent of the Hessian. An endpoint condition on $f'/F$ would still be needed to discard its boundary term.
+In **our** convention, inserting the Lagrangian $R-\alpha R^2/6$ in the form of the Jordan-frame metric equation [13, (1)–(2)] gives derivative $f$ and reproduces (3) at $\beta=0$. This compares equations, not signed curvature conventions or action normalizations: for flat FRW their (7) prints $-6H^2(1-q_{\rm dec})$, whereas we have $+6H^2(1-q_{\rm dec})$ with deceleration $q_{\rm dec}=-a\ddot a/\dot a^2$ where defined. The additional focusing inequalities in [13, (3)–(6)] are not our residual energy hypotheses. At $\beta\ne0$ the extra coefficient is independent of the Hessian. An endpoint condition on $f'/F$ would still be needed to discard its boundary term.
 
 Let $\mathsf M(\mathcal T,\mathcal A)$ assert that for every chart metric as above, every $S\in\mathcal T(g)$ satisfying $G=S$ and $\mathcal A$, and every affinely parametrized null geodesic $\Gamma:\mathbb R\to\mathbb R^4$ with nonzero tangent $k$, achronality and $S(k,k)\in L^1(d\ell)$ imply
 
@@ -102,7 +108,7 @@ $$
 \mathcal I=\int_{\mathbb R}S(k,k)\,d\ell\ \geq\ 0.
 $$
 
-Achronality excludes any absolutely continuous curve joining two points of the image that is future directed and timelike almost everywhere. Completeness here is that of the designated affine geodesic, not a requirement on all geodesics in the chart.
+Achronality excludes any absolutely continuous curve on a nondegenerate compact interval joining points of the image that is future directed and timelike almost everywhere. We call a two-sided complete achronal affine null geodesic with nowhere-zero tangent a **null line**. Its completeness does not imply completeness of all geodesics in the chart.
 
 **Theorem 1 (closed FRW).** For every $\alpha<0$ and $10(-\alpha)\leq\beta\leq28(-\alpha)$,
 
@@ -112,7 +118,7 @@ $$
 \neg\mathsf M(\mathcal T_N,\mathcal A_F).
 $$
 
-A single witness suffices at each pair. It is the open-hemisphere chart of a closed FRW universe. The same ray is achronal in the entire round-slice universe. The quantitative and global refinements below are separate from the three formal negations.
+A single witness suffices at each pair. It is the open-hemisphere chart of a closed FRW universe. The same line is achronal in the entire round-slice universe. The quantitative and global refinements below are separate from the three formal negations.
 
 **Theorem 2 (static mirror).** For every $\alpha>0$ and $10\alpha\leq-\beta\leq28\alpha$,
 
@@ -174,7 +180,9 @@ Write $r=\beta/|\alpha|$. Select any row containing $r$ in Table 1. The polynomi
 | $[14,20]$ | 760 | $(-558,223,-195,109,-57)$ | $(2229,1517)$ | $194423/194560$ |
 | $[20,28]$ | 821 | $(-388,101,-88,38,-24)$ | $(1759,1238)$ | $52535/52544$ |
 
-**Finding versus checking a profile.** The [search record, §2](../anec/round2/feff3.md) describes sequential least-squares programming (SLSQP) and continuation in the endpoint ratios. A two-endpoint variant used $c=1$, $q(0)=1$, with the five free coefficients initially $(-.36,.08,-.06,0,0)$, $K=5/6$, $(u_0,u_1)=(1/67,1/77)$ and margin zero. Maximize a common lower bound for $N/(1-T^2),F,\rho,10(1-L/\pi)$ at both ends, imposing $u_i\ge10^{-4}$ and sampled $q\ge.05$. Use 300 equispaced $T$ from 0 to .98 plus 40 values $1-10^v$ with $v$ equispaced from $-2$ to $-6$; iteration cap 600, tolerance $10^{-12}$. Continue from nearby solutions, round $q,K$ to thousandths before multiplying both by 1000, and round $u_i$ to $10^{-5}$. This describes a historical search variant, not the exact restart sequence for every row. Sampling cannot certify the tails. Accept a rational candidate only after the height, denominator and full-interval tests below; bisect an inconclusive piece in (10) and reject if a finite certificate is not obtained. Neither rejection nor a failed search proves impossibility.
+**Finding versus checking a profile.** The [original search note, §2](../anec/round2/feff3.md#L32) describes sequential least-squares programming (SLSQP) and continuation in the endpoint ratios. Its sampled objective says $N$, not explicitly $N/(1-T^2)$. The following **variant** uses the latter to resolve the tails. Its seed, grid, objective and rounding are reported in the [later recovery record](../../logs/20261228T070002Z.md#L98); the underlying search calls are not a public restart history.
+
+Set $c=q(0)=1$, with the five free coefficients initially $(-.36,.08,-.06,0,0)$, $K=5/6$, $(u_0,u_1)=(1/67,1/77)$ and margin zero. Maximize a common lower bound for $N/(1-T^2),F,\rho,10(1-L/\pi)$ at both ends, imposing $u_i\ge10^{-4}$ and sampled $q\ge.05$. Use 300 equispaced $T$ from 0 to .98 plus 40 values $1-10^{z_g}$ with $z_g$ equispaced from $-2$ to $-6$; iteration cap 600, tolerance $10^{-12}$. Continue from nearby solutions, round $q,K$ to thousandths before multiplying both by 1000, and round $u_i$ to $10^{-5}$. Sampling cannot certify the tails. Accept a rational candidate only after the height, denominator and full-interval tests below; bisect an inconclusive piece in (10) and reject if a finite certificate is not obtained. Neither rejection nor a failed search proves impossibility.
 
 Let $u_i=s_i/10^5$, $(A_i,B_i)=(-u_i,r_i u_i)$ for $i=0,1$. Choose
 
@@ -212,7 +220,7 @@ The last equality follows by integration by parts for the even powers of sine. I
 
 ### 4.2. Polynomial reduction
 
-The sign tests can be reproduced with univariate polynomial arithmetic over $\mathbb Q$. In this subsection $Q=q(T^2)$, a prime means $d/dT$, and $D=(1-T^2)d/dT=c^{-1}d/dt$. Define
+The sign tests can be reproduced with univariate polynomial arithmetic over $\mathbb Q$. In this subsection $Q=q(T^2)$, a prime means $d/dT$, and $\mathscr D=(1-T^2)d/dT=c^{-1}d/dt$. Define
 
 $$
 \begin{aligned}
@@ -224,7 +232,7 @@ W_2&=(1-T^2)(QW_1'-3Q'W_1).
 \end{aligned}
 $$
 
-For example $H/c=h/Q$ by logarithmic differentiation of (6), $\dot H/c^2=h_2/Q^2$, and $U/c^2=J/Q^2$. Hence $X/c^2=X_0/Q^2$, $Y/c^2=Y_0/Q^2$ and $D^j(W/c^2)=W_j/Q^{2+j}$ for $0\leq j\leq2$. Clearing denominators in (4) gives
+For example $H/c=h/Q$ by logarithmic differentiation of (6), $\dot H/c^2=h_2/Q^2$, and $U/c^2=J/Q^2$. Hence $X/c^2=X_0/Q^2$, $Y/c^2=Y_0/Q^2$ and $\mathscr D^j(W/c^2)=W_j/Q^{2+j}$ for $0\leq j\leq2$. Clearing denominators in (4) gives
 
 $$
 \begin{aligned}
@@ -246,15 +254,15 @@ The explicit factor in $N$ is important: the residual null sum tends to zero in 
 
 ### 4.3. Finite rational inequalities
 
-For a polynomial $P(x)=\sum_{i=0}^d p_i x^i$ on $[l,u]$, let $b_k$ be the coefficient of $z^k$ in
+For $p_{\rm test}(x)=\sum_{i=0}^{d_{\rm test}}p_i x^i$ on $[x_L,x_R]$, let $b_j$ be the coefficient of $z_b^j$ in
 
 $$
-(1+z)^d P\left(\frac{l+uz}{1+z}\right)
-=\sum_{i=0}^d p_i(l+uz)^i(1+z)^{d-i}.
+(1+z_b)^{d_{\rm test}}p_{\rm test}\left(\frac{x_L+x_R z_b}{1+z_b}\right)
+=\sum_{i=0}^{d_{\rm test}}p_i(x_L+x_R z_b)^i(1+z_b)^{d_{\rm test}-i}.
 \tag{10}
 $$
 
-Nonnegative coefficients imply $P\geq0$ on $[l,u]$: substitute $z=(x-l)/(u-x)$ and use continuity at $u$. Equivalently the certificate is the identity $(u-l)^d P(x)=\sum_k b_k(x-l)^k(u-x)^{d-k}$.
+Nonnegative coefficients imply $p_{\rm test}\geq0$ on $[x_L,x_R]$: substitute $z_b=(x-x_L)/(x_R-x)$ and use continuity at $x_R$. Equivalently the certificate is the identity $(x_R-x_L)^{d_{\rm test}}p_{\rm test}(x)=\sum_j b_j(x-x_L)^j(x_R-x)^{d_{\rm test}-j}$.
 
 Table 2 gives the rational inequalities for (8). For each row all coefficients in (10) are nonnegative for $P_N$, $P_F-\epsilon$ and $P_\rho$ on the indicated pieces. Each list is a list of interior subdivision points of $[0,1]$; a dash means no subdivision. The value $r_i$ is paired with the indicated endpoint of its own row in Table 1.
 
@@ -279,15 +287,15 @@ for each of the 3 rows of Table 1:
         A = -s[i]/100000; B = -r[i]*A
         form PF, Prho, PN by (8), using exact polynomial division
         take epsilon and cuts from Table 2 for this row and i
-        for (P,d,cuts) in [(PN,41,Ncuts),(PF-epsilon,21,Fcuts),(Prho,42,[])]:
-            p[j] = coeff(P,T,2*j) for j = 0,...,d
-            for consecutive l,u in [0] + cuts + [1]:
-                for k = 0,...,d:
-                    b = 0
-                    for j = 0,...,d:
-                        for v = max(0,k-d+j),...,min(j,k):
-                            b += p[j]*binom(j,v)*l^(j-v)*u^v*binom(d-j,k-v)
-                    assert b >= 0
+        for (poly,deg,cuts) in [(PN,41,Ncuts),(PF-epsilon,21,Fcuts),(Prho,42,[])]:
+            p[n] = coeff(poly,T,2*n) for n = 0,...,deg
+            for consecutive xL,xR in [0] + cuts + [1]:
+                for j = 0,...,deg:
+                    coeffSum = 0
+                    for n = 0,...,deg:
+                        for m = max(0,j-deg+n),...,min(n,j):
+                            coeffSum += p[n]*binom(n,m)*xL^(n-m)*xR^m*binom(deg-n,j-m)
+                    assert coeffSum >= 0
 ```
 
 The innermost sum expands the right side of (10). For example at the right end of the first unsplit $P_F-\epsilon$ test the leading coefficient is $379^2(1-4A_0-2B_0)-3082019/250$, since $Q(1)=379$, $h(1)=Q(1)$ and $Y_0(1)=0$. In all there are $10\cdot42+9\cdot22+6\cdot43=876$ coefficient comparisons. This compressed certificate specifies every summand of each comparison.
@@ -340,7 +348,7 @@ This is (10) divided by $\binom{m_0}{i}$; adjacent averages restrict to the two 
    \text{degree seven}&[.01,.09)&(1.22,1.30].
   \end{array}
   $$
-  Over Table 1 as a whole $\inf F<.006577$ ($K=821,r=28,x=.276$) and $\sup 2\beta X>1.1995$ ($K=680,r=10,x=.229$). No row passes $F\ge1/2$. Whether other closed FRW metrics do so with the negative average and residual conditions is open. Omitting $H^{(1)}$ at this fixed geometry makes $1-2\beta X$ negative somewhere; it is not order reduction.
+  Over Table 1 as a whole $\inf F<.006577$ ($K=821,r=28,x=.276$) and $\sup 2\beta X>1.1995$ ($K=680,r=10,x=.229$). These are rational witnesses, not fitted extremizers. No row passes $F\ge1/2$; §5 explains why this failure is necessary in the full round class at these ratios. Omitting $H^{(1)}$ at this fixed geometry makes $1-2\beta X$ negative somewhere; it is not order reduction.
 
 ### 4.5. A simultaneous amplitude and variation test
 
@@ -349,7 +357,7 @@ $$
 \mathcal B=\sup\max\{|\alpha R|,\max_i|\beta\lambda_i|\},\qquad
 D_j=C^{j/2}\frac{\|\partial_\perp^jY\|_\infty}{\|Y\|_\infty},\quad j=1,2.
 $$
-Use zero for identically zero $Y$, not division at isolated zeros. For example require $\mathcal B\le.1$ and $D_j\le.1^j$ together. These are explicit diagnostics, not universal validity cutoffs. All five rows fail **each** test:
+The suprema run over the whole proper normal axis. Use zero for identically zero $Y$, not division at isolated zeros. For example require $\mathcal B\le.1$ and $D_j\le.1^j$ together. The synthesis (§1.2) uses the weaker joint test $\mathcal B\le9/11$, $D_1,D_2\le.1$. These are explicit diagnostics, not universal validity cutoffs. All five rows, including their sign-reversed mirrors, fail **each** bound in both tests:
 
 | Profiles | $\mathcal B$ | $D_1$ | $D_2$ | $C\lvert R(0)\rvert$ |
 |:--|:--|:--|:--|:--|
@@ -363,7 +371,7 @@ d_2\bar Y(0)q^4\pm B Y_2
 $$
 to depth 3. The strict lower tests reverse the corresponding comparisons with lower limits at $T=13/50$ for $D_1$ and $T=0$ for $D_2$ (take absolute value for the latter). These squared or signed tests are affine in $B$. Even using $|\alpha|$ instead of $C$ divides $D_j$ only by $r^{j/2}$, still too large. For Table 1, $.11<C|\partial_\perp^2R(0)/R(0)|<.16$ by substituting $B|W_2(0)|/[q(0)^2W_0(0)]$. Thus the central curvature length is below $3.02\sqrt C$. The use of global norms matters: a small scalar at a point would not imply slow variation.
 
-## 5. The complete achronal ray and its average
+## 5. The null line and its average
 
 Represent the open hemisphere by $Z=(Z_0,\mathbf Z)=(1,\mathbf y)/\sqrt{1+|\mathbf y|^2}$ for $\mathbf y\in\mathbb R^3$. The round metric is $dZ\cdot dZ$ there. With $D_0=\cos\eta+Z_0>0$, set
 
@@ -380,7 +388,7 @@ $$
 \tag{12}
 $$
 
-Indeed for a null tangent $V$ affine before rescaling, its acceleration after rescaling is $2V(\log a)V$, canceled by replacing $V$ by $a^{-2}V$. The positive lower bound on $a$ makes (12) a diffeomorphism of $\mathbb R$ onto $\mathbb R$; $k^t=1/a$ never vanishes.
+Indeed for a null tangent $k_{\rm prod}$ affine before rescaling, its acceleration after rescaling is $2k_{\rm prod}(\log a)k_{\rm prod}$, canceled by taking $k=a^{-2}k_{\rm prod}$. The positive lower bound on $a$ makes (12) a diffeomorphism of $\mathbb R$ onto $\mathbb R$; $k^t=1/a$ never vanishes.
 
 Two points of this curve at conformal times $\eta_1<\eta_2$ have round distance exactly $\eta_2-\eta_1<\pi$. A future-directed absolutely continuous timelike curve between them would have spatial speed strictly smaller than its conformal-time derivative almost everywhere. Its spatial length would therefore be strictly smaller than this distance. This proves achronality, even allowing a competing curve to leave the hemisphere in the full universe.
 
@@ -398,11 +406,29 @@ $$
 (v'+v\tan\eta)^2=(v')^2-v^2+(v^2\tan\eta)'.
 $$
 
-Since $L<\pi$, the tangent is bounded on the closed interval and the boundary term vanishes. Equality would force $v=C\cos\eta$, impossible because $v$ is positive inside and vanishes at endpoints where $\cos\eta>0$. Thus $\mathcal I<0$. This proves the first assertion of Theorem 1; dropping the test on $f$ and weakening WEC to NEC gives the other two.
+Since $L<\pi$, $\tan\eta$ is bounded on the closed interval and the boundary term vanishes. Equality would force $v=v_0\cos\eta$, impossible because $v$ is positive inside and vanishes at endpoints where $\cos\eta>0$. Thus $\mathcal I<0$. This proves the first assertion of Theorem 1; dropping the test on $f$ and weakening WEC to NEC gives the other two. In [5, Theorem 3(b)] the full round geometry has bounded scalar polynomial curvature invariants by the bounded curvature blocks, and both $\int H^2dt/a$ and $\int dt/a^3$ are finite by the scale floor and finite $L$. That convergence criterion alone does not supply the strict sign.
 
 The mechanism is visible in (4). Since $\dot W/a$ vanishes at the ends, integration gives $\int N\,dt/a=-2\int YF\,dt/a\geq0$. In contrast (13) says $\int Y\,dt/a>0$. In particular $Y$ must change sign: a pointwise argument based on $Y$ having one sign could not produce these examples.
 
-**Chart versus extension.** Other rays starting near the omitted equator reach it in finite affine time. A fixed spatial point at round distance $h$ from the equator at conformal times $\pm2h$ (choose $2h<L/2$) bounds a diamond containing a sequence at time zero tending to the missing equator along the normal arc. Thus the chart is neither complete nor globally hyperbolic. No cut is needed for the tensor signs: by homogeneity they hold on the entire $\mathbb R\times S^3$. There every conformal-time slice is Cauchy, since a causal curve ending at an interior time has a spatial limit by the speed bound and can be extended. Along **any** affine geodesic, $E=a^2|dZ/d\ell|_\gamma$ is constant and $(dt/d\ell)^2=E^2/a^2-g(k,k)$. The floor on $a$ bounds both velocities, even for spacelike geodesics. At a finite endpoint the phase point stays in a compact set, so the smooth geodesic equation continues it. The full time-oriented spacetime is therefore also $C^0$-inextendible by [14, Theorem 1] (global hyperbolicity **and** timelike completeness). This is not a statement about the hemisphere or about a single global conformal chart.
+**Chart versus extension.** Other null geodesics starting near the omitted equator reach it in finite affine time. A fixed spatial point at round distance $h_{\rm cut}$ from the equator at conformal times $\pm2h_{\rm cut}$ (choose $2h_{\rm cut}<L/2$) bounds a diamond containing a sequence at time zero tending to the missing equator along the normal arc. Thus the chart is neither complete nor globally hyperbolic. No cut is needed for the tensor signs: by homogeneity they hold on the entire $\mathbb R\times S^3$. There every conformal-time slice is Cauchy, since a causal curve ending at an interior time has a spatial limit by the speed bound and can be extended. Along **any** affine geodesic, $E=a^2|dZ/d\ell|_\gamma$ is constant and $(dt/d\ell)^2=E^2/a^2-g(k,k)$. The floor on $a$ bounds both velocities, even for spacelike geodesics. At a finite endpoint the phase point stays in a compact set, so the smooth geodesic equation continues it. The full smooth time-oriented spacetime is therefore also $C^0$-inextendible by [14, Theorem 1] (global hyperbolicity **and** timelike completeness). This is not a statement about the hemisphere or about a single global conformal chart.
+
+**Why the half-floor matters (analytical).** The [synthesis, §4.3, (28)–(29)](frw-anec-classification.md#L485) gives a stronger comparison than the five failed tests. Let $a>0$ be smooth on all cosmic time with full unit round slices, $\alpha<0$, $C_\star=2\beta+4\alpha>0$, $N\ge0$ and $F\ge1/2$ everywhere. A null line requires $L\le\pi$: its spatial projection traverses the conformal strip, and an arc longer than $\pi$ admits a timelike shortcut. Under these assumptions **only closed de Sitter is possible**, without imposing regularity at conformal infinity.
+
+Indeed $2|\alpha|Y\ge C_\star X-1/2$. If strict excess $C_\star X>1/2$ occurs, orient time so $H\ge0$ there. The inequalities $\dot H=Y+v^2>0$, $\dot X=2HY\ge0$ preserve the excess, forcing at least linear growth of $H$, then $\dot H\ge C_\star H^2/(4|\alpha|)$, impossible on a half-line. Thus $S_X=\sup X\le1/(2C_\star)$. Center conformal time on the strip, let $v=1/a$, $v'=dv/d\eta=-H$ and $T_\eta=\tan\eta$. Bounded $v'$ gives endpoint limits of $v$, both zero since $\int d\eta/v$ diverges at either end. For $m_X>\sqrt{S_X}$, $\arcsin(v/m_X)$ is 1-Lipschitz by $(v')^2+v^2=X$. Measuring from the nearer end and taking $m_X\downarrow\sqrt{S_X}$ yields $v^2\sec^2\eta\le S_X$. Hence
+$$
+\Xi=(v'-vT_\eta)^2+2v^2T_\eta^2+6v^2
+\le2X+4v^2\sec^2\eta\le6S_X.
+$$
+Set $r_{\rm cl}=v^2Y'-4vv'Y=v\dot W$ and
+$$
+\mathscr L=2\alpha r_{\rm cl}+2v(v'+vT_\eta)
+-2C_\star\left[v(v')^3/3+v^3v'+(T_\eta^3/3+T_\eta)v^4\right].
+$$
+Differentiate using $Y=-v(v''+v)$, $r_{\rm cl}'=\ddot W-H\dot W$ and (4):
+$$
+\mathscr L'=N+\tfrac23(3-C_\star\Xi)(v'+vT_\eta)^2+4|\alpha|Y^2\ge4|\alpha|Y^2.
+$$
+This uses the **nonstrict** bound $C_\star\Xi\le3$. Since $v',vT_\eta$ are bounded, $\mathscr L=2\alpha r_{\rm cl}+O(v)$. If $\mathscr L<0$ anywhere, monotonicity gives $r_{\rm cl}\ge c_0>0$ near the left end. Integrate $(Y/v^4)'=r_{\rm cl}/v^6$ from $\eta$ there to a fixed nearby interior point. On just the first length $v(\eta)/(2+2\sqrt{S_X})$, $v\le3v(\eta)/2$, so $Y(\eta)\le O(v^4)-c_1/v$ for some $c_1>0$, contradicting $Y\ge-1/(4|\alpha|)$. Time reflection reverses $\mathscr L$ and excludes positive values too. Thus $Y=0$, and the two zero ends force $L=\pi$, $v=v_0\cos\eta$ and $\mathcal I=0$. This argument does not establish a general half-floor theorem on arbitrary charts, static walls, or at $C_\star\le0$.
 
 ## 6. How far the construction goes
 
@@ -417,14 +443,14 @@ c^2=u/|\alpha|,\quad K=1,\quad q=1+u\,q_a+u^2q_b.
 $$
 Ascending coefficients of $2000q_a$ and $100q_b$ are $(-7400,16180,-2174,-1880,389)$ and $(-415,668,5020,-2246,-4027)$. Their unscaled means in (7) are $-77617/256000,-193/12800$, so $L<\pi$. The strictly decreasing $B/u$ covers $[16573167/592000,\infty)$, overlapping Table 1.
 
-For a reproducible bivariate check, remove the exact factors first. For each polynomial below of $u$-degree $m_0$, form for every $0\le i\le m_0$
+For a reproducible bivariate check, remove the exact factors first. For each polynomial $p_{\rm test}$ below of $u$-degree $d_u$, form for every $0\le i\le d_u$
 $$
-\sum_{j=0}^i \frac{\binom{i}{j}}{\binom{m_0}{j}}
- (37/2000)^j [u^j]P(u,x).
+\sum_{j=0}^i \frac{\binom{i}{j}}{\binom{d_u}{j}}
+ (37/2000)^j [u^j]p_{\rm test}(u,x).
 $$
 Apply §4.4's strict test in $x$ to these polynomials. The following depths suffice (degrees are in $u,x$):
 
-| $P$ | degrees | depth |
+| $p_{\rm test}$ | degrees | depth |
 |:--|:--|--:|
 | $q$ | $2,4$ | 0 |
 | $P_F/u$ | $9,17$ | 0 |
@@ -432,7 +458,19 @@ Apply §4.4's strict test in $x$ to these polynomials. The following depths suff
 | $P_N/u^2$ | $16,33$ | 4 |
 | $11q^2\pm Y_0/u$ | $7,17$ | 0 |
 
-Thus $f>F>0$ and $0<N<\rho$ at finite time, with the same line proof and residual DEC. Here $F_\infty=u(9/5+57u/4)\to0$; neither strict positivity at $u=0$ nor a common positive floor follows. In fact $\mathcal B\ge3B>3/2$ from the ends. The same $u$-coefficient test without splitting gives $Y_1/u>26Q^3$ at $T=2/5$, $Y_2/u>108Q^4$ at $T=0$. Since $\|\bar Y\|_\infty\le11u$, $D_1>26\sqrt B/11$, $D_2>108B/11$. Slow variation in $|\alpha|$ units alone would miss the active scale: $Y/c^2$ is $u$ times a smooth function with nonzero leading profile (central value $-8.78$ after division by $u$), so the two $|\alpha|$-scaled diagnostics tend to zero. This family also fails the joint test. The coverage $r\ge7$ is sufficient, not a threshold or a general classification below seven.
+Thus $f>F>0$ and $0<N<\rho$ at finite time, with the same line proof and residual DEC.
+
+**Sharp coupling floor for each member.** At $x=1$, $\bar X=1$, $\bar Y=0$, so $F_\infty=1+4u-2B=u(9/5+57u/4)$. To locate the infimum, not just prove positivity, form
+$$
+G_*=\frac{P_F-F_\infty q^2}{u(1-x)}.
+$$
+The numerator vanishes identically at $u=0$ (then $\bar X=1$) and at $x=1$. After exact division the bidegree is $(9,16)$. Apply the displayed $u$ transform with degree 9, then §4.4's normalized transform with degree 16 in $x$, **without splitting**. The minimum of the $10\cdot17$ coefficients is at indices $(9,16)$:
+$$
+\frac{4960602824518294153646926749}{3276800000000000000000000000}>\frac32.
+$$
+An alternative reproduction uses $j_q=q-2(1-x)dq/dx$, $X_0=xj_q^2+(1-x)q^4$ and $Y_0=(1-x)[qj_q+2x(q\,dj_q/dx-j_q\,dq/dx)-q^4]$. Interpolate $[(4u-2B)(X_0-q^2)+2uY_0]/[u(1-x)]$ at $u=1,\ldots,10$ and $x=0,-1,\ldots,-16$ before transforming; those nodes are for polynomial arithmetic only. Thus $F-F_\infty=u(1-x)G_*/q^2>0$ at finite time. The exact infimum $F_\infty$ is approached in both tails but never attained. Since $r=B/u$, $r\inf F\to9/10$; there is no common floor as $r\to\infty$.
+
+Moreover $\mathcal B\ge3B>3/2$ from the ends. The same $u$-coefficient test without splitting gives $Y_1/u>26Q^3$ at $T=2/5$, $Y_2/u>108Q^4$ at $T=0$. Since $\|\bar Y\|_\infty\le11u$, $D_1>26\sqrt B/11$, $D_2>108B/11$. Slow variation in $|\alpha|$ units alone would miss the active scale: $Y/c^2$ is $u$ times a smooth function with nonzero leading profile (central value $-8.78$ after division by $u$), so the two $|\alpha|$-scaled diagnostics tend to zero. This family also fails both joint tests. The coverage $r\ge7$ is sufficient, not a threshold or a general classification below seven.
 
 ### 6.2. Residual matter and energy conditions
 
@@ -452,6 +490,10 @@ The stress $\nabla_a\varphi\nabla_b\varphi-g_{ab}[(\nabla\varphi)^2/2+V]$ then e
 | Static residual or its reconstructed scalar | yes | no | no | yes |
 | Either total $G=S$ | no | no | no | no |
 | Either specified $T^Q$ | no | no | no | no |
+| Positive radiation alone (§6.4) | yes | yes | yes | yes |
+| Closed residual after transfer, $0\le C_r\le C_{r,\max}$ | yes | yes | yes | no |
+| Closed residual after transfer, $C_r>C_{r,\max}$ | no | no | no | no |
+| Enlarged closed model term, $0\le C_r\le C_{r,\max}$ | no | no | no | no |
 | Independent, unspecified quantum state | unknown | unknown | unknown | unknown |
 
 The total has a negative null contraction somewhere by (13), and there $T^Q_{kk}\le G_{kk}<0$. Each of the other three conditions implies NEC by continuity. Closed SEC fails by the negative tail limit of $\rho+3p$; the mirror signs follow from (15).
@@ -470,11 +512,19 @@ $$
  c^2\ell_P^2=60\pi u/m_{\rm copies}\simeq3.926/m_{\rm copies},\qquad
  R(0)\ell_P^2=6[2.64+(1000/680)^2]c^2\ell_P^2\simeq113.13/m_{\rm copies}.
 $$
-One copy is trans-Planckian on this measure. Replication lowers the curvature in Planck units, not any of the dimensionless obstructions above. Neither prescription with nonnegative multiplicities gives the mirror's $\beta<0$. Unlike the first-order radiation-plus-$\Lambda$ substitutions of Parker and Simon [12, (3.5)–(3.11), especially the division at (3.8)], (4) retains all derivatives, including at $H=0$. We have not controlled omitted corrections or proved applicability of semiclassical gravity [1].
+One copy gives $a(0)\simeq0.3432\ell_P$ and trans-Planckian scalar curvature on this measure. Replication lowers the curvature in Planck units, not any of the dimensionless obstructions above. Neither prescription with nonnegative multiplicities gives the mirror's $\beta<0$. In [18, pp. 438–439, (1)–(4)] the photon weights are $k_2=62,k_3=-18$ with signature $(+---)$; that perturbation calculation includes nonlocal vacuum polarization, not a stability result for (6). A change of prescription compensated by the opposite renormalized gravitational shift keeps the effective pair fixed. An uncompensated action change instead changes (1).
+
+**Perturbative selection versus the exact law.** Simon [15, p. 3730, §§V–VI] distinguishes quantum origin from the separate requirement of genuinely small corrections. In [16, pp. 3314–15, (26)–(29), §V] the first-order constraint (28) about **flat space with vacuum matter** removes the extra terms in the linearized action, leaving nonnegative quadratic energy. The text after (29) distinguishes nonzero cosmological constant. Neither that argument nor the first-order radiation-plus-$\Lambda$ substitutions of Parker and Simon [12, (3.5)–(3.11), dividing by $\dot a$ at (3.8)] are imposed in (4), which retains all derivatives even at a turn.
+
+The closer comparison is Simon's particle-free, homogeneous, isotropic calculation [17, pp. 1954–55, (6)–(10); pp. 1957–58, (32)–(38)]. With his coefficients subscripted by S, the two brackets in his (9) are $2H\dot W-YW$ and $X^2$ for unit closed curvature. Comparing **only that Friedmann equation** with $\rho/3=\Lambda/3$ in (4) gives $\alpha=6(\alpha_{\rm S}+\beta_{\rm S})$, $\beta=-\gamma_{\rm S}$. At $\Lambda=0$ his unreduced (10) has $X=1/\beta$, $Y=0$. His perturbatively expandable matterless branch instead uses $\widetilde\Lambda=\Lambda(1-\gamma_{\rm S}\Lambda/3)$ to first order and the closed cosh in (38). Neither branch is our reconstructed residual. There is no control here of omitted corrections or semiclassical applicability [1].
+
+The Friedmann comparison is **not** a tensor or action dictionary. On the off-shell unit static cylinder, $R=6$, $R_{ab}R^{ab}=12$, $R_{tt}=0$ and curvature derivatives vanish. The three printed tensors [17, (3)–(5)] then have time components $-18,-6,+3$. Thus (6)–(7) divided by three give $1-\Lambda/3-6\alpha_{\rm S}-2\beta_{\rm S}+\gamma_{\rm S}$ on the left, whereas (9) gives $-6\beta_{\rm S}$ in place of $-2\beta_{\rm S}$. Separately, tracing the second tensor as printed in [17, (4)] and [12, v1 (2.4)] with a single $-R^{cd}R_{cadb}$ yields $R_{ab}R^{ab}-2\Box R$, not the $-2\Box R$ required by the one-third relation stated after [12, (2.4)]. These are checks of displayed expressions, not a proposed correction or inference about which normalization was used in a calculation. We do not rely on either second tensor.
 
 ### 6.4. Vacuum normalization is not an extra radiation budget
 
-A trace match leaves a traceless state term [7, (3.2)]. In the homogeneous isotropic conserved class the difference at fixed trace has pressure one third its density, hence density $C_r/a^4$ by conservation. There is a specific **tensor** comparison: [4, (4.1)–(4.3)] writes closed Robertson–Walker stress as conformal vacuum plus radiation. With their signs converted and zero *extra* radiation, the vacuum formula is (1) in their prescription; a finite shift must transform the whole tensor. On the Einstein static universe $Y=-X=-a^{-2}$ and (4) gives $T^Q_{tt}=3(\alpha+\beta)/a^4$. Per vector this is 132 versus 222 in units $\ell_P^2/(360\pi a^4)$. The difference 90 is precisely the local shift; comparing to a fixed 132 in the second prescription would create a spurious $-90$ radiation offset. A consistent counterterm changes both sides of a vacuum comparison. Neither a separately added Casimir energy nor a universal choice of integration constant follows from the trace. Compare [11, (2.15)–(2.16)] where the vacuum has a convention-dependent constant, and (2.27)–(2.28) where closed de Sitter has $Y=0$, $L=\pi$. We do not establish a globally Hadamard realization with these subtractions on the sphere, its restriction to the chart or boundary data on the static sector.
+A trace match leaves a traceless state term [7, (3.2)]. In the homogeneous isotropic conserved class the difference at fixed trace has pressure one third its density, hence density $C_r/a^4$ by conservation. There is a specific **tensor** comparison: [4, (4.1)–(4.3)] writes closed Robertson–Walker stress as conformal vacuum plus radiation. With their signs converted and zero *extra* radiation, the vacuum formula is (1) in their prescription; a finite shift must transform the whole tensor.
+
+On the Einstein static universe $Y=-X=-a^{-2}$ and (4) gives $T^Q_{tt}=3(\alpha+\beta)/a^4$. In units $\ell_P^2/(360\pi a^4)$ the scalar and Majorana entries are $6,51/2$; the vector gives $132$ versus $222$. The difference $90$ is precisely the local shift; comparing to a fixed $132$ in the second prescription would create a spurious $-90$ radiation offset. A consistent counterterm changes both sides of a vacuum comparison. Neither a separately added Casimir energy nor a universal choice of integration constant follows from the trace. In [11, (2.15)–(2.16) and following text] the vacuum constant equals half **their** dimensionless counterterm parameter; this is not an extra $C_r$. Their (2.27)–(2.28) give closed de Sitter, with $Y=0$, $L=\pi$. We do not establish a globally Hadamard realization with these subtractions on the sphere, its restriction to the chart or boundary data on the static sector.
 
 For a **changed split** at fixed closed metric move positive radiation from the residual to the model. This is not a term in (1). The new residual has density $\rho-C_r/a^4$ and null sum $N-4C_r/(3a^4)$. The transferred radiation by itself satisfies all four conditions. The old $\rho\ge N$ ensures residual WEC and DEC as long as NEC survives; SEC still fails in the tails. The exact NEC limit is
 $$
@@ -494,11 +544,25 @@ The quotient diverges at the tails, so each fixed profile has a positive interio
 | $7$–$17/2$ | 3653 | 3627 | $0,0$ | 3, 1 |
 | $17/2$–$10$ | 5570 | 6018 | $0,0$ | 2, 0 |
 
-Apply the strict §4.4 check to $3\cdot10^6 K^4 P_N-4jB(1-x)q^8$; at $j+1$ it is negative at the displayed $x$. Thus at the **ten endpoints** $.00080<C_{r,\max}c^2<.002854$ and $.36\%<\delta_*<.853\%$. At fixed fraction this polynomial is affine in $(A,B)$. Consequently **0.4% preserves NEC on every interpolant of four recipes**, whereas **0.39% breaks it throughout $[7,17/2]$** (both ends fail at $x=0$). In particular the two choices at $17/2$ differ. Do not interpolate the critical fractions themselves: for $K=760$, $\theta=1/2$, the same test passes at $j=8769$ with depth 6 and fails at $8770$ at $x=1093/10000$. This interior tolerance exceeds both endpoint values. These are algebraic margins, not energies inferred for any state.
+Apply the strict §4.4 check to $3\cdot10^6 K^4 P_N-4jB(1-x)q^8$; at $j+1$ it is negative at the displayed $x$. Thus at the **ten endpoints** $.00080<C_{r,\max}c^2<.002854$ and $.36\%<\delta_*<.853\%$. At fixed fraction this polynomial is affine in $(A,B)$. Consequently **0.4% preserves NEC on every interpolant of four recipes**, whereas **0.39% breaks it throughout the $K=616$ recipe** (both ends fail at $x=0$). In particular the two choices at $17/2$ differ. Do not interpolate the critical fractions themselves: for $K=760$, $\theta=1/2$, $r=30773/1873$, the same test passes at $j=8769$ with depth 6 and fails at $8770$ at $x=1093/10000$. This interior tolerance exceeds **all ten** endpoint values.
+
+**Over all five interpolations (computer-assisted).** At fixed $x$ the pointwise ceiling in parts per million is the affine combination of the endpoint ceilings with right weight $w_{\rm mix}=\theta B_1/B$, not $\theta$. Taking the infimum over $x$ gives a concave function of this weight, not necessarily maximized at an endpoint. The maxima and minima exist: the pole at $1$ is uniform on each compact row by §4.4, so one can minimize over a common compact subinterval.
+
+* The **maximum** of $10^6\delta_*$ lies strictly between $8875$ and $8876$. For the lower bound take $K=760$, $w_{\rm mix}=7381/10000$, i.e. $r=1400000/77857$. Divide the two endpoint test polynomials for $j=8875$ by their respective $B_i$, mix with this weight and use depth 7. For the upper bound the pointwise ceiling at $x=2113/20000$ increases with $w_{\rm mix}$, while that at $x=0$ decreases. Both are below $8876$ at the stated weight by substitution, so the first bounds the left part of the interval and the second the right. For the other rows test both endpoints at $x=0$ except $K=821$, where $83/1024$ works.
+* In the **absolute dimensionless** normalization, $10^9 C_{r,\max}c^2$ has minimum in $(804467,804468)$ and maximum in $(2853624,2853625)$. Replace $10^6$ by $10^9$ and $B$ by 1 in the test (not in $P_N$), and use the original $\theta$. The lower check at $804467$ takes depth 3 for all endpoints; $804468$ fails at the right center of $K=616$. The left end of $K=821$ passes $2853624$ at depth 12. For the global upper check use $2853625$ and $x=0,2113/20000,203331/2500000,0,0$ respectively on both ends in Table 4 order.
+
+These enclosures are for the five recipes only. They test NEC; the additional sign $p-C_r/(3a^4)\le0$ gives DEC up to the same threshold. Above it the residual fails all four conditions. While NEC holds the enlarged model term still fails all four, since its null contraction is negative wherever the total one is. These are algebraic margins, not energies inferred for any state.
+
+**Changing shape (§6.1).** Let $J_{\rm rad}(x)=\tfrac34[u^2]P_N(u,x)$. Then $3P_N/(4u^2q^8)$ converges uniformly to $J_{\rm rad}$, with $J_{\rm rad}(1)=654003/10000>0$. After division by $1-x$ the minimizers stay away from $1$ by comparison with the bounded center value. Therefore
+$$
+.164904282<\lim_{u\downarrow0}\frac{C_{r,\max}c^2}{u^2}
+=\min_{0\le x<1}\frac{J_{\rm rad}(x)}{1-x}<.164904283 .
+$$
+Use §4.4 at depth 18 on $10^9J_{\rm rad}-164904282(1-x)$ and test the next integer at $1618989/12500000$. The limit of $\delta_*/u^2$ is **twice** this value because $B\to1/2$. The asymptote is not a finite-$u$ bound.
 
 ## 7. Formal statements, provenance and limits
 
-The [public source snapshot](https://github.com/benbromhead/alcubierre_metric/tree/ac594619384a5e967345031d24b2ecf6b5ba4809/research/proofs) contains the following projects. Links give the frozen statement, proof and exported local receipts; numbers are plain / paranoid, accepted with recorded exit 0. Declaration names below are in `MasterConjecture`. Each pair of SHA-256 values is for `Challenge.lean` then `src/Main.lean`.
+The [public source snapshot](https://github.com/benbromhead/alcubierre_metric/tree/ac594619384a5e967345031d24b2ecf6b5ba4809/research/proofs) contains the following projects. Links give the frozen statement, proof and exported local receipts; numbers are plain / paranoid, accepted with recorded exit 0. Declaration names below are in `MasterConjecture`. Each pair of SHA-256 values is for `Challenge.lean` then `src/Main.lean`. The `sorry` in each frozen statement marks a specification; it is not proof evidence.
 
 * [Closed statement](../proofs/anec-effective-coupling-wide/Challenge.lean#L274-L278) · [Main 8612–8630](../proofs/anec-effective-coupling-wide/src/Main.lean#L8612-L8630) · [120 / 121](../proofs/anec-effective-coupling-wide/receipts.json): `effective_coupling_wide`, Theorem 1.
   ```text
@@ -518,11 +582,20 @@ The [public source snapshot](https://github.com/benbromhead/alcubierre_metric/tr
 
 The common definitions at lines 19–64 implement (1); 103–134 and 187–191 require an all-real affine geodesic, nowhere-zero null velocity, absolutely continuous timelike competition and integrability of the **total** contraction. Lines 158–182 and 199–237 impose the smooth chart with $g^{00}<0$, all components of the equation, one smooth conformal representation, conservation and the stated causal/null inequalities. Lines 245–262 use the formula (2), not an eigenvalue-multiplicity gloss. `A_F` is pointwise; the stronger conjunct adds pointwise $f>0$. Neither flat FRW nor a prescribed radiation split is assumed. The negations do not quantify an FRW classification or assert a numerical floor, DEC, static WEC failure, extensions, reconstructed fields, state, stability or the infinite interval of §6.1.
 
-The first two locked statements date to 11 December 2026 UTC at 23:51 and 23:59; the bridge to 12 December 00:06. The first two submitted proofs (150, 153) match their respective Main files. The [bridge history](../../logs/011-hourly-reconciliation-2026-12-12-utc-posts-15151643.md) differs: failed attempt 177 is an 8,122-line monolith with digest `0bd6ae7bd9e22737084f72b634c30de0d480263b2cdec1e9f25e7bd10aed3155`. The accepted receipts bind the **603-line split Main**, importing a chain of 27 `W2` modules, not that submission. The submission trail is incomplete; an empty bridge ledger axiom list does not establish axiom freedom.
+**Coordinate dictionary (analytical).** The closed [metric](../proofs/anec-effective-coupling-wide/src/Main.lean#L4475-L4477) and [bridge metric](../proofs/anec-effective-coupling-wide2/src/Lemmas/W2Base3.lean#L291-L293) are diagonal, not the metric of §5 in the same variables. In their spatial coordinates $\xi_i$ put $\sigma_i=\operatorname{sech}\xi_i$, $\tau_i=\tanh\xi_i$. Then
+$$
+Z=(\sigma_1\sigma_2\sigma_3,\tau_1,\sigma_1\tau_2,\sigma_1\sigma_2\tau_3),
+\qquad dZ\cdot dZ=\sum_{i=1}^3\left(\prod_{j\le i}\sigma_j^2\right)d\xi_i^2 .
+$$
+The diagonal weights follow by differentiating each nested unit circle, using $\sigma_i^2+\tau_i^2=1$. The map $y_i=Z_i/Z_0=\sinh\xi_i\prod_{j>i}\cosh\xi_j$ is globally invertible, successively from $i=3$ down to 1. Thus [`gamH`](../proofs/anec-effective-coupling-wide/src/Main.lean#L5647-L5648) and its [bridge version](../proofs/anec-effective-coupling-wide2/src/Lemmas/W2Base3.lean#L1463-L1464) with $\xi_1=\operatorname{arsinh}(\tan\eta)$, $\xi_2=\xi_3=0$ give exactly §5's line. Reflecting $Z_1$ gives the sign used in the synthesis's Table 4. The [static metric](../proofs/anec-effective-coupling-static-wide/src/Main.lean#L3066-L3067) and [`gamA`](../proofs/anec-effective-coupling-static-wide/src/Main.lean#L3882-L3883) use Appendix A's coordinates directly. The `qP` polynomials at closed Main 6167, 6850, 7507 and [W2PaDefs](../proofs/anec-effective-coupling-wide2/src/Lemmas/W2PaDefs.lean#L15-L16), [W2PbDefs](../proofs/anec-effective-coupling-wide2/src/Lemmas/W2PbDefs.lean#L15-L16) are $q(T^2)$, not $q(T)$.
 
-At the linked snapshot the three public trees (9, 9 and 36 files) match the exported inputs and records, including the split modules. The projects use `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` (Lake pin, resolved revision and export HEAD), and the same eight transitive revision pins in their `lake-manifest.json` files. The tag `inputRev` differs from the requested commit and historical runs emitted a manifest warning. Each `comparator.json` compares `Challenge` with `Main` for its one listed target, enables nanoda and permits `propext`, `Classical.choice`, `Quot.sound`. Plain records report nanoda and lean-default; paranoid adds leanchecker-paranoid, lean4lean, con-leche and con-ron. See [replay instructions and limitations](../proofs.md). The receipts are not attestations of every historical import, cache or checker binary; no clean independent replay is claimed.
+**Evidence order.** In the [recorded chronology](positive-coupling.review5.md#6-formal-and-revision-audit), UTC, 11 December 2026: closed lock 23:51, submission 150 at 23:58, static lock 23:59. On 12 December: closed plain finish 00:02, bridge lock 00:06, closed paranoid 00:13, static failed attempt 152 at 00:22, submission 153 at 00:26, static finishes 00:30 and 01:21, bridge failed attempt 177 at 04:00, bridge finishes 07:11 and 09:29. Submissions 150 and 153 reportedly match their Main files. The [bridge history](../../logs/011-hourly-reconciliation-2026-12-12-utc-posts-15151643.md) differs: attempt 177 is an 8,122-line monolith with digest `0bd6ae7bd9e22737084f72b634c30de0d480263b2cdec1e9f25e7bd10aed3155`. Comparator receipts 155 and 161 instead bind the **603-line split Main**, importing a chain of 27 `W2` modules. The [contemporaneous account](../anec/round2/feff4.md#L60-L63) reports that the split build passed but the separate submission-stage declaration audit timed out at 300 seconds. There was **no accepted submission record or axiom list from that step**. The historical audit is not publicly replayable; the comparator acceptances are separate evidence.
 
-The [first report](positive-coupling.review.md) identifies an earlier draft `8d116a90`; [reports 2](positive-coupling.review2.md), [3](positive-coupling.review3.md) and [4](positive-coupling.review4.md) concern `385fd920`. The public sequence is [original tree](https://github.com/benbromhead/alcubierre_metric/commit/09bb91e90f4167d3df0c4f1a0dae35d97789fbaa), [proof backfill](https://github.com/benbromhead/alcubierre_metric/commit/8c403a4e258fbed3b7d139e198120925b7c16d23), then [revision](https://github.com/benbromhead/alcubierre_metric/commit/fdf8f323260ff7f56a8db2a3943a09c16c9a701b) preceding this one. Those reviews are not reviews of this revision. Independent replay and human specialist review remain outstanding. Early primary equations in [Fischetti–Hartle–Hu](https://doi.org/10.1103/PhysRevD.20.1757), [Anderson](https://doi.org/10.1103/PhysRevD.28.271), [Starobinsky](https://doi.org/10.1016/0370-2693(80)90670-X) and [Simon](https://doi.org/10.1103/PhysRevD.43.3308) were inaccessible and remain unchecked; no exhaustive priority claim is made.
+At the pinned snapshot the public files (9, 9 and 36) include 48 inputs matching the respective `SHA256SUMS` and receipt maps, including the split modules. The projects use `leanprover/lean4:v4.35.0`, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` ([Lake pin](../proofs/anec-effective-coupling-wide/lakefile.toml), [resolved revision](../proofs/anec-effective-coupling-wide/lake-manifest.json) and export HEAD), and the same eight resolved transitive revisions. The Mathlib `inputRev` tag `v4.35.0` differs from the requested commit and historical runs reportedly emitted a manifest warning. Each `comparator.json` ([closed](../proofs/anec-effective-coupling-wide/comparator.json), [static](../proofs/anec-effective-coupling-static-wide/comparator.json), [bridge](../proofs/anec-effective-coupling-wide2/comparator.json)) compares `Challenge` with `Main` for its one listed target, enables nanoda and permits `propext`, `Classical.choice`, `Quot.sound`. Plain records report nanoda and lean-default; paranoid adds leanchecker-paranoid, lean4lean, con-leche and con-ron. See [replay instructions and limitations](../proofs.md). These are public replay inputs and exported local records, not attestations of every historical import, cache or checker binary. No clean independent replay is claimed.
+
+The [first report](positive-coupling.review.md) identifies an earlier draft `8d116a90` (not independently recovered); [reports 2](positive-coupling.review2.md), [3](positive-coupling.review3.md) and [4](positive-coupling.review4.md) concern `385fd920`. That digest occurs at the [original tree](https://github.com/benbromhead/alcubierre_metric/commit/09bb91e90f4167d3df0c4f1a0dae35d97789fbaa) and [proof backfill](https://github.com/benbromhead/alcubierre_metric/commit/8c403a4e258fbed3b7d139e198120925b7c16d23), not a public challenge-first history. The [next revision](https://github.com/benbromhead/alcubierre_metric/commit/fdf8f323260ff7f56a8db2a3943a09c16c9a701b) and the proof snapshot above contain `1a361122`. [Correctness report 5](positive-coupling.review5.md) and [physics report 6](positive-coupling.review6.md) address `b53ff7464368e935250db397e913eb54bf5f095a2ed2fc856b640bc18b5f4478`, not this v5 revision. None constitutes peer review. Independent clean replay and **human specialist review in quantum field theory on curved spacetime** remain outstanding.
+
+The original equations in [Fischetti–Hartle–Hu](https://doi.org/10.1103/PhysRevD.20.1757), [Anderson I](https://doi.org/10.1103/PhysRevD.28.271) and [II](https://doi.org/10.1103/PhysRevD.29.615), [Starobinsky 1980](https://doi.org/10.1016/0370-2693(80)90670-X) and the [Parker–Simon journal version](https://doi.org/10.1103/PhysRevD.47.1339) remain unchecked. The later paper [18] and preprint [12] do not replace them. No exhaustive priority claim is made.
 
 ## Appendix A. The static mirror
 
@@ -612,17 +685,21 @@ For an arbitrary affine geodesic the fiber path in parameter $d\sigma=d\ell/b^2$
 
 ## References
 
-1. N. Graham and K. D. Olum, [Achronal averaged null energy condition](https://arxiv.org/abs/0705.3193), arXiv:0705.3193 (2007), Sections I and III.
-2. D. Urban and K. D. Olum, [Averaged null energy condition violation in a conformally flat spacetime](https://arxiv.org/abs/0910.5925), arXiv:0910.5925 (2009).
-3. W. Cesar e Silva and I. L. Shapiro, [Bounce and stability in the early cosmology with anomaly-induced corrections](https://arxiv.org/abs/2012.10554), arXiv:2012.10554 (2020).
-4. L. Gao, P. R. Anderson and R. S. Link, [Backreaction and order reduction in initially contracting models of the universe](https://arxiv.org/abs/2308.11040), *Phys. Rev. D* **108**, 105011 (2023), arXiv:2308.11040.
-5. N. L. Burwig and D. A. Easson, [Affine ANEC selects the closed FRW branch for geodesically complete cosmology](https://arxiv.org/abs/2605.18965v2), arXiv:2605.18965v2 (2026), Sections 2 and 4.
-6. K. Skenderis and P. K. Townsend, [Hidden supersymmetry of domain walls and cosmologies](https://arxiv.org/abs/hep-th/0602260), arXiv:hep-th/0602260 (2006).
-7. L. Grisa and O. Pujolàs, [Dressed Domain Walls and Holography](https://arxiv.org/abs/0712.2786), *JHEP* **0806**, 059 (2008), arXiv:0712.2786.
-8. C. Barceló and M. Visser, [Scalar fields, energy conditions, and traversable wormholes](https://arxiv.org/abs/gr-qc/0003025), arXiv:gr-qc/0003025 (2000).
-9. Y. Nakayama, [Does anomalous violation of null energy condition invalidate holographic c-theorem?](https://arxiv.org/abs/1211.4628), arXiv:1211.4628 (2012).
-10. O. Pujolàs, [Strongly Coupled Radiation from Moving Mirrors and Holography in the Karch-Randall model](https://arxiv.org/abs/0809.0005), *JHEP* **0812**, 057 (2008), arXiv:0809.0005.
-11. S. W. Hawking, T. Hertog and H. S. Reall, [Trace anomaly driven inflation](https://arxiv.org/abs/hep-th/0010232), *Phys. Rev. D* **63**, 083504 (2001), arXiv:hep-th/0010232.
+1. N. Graham and K. D. Olum, [Achronal averaged null energy condition](https://arxiv.org/pdf/0705.3193v2), arXiv:0705.3193v2 (2007), Condition 1.
+2. D. Urban and K. D. Olum, [Averaged null energy condition violation in a conformally flat spacetime](https://arxiv.org/pdf/0910.5925v2), arXiv:0910.5925v2 (2009).
+3. W. Cesar e Silva and I. L. Shapiro, [Bounce and stability in the early cosmology with anomaly-induced corrections](https://arxiv.org/pdf/2012.10554v2), arXiv:2012.10554v2 (2020).
+4. L. Gao, P. R. Anderson and R. S. Link, [Backreaction and order reduction in initially contracting models of the universe](https://arxiv.org/pdf/2308.11040v1), *Phys. Rev. D* **108**, 105011 (2023), arXiv:2308.11040v1.
+5. N. L. Burwig and D. A. Easson, [Affine ANEC selects the closed FRW branch for geodesically complete cosmology](https://arxiv.org/pdf/2605.18965v2), arXiv:2605.18965v2 (2026), Sections 2 and 4.
+6. K. Skenderis and P. K. Townsend, [Hidden supersymmetry of domain walls and cosmologies](https://arxiv.org/pdf/hep-th/0602260v2), arXiv:hep-th/0602260v2 (2006).
+7. L. Grisa and O. Pujolàs, [Dressed Domain Walls and Holography](https://arxiv.org/pdf/0712.2786v3), *JHEP* **0806**, 059 (2008), arXiv:0712.2786v3.
+8. C. Barceló and M. Visser, [Scalar fields, energy conditions, and traversable wormholes](https://arxiv.org/pdf/gr-qc/0003025v2), arXiv:gr-qc/0003025v2 (2000).
+9. Y. Nakayama, [Does anomalous violation of null energy condition invalidate holographic c-theorem?](https://arxiv.org/pdf/1211.4628v1), arXiv:1211.4628v1 (2012).
+10. O. Pujolàs, [Strongly Coupled Radiation from Moving Mirrors and Holography in the Karch-Randall model](https://arxiv.org/pdf/0809.0005v2), *JHEP* **0812**, 057 (2008), arXiv:0809.0005v2.
+11. S. W. Hawking, T. Hertog and H. S. Reall, [Trace anomaly driven inflation](https://arxiv.org/pdf/hep-th/0010232v4), *Phys. Rev. D* **63**, 083504 (2001), arXiv:hep-th/0010232v4.
 12. L. Parker and J. Z. Simon, [Einstein Equation with Quantum Corrections Reduced to Second Order](https://arxiv.org/pdf/gr-qc/9211002v1), §III.
-13. J. Santos, M. J. Rebouças and J. S. Alcaniz, [Energy conditions constraints on a class of $f(R)$ gravity](https://arxiv.org/pdf/0807.2443v2), (1)–(6).
+13. J. Santos, M. J. Rebouças and J. S. Alcaniz, [Energy conditions constraints on a class of $f(R)$ gravity](https://arxiv.org/pdf/0807.2443v2), (1)–(7).
 14. G. J. Galloway, E. Ling and J. Sbierski, [Timelike completeness as an obstruction to $C^0$-extensions](https://arxiv.org/pdf/1704.00353), Theorem 1.
+15. J. Z. Simon, [Higher-derivative Lagrangians, nonlocality, problems, and solutions](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1990.pdf#page=11), *Phys. Rev. D* **41**, 3720 (1990), p. 3730.
+16. J. Z. Simon, [Stability of flat space, semiclassical gravity, and higher derivatives](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1991.pdf#page=7), *Phys. Rev. D* **43**, 3308 (1991), pp. 3314–15.
+17. J. Z. Simon, [No Starobinsky inflation from self-consistent semiclassical gravity](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1992.pdf#page=2), *Phys. Rev. D* **45**, 1953 (1992), pp. 1954–55, [1957–58](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1992.pdf#page=5).
+18. A. A. Starobinskiĭ, [Evolution of small perturbations of isotropic cosmological models with one-loop quantum gravitational corrections](http://jetpletters.ru/ps/1520/article_23236.pdf), *JETP Lett.* **34**, 438 (1981), pp. 438–39.
