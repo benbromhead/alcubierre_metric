@@ -4,11 +4,11 @@
 
 One positive six-scalar kinetic law admits two shift settings and both signs of a probe on $(-1,121)\times\mathbb R^3$. Four material fields equal the coordinates. A selector and a probe start at zero with disjoint velocity supports; only the probe's **launch velocity** is required to be radial. The proof constructs the waves and encodes both curvature profiles and both unsigned probe gradients in a single material matrix, positive on the whole target. For conformal slope $-10^{-3}$, drift $\mu>0$, packet radius $\rho=\mu/10^4$ and one existential positive pair $h,\epsilon$ fixed before either sign, the on reading at $120-\mu$ has magnitude at least $\epsilon e^{-4/3}\rho^2/1920$. The off reading vanishes from launch through $120-\mu/2$.
 
-Analytical wall tests require $\mu<7.2\times10^{-8}$ and on-point magnitude below $1.9\times10^{-28}$ in these field units. The proof's entrywise positivity recipe lowers these ceilings to $2.25\times10^{-9}$ and $3.14\times10^{-33}$. The 1% relative second-derivative test at the packet center then requires a pulse duration above $6.28\times10^{13}$ Planck times at a fixed operational mark. These are necessary bounds; a separate sufficient curvature estimate permits $\mu=5\times10^{-13}$ with loadings still chosen from the wave gradients. Switching changes distant initial data, the Einstein-frame exterior has infinite integrated energy, and the specified causally complete metric continuation loses null convergence. The earlier scalar value is neither a detector output nor a passenger arrival.
+Analytically, every such tuple requires $\mu<7.2\times10^{-8}$ and on-point magnitude below $1.9\times10^{-28}$ in these field units. The entrywise positivity construction requires $\mu<2.25\times10^{-9}$; with the specified all-time selector and common gradient bound the magnitude is below $1.13\times10^{-35}$. The latter cost comes from **outside** the slab. For one explicit choice of linear wave extensions we prove sufficiency of $\mu=5\times10^{-13}$, $h\simeq3.125\times10^{-44}$, $\epsilon=\sqrt h$. At a pulse duration of $3\times10^{17}$ Planck times at an operational mark the packet radius is 15 Planck lengths. Throughout a closed space-time aperture of radius $\rho/4$ the on reading has the launch polarity and the off reading vanishes. The listed amplitude and central derivative tests pass at 1%, but uniform relative derivative tests fail at the edges. These refinements are not formal theorem outputs. Switching changes distant initial data, the Einstein-frame exterior has infinite integrated energy, and the specified causally complete metric continuation loses null convergence. The earlier scalar value is neither a detector output nor a passenger arrival.
 
 ## 1. Statement and conventions
 
-Use $(-+++)$, $R^a{}_{bcd}=\partial_c\Gamma^a_{bd}-\partial_d\Gamma^a_{bc}+\Gamma^a_{ce}\Gamma^e_{bd}-\Gamma^a_{de}\Gamma^e_{bc}$ and $R_{bd}=R^a{}_{bad}$. Coordinates and field values are dimensionless; §5 restores units. Spatial norms are Euclidean. The marks are fixed in these coordinates, not in an asymptotic reference frame.
+Use $(-+++)$, $R^k{}_{ij\iota}=\partial_j\Gamma^k_{i\iota}-\partial_\iota\Gamma^k_{ij}+\Gamma^k_{j\kappa}\Gamma^\kappa_{i\iota}-\Gamma^k_{\iota\kappa}\Gamma^\kappa_{ij}$ and $\operatorname{Ric}_{i\iota}=R^k{}_{ik\iota}$. Coordinates and field values are dimensionless; §5 restores units. Spatial norms are Euclidean. The marks are fixed in these coordinates, not in an asymptotic reference frame.
 
 | Symbol | Meaning |
 |---|---|
@@ -22,11 +22,16 @@ Use $(-+++)$, $R^a{}_{bcd}=\partial_c\Gamma^a_{bd}-\partial_d\Gamma^a_{bc}+\Gamm
 | $\Phi,q,\chi,u_s,U,\psi$ | material map, unsigned and signed selector, unsigned probe, flat reference and signed probe |
 | $H,c,h,\epsilon$ | material block, selector argument, selector weight and probe loading magnitude |
 | $D_m,N_m$ | divergence wave operator of $j_m$ and $\partial_t+b_m\partial_x$ |
-| $i,j,k$; $\alpha,\beta$; $e_\alpha$ | spacetime indices $0,\ldots,3$; spatial indices $1,2,3$; spatial coordinate basis |
+| $i,j,k,\iota,\kappa$; $\alpha,\beta$; $e_\alpha$ | spacetime indices $0,\ldots,3$; spatial indices $1,2,3$; spatial coordinate basis |
 | $\eta,\nabla_\perp,\Delta_\perp$ | $j_0$, $(\partial_y,\partial_z)$ and $\partial_y^2+\partial_z^2$ |
 | $w,J,\mathcal D,R$ | intermediate time, scalar drift increment, accumulated path drift and nonnegative launch-ball radius |
 | $S,v,\gamma,\tau$ | smooth step, unsigned radial launch velocity, selector gate and time window |
-| $K,O$ | normal deformation and frame rotation matrices in §5 |
+| $l,\varpi,\nu$ | integer Sobolev grade, radial integration variable and averaging variable in (8) |
+| $T,\mathbf X,t_+,\delta_{\rm obs}$ | sample time and position, on point time $120-\mu$ and aperture radius |
+| $\delta,C,t_c$ | sufficient drift tolerance, whole-target first-derivative bound and selector taper time |
+| $\widetilde q,\widetilde u_s,\mathcal Y_s,E_2,M$ | pre-trim selector and probes, probe derivative rows, their spatial energy norm and shift derivative bound in §5.4 |
+| $K,O,\theta,\omega$ | normal deformation, frame rotation, $\operatorname{tr}K$ and $\log\Omega$ |
+| $\mathcal H,\mathcal P,T_E,\mathcal B_E$ | full target matrix, kinetic pullback, Einstein-frame kinetic stress and specified Einstein residual |
 | $L,\ell_P,M_*,\mathscr L,\zeta$ | chart length unit, Planck length, reduced Planck mass, $L/\ell_P$ and dimensionless tolerance |
 
 A `Pulse` is a smooth nondecreasing $I$ equal to 0 for $t\le100$ and 1 for $t\ge101$, and a smooth $f$ valued in $[0,1]$ on nonnegative radii, equal to 1 through radius 17 and 0 from 18. No monotonicity of $f$ is required. Put
@@ -49,7 +54,7 @@ Here $i,j$ range over the four coordinates. Inverting the $t,x$ block gives entr
    $$
    Here $e_1$ points in the $x$ direction. This is an enclosure, not an assertion of a causal path realizing that $J$.
 2. **Existence.** For every pulse, every **real** $m$ and every compactly supported smooth spatial velocity, there is a smooth function $\varphi$ on $\mathbb R^4$ with that velocity and zero displacement at $t=0$ solving $D_m\varphi=0$ on the open slab $-1<t<121$. No equation is required of its extension outside the slab.
-3. **Joint realization [6, lines 205–240].** There exists one tuple (3) with the data below, $h,\epsilon,F>0$ and $H$ of (11) positive definite at every $(p,c)$. It satisfies (4) for **all four** sign pairs, the launch and mark calibrations, the clock identity (14), the two point minima and off-ball exclusion in §3, (9), both strict on signs, the **lower** bound in (10) and off silence for $0\le t\le120-\mu/2$. Neither a wave nor positivity is assumed. The packet construction, general path bound and choice (12) explain the proof; the upper bound, response infima, scale tests and physical conclusions are not clauses of this root.
+3. **Joint realization [6, Challenge 205–240].** There exists one tuple (3) with the data below, $h,\epsilon,F>0$ and $H$ of (11) positive definite at every $(p,c)$. It satisfies (4) for **all four** sign pairs, the launch and mark calibrations, the clock identity (14), the two point minima and off-ball exclusion in §3, (9), both strict on signs, the **lower** bound in (10) and off silence for $0\le t\le120-\mu/2$. Neither a wave nor positivity is assumed. The packet construction, general path bound and choice (12) explain the proof; the upper bound, response infima, finite aperture, numerical loading, scale tests and physical conclusions are not clauses of this root.
 
 For the third part use $E(u)=e^{-1/u}$ for $u>0$ and zero otherwise, and $S(u)=E(u)/(E(u)+E(1-u))$ [1]. Set
 
@@ -57,7 +62,7 @@ $$
 \begin{aligned}
 I(t)&=S(t-100),& f(r)&=1-S(r-17),\\
 \Omega(t)&=1-atS(124-t),& a&=1/1000,\\
-v(d)&=E(1-d^2/\rho^2),&\rho&=\mu/10000,\\
+v(\varpi)&=E(1-\varpi^2/\rho^2),&\rho&=\mu/10000,\\
 \gamma(c)&=S(c+1/2),&\tau(t)&=S(t+2)S(122-t).
 \end{aligned}\tag{3}
 $$
@@ -119,27 +124,27 @@ $$
 
 Here $\mathbf n_{\rm sph}$ is a unit direction. At $t=0$ the displacement is zero and the velocity is $V_a$. Use polar axis $y$. For $t\ne0$, $(\Delta-\partial_t^2)(t V_a(\mathbf x+t\mathbf n_{\rm sph}))=t^{-1}\Delta_{\mathbb S^2}V_a(\mathbf x+t\mathbf n_{\rm sph})$; the polar boundary term vanishes by the sine factor and the azimuthal terms cancel by periodicity. Smooth differentiation covers $t=0$. On the slab $\Omega''=0$, so the density wave operator on $q$ is $\Omega D_0(\Omega q)$. On the specified plateau $r+t<165$; the radial cutoff is one throughout the integral. The angular average reduces to $[P_a(y+t)-P_a(y-t)]/2=1-at$ since $y+t>56$, $y-t<-56$. Thus a free, spatially separated seed produces the required constant region.
 
-**Flat packet.** Before the support trim of §4 define $A_v(l)=l v(|l|)$ and
+**Flat packet.** Before the support trim of §4 define $A_v(\varpi)=\varpi v(|\varpi|)$ and
 
 $$
-U(t,\mathbf x)=\frac12\int_{-1}^1 A_v(t+\lambda d_A)\,d\lambda.
+U(t,\mathbf x)=\frac12\int_{-1}^1 A_v(t+\nu d_A)\,d\nu.
 \tag{8}
 $$
 
-The integrand uses a smooth odd function. The result is even in $d_A$ and lifts smoothly through the center: for a smooth even profile $Q$, $Q_r/r=\int_0^1 Q_{rr}(t,\lambda r)\,d\lambda$ extends smoothly and evenly, so spatial differentiation can be iterated. Multiplication by $2d_A$ gives a difference of values of the even primitive of $A_v$ at $t\pm d_A$. This proves the radial wave equation off the center and then everywhere by continuity. Oddness gives zero displacement; integrating $A_v'$ gives initial velocity $v(d_A)$. Use $u_-=U$ and construct $u_+$ by (6). Equation (8) remains valid on the slab, not for the final trimmed $U$ at all times. Subscripts $+,-$ refer to setting, **not** probe polarity.
+The integrand uses a smooth odd function. The result is even in $d_A$ and lifts smoothly through the center: for a smooth even profile $Q$, $Q_{\varpi}/\varpi=\int_0^1 Q_{\varpi\varpi}(t,\nu\varpi)\,d\nu$ extends smoothly and evenly, so spatial differentiation can be iterated. Multiplication by $2d_A$ gives a difference of values of the even primitive of $A_v$ at $t\pm d_A$. This proves the radial wave equation off the center and then everywhere by continuity. Oddness gives zero displacement; integrating $A_v'$ gives initial velocity $v(d_A)$. Use $u_-=U$ and construct $u_+$ by (6). Equation (8) remains valid on the slab, not for the final trimmed $U$ at all times. Subscripts $+,-$ on the probes refer to setting, **not** probe polarity.
 
-**Transfer, not a global translation.** Compare $u_s$ with $U(t,\mathbf x-m_s I(t)e_1)$. The latter has the same data and solves (1) with spatial cutoff replaced by 1, by the chain rule. A difference at $(T,B)$ through time 120 would, by (2), force a nonzero cutoff residual of this translate at $(w,x,y,z)$. Local agreement of the two operators requires such a point to have $100\le w\le101$ and $r\ge17$. The flat integral is zero on an open neighborhood outside its forward reach. Thus, with $d_1=m_s I(w)$, one must have
+**Transfer, not a global translation.** Compare $u_s$ with $U(t,\mathbf x-m_s I(t)e_1)$. The latter has the same data and solves (1) with spatial cutoff replaced by 1, by the chain rule. A difference at $(T,B)$ through time 120 would, by (2), force a nonzero cutoff residual of this translate at $(w,x,y,z)$. Local agreement of the two operators requires such a point to have $100\le w\le101$ and $r\ge17$. The flat integral is zero on an open neighborhood outside its forward reach. Thus, with $\Delta_{\rm in}=m_s I(w)$, one must have
 
 $$
-(x+100-d_1)^2+y^2+z^2\le(w+\rho)^2,\qquad
+(x+100-\Delta_{\rm in})^2+y^2+z^2\le(w+\rho)^2,\qquad
 (20-x-J)^2+y^2+z^2\le(T-w)^2.
 $$
 
-But $d_1,J\le1$, $\rho<1/2$ imply $-1\le x\le5/2$ and $y^2+z^2\le400-(33/2)^2$. Hence $r^2\le134<17^2$, a contradiction. The receiver equality follows without assuming any receiver-specific mismatch principle. For $0<t\le120$, write $d_s(t)=120-m_s I(t)>0$. Then
+But $\Delta_{\rm in},J\le1$, $\rho<1/2$ imply $-1\le x\le5/2$ and $y^2+z^2\le400-(33/2)^2$. Hence $r^2\le134<17^2$, a contradiction. The receiver equality follows without assuming any receiver-specific mismatch principle. For $0<t\le120$, write $d_s(t)=120-m_s I(t)>0$. Then
 
 $$
 \psi(t,B)=\frac{\sigma\epsilon}{2d_s(t)}
-\int_{|d_s(t)-t|}^{d_s(t)+t} l v(l)\,dl.\tag{9}
+\int_{|d_s(t)-t|}^{d_s(t)+t} \varpi v(\varpi)\,d\varpi.\tag{9}
 $$
 
 At $t=0$ use the data, not a quotient involving time. At the on point time $t_+=120-\mu$, $d_+(t_+)=t_+$. Integrate over $[0,\rho/2]$, where $v\ge e^{-4/3}$, and use $2t_+\le240$. Conversely $v\le e^{-1}$ and the integral stops contributing at $\rho$. Thus on setting
@@ -150,7 +155,27 @@ $$
 \tag{10}
 $$
 
-Only the lower inequality is in [6]. The formal sample uses $t/(2d_s t)$, canceled only for $t,d_s>0$. From launch, the off reading at $B$ stays zero through $120-\mu/2$: for positive times in that interval the lower limit exceeds $\rho$. In either setting (9) gives the **infimum** of nonzero response times $t\ge0$ as $120-m_s-\rho$. Contact has zero value; $v>0$ in the interior gives nonzero values immediately afterwards. Neither negative times nor a whole spacetime diamond are covered. In particular $u_+$ is not radial about $A$: at $t_+$ it is nonzero at $B$ but zero at $(-220,0,0)$, also at distance 120 from $A$, by local agreement with $u_-$ there (§4).
+Only the lower inequality is in [6]. The formal sample uses $t/(2d_s t)$, canceled only for $t,d_s>0$. From launch, the off reading at $B$ stays zero through $120-\mu/2$: for positive times in that interval the lower limit exceeds $\rho$. In either setting (9) gives the **infimum** of nonzero response times $t\ge0$ as $120-m_s-\rho$. Contact has zero value; $v>0$ in the interior gives nonzero values immediately afterwards. These mark claims do not cover negative times. In particular $u_+$ is not radial about $A$: at $t_+$ it is nonzero at $B$ but zero at $(-220,0,0)$, also at distance 120 from $A$, by local agreement with $u_-$ there (§4).
+
+**Finite aperture (analytical) [13, §5; 14, §4; 15].** For $0\le\delta_{\rm obs}\le\mu$ consider the closed region
+$$
+\mathcal A_{\rm obs}=\{(T,\mathbf X): |T-t_+|+\|\mathbf X-B\|\le\delta_{\rm obs}\}.
+$$
+Here $118\le T\le120$. A mismatch would give the same incoming inequality and a witness $\mathbf Y=(x,y,z)$ with
+$$
+\|B-\mathbf Y-Je_1\|\le\|B-\mathbf X\|+T-w\le t_++\delta_{\rm obs}-w\le120-w.
+$$
+The preceding $r^2\le134$ contradiction therefore applies even on the boundary. Since $I(T)=1$, (9) holds there with $t=T$ and distance $d_{s,\mathbf X}=\|\mathbf X-A-m_s e_1\|$ in place of $d_s(t)$. This distance is positive and the upper integration endpoint exceeds $\rho$. Thus $\sigma\psi>0$ exactly when $|d_{s,\mathbf X}-T|<\rho$. On, $|d_{+,\mathbf X}-T|\le\delta_{\rm obs}$; off, $d_{-,\mathbf X}-T\ge\mu-\delta_{\rm obs}$. Both bounds are attained at $(t_++\delta_{\rm obs},B)$. Consequently:
+
+- The on reading has strict signed positivity **everywhere** iff $\delta_{\rm obs}<\rho$. At equality the last point has zero reading.
+- The off reading vanishes **everywhere** iff $\delta_{\rm obs}\le\mu-\rho$. Equality gives zero at contact, whereas the full radius $\mu$ includes a nonzero off reading.
+
+If $\delta_{\rm obs}\le\rho/4$, then $d_{+,\mathbf X}\le120$. Integrating just over $[\rho/4,\rho/2]$, with first moment $3\rho^2/32$ before weighting by $v$, gives for any nonnegative probability measure $\mathfrak m$ supported in $\mathcal A_{\rm obs}$
+$$
+\sigma\int\psi_{\rm on}\,d\mathfrak m\ \ge\ \frac{\epsilon e^{-4/3}\rho^2}{2560},
+\qquad \int\psi_{\rm off}\,d\mathfrak m=0.\tag{10a}
+$$
+Here the subscripts select the setting at fixed polarity. For the same measure the on readings of the two polarities differ by at least twice the bound. At radius zero a point mass works, not a smooth normalized volume density. The sharp thresholds concern pointwise statements throughout the aperture, not necessary conditions on a particular average. No signed-weight, detector or noise model is assumed.
 
 **Independent arrival test.** For $R\ge0$, `Mixed` uses continuous longitudinal position, transverse radius and cumulative drift $\mathcal D$ starting at zero drift. The projected endpoints are in the closed launch ball of radius $R$ about $A$ and at $B$, respectively. On every subinterval $0\le\Delta\mathcal D\le m\Delta I$, with upper equality on core intervals. The projected displacement minus $\Delta\mathcal D\,e_1$ has norm at most the elapsed time. `arrivals` additionally requires $\mathcal D'=b_m$ along the path at interior times. Actual future causal curves project to such paths: integrate $|d\mathbf x/dt-b_m e_1|\le1$ and use the reverse triangle inequality on transverse radii. This does not turn (2) into a path construction.
 
@@ -191,7 +216,7 @@ $$
 X^\top H X\ge\tfrac12 a^2 F |X|^2.\tag{13}
 $$
 
-Estimate (13) explains simultaneous `PosDef`, even off the loaded graphs. On the slab $0.879<\Omega<1.001$, so $F$ has infimum $1/1.001^2$ there. The full matrix has minimum eigenvalue $h$ for this recipe, attained in the selector direction, since $h\le a^2/32<a^2/(2\cdot1.001^2)$. Over the **whole target** the infimum is zero: $F\to0$ as $t\to-\infty$. The formal argument requires no numerical $\delta$ or $C$. Section 5.4 supplies a sufficient $\delta$ analytically, not a numerical bound on the wave gradients. There is no uniform positive lower guarantee for $\mu$ or $\epsilon$.
+Estimate (13) explains simultaneous `PosDef`, even off the loaded graphs. On the slab $0.879<\Omega<1.001$, so $F$ has infimum $1/1.001^2$ there. The full matrix has minimum eigenvalue $h$ for this recipe, attained in the selector direction, since $h\le a^2/32<a^2/(2\cdot1.001^2)$. Over the **whole target** the infimum is zero: $F\to0$ as $t\to-\infty$. The formal argument requires no numerical $\delta$ or $C$. Section 5.4 bounds both analytically for a specified extension. There is no uniform positive lower guarantee for $\mu$ or $\epsilon$.
 
 ## 5. What the four solutions imply
 
@@ -266,7 +291,7 @@ $$
 +2\,d\omega^2-j_m(\Box_{j_m}\omega+2|d\omega|_{j_m}^2).
 \tag{18}
 $$
-Here $d\omega^2=d\omega\otimes d\omega$; the Hessian blocks are $\omega'',0,-\omega' K$ and $\Box_{j_m}\omega=-\omega''-\theta\omega'$. In the affine band the spatial correction is $2\omega'K+(a^2/\Omega^2+\theta\omega')\mathrm{Id}$. To recover coordinate entries substitute $\partial_t=N-b e_1$ **before** taking differences of matrices for different shifts. Independent coordinate-jet calculations for specific events are archived in [9, 10]; (16)–(18) give the general reduction.
+Here $d\omega^2=d\omega\otimes d\omega$; the Hessian blocks are $\omega'',0,-\omega' K$ and $\Box_{j_m}\omega=-\omega''-\theta\omega'$. The normal correction is $-3\omega''-\theta\omega'$, the mixed correction zero. In the affine band the spatial correction is $2\omega'K+(a^2/\Omega^2+\theta\omega')\mathrm{Id}$. To recover coordinate entries substitute $\partial_t=N-b e_1$ **before** taking differences of matrices for different shifts. Independent coordinate-jet calculations for specific events are archived in [9, 10]; [13, §7; 14, §6] give runnable polynomial comparisons of all 16 entries of (16)–(18) for general shift jets and time-only scale.
 
 At $t=100.5$, $(x,y,z)=(0,17.5,0)$, the on values are $b=\mu$, $b_x=0$, $b_y=-4\mu$, $\Delta_\perp b=-8\mu/35$. For $k_+=N+e_1$,
 $$
@@ -277,13 +302,17 @@ G[g_\mu](k_+,k_+)=4a^2/\Omega^2-16\mu^2-8\mu/35>0.
 $$
 The same vector is null for both metrics; for the Einstein unit-time normalization divide the last expression by $\Omega^2$. Strict positivity follows from (4) and invertible $d\Phi$; dropping the quadratic cost gives only $\mu<35a^2/(2\Omega^2)<2.17\times10^{-5}$, weaker than §5.4. These are exact local values, not global extrema. Operational null convergence fails pointwise, not necessarily in average.
 
+For the specified fields define the residual $\mathcal B_E=G[g]-T_E/M_*^2$, with contractions and stress taken in $g$.
+
 | Tensor and domain | NEC | WEC | DEC | SEC |
 |---|---|---|---|---|
-| $T_E$ and each of the three kinetic block stresses in $g$, slab | yes | yes | yes | yes |
+| $T_E$ and each of the three kinetic block stresses in $g$, slab and evaluated off shell on the continuation | yes | yes | yes | yes |
 | $G[g_0],G[g_\mu]$, slab | yes | yes | yes | yes |
 | $G[j_0]$, slab and natural continuation | yes | yes | yes | yes |
 | $G[j_\mu]$, slab and natural continuation | no | no | no | no |
 | $G[g_0],G[g_\mu]$, natural all-time continuation (§5.6) | no | no | no | no |
+| $\mathcal B_E$, either loaded slab (identically zero) | yes | yes | yes | yes |
+| $\mathcal B_E$, prescribed fields on either natural continuation | no | no | no | no |
 | Separate operational matter, quantum split or associated residual not specified here | unknown | unknown | unknown | unknown |
 
 “No” means failure somewhere. Diagonalize the positive target at the event. Each kinetic square gives nonnegative null stress and trace-reversed timelike contraction. For an observer the density is half the sum of the squared temporal and spatial derivatives, bounding their product flux. Sums preserve future causality, though blocks need not be separately conserved. This algebra still holds for kinetic stresses evaluated off shell, not for the continued Einstein tensor. A negative null contraction excludes the other three tests by timelike limits and the null insensitivity to trace reversal. $G[j_0]=0$. Subtracting a putative model contribution from $G$ gives a **residual**, not realized matter without additional equations.
@@ -322,14 +351,26 @@ o^2\mathcal R_{\mu,xx}=a^2-\mu B_{\rm w},\qquad
 B_{\rm w}=2o^2d_*-6aov_*-4o^2\mu v_*^2>13.9-16\mu .
 \tag{20}
 $$
-The last bound uses the rational estimates above and $0.899<o<1$. First $\mu<1/2$ and positivity imply $\mu<a^2/5.9<2\times10^{-7}$, then $B_{\rm w}>13.89$. Any joint witness requires $\mu B_{\rm w}<a^2$; the recipe requires $\mu B_{\rm w}\le a^2/32$. The following strict ceilings use (10), $120-\mu>119$ and the launch bounds below.
+The last bound uses the rational estimates above and $0.899<o<1$. First $\mu<1/2$ and positivity imply $\mu<a^2/5.9<2\times10^{-7}$, then $B_{\rm w}>13.89$. Any joint witness requires $\mu B_{\rm w}<a^2$; the recipe requires $\mu B_{\rm w}\le a^2/32$. The following strict ceilings use (10), $120-\mu>119$, $e>2.71$ and the indicated derivative tests.
 
 | Scope | Drift $\mu$ | Radius $\rho$ | On magnitude at $t_+,B$ |
 |---|---:|---:|---:|
 | Every joint tuple of [6] | $7.2\times10^{-8}$ | $7.2\times10^{-12}$ | $1.9\times10^{-28}$ |
-| §4 entry budget, seed (7) and (12) | $2.25\times10^{-9}$ | $2.25\times10^{-13}$ | $3.14\times10^{-33}$ |
+| §4 entry budget and (12), using only the launch data of (7) for the selector test | $2.25\times10^{-9}$ | $2.25\times10^{-13}$ | $3.14\times10^{-33}$ |
+| Same construction retaining (7) at all times before the §4 trim | $2.25\times10^{-9}$ | $2.25\times10^{-13}$ | $1.13\times10^{-35}$ |
 
-Indeed $H_{00}>0$ at launch at $A$ forces $(\epsilon/e)^2<3a^2$. For the recipe (7) at $(0,10.5,0)$ gives $C\ge2(1-10.5a)-a/2=1.9785$, hence $h<6.36\times10^{-9}$ and $\epsilon<8\times10^{-5}$. The ceilings are neither optima nor a numerical solution for the pair. Enlarging $C$ lowers both loadings.
+**Launch versus whole-target cost [13, §3; 15].** At launch at $A$, $H_{00}>0$ forces $(\epsilon/e)^2<3a^2$. For (12), the selector velocity from (7) at spatial $(0,10.5,0)$ gives $C\ge2(1-10.5a)-a/2=1.9785$, hence $h<6.36\times10^{-9}$ and $\epsilon<8\times10^{-5}$. Neither uses the selector's later evolution.
+
+Now fix (7) also outside the required strip and use exactly the trim in §4. At the spatial origin near $t_c=\sqrt{190^2-1/2}$, $\Omega$ and the trim are one. Every sphere direction sees the same factor $S(190^2-t^2)$; the mean of $P_a'$ over polar cosine is $[P_a(t)-P_a(-t)]/(2t)=(1-at)/t$. Therefore
+$$
+q(t,0)=(1-at)S(190^2-t^2),\qquad
+|q_t(t_c,0)|=a/2+4t_c(1-at_c)>615,
+$$
+since $189.99<t_c<190$. The time window $\tau$ in (11) does **not** multiply the gradient subtractions [6, Challenge 106–119; Main 2721–23, 2912, 6443–44]. Thus even the weighted selector bound needs $C>615$ here. Equation (12) gives
+$$
+h<\frac{10^{-6}}{32(1+615^2)}<8.27\times10^{-14},\qquad \epsilon<2.875\times10^{-7}.
+$$
+This explains the last row. It is not a restriction from the slab alone: the exported conclusion does not fix $q$ near $t_c$ or require (12). None of the ceilings is an attained maximum or a sufficient loading. Enlarging $C$ lowers both loadings.
 
 At the second transverse point the two probes vanish locally: the backward enclosure misses the launch support since $d_A>t+\mu+\rho$ (compare to $t\,v(d_A)$ in (2)). There $\partial_cH(p,0)=2(\mathcal R_\mu-\mathcal R_0)$ despite zero derivative on the graphs. In canonical selector units the derivative is divided by $M_*\sqrt h$ and can grow without bound at fixed drift as $C$ increases. Large $L$ alone does not imply weak target interactions. The coefficient floor is not a lower bound on Newton's constant.
 
@@ -340,7 +381,49 @@ $$
 $$
 Thus $K,O,\theta$ cost at most $4|m|$ per entry and $NK,N\theta$ at most $1204|m|$. In (16) the normal, mixed and spatial costs are bounded respectively by $(1204+144)|m|$, $4\cdot402|m|$, $(1204+96+16)|m|$. In the moving frame (18) differs from the unshifted conformal correction in its own frame by at most $12|\omega'||m|$ per entry. Throughout $-2<t<122$ this gives a frame difference below $1700|m|$ for $m\ne0$. Converting both slots to coordinates costs at most $(1+|b|)^2\le9$; converting the unshifted diagonal as if it too were in the moving frame costs at most $a^2F(|b|+b^2)$ extra. Since $\Omega<1.002$, the scaled coordinate difference is at most $16000|m|$ per entry.
 
-Thus $\delta=10^{-12}$ suffices for the $a^2/32$ budget. Taking $\mu=5\times10^{-13}$, $\rho=5\times10^{-17}$ and then the actual finite gradient bound in (12) is one analytical specialization of the construction. It still has **existential** $h,\epsilon$, not a computed signal strength or the particular choice extracted from a comparator.
+Thus $\delta=10^{-12}$ suffices for the $a^2/32$ budget. The other branch of the minimum in §4 is $1/3$. Fix $\mu=5\times10^{-13}$ and $\rho=5\times10^{-17}$, so the scaled curvature cost is at most $8\times10^{-9}$.
+
+**One simultaneous loading (analytical) [13, §5; 14, §4; 15].** Compactness alone gives no number for $C$. Choose the pre-trim selector $\widetilde q$ by (7) on all of $\mathbb R^4$. For this example choose $\widetilde u_s$ to solve the homogeneous linear equations **for all time before trimming**, rather than taking the time extension of §2. No claim about arbitrary extensions or the gradients extracted by [6] is needed.
+
+For $m=m_s$ use the five rows
+$$
+N_m\widetilde u_s=V_s,\quad N_m V_s=\operatorname{div} Z_s-b_xV_s,\quad
+N_m Z_s=\nabla V_s-(\nabla b)(Z_s)_1,\qquad b=b_m,
+$$
+with initial rows $(0,v(d_A),0)$. The symmetric principal symbol has least eigenvalue $\xi_0+b\xi_1-|\boldsymbol\xi|>0$ on the timelike covector cone containing $dt$. The smooth all-time $j_m$ has spacelike Cauchy slices by bounded speed (§5.6). Thus [3, Definition 5.1, Corollaries 5.4–5.5 and Theorem 5.6] give a unique smooth solution supported in the causal reach of the compact data, spatially bounded on each bounded time strip. The defect $Z_s-\nabla\widetilde u_s$ satisfies homogeneous transport with right side $-(\nabla b)((Z_s)_1-\partial_x\widetilde u_s)$, hence vanishes. This proves the scalar equation, and uniqueness identifies the off solution with (8). Only the **linear** waves have been continued this way.
+
+All spatial partials of $b$ of orders one through three cost at most $M=10^{-6}$ on the unit pulse and vanish outside it. To check third order, set $\Lambda(u)=-1/u+1/(1-u)$ for $0<u<1$. For $u\le1/2$, the first three derivative magnitudes are at most $2u^{-2},2u^{-3},12u^{-4}$. Differentiating $S'=S(1-S)\Lambda'$ twice gives the factors $1-6S+6S^2$, $3(1-2S)$ and $1$ on $(\Lambda')^3,\Lambda'\Lambda'',\Lambda'''$ inside the common $S(1-S)$. Hence
+$$
+|S'''|\le(8+12u+12u^2)e^{2-1/u}u^{-6}
+\le17\cdot6^6/e^4<20000
+$$
+on the lower half and by reflection throughout. The third radial composition derivatives cost at most $20000+3\cdot200/17+6\cdot2/17^2$, using $|\partial_{\alpha\beta}r|\le1/r$ and third partials bounded by $6/r^2$ on the wall. Multiply by $2\mu$.
+
+Write $\mathcal Y_s=(V_s,Z_s)$ and, for each setting, let $E_2^2=\sum_{|\mathbf d|\le2}\|\partial_{\mathbf x}^{\mathbf d}\mathcal Y_s\|_{L^2(\mathbb R^3)}^2$ over the ten spatial multi-indices. In the differentiated energy the free derivative couplings cancel by integration by parts, with no boundary term by the support bound. Uncommuted advection costs at most $ME_2^2/2$ in $\tfrac12|(E_2^2)'|$. Per multi-index the transport commutator has total binomial weight at most $2^2-1=3$, with at most two derivatives left on $\mathcal Y_s$. The lower-order coefficient map $(V_s,Z_s)\mapsto-(b_xV_s,\nabla b\,(Z_s)_1)$ and its coefficient derivatives through order two have operator norm at most $\sqrt3 M$ by orthogonality of the output blocks. Its differentiated product has weight at most four. Cauchy–Schwarz across the ten indices gives, during the pulse,
+$$
+\tfrac12|(E_2^2)'|
+\le [1/2+\sqrt{10}(3+4\sqrt3)]M E_2^2
+<33M E_2^2
+$$
+for nonzero energy. Outside the pulse the energy is constant.
+
+Initially only the velocity row contributes. For $u=1-d_A^2/\rho^2>0$, $|1-2u|\le1$; maximizing $u^{-n}e^{-1/u}$ gives the Hessian entry bound $[4(4/e)^4+2(2/e)^2]/\rho^2$ by the chain rule. Thus every initial partial through order two is at most $32/\rho^2$, including at the smooth edge. The ball volume is below $5\rho^3$, so
+$$
+E_2(0)<230/\sqrt\rho,\qquad E_2(t)\le e^{33M}E_2(0)<3.3\times10^{10}.
+$$
+With unitary Fourier normalization, $\sum_{|\mathbf d|\le2}\boldsymbol\xi^{2\mathbf d}\ge(1+|\boldsymbol\xi|^2)^2/2$ and radial integration gives $\int_{\mathbb R^3}(1+|\boldsymbol\xi|^2)^{-2}d^3\boldsymbol\xi=\pi^2$. Inversion and Cauchy–Schwarz bound $\|\mathcal Y_s\|_\infty$ by $\sqrt2\pi(2\pi)^{-3/2}E_2<E_2$. Since $\partial_t\widetilde u_s=V_s-b(Z_s)_1$, all first partials cost less than $2\times10^{11}$ and $|\widetilde u_s|<10^{14}$ for $|t|\le500$.
+
+On the seed support, only one of the two steps in $P_a$ can contribute, so $|P_a'|\le3$, $|P_a''|\le300$. The outer taper has first partials bounded by $2\cdot380$. Thus $|V_a|\le3$, $|\partial_\alpha V_a|\le2580$. Differentiating (7) on $|t|\le500$ gives
+$$
+|\Omega\widetilde q|\le1500,\qquad
+|\partial_i(\Omega\widetilde q)|\le3+500\sqrt3\cdot2580.
+$$
+Here $0.876\le\Omega\le1.5$ and $|\Omega'|\le0.249$ by (3), giving $|\widetilde q|<1800$, $|\partial_i\widetilde q|<3\times10^6$. Each first partial of the §4 trim costs at most $2\cdot2\cdot500=2000$. After trimming, the selector first partials, even with the $\Omega$ weight, are below $10^7$; the probe first partials are below $2\times10^{11}+2000\cdot10^{14}$. Outside the trim support they vanish. The trim is one on the required plateau and wherever the slab fields can be nonzero (§4). Hence the following **single** choice covers the whole target and both settings:
+$$
+C=10^{18},\quad h=\frac{10^{-6}}{32(1+10^{36})}\simeq3.125\times10^{-44},
+\quad\epsilon=\sqrt h\simeq1.768\times10^{-22}.\tag{20a}
+$$
+The slab minimum is $h$; the target infimum remains zero. From (10) the on magnitude is between $6.06\times10^{-59}$ and $3.39\times10^{-58}$, and (10a) guarantees more than $4.54\times10^{-59}$ in signed average. For outward bounds use $1.7677<10^{22}\epsilon<1.7678$, $e>2.718$, $e^{4/3}<3.794$ (sum through degree ten and bound the tail by $9/8$ times term eleven). These estimates bound one analytical example without sampling the waves.
 
 ### 5.5. Joint amplitude and derivative test
 
@@ -361,7 +444,16 @@ $$
 $$
 The linear null term matters even when the quadratic density is tiny. For $\zeta=0.01$ the relative test alone needs $\mathscr L>1.96\times10^{12}$ for any joint witness and $>6.28\times10^{13}$ for the recipe; the explicit small drift above needs $\mathscr L\ge\sqrt{200}/(5\times10^{-17})$. At fixed witness all listed tests can hold together by rescaling $L$. At fixed $L$ decreasing $\mu$ can spoil resolution. The selector's outer taper is only $L/(190+\sqrt{190^2-1})$ wide.
 
-There is a different verdict for a **uniform pointwise relative** test. No ratio is assigned at a zero. Even approaching the edge from inside, with $u=1-d_A^2/\rho^2\downarrow0$ along a diameter, $v''/v=(u')^2/u^4-2(u')^2/u^3+u''/u^2$ diverges (primes here differentiate in $d_A$). Thus neither setting survives that stronger requirement at any finite $L$. Smoothness bounds fixed absolute derivative orders on the slab for this construction, not relative derivatives near all zeros, target interactions, or a quantum effective expansion.
+**One scale for all tests.** With (20a) and $\mathscr L=3\times10^{17}$, $\rho\mathscr L=15$ and the central ratio is $2/225<0.01$. The off normal curvature is below $6\times10^{-41}$, the two operational magnitudes below $1.3\times10^{-48}$ and the two absolute launch derivatives below $2.2\times10^{-40}$ and $2\times10^{-42}$ respectively, in the Planck units of (21). The operational point gap is $150000$ Planck times. The radius $\rho/4$ in (10a) corresponds to $3.75$ Planck lengths in the local operational space-time coordinates with $c_{\rm light}=1$. None of this supplies a response mechanism.
+
+**Two edge failures [14, §2; 15].** For a uniform pointwise relative test assign no ratio at zeros. Even approaching the packet edge from inside, with $u=1-d_A^2/\rho^2\downarrow0$ along a diameter, $v''/v=(u')^2/u^4-2(u')^2/u^3+u''/u^2$ diverges (primes here differentiate in $d_A$). Thus neither setting survives this stronger requirement at any finite $L$.
+
+There is a distinct geometric failure for the on operational normal contraction. Fix $100<t<101$ and take $x=z=0$, $17<y<18$, $u=18-y$. From (17) and reflection,
+$$
+\mathcal W=G[j_\mu](N,N)=-[\mu I'(t)S'(u)]^2/4,\qquad
+(\log|\mathcal W|)'=2[\Lambda''/\Lambda'+(1-2S)\Lambda'] ,
+$$
+now differentiating in $u$. Since $\Lambda'=u^{-2}+(1-u)^{-2}$ and $S$ is flat at zero, this logarithmic derivative is $2/u^2+O(u^{-1})$ and its derivative is $O(u^{-3})$ by the same formula. Thus $\partial_y^2\mathcal W/\mathcal W\sim4/u^4$ from inside. Multiplication by $\mathscr L^{-2}$ cannot bound this relative test uniformly. It concerns a scalar formed in the specified operational frame, not the realized Einstein stress. Smoothness and the support bounds control fixed absolute derivative orders on the slab, not relative derivatives near all zeros, target interactions or a quantum effective expansion.
 
 ### 5.6. Cuts, complete metrics and the sign obstruction
 
@@ -369,15 +461,15 @@ There is no spatial diamond cut. The temporal coordinate has timelike gradient. 
 
 **Causal completeness of the metrics** requires more. On any compact time interval the geodesic equation bounds $|d\log(dt/d\lambda)/dt|$ by a connection bound times a bound for squared coordinate speed including time. Together with the spatial endpoint this prevents causal geodesics ending there: velocities stay bounded with $dt/d\lambda$ bounded away from zero, and the smooth ODE continues. On either tail the shift vanishes. For scale $A_{\rm tail}=1$ or $\Omega$, conserved spatial momentum $\mathbf P_{\rm tail}$ gives
 $$
-d\lambda/dt=A_{\rm tail}^2/\sqrt{|\mathbf P_{\rm tail}|^2+\kappa A_{\rm tail}^2},
+d\lambda/dt=A_{\rm tail}^2/\sqrt{|\mathbf P_{\rm tail}|^2+\kappa_{\rm tail} A_{\rm tail}^2},
 $$
-with $\kappa=1$ for unit timelike, $0$ for null (nonzero momentum). The scale is bounded below by a positive constant, so both tail integrals diverge. For these smooth time-oriented globally hyperbolic, timelike complete metrics, [7, Theorem 1] now gives **$C^0$ inextendibility**. This is not an assertion about spacelike completeness or an all-time coupled development.
+with $\kappa_{\rm tail}=1$ for unit timelike, $0$ for null (nonzero momentum). The scale is bounded below by a positive constant, so both tail integrals diverge. For these smooth time-oriented globally hyperbolic, timelike complete metrics, [7, Theorem 1] now gives **$C^0$ inextendibility** into a larger spacetime of the same dimension. This is not an assertion about spacelike completeness or an all-time coupled development.
 
 **Loss of the source sign.** At $t=123.25$, put $\Omega=1-at(1-p_*)$, $\Omega'=a(p_*-1+tv_*)$, $\Omega''=a(2v_*+td_*)$. The bounds in §5.4 give $\Omega>0.87$, $|\Omega'|<0.25$, $\Omega''>1$. For either setting,
 $$
 G[g](k_+,k_+)=4(\Omega'/\Omega)^2-2\Omega''/\Omega<0.
 $$
-No positive kinetic source of the form in §5.2 can support these continued metrics, even changing the fields. Separately, at $t>124$ outside the trimmed fields the metric is flat but $H=H_0^{\rm mat}\ne0$, so the prescribed fields fail (4) directly.
+At this event the specified residual obeys $\mathcal B_E(k_+,k_+)\le G[g](k_+,k_+)<0$ by the off-shell kinetic NEC. This proves its four negative verdicts in §5.3. No positive kinetic source of the form in §5.2 can support these continued metrics, even changing the fields. Separately, at $t>124$ outside the trimmed fields the metric is flat but $H=H_0^{\rm mat}\ne0$, so the prescribed fields fail (4) directly.
 
 On the entire complete axis $G[j]$ vanishes locally. For $k_{\rm aff}=\Omega^{-2}(N+e_1)$, $d\lambda=\Omega^2dt$, (18) gives
 $$
@@ -394,15 +486,15 @@ U_{\rm inv}(t)\ge\frac{1}{0.879}+\frac{a(t-121)}{0.879^2},\qquad
 $$
 Thus even off, the ray cannot remain complete **within that future chart** with that sign and normalization. This neither rules out a further extension beyond the chart nor excludes other continuations changing the cones.
 
-**If the whole launch slice stays Cauchy**, one can dispense with the future cone ansatz. On that slice take the compact round sphere $r=2000$ in either Einstein metric. At launch the shift vanishes in a neighborhood and $\Omega=1$. Its area is $4\pi\Omega^2r^2$ in chart units; the future null normals $\partial_t\pm\partial_r$ give logarithmic area expansions $2(-a\pm1/2000)<0$. With the averaged mean curvature vector $\mathbf H_{\rm sph}$ of [12, Remark 1.2(b)], its pairing with each normal is minus half the corresponding expansion, hence positive. The sphere is trapped and achronal if the slice remains Cauchy. By [12, Theorem 1.1 and Remark 1.2(a)], any time-oriented $C^2$ continuation with pointwise null convergence, a noncompact Cauchy surface and this sphere still achronal is **future null incomplete**. This conclusion does not apply to the sign-changing continuation above, to an arbitrary extension without those global hypotheses, or to the operational launch metric.
+**If the whole launch slice stays Cauchy**, one can dispense with the future cone ansatz. On that slice take the compact round sphere $r=2000$ in either Einstein metric. At launch the shift vanishes in a neighborhood and $\Omega=1$. Its area is $4\pi\Omega^2r^2$ in chart units; the future null normals $\partial_t\pm\partial_r$ give logarithmic area expansions $2(-a\pm1/2000)<0$. With the averaged mean curvature vector $\mathbf H_{\rm sph}$ of [12, Remark 1.2(b)], its pairing with each normal is minus half the corresponding expansion, hence positive. The sphere is trapped and achronal if the slice remains Cauchy. The curvature operator and Ricci contraction in [12, §1] both reverse sign relative to §1 here, so the Ricci tensor agrees. By [12, Theorem 1.1 and Remark 1.2(a)], any time-oriented $C^2$ continuation with pointwise null convergence, a noncompact Cauchy surface and this sphere still achronal is **future null incomplete**. This need not be the axial ray. The conclusion does not apply to the sign-changing continuation above, to an arbitrary extension without those global hypotheses, or to the operational launch metric.
 
 ### 5.7. Relation to earlier results
 
-Nashed and Nojiri [2, v2 §II (3), §III (14)–(22)] reconstruct a single geometry using four coordinate scalars, a $+A_{(ij)}\partial\phi^{(i)}\cdot\partial\phi^{(j)}/2-V$ term and four multipliers. Their (15) fixes each gradient contraction relative to an inverse diagonal entry; these entries are nonzero here since $|b|<1$. Equations (16)–(18) eliminate the trace, (19) identifies scalar and coordinate values and (20) specializes to vanishing multipliers. In (16)'s normalization, $2\mathcal G=M_*^2G$ and $V=0$ give $A=-M_*^2\operatorname{Ric}$. This agrees with the **minus** covariant-metric variation in v2 (3); v1 (3) printed a plus. The opposite coefficient signs accompany opposite action conventions, not opposite physical kinetic energies. We do not use their constrained fluctuation argument (21)–(22). Here the selector plateau and equality of wave gradients outside its influence permit one unconstrained positive law for four prepared configurations.
+Nashed and Nojiri [2, v2 §II (3), §III (14)–(22)] reconstruct a single geometry using four coordinate scalars, a $+\mathsf A_{(ij)}\partial\phi^{(i)}\cdot\partial\phi^{(j)}/2-\mathsf V$ term and four multipliers. Their (15) fixes each gradient contraction relative to an inverse diagonal entry; these entries are nonzero here since $|b|<1$. Set the multipliers to zero in their (16) before tracing and identifying scalar and coordinate values. With $2\mathcal G=M_*^2G$ and $\mathsf V=0$ this gives $\mathsf A=-M_*^2\operatorname{Ric}$ as in their (20), without dividing by any off-diagonal entry in (19). This agrees with the **minus** covariant-metric variation in v2 (3); v1 (3) printed a plus. The opposite coefficient signs accompany opposite action conventions, not opposite physical kinetic energies. We do not use their constrained fluctuation argument (21)–(22). Here the selector plateau and equality of wave gradients outside its influence permit one unconstrained positive law for four prepared configurations.
 
 Bär [3, §1.1, Definition 5.1, Theorems 5.3 and 5.6, Corollary 5.4 (12)] gives more than a support heuristic. In the smooth globally hyperbolic $j_m$, the five rows $(d,V,Z)$ of §2 have symmetric principal matrices with Euclidean fiber metric; the least symbol eigenvalue $\xi_0+b\xi_1-|\boldsymbol\xi|$ is positive on the timelike covector cone containing $dt$. All initial rows vanish for a difference and the sole forcing is $-P$ in the second row. If it vanished in the true causal past at strictly intermediate times, Theorem 5.3 with base zero would give zero slice energy in that past on every earlier positive slice. Approach the tip through interior points to contradict a nonzero value. Integrating the speed bound then gives (2). This stronger causal-past argument uses the energy estimate, not just the closed supports in (12). Theorem 5.6 gives smooth existence for smooth data on a spacelike Cauchy slice; the gradient defect $Z-\nabla d$ stays zero by homogeneous transport. The independent proof in §2 serves the joint formal construction, not a new propagation principle.
 
-Alcubierre [4, (2)–(10), (18)–(19)] uses a moving center, ADM shift $-v_s f$ and a tanh profile. The cross-term sign and Eulerian normal agree with (1); his extrinsic curvature is $-K$ in our notation, and his density is stress, including $1/(8\pi)$ for $G_{\rm N}=1$, rather than $G[j]$. Here the cutoff is stationary and the pulse finite. Low [5, (2.2), Theorem 2.4, text after Corollary 2.5 and §4 Corollary 4.1] fixes causal matter equations and compares maximal developments with agreement outside the decision region $J^+(p)\cap\Sigma$. The printed constraint sources are normal density and projected momentum, not complete scalar Cauchy data: reflections can preserve them. Switching here fails the localized **field-data** comparison; changing polarity leaves the metric unchanged. We prove no theorem on maximal developments.
+Alcubierre [4, (2)–(10), (18)–(19)] uses a moving center and an ADM shift equal to minus its velocity times a tanh profile. The cross-term sign and Eulerian normal agree with (1); his extrinsic curvature is $-K$ in our notation, and his density is stress, including $1/(8\pi)$ for $G_{\rm N}=1$, rather than $G[j]$. Here the cutoff is stationary and the pulse finite. Low [5, (2.2)–(2.3), Theorem 2.4, text after Corollary 2.5 and §4 Corollary 4.1] fixes causal matter equations and compares maximal developments with agreement outside the decision region $J^+(p)\cap\Sigma$. The printed constraint sources are normal density and projected momentum, not complete scalar Cauchy data: reflections can preserve them. Switching here fails the localized **field-data** comparison for a decision confined near the sender at launch; changing polarity leaves the metric unchanged. We prove no theorem on maximal developments.
 
 This is one finite-slab reconstruction, distinct from stationary wall trace tests or cosmological residual classifications. Changing the action, prescribing a reader, or importing a complete vacuum prehistory would change the comparison. No apparatus, autonomous intervention or detector conclusion follows from such alternatives.
 
@@ -419,7 +511,7 @@ The locator map uses the numbered lines of [6]. The root is `Mission.positive_re
 | Loading, signs, common matrix positivity | 181–185, 213–216, 219–226 | `local_common` 1021, `ld_split` 1417, `loaded_all` 1494, `compact_inputs` 6520, `small_shift` 6913, `coercive` 6951, `entry_bound` 7026, `adaptive` 7097, `PulsePositive.realized` 7125 |
 | Clock, arrival, transfer and lower estimate | 217–218, 227–240 | `uniform_pull` 1164, `tr_no_source` 1611, `transfer` 1626, `co_channel` 1666, `one` 1840, `signal` 6068, `clock` 6096, final assembly 7170–7238 |
 
-The earlier [8, Challenge 266–310, Main 1842–1960] proves comparison independently but assumes `Inputs` and positive magnitudes for its mission part. The definitions from `Pulse` through `Loaded` agree modulo comments and whitespace. Its example of changing an arbitrary extension without changing the slab is not nonuniqueness on the slab. Its illustrative parameters are not the positivity witness. In [6] `PulseRoot.wave` constructs the cutoff wave, `complete` supplies the inputs, and `realized` chooses one small drift, trims the fields and fixes the pair before `positive_realized` invokes the conditional lemma. The general mixed bound is not re-exported by this root. Neither receipt certifies (15)–(21), the rider, metric extensions, or a detector.
+The earlier [8, Challenge 266–310, Main 1842–1960] proves comparison independently but assumes `Inputs` and positive magnitudes for its mission part. The definitions from `Pulse` through `Loaded` agree modulo comments and whitespace. Its example of changing an arbitrary extension without changing the slab is not nonuniqueness on the slab. Its illustrative parameters are not the positivity witness. In [6] `PulseRoot.wave` constructs the cutoff wave, `complete` supplies the inputs, and `realized` chooses one small drift, trims the fields and fixes the pair before `positive_realized` invokes the conditional lemma. `PulseJoint.μ` (Main 4242–72) is a cap, not the final drift. `compact_inputs` (6520ff.) preserves slab germs, not a specified exterior profile in its conclusion. The general mixed bound is not re-exported by this root. Neither receipt certifies (10a), (15)–(21) including (20a), the rider, metric extensions or a detector.
 
 | Project / root | Ordered evidence: attempt → plain receipt | SHA-256: frozen challenge, then submitted Main |
 |---|---|---|
@@ -428,21 +520,26 @@ The earlier [8, Challenge 266–310, Main 1842–1960] proves comparison indepen
 
 **Evidence boundary.** Attempts are the historical sequence reported in [9, 10], not public failed-submission files. Each exported plain receipt records accepted, exit 0, `nanoda` and `lean-default`. The corresponding `comparator.json` compares `Challenge` against `Main` for that root only, allowing `propext`, `Classical.choice`, `Quot.sound`. The `sorry` in a challenge is a specification hole, not its proof. Both toolchains are Lean `v4.35.0`. The two manifests have identical package records for Mathlib and eight transitive dependencies. Mathlib `inputRev` is `v4.35.0`, but the Lake request, resolved `rev` and reported export HEAD are `56a005855ea17e0b0958f73ec801ae140b0a1679`. This explains the different pin forms, not the contents of a historical build cache. The manifest warning still needs reconciliation in a clean replay [11].
 
-**Ordered record.** The public [proof backfill](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs) precedes the [first draft and both reports](https://github.com/benbromhead/alcubierre_metric/tree/a1d557c745da75adde325e13337354989fd598c7/research/papers), which entered the public history together. At the [pinned public snapshot](https://github.com/benbromhead/alcubierre_metric/tree/1e9312c8a10514b7541707a8fcfc8b2d97b18e56/research), both projects' seven exported inputs, `SHA256SUMS` and `receipts.json` matched the local exports byte for byte by SHA-256. Each input matched its receipt map. The public draft and report hashes also matched:
+**Ordered record.** The public [proof backfill](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs) contains both Challenge/Main pairs above. Its direct child added [v1 and both first reports](https://github.com/benbromhead/alcubierre_metric/tree/a1d557c745da75adde325e13337354989fd598c7/research/papers) together. The [snapshot examined in the v2 reports](https://github.com/benbromhead/alcubierre_metric/tree/1e9312c8a10514b7541707a8fcfc8b2d97b18e56/research) still had v1; its direct child contains [v2 and both second reports](https://github.com/benbromhead/alcubierre_metric/tree/765f487609875dcc4dee51ec59e087584bc4f439/research/papers). At that [v2 proof snapshot](https://github.com/benbromhead/alcubierre_metric/tree/765f487609875dcc4dee51ec59e087584bc4f439/research/proofs) the seven inputs, `SHA256SUMS` and `receipts.json` for each project matched the local exports by SHA-256. Each input matched both its checksum and receipt map. The resolved package records agree across projects; full pins are in [6, 8] and tabulated in [13, §6.1]. The public texts at the two draft revisions have the following hashes:
 
 | Before this revision | SHA-256 |
 |---|---|
 | R21 v1 | `3edc85796c347a6e3c17412667193720b86e650f07895fade71eb963547475dc` |
 | Correctness [9] | `a20f52a8b7ca03b53771706d54b82ce0ab43ec35cd1434d4ba81993fc128c9a6` |
 | Physical relevance [10] | `f53eff67ff6e94e6a1ab8d662388c8c34a7b5980524f1602e6f698b589fa8e14` |
+| R21 v2 | `f6cfc38a83a7075674c3ece7cc96abb81bb031197c577fab7b2dbfa3c6041a5b` |
+| Correctness [13] | `904e9723e1da9416ddbd6f6d7aae6407ccb495c2eb6e4ec0d2bfe2bfe1612bf8` |
+| Physical relevance [14] | `4bc41c86a84a08b39ec0d105f6db2f7ce4021e88a28f3ee2d80a71ce2b0ced49` |
 
-This revision distinguishes launch, response and rider (§§1–3, 5.1; M1, M3), normalizations and notation (§§1–5; M4, P5), on-shell matter and costs (§§5.2–5.5; M2, P1, P3), continuation (§5.6; P2), prior results (§5.7; M5, P4) and evidence (§6; M6, P6–7). The two archived runnable calculations [9, 10] check particular metric jets, not every point or this revision's new axial and sufficient bounds. Both reports requested revision; neither clears these bytes. Public static inputs are not independent replay. The full internal attempt history and historical checkouts are not replayable from these exports. No new proof job is claimed. Separate correctness and physical-relevance checks with independent calculations on the same revised digest, independent clean replay with actual dependency checkouts and warning reconciliation, and **human QFT-on-curved-spacetime specialist review before submission** remain required.
+Both v1 reports requested revision. V2 separated launch, response and rider, added the axial and sufficient curvature bounds, and distinguished slab matter from continued metrics. Its reports [13, 14] accepted the scoped claims but retained the release hold. Their aperture and loading analyses concerned proposals outside v2; the late selector estimate was in [13], not the v2 physics assessment. This revision incorporates those arguments with their extension hypotheses (§§3–5), the operational edge and specified residual tests (§§5.3, 5.5–5.6), and distinct radial and grade notation [15]. The historical reports are agent checks, not peer review of this text.
+
+Public static inputs are not independent replay. Failed submissions, full historical build and checker logs and dependency checkouts are internal-only or unavailable, not replayable from these exports. No new proof job is claimed. Separate correctness and physical-relevance checks with independent calculations on the same revised digest, independent clean replay with actual dependency checkouts and warning reconciliation, and **human QFT-on-curved-spacetime specialist review before submission** remain required.
 
 ## References
 
 1. Mathlib, [SmoothTransition, definitions of `expNegInvGlue` and `Real.smoothTransition`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/SpecialFunctions/SmoothTransition.lean#L34-L150).
 2. G. G. L. Nashed and S. Nojiri, [General geometry realized by four-scalar model and application to $f(Q)$ gravity](https://arxiv.org/html/2402.12860v2#S3), v2 §III (14)–(22); §II (3) in [v2](https://arxiv.org/html/2402.12860v2#S2.E3) and [v1](https://arxiv.org/html/2402.12860v1#S2.E3).
-3. C. Bär, [Green-hyperbolic operators on globally hyperbolic spacetimes](https://arxiv.org/pdf/1310.0738v2#page=19), §1.1, §§5.1–5.5, especially [Theorem 5.3](https://arxiv.org/pdf/1310.0738v2#page=20).
+3. C. Bär, [Green-hyperbolic operators on globally hyperbolic spacetimes](https://arxiv.org/pdf/1310.0738v2#page=19), v2 §1.1, pp. 19–23: Definition 5.1, Example 5.2, [Theorem 5.3](https://arxiv.org/pdf/1310.0738v2#page=20), Corollaries 5.4 (12), 5.5 and [Theorem 5.6](https://arxiv.org/pdf/1310.0738v2#page=23).
 4. M. Alcubierre, [The warp drive: hyper-fast travel within general relativity](https://arxiv.org/pdf/gr-qc/0009013#page=4), pp. 4–5, 8.
 5. R. J. Low, [Speed limits in general relativity](https://arxiv.org/pdf/gr-qc/9812067v1#page=5), §§2, 4.
 6. [Positive pulse specification](../proofs/positive-pulse-realization/Challenge.lean#L198-L240), [proof](../proofs/positive-pulse-realization/src/Main.lean#L7170-L7238), [receipt 177 and input hashes](../proofs/positive-pulse-realization/receipts.json), [manifest](../proofs/positive-pulse-realization/lake-manifest.json), [Lake request](../proofs/positive-pulse-realization/lakefile.toml), [toolchain](../proofs/positive-pulse-realization/lean-toolchain), [comparator](../proofs/positive-pulse-realization/comparator.json).
@@ -452,3 +549,6 @@ This revision distinguishes launch, response and rider (§§1–3, 5.1; M1, M3),
 10. [Physical relevance report on v1](positive-pulse-realization.review2.md), “How small is this witness?”, “What happens at the cuts?” and [independent calculation](positive-pulse-realization.review2.md#attached-independent-calculation).
 11. [Archive procedure and provenance limits](../proofs.md#what-the-archive-establishes).
 12. M. Kunzinger, R. Steinbauer and J. A. Vickers, [The Penrose singularity theorem in regularity $C^{1,1}$](https://arxiv.org/html/1502.00287v2#S1.Thmdefinition1), Theorem 1.1 and Remark 1.2(a)–(b).
+13. [Correctness report on v2](positive-pulse-realization.review3.md), §§3, 5–7: selector taper, aperture, gradient bounds, public sources and [polynomial check](positive-pulse-realization.review3.md#7-independent-reproducible-calculation).
+14. [Physical relevance report on v2](positive-pulse-realization.review4.md), §§1–2, 4–6: residuals, operational edge, finite sampling, all-time linear waves and [coordinate check](positive-pulse-realization.review4.md#6-independently-executed-calculation).
+15. [Analytical notes and revision record, 28 December 2026](../../logs/20261228T080002Z.md), “Receiver resolution”, “Explicit example and its limitations”, “Wall resolution”, “Selector cost” and “Positive pulse review” (P12t.8, .11–13; R21v2E1–2).
