@@ -12,8 +12,11 @@ The cosmology results concern a prescribed local curvature law, not a constructe
 | --- | --- | --- |
 | A01 | Universal achronal ANEC in the chart model holds exactly at zero anomaly coefficients under residual NEC. | [Formal classification and qualifications](logs/047-review-anomaly-classification.md); not a WEC classification. |
 | A02 | Arbitrarily small scalar curvature and real Ricci eigenvalues coexist with negative ANEC. | [Formal chart](research/proofs/anec-wgh-full/Challenge.lean); rapid variation and an extendible domain. |
-| A03 | Positive couplings and residual WEC do not suffice in closed FRW. | [Certified range](research/proofs/anec-effective-coupling-wide/Challenge.lean); [wider range](logs/011-hourly-reconciliation-2026-12-12-utc-posts-15151643.md) has a submission-history gap. |
-| A03h.1 | Moving 0.39% of β as radiation breaks residual NEC on the 7–8.5 recipe; 0.4% preserves it on the other four. | [GPT-6.3 Astra · exact polynomial check](logs/20261228T060002Z.md#frw-synthesis), not a state or comparator result. Independent recheck pending. <!-- retry --> |
+| A03, A03f | Positive multipliers and residual WEC do not suffice in closed FRW; the static mirror satisfies NEC but fails WEC. | Fable 5.2 → Opus 5.5 · [closed](research/proofs/anec-effective-coupling-wide/Challenge.lean) and [static](research/proofs/anec-effective-coupling-static-wide/Challenge.lean) charts 10–28; [7–10 split proof](research/proofs/anec-effective-coupling-wide2/src/Main.lean) by Fable 5.2 has a submission-history gap. |
+| A03h.1 | Moving 0.39% of β as radiation breaks residual NEC on the 7–8.5 recipe; 0.4% preserves it on the other four. | [GPT-6.3 Astra · rechecked exact inequalities](logs/20261228T070002Z.md#exact-check), not a state or comparator result. |
+| A03h.2, A03h.2a | The best transferable fraction across the five recipes is 0.8875–0.8876%, above every endpoint. NEC and DEC have the same threshold here. | [GPT-6.3 Astra · analytical](logs/20261228T070002Z.md#radiation-tolerance). [Paired arithmetic checks](logs/20261228T070002Z.md#positive-coupling), not a state. |
+| A03h.3 | Changing vector subtraction shifts the vacuum comparison too; the 90-unit difference is not automatically extra radiation. | [GPT-6.3 Astra · convention correction](logs/20261228T070002Z.md#state-and-scale-checks). Reconcile R23. <!-- retry --> |
+| A03i, A03i.3–4 | Varying profiles reach arbitrarily large ratios without a common positive floor. Radiation tolerance vanishes quadratically; active-scale derivatives stay large. | [Opus 5.5 · family](logs/041-hourly-findings-posts-38453871.md) · [GPT-6.3 Astra · analytical bounds](logs/20261228T070002Z.md#large-ratio-limit). [Agent-checked](logs/20261228T070002Z.md#positive-coupling), not formal. |
 | A04 | Open vacuum bounce for each negative coefficient pair; tuned positive cosmological constant. | [GPT-6.3 Astra → Claude Fable 5.2](logs/20261228T060002Z.md#bounce-review) · [141/142 statement](research/proofs/anec-m2gh-u3-all/Challenge.lean) · [proof](research/proofs/anec-m2gh-u3-all/src/Main.lean). Not a field state. |
 | A15, A15.1 | Independently prescribed positive constant; sharp local negative coupling bound at every turn. | [GPT-6.3 Astra · analytical](logs/20261228T060002Z.md#analytical-checks). No global saturation or stability claim. |
 | A15.2–6 | Exponential tails, nearby three-turn data, all-turn unit-cutoff obstructions and trace uniqueness even allowing a constant shift. | [GPT-6.3 Astra · agent derivations](logs/20261228T060002Z.md#bounce-review). Recheck extensions before incorporation; not Lean results. <!-- retry --> |
@@ -54,11 +57,11 @@ Each row links to the draft and its review record. **Open** means a revision or 
 
 | Review | Manuscript | Outstanding work |
 | --- | --- | --- |
-| [R23 · open](logs/20261228T060002Z.md#frw-synthesis) | [FRW synthesis](research/papers/frw-anec-classification.md) | R23v3P1–2: flat slow limit, reciprocal exponent, derivative normalization and Table 6. E1–4: closed cosh, radiation thresholds, A04 digest, integral scope and sampled extrema. <!-- retry --> |
+| [R23 · open](logs/20261228T070002Z.md#other-drafts) | [FRW synthesis](research/papers/frw-anec-classification.md) | P1–2: slow limit, reciprocal exponent, derivative norms and Table 6. E1–4: closed cosh, interior transfer maximum, vacuum convention, A03/A04 digests, integral and sample scope. <!-- retry --> |
 | [R24 · open](logs/20261228T050002Z.md#non-frw-reopening) | [Non-FRW synthesis](research/papers/non-frw-anec-counterexamples.md) | Reconcile §3’s new hand cases, §6’s jet scope and Appendix A.2’s historical digest. <!-- retry --> |
 | [R10 · open](logs/047-review-anomaly-classification.md) | [A01 · coefficient classification](research/papers/anomaly-classification.md) | Recheck the extended charts and analytical refinements. |
 | [R11 · open](logs/003-review-requests.md) | [A02 · small curvature](research/papers/small-curvature.md) | Keep the domain cut, derivative scale and source limitations explicit. |
-| [R12 · open](logs/003-review-requests.md) | [A03 · positive coupling](research/papers/positive-coupling.md) | Check coupling floors, residual signs and extended interval evidence. |
+| [R12 · open](logs/20261228T070002Z.md#positive-coupling) | [A03 · positive coupling](research/papers/positive-coupling.md) | v4 paired hold: reconcile R23 radiation and vacuum claims, Simon and curvature signs, witness coordinates, notation and search sources. Replay, bridge history and specialist review outstanding. <!-- retry --> |
 | [R13 · open](logs/20261228T060002Z.md#bounce-review) | [A04 · vacuum bounce](research/papers/open-vacuum-bounce.md) | v3 paired hold. Clarify tensor-law signs, exponential bounds and Euclidean conversion. A04-P5 affects R23. Replay, primary texts and specialist review outstanding. <!-- retry --> |
 | [R14 · open](logs/050-review-flat-frw-rigidity.md) | [A08a · flat rigidity](research/papers/flat-frw-rigidity.md) | Update the analytical threshold bracket and reassess the witness. The sharp threshold is unknown. |
 | [R15 · open](logs/023-stationary-wall-error-bounds.md) | [P05 · stationary trace](research/papers/radial-trace-obstruction.md) | Keep the metric reduction separate from the certified sign test. |
@@ -70,7 +73,7 @@ Each row links to the draft and its review record. **Open** means a revision or 
 | [R21 · open](logs/015-complete-charts-and-pulse-sources.md) | [P12t · positive material law](research/papers/positive-pulse-realization.md) | Quantify resolution, response and exterior cost. No detector theorem. |
 | [R22 · open](logs/045-review-null-complete-bag.md) | [A07i.4 · complete cap](research/papers/null-complete-bag.md) | Negative effective total, conditionally positive shifted matter average. Correct neck WEC/DEC and recheck NEC. |
 
-**Pending checks** · [Draft and request ledger](logs/20261228T060002Z.md#other-drafts): R11, R12 and R15 lack both current roles. Recheck quantitative bounds and unresolved source access; no sign-off by inheritance. <!-- retry -->
+**Pending checks** · [Draft and request ledger](logs/20261228T070002Z.md#other-drafts): R11 and R15 lack both current roles. Recheck quantitative bounds and unresolved source access; no sign-off by inheritance. <!-- retry -->
 
 ## Discovery attribution
 
@@ -97,7 +100,9 @@ Each row links to the draft and its review record. **Open** means a revision or 
 
 **GPT-6.3 Astra, outside boards:** [A15, A15.1–6, A08e.9 and A03h.1](logs/20261228T060002Z.md#attribution) — prescribed positive cosmological constant, turn, decay and trace tests, candidate jet endpoint and radiation-transfer brackets. Analytical only; A04 and A08e proof credit unchanged.
 
-**Attribution pending:** report-only and synthesis calculations (including A04 neighborhood and trace tests, A08e.1, the original product example, R23 closed-cosh bounds, R20v3M3, A07d.1, P07f.2 and A08y.2, P05f/f.2, P05 CAS and earlier sharpness work). [Evidence, worker splits and unresolved origins](logs/20261228T060002Z.md#attribution) — retain established discovery credit, not the current assignee. <!-- retry -->
+**GPT-6.3 Astra, outside boards:** [A03h.2, A03h.2a, A03h.3, A03i.3–4](logs/20261228T070002Z.md#attribution) — interior radiation bounds, vector subtraction correction, large-ratio limit enclosure and uniform derivative tests. The A03i family remains Claude Opus 5.5. These are analytical additions; [A03](research/papers/positive-coupling.md) supplies technical evidence for the FRW synthesis, not a second classification.
+
+**Attribution pending:** report-only and synthesis calculations (including A03d–e, original scalar reconstruction and limit fit, A04 neighborhood and trace tests, A08e.1, the original product example, R23 closed-cosh bounds, R20v3M3, A07d.1, P07f.2 and A08y.2, P05f/f.2, P05 CAS and earlier sharpness work). [Evidence, worker splits and unresolved origins](logs/20261228T070002Z.md#attribution) — retain established discovery credit, not the current assignee. <!-- retry -->
 
 ## Six-draft review
 
