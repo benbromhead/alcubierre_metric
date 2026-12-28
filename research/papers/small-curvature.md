@@ -1,6 +1,10 @@
 # Achronal null energy at arbitrarily small Ricci curvature in a conformal-anomaly model
 
-**Abstract.** We construct smooth, globally hyperbolic, conformally flat four-dimensional metrics on a pinched causal domain $V\subset\mathbb R^4$ for which the Einstein tensor has strictly negative integral on a complete achronal null geodesic, yet subtracting a specified local conformal-anomaly tensor $T^Q=-(a/6)H^{(1)}-bH^{(3)}$ leaves a conserved residual tensor $S_{\rm res}=G-T^Q$ satisfying the pointwise null (and in fact weak and dominant, though not strong) energy condition everywhere on $V$. For coefficients $a<0$ and $b>3|a|/4$, the curvature-amplitude bounds $|aR|\le c$ and $|b\lambda_{\rm Ric}|\le c$ for every real Ricci eigenvalue hold everywhere on $V$, for any prescribed $c>0$. The construction combines a log-concave pulse with exponential transverse dependence $\exp(x)$ confined by two causal graphs ($e^x<2$ on $|s|\le 1$, central coordinate width $\Delta(0,0)\simeq 0.0112$), and a global coordinate map makes the Cauchy property explicit. At fixed parameters and the §6 affine normalization, e.g. $c=0.01$, the sharp admissible pulse amplitude is $\varepsilon_*\simeq 1.314\times 10^{-3}$ (axis integral $\mathcal I\simeq -1.415\times 10^{-6}$) for $b/|a|=31/9$ and $\varepsilon_*\simeq 2.265\times 10^{-3}$ ($\mathcal I\simeq -4.20\times 10^{-6}$) for $b/|a|=1$. Two structural limitations are essential: (i) the construction is **not** slowly varying—at every nonzero amplitude, the dimensionless relative derivatives $|a|\,|g^{-1}(dR,dR)|/R^2$ and $|a|\,|\Box_g R|/|R|$ tend to $1$, riding the nonperturbative scalaron scale $\sqrt{|a|}$ outside order-reduced semiclassical EFT; and (ii) the chart embeds onto a proper open subset whose complete null lines form only the two-dimensional sheet $u=0, x<\log 2$, other null rays are incomplete, and the natural ambient extension violates the residual null energy condition. The result is a mathematical counterexample for an exact local curvature law, not a quantum expectation value or a refutation of semiclassical achronal ANEC.
+## Abstract
+
+For every $a<0$, $b>3|a|/4$ and $c>0$ we construct a globally hyperbolic conformal metric in four dimensions with $|aR|,|b\lambda_{\rm Ric}|\le c$ for every real Ricci eigenvalue, yet a strictly negative **total** affine null average on a complete achronal line. Subtracting the prescribed local term $T^Q=-(a/6)H^{(1)}-bH^{(3)}$ from the Einstein tensor leaves a conserved residual obeying the null, weak and dominant, but not strong, energy condition. We give a classical scalar and null dust representation of that residual. For our fixed pulse and domain at $c=0.01$, the sharp amplitudes for $b/|a|=1,31/9$ are approximately $0.002265,0.001314$, respectively. The infima of $1-aR/3$ are about $0.99667,0.99806$; numerical axis integrals in the stated affine normalization are $-4.20\times10^{-6},-1.415\times10^{-6}$.
+
+The Cauchy chart covers a pinched proper open subset of Minkowski coordinates. A two-parameter family of complete lines fills a three-dimensional null sheet, not an open tube. Other null geodesics are incomplete; the natural full extension violates residual null positivity. At every positive amplitude the relative scalar derivatives $|a|\,|g^{-1}(dR,dR)|/R^2$ and $|a|\,|\Box_g R|/|R|$ approach one along a transverse tail. Thus this is a small-amplitude result for an exact local law, not a slowly varying solution, a quantum-state construction or a refutation of semiclassical achronal ANEC.
 
 ## 1. The question
 
@@ -9,6 +13,8 @@ The averaged null energy condition (ANEC) tests the integral of the stress tenso
 For a conformal deformation of flat space, the first requirement is easy: along a flat null line on which the conformal exponent is nonconstant and compactly supported, the integrated null Ricci curvature of the new metric is a negative Dirichlet integral. The second requirement is restrictive even if the quantum contribution is replaced by a prescribed local tensor. Subtracting that tensor from the Einstein tensor must leave a source nonnegative on **every** null direction, not just in the average or on the chosen line.
 
 We impose this second requirement exactly, without reducing the order of the field equation. The key is to cancel the linear terms in the residual null contraction and factor the remainder into two signed terms. The transverse dependence that makes this possible grows exponentially. A global Cauchy chart confines the growing mode where the pulse is active, without cutting off the distinguished null line.
+
+This is a non-Friedmann companion to the [non-FRW comparison](non-frw-anec-counterexamples.md), not another cell in the [homogeneous classification](frw-anec-classification.md). The transverse profile, all-direction sign test and causal cut are the extra steps: the construction drops spatial homogeneity, not the amplitude bound or the Cauchy clock. No stationary-wall or propulsion claim is involved.
 
 ## 2. Model, dictionary, and statement
 
@@ -24,13 +30,20 @@ To avoid symbol collisions across sections, we summarize the notation below:
 
 | Symbol | Meaning |
 | --- | --- |
-| $g,h,\eta$ | physical metric $m g_1$, normalized conformal metric $e^{2w}\eta$, Minkowski metric |
-| $a,b,m,d$ | anomaly coefficients (dimension length squared), $m=|a|>0$, ratio $d=b/m>3/4$ |
+| $g,g_1,h,\eta$ | physical chart metric $m g_1$, pullback $\phi^*h$, normalized ambient metric $e^{2w}\eta$, Minkowski metric |
+| $a,b,m,d$ | coefficients of dimension length squared, $m=\lvert a\rvert$, $d=b/m$ when $m>0$ |
+| $c,\kappa$ | amplitude tolerance and separate relative derivative cutoff |
 | $T^Q,S,S_{\rm res}$ | local anomaly tensor, total stress $G$, and conserved residual tensor $G-T^Q$ |
 | $\lambda_{\rm Ric},\lambda$ | real generalized Ricci eigenvalue and affine parameter along $\Gamma$ |
-| $r(F),\tilde r$ | normalized scalar curvature profile (§3) and graph ratio variable (§4) |
-| $P_{\rm Sch},P(F),Q(F)$ | Schouten tensor (§3.1) and null-contraction coefficients (§3.2) |
-| $V,\phi,\Delta$ | pinched open Minkowski region, global chart map $\mathbb R^4\to V$, width $h_+-h_-$ |
+| $s,u,x,y;\ \ell,p,L$ | null and transverse coordinates; $ds$, $dx+(\log f)'ds$, $(\log f)''$ |
+| $f,F,W,U,D$ | envelope, pulse variable, exponent profile, $e^{-2W}$, $F\,d/dF$ |
+| $A,B,C,J,N$ | $DW,D^2W,B-A^2,B+2A^2,B+A^2$ |
+| $r(F),\tilde r$ | normalized scalar curvature $mR[g]$ before pullback and graph ratio variable (§4) |
+| $P_{\rm Sch},P,Q,H_\eta$ | Schouten tensor and the three residual coefficients of $p\otimes p,L\ell\otimes\ell,\eta$ |
+| $V,\phi,\Delta$ | pinched open Minkowski region, chart map $\mathbb R^4\to V$, coordinate width $h_+-h_-$ |
+| $\varphi,\mathcal V$ | reconstructed scalar and its potential, not the chart map or its image |
+| $\mathcal F,Z$ | $R^2$-sector derivative $1-aR/3$ and Ricci multiplier $1-(a+2b)R/3$ |
+| $\varepsilon,F_*,\mathcal I$ | amplitude, first active constraint in §7.1, §6 axis integral |
 
 Write $R=g^{ij}R_{ij}$, $G_{ij}=R_{ij}-Rg_{ij}/2$ and $\Box=\nabla^i\nabla_i$. Define
 
@@ -44,7 +57,7 @@ T^Q[a,b;g]&=-\tfrac a6 H^{(1)}-bH^{(3)}.
 \end{aligned}
 $$
 
-**Trace, normalization dictionary, and scheme dependence.** This local tensor structure on conformally flat backgrounds originates in Brown and Cassidy [7]. Tracing in four conformally flat dimensions (where $R_{ijkl}R^{ijkl}=2R_{ij}R^{ij}-R^2/3$ and $E_4=R_{ijkl}R^{ijkl}-4R_{ij}R^{ij}+R^2$) gives
+**Trace, normalization dictionary, and scheme dependence.** Take the displayed tensors as definitions. Tracing in four conformally flat dimensions (where $R_{ijkl}R^{ijkl}=2R_{ij}R^{ij}-R^2/3$ and $E_4=R_{ijkl}R^{ijkl}-4R_{ij}R^{ij}+R^2$) gives
 
 $$
 \operatorname{tr}_g H^{(1)}=-6\Box R,\qquad
@@ -52,14 +65,18 @@ $$
 \operatorname{tr}_g T^Q=a\Box R-\tfrac b2 E_4.
 $$
 
-In Urban and Olum [3, Eqs. (28)–(32)], their local tensors satisfy $\bar I=H^{(1)}$ and $\bar H=-H^{(3)}$, so matching local terms gives $a=\gamma_{\rm UO}$ and $b=-2\beta_{\rm UO}$ (before multiplying by $8\pi G_{\rm N}$). In particular, their single real conformally coupled scalar prescription gives $a=b=\ell_{\rm P}^2/(360\pi)>0$ (with $\hbar=c_{\rm light}=1$, $\ell_{\rm P}^2=\hbar G_{\rm N}$), which lies **outside** the theorem's quadrant $a<0$. More generally, matching the conformal-vacuum trace anomaly for $N_s$ real conformal scalars, $N_D$ massless Dirac fermions, and $N_v$ Maxwell vectors [3, 9] in Einstein units yields
+Restore $c_{\rm light}=1$, $\ell_{\rm P}^2=\hbar G_{\rm N}$. Our stresses are $8\pi G_{\rm N}$ times physical stresses, so an orthonormal component has dimension length$^{-2}$. Urban and Olum [3, §III (28)–(35)] have the same conformal Ricci sign, $\bar I=H^{(1)}$, $\bar H=-H^{(3)}$. With vanishing initial Minkowski stress the local coefficients here are $8\pi\ell_{\rm P}^2(\gamma_{\rm UO},-2\beta_{\rm UO})$; their real scalar has $\gamma_{\rm UO}=-2\beta_{\rm UO}=1/(2880\pi^2)$. Thus **both** $a=b=\ell_{\rm P}^2/(360\pi)>0$, outside our theorem. Dropping the affine second derivative in their integrated (33) is not legitimate for our pointwise test.
+
+Hawking, Hertog and Reall [9, (2.2) and n. 2, (2.3)–(2.10)] use positive sphere curvature. Match their $\nabla^2R$ coefficient to $a/(8\pi\ell_{\rm P}^2)$ before finite shifts and their positive Euler coefficient (multiplying **minus** the Euler density) to $b/(16\pi\ell_{\rm P}^2)$. With $N_s$ real conformal scalars, $N_D$ massless Dirac fermions (two Majorana per Dirac), and $N_v$ Maxwell vectors, this **trace** dictionary gives
 
 $$
-a=\frac{\ell_{\rm P}^2}{360\pi}(N_s+6N_D+vN_v)+\Delta a,\qquad
+a=\frac{\ell_{\rm P}^2}{360\pi}(N_s+6N_D+\nu N_v)+\Delta a,\qquad
 b=\frac{\ell_{\rm P}^2}{360\pi}(N_s+11N_D+62N_v),
 $$
 
-where $v=+12$ in dimensional regularization and $v=-18$ in zeta-function or point-splitting regularization [9], while $\Delta a\in\mathbb R$ is the arbitrary finite local $R^2$ counterterm [2, Eqs. (2.8)–(2.9); 8, Eqs. (12)–(15)]. Reaching $a<0, b>3|a|/4$ therefore requires either a finite $R^2$ counterterm shift (e.g. $\Delta a=-2b$ gives $d=1$ for pure scalars) or the $-18$ vector prescription (pure Maxwell fields give $d=31/9$ with $\sqrt m/\ell_{\rm P}=\sqrt{N_v/(20\pi)}\simeq 0.1262\sqrt{N_v}$, reaching $\ell_{\rm P}$ at $N_v=63$). Because shifting $a$ without compensating elsewhere changes the residual tensor tested below, the theorem is not scheme-independent and does not identify a physical quantum state.
+with $\nu=-18$ for point splitting or zeta regularization and $+12$ for dimensional regularization **as reported there**. Define our shift on the source side: adding $+\hbar\chi H^{(1)}$ to physical stress gives $\Delta T^Q=-\Delta a\,H^{(1)}/6$ and $\Delta a=-48\pi\ell_{\rm P}^2\chi$. Compare the explicit $B_{ab}=H^{(1)}$ freedom in [2, (2.8)–(2.9)] and the $+12\alpha$ trace shift in the action convention of [8, (12)–(15)]. At fixed net coupling a scheme change must be compensated: switching $-18$ to $+12$ requires lowering $\Delta a$ by $30N_v\ell_{\rm P}^2/(360\pi)$ or an equivalent gravitational adjustment. An uncompensated change alters the law and the residual under test.
+
+For pure scalars choose $\Delta a=-2b$: $d=1$, $\sqrt m/\ell_{\rm P}=\sqrt{N_s/(360\pi)}\simeq0.02974\sqrt{N_s}$, first at least one for $N_s=1131$. For pure vectors at $-18$ with zero shift, $d=31/9$, $\sqrt m/\ell_{\rm P}=\sqrt{N_v/(20\pi)}\simeq0.12616\sqrt{N_v}$, first at least one for $N_v=63$; the unshifted $+12$ prescription misses the sign. These counts set the transverse length, not a validity cutoff. A trace does not determine a traceless state contribution. No Hadamard-state construction or control of omitted corrections follows.
 
 The chart is $\mathbb R^4$ with first coordinate $T$. We require a smooth Lorentzian metric with $g^{-1}(dT,dT)<0$ and a representation $g=\Omega^2\phi^*\eta$ for smooth $\Omega>0$, smooth $\phi:\mathbb R^4\to\mathbb R^4$ and the Minkowski metric $\eta$. The field and residual-source conditions are
 
@@ -159,13 +176,13 @@ $$
 \end{aligned}
 $$
 
-On $|s|<1$ let $\ell=ds$, $p=dx+(\log f)'ds$, $L=(\log f)''$ and $D=F\,d/dF$. Then $p^2=1$, $p\cdot\ell=\ell^2=0$, and for any scalar function $U(F)$,
+On $|s|<1$ let $\ell=ds$, $p=dx+(\log f)'ds$, $L=(\log f)''$ and $D=F\,d/dF$. Then $p^2=1$, $p\cdot\ell=\ell^2=0$, and for any scalar function $\Psi(F)$,
 
 $$
- dU=(DU)p,\qquad \partial^2 U=(D^2U)p\otimes p+(DU)L\ell\otimes\ell.
+ d\Psi=(D\Psi)p,\qquad \partial^2\Psi=(D^2\Psi)p\otimes p+(D\Psi)L\ell\otimes\ell.
 $$
 
-Introduce the functions
+Introduce the functions $U=e^{-2W}$ and $N=B+A^2$, with
 
 $$
  A=DW,\quad B=D^2W,\quad C=B-A^2,\quad J=B+2A^2,
@@ -218,6 +235,8 @@ $$
 $$
 
 The two terms of the exact contraction are therefore nonnegative for all null directions at once. No uniform bound on $(\log f)'$ or $L$ is needed. At $|s|\ge1$ the pulse and all its jets vanish, so $S_{\rm res}=0$ there, including the two edges. The coefficient range is the one allowing both strict leading signs for this ansatz; no converse for other profiles or coefficients is asserted.
+
+Conversely, $n=(1,z_0^2/2,z_0,0)$ in $(s,u,x,y)$ coordinates is null. Setting $z_0=-(\log f)'$ forces $Q\le0$ under residual NEC; letting $|z_0|\to\infty$ forces $P\ge0$. Both signs matter even far off the axis.
 
 ## 4. A global Cauchy chart
 
@@ -305,6 +324,8 @@ Along a future causal curve the Minkowski coordinates are absolutely continuous 
 
 The limit cannot escape through either graph: $u-h_-$ stays above its strictly positive initial value, and $h_+-u=(u-h_-)e^{-\Lambda}$ stays positive with a uniform lower bound. Hence the limit is in $V$, and the inverse chart gives a future endpoint. For a past tail with $T$ bounded below, $s,\Lambda$ are bounded below, $h_+-u$ stays above its initial positive value, and $u-h_-=(h_+-u)e^\Lambda$ is bounded away from zero. The same clock estimate gives a past endpoint. This proves the stated Cauchy time property.
 
+This also gives the usual global hyperbolicity directly. Along an ambient future causal segment with endpoints in $V$, the lower gap is at least its initial value and the upper gap at least its final value. Thus $V$ is causally convex, its diamonds are the compact Minkowski diamonds, and it inherits strong causality.
+
 ## 5. Uniform estimates and choice of amplitude
 
 Let $M=\max(1,\|f\|_\infty,\|f'\|_\infty,\|f''\|_\infty)$ and set
@@ -331,7 +352,7 @@ so $|\lambda_{\rm Ric}|\le64\delta$. No eigenbasis is assumed. These scalar and 
 Let $w_0(s)=w(s,0,0,0)$ in $(s,u,x,y)$ coordinates. On the axis $u=x=y=0$, define
 
 $$
- \lambda(s)=\int_0^s e^{2w_0(r)}\,dr.
+ \lambda(s)=\int_0^s e^{2w_0(v)}\,dv.
 $$
 
 This is a smooth increasing bijection of $\mathbb R$ onto itself: its derivative is at least one and equals one outside $[-1,1]$. For the inverse $s(\lambda)$, let $\Gamma$ be the inverse chart image of $(s(\lambda),0,0,0)$. Its image tangent in $V$ is $e^{-2w_0}\partial_s$, nonzero and null. The connection formula gives $\nabla_{\partial_s}\partial_s=2w_0'\partial_s$ there, canceled exactly by differentiating the affine speed. The constant metric factor $m$ does not change the connection. A future timelike curve has $\dot u>0$ almost everywhere, hence strictly increasing $u$, whereas $u=0$ everywhere on the axis. This proves achronality.
@@ -340,7 +361,7 @@ Only the Ricci term contributes to $G(k,k)$. On the axis $R_{ss}=-2(w_0''-(w_0')
 
 $$
 \begin{aligned}
- \int_{\mathbb R} S(k,k)\,d\lambda
+ \mathcal I:=\int_{\mathbb R} S(k,k)\,d\lambda
  &=-2\int_{\mathbb R}\big(w_0''-(w_0')^2\big)e^{-2w_0}\,ds\\
  &=2\int_{\mathbb R}\psi\psi''\,ds
  =-2\int_{\mathbb R}(\psi')^2\,ds<0.
@@ -351,58 +372,172 @@ The boundary term vanishes because $\psi=1$ on both tails. Strictness follows fr
 
 ## 7. Scope, analytical limits, and relation to other results
 
-All analyses in this section are analytical scope results outside the formal certificate of Section 8.
+The following refinements of the witness are analytical, not conclusions of the §2 Lean declaration. We identify separately the companion declaration and the later hand calculations.
 
-**Domain, proper open image, and ambient NEC failure.** The inclusion of $(V,m e^{2w}\eta)$ into $(\mathbb R^4,m e^{2w}\eta)$ in Minkowski coordinates is a **smooth isometric embedding onto a proper open subset** (not a proper map in the topological sense: at $s=x=y=0$, the compact ambient segment $0\le u\le h_+(0,0)$ has noncompact preimage missing its upper endpoint). At the origin the coordinate $u$-width is $\Delta(0,0)=2H(0,e^{-2}/6)\simeq0.011215$, and $\Delta(0,x)\to0$ as $x\uparrow\log 2$. At fixed $s,x,y$ in the base of $V$, $\partial_u$ is an affine null direction since $w_u=0$, yet $u$ ranges over the bounded open interval $(h_-,h_+)$, so these rays exit $V$ in finite affine time.
+### 7.1. Sharp amplitudes at two fixed parameter pairs
 
-In fact the complete null lines in $V$ can be identified directly. Null geodesics are straight Minkowski null lines up to reparametrization, by the conformal connection formula. The affine speed conversion $d\lambda/d\lambda_\eta$ is proportional to $e^{2w}$, bounded above and below on $V$, so a complete one must contain the full Minkowski line. Bounded $u$ then forces constant $u$, and nullity forces constant $x,y$. At fixed $x$, $h_+\to0$ as $s\to+\infty$ and $h_-\to0$ as $s\to-\infty$, forcing $u=0$. Exactly $x<\log 2$ allows this for all $s$. Thus the complete null lines fill only the two-dimensional sheet $u=0,x<\log 2$ (arbitrary $y$), not an open tube. Global hyperbolicity here implies neither null completeness nor inextendibility.
+Fix the §4 graphs, §3 midpoint $\gamma$, §6 axis and clock. The coordinate $s$ and this affine parameter are dimensionless; replacing $\lambda$ by $\sqrt m\,\lambda$ divides $\mathcal I$ by $\sqrt m$. In general $\lambda\mapsto \chi_{\rm aff}\lambda$ for $\chi_{\rm aff}>0$ divides it by $\chi_{\rm aff}$, so without normalization there is no finite lower optimum. We optimize **only over $\varepsilon$**.
 
-The natural ambient extension $(\mathbb R^4,m e^{2w}\eta)$ is itself globally hyperbolic and geodesically complete for both null and timelike geodesics (since $w\ge0$, flat null lines have infinite affine length in both directions, and on a unit timelike geodesic $p_u=e^{2w}\dot s\ne0$ is constant while $d^2x/ds^2=-e^{2w}A/p_u^2\le0$ bounds $x$ above on any finite proper-time interval, keeping $w$ and all momenta bounded); hence this ambient metric admits no further connected smooth isometric extension. However, the ambient extension **violates the residual NEC** for every parameter pair $(a,b)$ in the theorem. At $s=0$, increasing $x$ makes $F$ grow until $C=B-A^2=0$ (which exists by continuity since $C>0$ near $F=0$ and $C<0$ for large $F$). At that point $F=2A-A^2$ with $1<A<2$, $DB=3A^2-2A$, $D^2B=7A^2-6A$, and the $d$-term in $P$ vanishes identically, leaving
-
+The range of $F$ on $V$ is $[0,2\varepsilon/e)$: at $s=u=0$ every $x<\log2$ occurs. Raising an index in §3.2 gives eigenvalue $-U(J+2C)=-3UB$ on $p^\sharp$ (flat sharp), and $-UJ$ on its orthogonal complement up to a square-zero term proportional to $\ell^\sharp\otimes\ell$. Thus the three dimensionless amplitudes to bound are
 $$
-P=2e^{-2W}A(2A^3-12A^2+15A-6)<0,
+ 6UN,\qquad 3dUB,\qquad dUJ.
 $$
-
-because the cubic decreases from $-1$ on $[1,2]$. Testing the null vector $n=\delta\partial_s+(2\delta)^{-1}\partial_u+\partial_x$ (which has $\zeta=1$, $L(0)=-2$) gives $S_{\rm res}(n,n)=P-2Q\delta^2<0$ for sufficiently small $\delta>0$. Thus the natural ambient continuation fails residual NEC; whether an **inextendible** small-curvature counterexample exists remains open.
-
-**Curvature amplitude versus variation length and order reduction.** The smallness test is not a long-wavelength or slow-variation approximation. At a fixed interior point with $f>0$, let $e_x=m^{-1/2}e^{-w}\partial_x$ in the extended coordinates. As $\varepsilon\downarrow0$, $r=-6F+O(F^2)$ and $\partial_x=D$ on functions of $F$, giving the frame-component limit
-
+The last must not be dropped without comparing it. Differentiating $r=-6UN$ and inserting in §3.2 gives
 $$
- \frac{m(\nabla^2 R[g])(e_x,e_x)}{R[g]}
- =e^{-2w}\frac{D^2r-A Dr}{r}\longrightarrow 1.
+\begin{aligned}
+ P/(2U)&=D^2N-6A\,DN+6A^2N-2dCA^2-Ce^{2W},\\
+ Q/(2U)&=DB-2(d-1)AB-Ae^{2W}.
+\end{aligned}
 $$
 
-More strongly, the coordinate-invariant relative derivative diagnostics obey
-
+**Uniform signs.** For $d=1,31/9$ the respective $\gamma$ are $7/24,151/216$. Throughout $0<F\le1/500$ both satisfy
 $$
-\frac{m\,g^{-1}(dR,dR)}{R^2}=e^{-2W}\left(\frac{Dr}{r}\right)^2\longrightarrow 1,\qquad
-\frac{m\,\Box_g R}{R}=e^{-2W}\frac{D^2r+2ADr}{r}\longrightarrow 1
+ F\le A\le1.003F,\quad F\le B\le1.006F,\quad F\le DB\le1.012F,
+ \quad 0<C\le B,\quad DN=DB+2AB\le1.018F .
 $$
+These follow from the quadratic formulas and $A^2\le1.003^2 F^2$. Also $2F\le e^{2W}-1\le2.02F$ by $2W\le2.003F$ and $e^t\le1/(1-t)$ for $0\le t<1$. Since $DB-A=6\gamma F^2$,
+$$
+ \frac{Q}{2UF^2}\le 6\gamma-2(d-1)-2<0.
+$$
+For the other sign, $D^2N-C=12\gamma F^2+A^2+2B^2+2A\,DB\ge(12\gamma+5)F^2$. Using $2dCA^2/F^2\le 2(31/9)(1.006)(1.003)^2/500<0.014$ gives
+$$
+ \frac{P}{2UF^2}\ge12\gamma+5-6(1.003)(1.018)-0.014-2.02(1.006)>0.32 .
+$$
+These inequalities control the whole interval, including the field values needed below; they do not assume the conservative Taylor radius of §3.3 reaches that far.
 
-as $x\to-\infty$ at $s=0$, for **every** fixed amplitude $\varepsilon>0$. Thus small curvature amplitude does not suppress relative derivatives on the anomaly length scale $\sqrt{|a|}$: the pulse explicitly balances the linear Einstein term against the higher-derivative term via $\Box_\eta F=F$. Replacing $e^x$ by a slower (or faster) transverse exponential $e^{kx}$ ($k>0,k\ne1$) destroys this balance: at $s=0$ and linear order in $F$, the residual null contraction on $n=\delta\partial_s+(2\delta)^{-1}\partial_u+\partial_x$ becomes $-2(1-k^2)(k^2-2\delta^2)F$, which is strictly negative for $0<\delta<k/\sqrt2$ when $0<k<1$ (and for $\delta>k/\sqrt2$ when $k>1$). Whether a counterexample survives under **simultaneous** small curvature amplitude and slow variation (variation length $\gg\sqrt{|a|}$) remains open.
+**First constraint and extremum.** For each $Y_0=B,N,J$, $DY_0\ge F$, $Y_0<1.011F$, and hence $D(UY_0)=U(DY_0-2AY_0)>0$. Also $3B-J=2C>0$. For $d=1$ the trace dominates; for $d=31/9$ we have $2N/B=2(1+A^2/B)<2.005<d$, so $3dUB$ dominates. Denote the larger test by $\mathcal B$. At $c=1/100$ define $F_*$ by $\mathcal B(F_*)=c$ on this interval. The following rational brackets have $\mathcal B$ strictly below $c$ at the left endpoint and above it at the right: substitute $t=2W$ and use $1-t+t^2/2-t^3/6\le U\le1-t+t^2/2$.
 
-Taking the trace of the field equation gives $(\Box_g-1/m)R=(\operatorname{tr}_g S_{\rm res}-\frac{b}{2}E_4)/m$. The linear mode $\Box_\eta F=F$ is therefore the homogeneous positive-mass-squared ($1/m$) scalaron mode of the $R^2$ sector with spatial exponential profile, **not** a quantized massive matter field. Because $S_{\rm res}=O(\varepsilon^2)$ at fixed points whereas $a\Box_g R$ cancels $R$ already at $O(\varepsilon)$, this nonperturbative branch is excluded by perturbative order reduction around lower-order general relativity [10, 11]. Likewise, while moving $H^{(1)}$ to the geometric side resembles metric $f(R)=R-aR^2/6$ gravity, the nonzero $H^{(3)}$ term prevents reducing the energy-condition analysis to pure Jordan-frame $f(R)$ gravity [12]. Flanagan and Wald [2] treated perturbative backreaction with reduction of order, a long-wavelength limit, and transverse smearing; we make none of those restrictions.
+| $d$ | $\mathcal B$ | proved bracket for $F_*$ | $\varepsilon_*=eF_*/2$ (approx.) | $\mathcal I(\varepsilon_*)$ (quadrature) |
+|---|---|---|---|---|
+| $1$ | $6UN$ | $(0.0016662,0.0016663)$ | $0.002264617$ | $-4.19989\times10^{-6}$ |
+| $31/9$ | $3dUB$ | $(0.0009670,0.0009671)$ | $0.001314292$ | $-1.41524\times10^{-6}$ |
 
-**Residual versus total energy conditions on $V$.** Retaining metric terms in Section 3.2 yields the full normalized residual tensor $S_{\rm res}=H_\eta\eta+P\,p\otimes p+QL\,\ell\otimes\ell$, where $H_\eta=S_{\rm res}(\partial_y,\partial_y)$ depends only on $F$. The $x$-component of $\nabla^i(S_{\rm res})_{ij}=0$ gives $D[e^{-2W}(H_\eta+P)]=-3e^{-2W}AP\le0$ on $0\le F\le F_0$, so $H_\eta\le -P\le0$. In a flat orthonormal frame adapted to $p$, the energy density $-e^{-2W}H_\eta$ dominates all principal pressure magnitudes $|e^{-2W}(H_\eta+P)|$ and $|e^{-2W}H_\eta|$, while $QL\,\ell\otimes\ell$ is nonnegative future-directed null dust ($QL\ge0$); hence $S_{\rm res}$ obeys NEC, WEC, and DEC everywhere on $V$. By contrast, boosting a unit timelike vector orthogonal to $p$ toward $\partial_u$ sends $\ell(v)\to0$ and drives the trace-reversed contraction $(S_{\rm res}-\frac12(\operatorname{tr}_h S_{\rm res})h)(v,v)\to e^{-2W}(H_\eta+P/2)<0$ wherever $F>0$, so SEC fails. Both $G$ and $T^Q$ violate NEC (and hence WEC, DEC, SEC) at any point of negative total null contraction:
+At $\varepsilon_*$ the limiting value $F_*$ is not attained, but the amplitude is admissible. Every larger amplitude includes an interval immediately above $F_*$ and so fails, regardless of any later decrease. Using $M\ge1$ in §5 and $e>2.718$, the two sharp amplitudes exceed the respective recipe values by factors greater than $299$ and $1350$. On the axis,
+$$
+ \mathcal I=-4\int_0^1 UA^2\left(\frac{2s}{(1-s^2)^2}\right)^2ds,\qquad
+ F=\varepsilon e^{-1/(1-s^2)},\qquad D(UA^2)=2UAC>0.
+$$
+Thus the most negative integral in each family occurs at the proved amplitude maximum. The decimals are **not enclosures**: bisect the stated bracket 50 times and average the displayed integrand at $s=(j+1/2)/n$, $0\le j<n$, with $n=1000,2000$ (same displayed rounding). No sampled extremum is used in the proof.
+
+**Couplings and scales.** In general $\mathcal F\ge1-c/3$ and $Z\ge1$ here, so any specified floor below one for $\mathcal F$ can be met by reducing $c$. At the two optima $\inf\mathcal F=1-2U(F_*)N(F_*)$ is **not attained**, whereas $\min Z=1$ on the exterior. The infima are $299/300$ and approximately $0.99806264$. The suprema of $(|aR|,\max |b\lambda_{\rm Ric}|)$ are approximately $(0.01,0.00499168)$ and $(0.00581207,0.01)$. In the two §2 prescriptions this gives
+$$
+ (\sup\ell_{\rm P}^2|R|,\ \sup\ell_{\rm P}^2|\lambda_{\rm Ric}|)
+ \simeq (11.310,5.645)/N_s,\qquad (0.3652,0.1824)/N_v
+$$
+respectively, taking the supremum over all real eigenvalues too. A single shifted scalar at this optimum is not a sub-Planckian example. The multiplier $\mathcal F$ belongs to the $R^2$ sector only, not a measurement of the full theory's gravitational coupling.
+
+### 7.2. Residual fields and energy conditions
+
+Use either §5 or the admissible positive amplitudes of §7.1. Work in ambient coordinates with metric $m h$ on $V$. Retaining the metric terms gives
+$$
+ S_{\rm res}=H_\eta\eta+P\,p\otimes p+QL\,\ell\otimes\ell,\qquad
+ H_\eta=S_{\rm res}(\partial_y,\partial_y).
+$$
+All contracted $\ell$ terms drop out of $H_\eta$, which is a function of $F$ alone. The $x$ divergence equation is $D(H_\eta+P)+2A(H_\eta+P)-A(4H_\eta+P)=0$: the first term is the flat divergence, the others the connection correction. Thus
+$$
+ U(H_\eta+P)=-3\int_0^F U(v)A(v)P(v)\,\frac{dv}{v}
+$$
+by the zero exterior value. In particular $H_\eta<-P<0$ in the pulse.
+
+**Separate equations.** In Einstein units define
+$$
+ \varphi(F)=\int_0^F\frac{\sqrt{P(v)}}{v}\,dv,\qquad
+ \mathcal V(\varphi(F))=-\frac{U}{m}(H_\eta+P/2).
+$$
+Since $P/F^2$ extends analytically to $p_0>0$ and is positive throughout the chosen interval, the integrand extends smoothly and positively at zero. The map is strictly increasing with smooth inverse on its range, including a local continuation at zero. The potential is single valued, positive inside, and
+$\mathcal V(\varphi)=\varphi^2/(2m)+O(\varphi^3)$ since $H_\eta+P=O(F^3)$ and $\varphi=\sqrt{p_0}F+O(F^2)$. In particular $\mathcal V(0)=\mathcal V'(0)=0$. No unique continuation of this potential beyond the field range is required. In physical units the canonical scalar is $\varphi/\sqrt{8\pi G_{\rm N}}$ and its potential energy density is $\mathcal V/(8\pi G_{\rm N})$.
+
+Now $d\varphi=\sqrt P\,p$ and $g^{-1}(d\varphi,d\varphi)=UP/m$ in this representation. The canonical stress
+$$
+ d\varphi\otimes d\varphi-
+ \left(\tfrac12 g^{-1}(d\varphi,d\varphi)+\mathcal V\right)g
+ =P\,p\otimes p+H_\eta\eta
+$$
+matches the entire nondust block. The remainder $QL\,ds\otimes ds$ is nonnegative null dust. Its future generator $-g^{-1}ds=(U/m)\partial_u$ is affinely geodesic (a null gradient) and divergence free by $u$ independence of $U$ and the volume density. It transports $QL$ unchanged, so the dust is separately conserved. Scalar conservation then gives $(\Box_g\varphi-\mathcal V'(\varphi))d\varphi=0$, hence the field equation since $\partial_x\varphi=\sqrt P>0$ inside. Outside, $\varphi=0$ solves it. At the edges $Q=O(F^2)$ times the rational pole $L$ extends smoothly by zero with every jet zero, as do the scalar and both stresses by flatness of $f$; no surface source is needed. This is an engineered classical realization **of the residual alone**.
+
+**Global tests.** In an orthonormal frame with spatial axis along the scalar gradient the scalar density is $-UH_\eta/m$ and the pressures are $U(H_\eta+P,H_\eta,H_\eta)/m$. Their absolute values are dominated by the density. Adding positive null dust preserves the dominant energy condition (DEC), hence also the weak (WEC) and null (NEC) conditions. For the strong condition (SEC), take unit timelike vectors orthogonal to $p$ boosted toward $\partial_u$ so $ds(v)\to0$. The residual trace-reversed contraction is then $-\mathcal V+QL\,ds(v)^2$, negative for sufficiently large boost in the interior. Dust alone has zero trace and obeys SEC too. By §6 there is a point with $T^Q_{kk}\le G_{kk}<0$, a comparison of contractions, not tensor norms. Each of WEC, DEC and SEC implies NEC by continuity or implication.
 
 | Tensor on $V$ | NEC | WEC | DEC | SEC |
-| --- | :---: | :---: | :---: | :---: |
+|---|---|---|---|---|
 | Total $G$ | fails | fails | fails | fails |
-| Anomaly $T^Q$ | fails | fails | fails | fails |
-| Residual $S_{\rm res}=G-T^Q$ | holds | holds | holds | fails |
+| Local term $T^Q$ | fails | fails | fails | fails |
+| Residual $G-T^Q$ | holds | holds | holds | fails |
+| Reconstructed scalar | holds | holds | holds | fails |
+| Null dust | holds | holds | holds | holds |
+| Independently specified quantum state | unknown | unknown | unknown | unknown |
 
-On the ambient extension $\mathbb R^4$, all three tensors fail all four conditions. One can formally match the blocks of $S_{\rm res}$ on $V$ by an engineered canonical scalar $\varphi(F)=\int_0^F\sqrt{P(v)}\,dv/v$ with positive potential $V(\varphi)=-e^{-2W}(H_\eta+P/2)/m$ plus positive null dust $QL\,\ell\otimes\ell$, but this reconstruction is solution-dependent and does not establish a microscopic matter theory or a quantum state for $T^Q$.
+This analytical DEC result already includes WEC. A [different throat construction](cauchy-chart-counterexamples.md) with a formal WEC hypothesis is not needed to infer it here.
 
-**Sharp admissible amplitude and ansatz boundary.** Because affine rescaling multiplies a negative ANEC integral by any positive constant, any extremum claim requires fixing the generator and affine normalization of Section 6. Raising an index on $\operatorname{Ric}=-2(Cp\otimes p+AL\ell\otimes\ell)-J\eta$ shows that the exact normalized Ricci spectrum is $-e^{-2W}\{J,3B\}$ (with a nilpotent Jordan block on the $J$ eigenspace whenever $L\ne0$). For a given $d>3/4$ and small $c>0$, the exact smallness test on $V$ is therefore governed by $\max\{6e^{-2W}(B+A^2),\,3de^{-2W}B\}\le c$ over $0\le F<2\varepsilon/e$, which is far sharper than the conservative sufficiency formula in Section 5. For $c=0.01$ at the midpoint $\gamma=\frac12(\frac14+\frac d3)$:
+### 7.3. Domain, achronality and the natural extension
 
-- For $d=31/9$ (pure Maxwell fields in the $-18$ scheme), $3de^{-2W}B$ dominates: the sharp cutoff is $F_*\simeq 9.670\times 10^{-4}$, $\varepsilon_*=eF_*/2\simeq 1.314\times 10^{-3}$ (over $1{,}350$ times larger than Section 5's conservative recipe), giving $\mathcal I\simeq -1.415\times 10^{-6}$, $\inf(1-aR/3)\simeq 0.9981$, and in Planck units $\sup\ell_{\rm P}^2|R|\simeq 0.365/N_v$.
-- For $d=1$ (counterterm-shifted scalar), $6e^{-2W}(B+A^2)$ dominates: $F_*\simeq 1.666\times 10^{-3}$, $\varepsilon_*\simeq 2.265\times 10^{-3}$, and $\mathcal I\simeq -4.200\times 10^{-6}$.
+The inclusion of $(V,mh)$ into $(\mathbb R^4,mh)$ is a smooth isometric embedding **onto a proper open subset**, not a proper map: at $s=x=y=0$ the ambient compact segment $0\le u\le h_+(0,0)$ has noncompact preimage. The coordinate $u$-width, not a proper length, is $\Delta(0,0)=2H(0,e^{-2}/6)\simeq0.0112146$ and $\Delta(0,x)\to0$ as $x\uparrow\log 2$. At any fixed base point $(s,x,y)$ with positive width, $\partial_u$ is affine since $w_u=0$, yet its parameter interval is bounded. The global chart is not null complete.
 
-These benchmarks optimize amplitude within the fixed graph and ansatz, not over all metrics. Within the exponential ansatz $W(F)=F+\gamma F^2+\tau F^3+\cdots$, simultaneous leading signs require $\frac14\le\gamma\le\frac d3$; at the boundary $d=3/4$ ($\gamma=1/4$), the cubic Taylor coefficients are $P_3=144\tau-30$ and $Q_3=48\tau-\frac{11}{2}$, which cannot simultaneously satisfy $P_3\ge0$ ($\tau\ge\frac{5}{24}$) and $Q_3\le0$ ($\tau\le\frac{11}{96}$). For $a\ge0$, the linear factor $1+ak^2$ cannot vanish for any real transverse exponential rate $k$. Other profiles and sign sectors outside $a<0, b>3|a|/4$ remain open.
+By the conformal connection formula the unparametrized null geodesics are straight. The affine conversion factor is proportional to $e^{2w}$, bounded above and below on $V$. A two-sided complete geodesic must therefore contain an entire flat line. Bounded $u$ forces constant $u$ and then nullity forces constant $x,y$. At fixed $x$, $h_+\to0$ as $s\to+\infty$ and $h_-\to0$ as $s\to-\infty$, forcing $u=0$. Exactly $x<\log2$ survives for all $s$. These lines are indexed by **two** coordinates $(x,y)$; their union is the **three-dimensional** sheet $u=0,\ x<\log2$ with free $(s,x,y)$. They are achronal even in the full extension by strict timelike increase of $u$; each has the §6 negative integral with $\varepsilon$ replaced by $\varepsilon e^x$. They do not fill an open tube.
 
-**Comparison with field-theoretic ANEC.** Urban and Olum [3, Sections III and V] obtained anomalous ANEC violation for a conformally coupled field on a prescribed conformally flat background and explicitly distinguished it from self-consistency; note also that at small amplitude their Gaussian profile [3, Eq. (37)] fails the pointwise all-direction residual NEC even if tuned on the central ray. Their subsequent discussion [4, equation (22)] separates a classical source and a quantum expectation value; see Kontou and Sanders [13] for a general review of QFT energy conditions and achronal ANEC. The conformal null-curvature obstruction itself is also familiar; see Folkestad and Hernández-Cuenca [5] for the relation between null convergence, completeness and nonconstant conformal factors. The additional assertion here is the simultaneous realization of an exact pointwise NEC (in fact DEC) residual, arbitrarily small Ricci amplitude bounds, a Cauchy chart and a negative **total** affine average—contrasting sharply with flat FRW rigidity under the same amplitude bound. It is conditional on the local tensor law, not on a construction of a Hadamard state or of classical fields realizing the remainder. In particular it does not settle the semiclassical conjecture of [1].
+The full ambient metric has Minkowski causal structure and is globally hyperbolic, and $e^{2w}\ge1$ gives infinite affine length on both ends of each null line. It is timelike complete too. Normalize $h(\dot c,\dot c)=-1$ in proper time for $h$. The constants $p_u=e^{2w}\dot s\ne0$ and $e^{2w}\dot y$ follow from translation symmetry. The equation $d(e^{2w}\dot x)/d\tau=-A$ gives $d^2x/ds^2=-e^{2w}A/p_u^2\le0$. On a finite proper-time interval $s$ stays bounded, so the tangent-line upper bound on $x$ bounds $w,A$. Thus $e^{2w}\dot x$ stays bounded and $|\dot s|$ stays away from zero. Normalization bounds $\dot u$; positions and velocities stay in a compact set and the geodesic continues. A constant factor $m$ changes none of these completeness claims.
 
-Kontou and Olum [6, Section II, Theorem 1] consider a free massless minimally coupled scalar in a tube with a Hadamard state, a causal isolation hypothesis, null convergence and bounds on Riemann components and specified transverse derivatives through order three in adapted coordinates. Those bounds are finite, not necessarily small. Their conclusion excludes uniform convergence to negative averages throughout the null congruence. Here the residual NEC is **not** geometric null convergence: the negative integral forces $R_{ij}k^ik^j<0$ somewhere on the very line in question. Nor is there an open tube of complete generators. The different field, geometric hypotheses and quantifiers preclude a contradiction.
+In particular the **ambient** metric has no proper connected smooth isometric extension of the same dimension. By uniqueness, any timelike geodesic segment starting in its image must stay there. Reachability by short timelike geodesic segments with either orientation has open equivalence classes: in a convex normal neighborhood use a point just to the future of two sufficiently close points. Connectedness gives one class. Conversely, every proper open restriction of this full formula is extendible, including the lens.
+
+**Where positivity fails.** At $s=0$ increasing $x$ passes through $C=0$ since $C>0$ near zero and $C<0$ for large $F$. This is beyond the cut for our witnesses (otherwise the next strict violation would contradict positivity, also by continuity at the cut). Here $B=A^2$, $F=2A-A^2$, $1<A<2$ since $A>F>0$, and $DB=3A^2-2A$, $D^2B=7A^2-6A$. The $d$ term in §7.1 vanishes, giving
+$$
+ P=2UA(2A^3-12A^2+15A-6)<0;
+$$
+the cubic decreases from $-1$ on $[1,2]$. For $n_\omega=\omega\partial_s+(2\omega)^{-1}\partial_u+\partial_x$ with $\omega>0$, nullity and $L(0)=-2$ give $S_{\rm res}(n_\omega,n_\omega)=P-2Q\omega^2<0$ for small $\omega$. Thus all three tensors $G,T^Q,S_{\rm res}$ fail all four global tests in the full extension; the first two already fail in $V$. The §7.1 amplitude bounds also fail immediately above $F_*$ at the optimized amplitudes. The graphs are sufficient cuts, not asserted sign-transition surfaces. No inextendible witness can come from retaining this formula on an open subset of this ambient spacetime. Other continuations or different inextendible witnesses are not ruled out.
+
+### 7.4. Joint amplitude and variation test
+
+As a separate diagnostic require §2 **and**, everywhere,
+$$
+ m|g^{-1}(dR,dR)|\le\kappa^2 R^2,\qquad
+ m|\Box_gR|\le\kappa^2 |R|,\qquad 0<\kappa<1 .
+$$
+For example $\kappa=0.1$ tests a ten-scale separation. At a zero of $R$ both left sides must vanish; do not divide there. These invariant tests can miss null jets. In the conformal Cartesian orthonormal frame one can additionally impose $\sqrt m\,|e_x R|\le\kappa|R|$ and $m|(\nabla^2 R)(e_x,e_x)|\le\kappa^2|R|$, $e_x=m^{-1/2}e^{-w}\partial_x$. On $R\ne0$ the two signed invariant ratios are
+$$
+ \frac{m\,g^{-1}(dR,dR)}{R^2}=U(Dr/r)^2,\qquad
+ \frac{m\,\Box_g R}{R}=U(D^2r+2A Dr)/r.
+$$
+The corresponding frame ratios are $\sqrt U\,Dr/r$ and $U(D^2r-A Dr)/r$. **All four tend to one** at $s=u=0,\ x\to-\infty$ for every fixed $\varepsilon>0$, since $r=-6F+O(F^2)$. The flat exterior passes at zero, but no positive amplitude passes the joint relative test. Absolute fixed-order frame derivatives in coefficient units can instead be made uniformly small: all fixed jets of $f$ are bounded and $e^x<2$ where they contribute.
+
+The trace equation reads
+$$
+ (\Box_g-1/m)R=(\operatorname{tr}_g S_{\rm res}-bE_4/2)/m.
+$$
+At fixed points $S_{\rm res}=O(\varepsilon^2)$, but $a\Box_gR$ cancels the linear curvature since $\Box_\eta F=F$. This is a **geometric** positive-mass-squared $1/m$ homogeneous mode with spatial exponential dependence, not a quantized massive field. For $e^{\nu_x x}$ instead, $\nu_x>0$, the linearized residual at $s=0$ on $n_\omega$ becomes $-2(1-\nu_x^2)(\nu_x^2-2\omega^2)F$. For $\nu_x<1$ choose $\omega<\nu_x/\sqrt2$, for $\nu_x>1$ choose $\omega>\nu_x/\sqrt2$: a negative leading sign on the small-$F$ tail excludes both fixed stretches. This does not settle the joint criterion for other metrics.
+
+Moving $H^{(1)}$ left gives the metric Lagrangian function $\mathfrak f(R)=R-aR^2/6$, with derivative $\mathcal F$, but leaves $S_{\rm res}-bH^{(3)}$ on the right. Compare [12, (3), (5)–(10)]: their opposite-signature perfect fluid and positive-$\mathfrak f'$ FLRW effective focusing inequalities are not conditions on our residual alone. Order reduction about sourceless linear general relativity substitutes zero lower-order Ricci curvature in the higher derivatives and loses this mode. Expansion in pulse amplitude is not perturbation in the higher-derivative coupling. Simon [10, p. 3730, §§V–VI] distinguishes quantum origin from the additional constraint that corrections be perturbative; [14, (26)–(29), p. 3314] eliminates the extra modes at retained order around flat vacuum, not on arbitrary backgrounds. In the closed vacuum calculation [15, (33)–(38), p. 1958] the perturbative branch shifts an existing cosmological constant, not a new inflationary branch at zero constant. Parker and Simon [11, §3.1 (3.6)–(3.11)] substitute lower-order radiation equations through first order in $\hbar$ (dividing by $\dot a$ away from turns in their notation). None of these reductions constructs our exact pulse.
+
+### 7.5. Which coefficient restrictions belong to the profile?
+
+For an analytic exponential profile $W=F+\gamma F^2+\tau_3 F^3+\cdots$ with $a<0$, the necessary signs in §3.3 require $1/4\le\gamma\le d/3$. At $d=3/4$, $\gamma=1/4$, use $A=F+F^2/2+3\tau_3F^3+\cdots$, $B=F+F^2+9\tau_3F^3+\cdots$ in §7.1. The cubic coefficients are $144\tau_3-30$ for $P$ and $48\tau_3-11/2$ for $Q$. They require $\tau_3\ge5/24$ and $\tau_3\le11/96$, respectively, an impossibility. For $a\ge0$ the linear factor $1+a\nu_{\rm phys}^2$ cannot vanish for a real positive transverse exponential rate in physical units. **Neither is a general sign theorem.**
+
+| Coefficients | Evidence for the §2 amplitude and Cauchy tests together |
+|---|---|
+| $a<0,\ b>3\lvert a\rvert/4$ | This theorem; analytical DEC and coupling floors above |
+| $a>0,\ b<-3a/2$ | Separate mirror declaration (§8); NEC, not a certified DEC or derivative bound |
+| Remaining $a\ne0,\ b>0$ | Off-crest hand construction [16, §§1–2, 5]; not a declaration here |
+| Remaining $a\ne0,\ b<0$ | Second-null-coordinate hand construction [16, §§3.1–3.4]; includes $a>0,\ b=-3a/2$ |
+| $b=0,\ c<3$ | Nonnegative integral by the line argument below |
+| $a=0,\ b\ne0$ | Not covered by these normalizations |
+
+For the mirror case set $d_{\rm mir}=-b/a>3/2$ and $\sigma_{\rm mir}=(2d_{\rm mir}-3)/(6400d_{\rm mir})$. Its profile is $\varepsilon f\cos(\sigma_{\rm mir}x)-(\varepsilon f)^2[(6d_{\rm mir}+17)/8+\cos(2\sigma_{\rm mir}x)/4]$ with metric scale $a\sigma_{\rm mir}^2$ on a two-sided lens, not a stretch of the exponential. Negative $b$ is not supplied by the positive species counts in §2. For this separate witness the negative total average and residual NEC again force failure of all four global tests for $G,T^Q$; residual WEC, DEC and SEC are not inferred.
+
+Here is the distinction behind the later proposals [16]. Normalize $\hat a=a/m=\pm1,\ \hat b=b/m$. With first-order exponent $w_1=f(s)h_1(x)$, $h_1''=-h_1/\hat a$, $h_1(0)=1$, the reported integrated second-order residual on the axis has coefficient
+$-6+4\hat b(h_1'(0)^2-1/\hat a)$ multiplying $\int(f')^2ds$. At positive $\hat b$ an off-crest $\cosh x+\lambda_0\sinh x$ or $\cos x+\lambda_0\sin x$, respectively for negative or positive $\hat a$, makes this positive for $\lambda_0^2>3/(2\hat b)+1/\hat a$. This includes the exponential threshold with a **different** profile. The note tunes a quadratic correction to obtain strict transverse and longitudinal signs, and bounds the hyperbolic jets on the thin lens, not globally. For the other negative sectors it uses a mode linear in $u$ and a separate second-order correction. Its repaired domain step uses the isometry $(s,u)\mapsto(\delta_b s,u/\delta_b)$ with fixed envelope before choosing amplitude; shrinking support alone does not preserve derivative estimates. A positive integrated budget or a sampled box is not a proof of all-direction NEC. We do not certify the notes' uniform remainder estimates or promote these hand cases to a full-plane theorem. Neither construction supplies all-ray completeness or joint slow variation.
+
+For $b=0$ one can argue without a profile. Along the affine line write primes for affine derivatives. Then $S_{{\rm res},kk}=\mathcal F G_{kk}-\mathcal F''$ and $\mathcal F\ge1-c/3>0$. With any compactly supported smooth real cutoff $\chi_0$,
+$$
+ \int\chi_0^2 G_{kk}\,d\lambda
+ \ge\int\left[(\chi_0(\log\mathcal F)'-\chi_0')^2-(\chi_0')^2\right]d\lambda .
+$$
+This follows by integration by parts. Dilate a cutoff equal to one near zero to arbitrarily large width; its derivative cost tends to zero and integrability gives the nonnegative total by dominated convergence. There is no division at a zero of the multiplier.
+
+### 7.6. Field-theoretic comparisons
+
+Urban and Olum [3, §III (37)–(39), §V] obtain violation on a prescribed background. Even their Gaussian does not by itself solve our residual problem. In their null coordinates the linear residual for exponent $\varepsilon\omega$ on a flat null vector is $-2\varepsilon\partial_n^2(1+a\Box_\eta)\omega$. For $\omega=(a_0+b_0x^2/r_0^2)e^{-(u^2+v^2+x^2+y^2)/r_0^2}$, restrict to $u=y=0$ after differentiation by $\Box_\eta$. The result of $(1+a\Box_\eta)$ is the Gaussian times a polynomial in $x/r_0$ with quartic coefficient $4ab_0/r_0^2$. If $ab_0\ne0$, fix $x$ where this is nonzero. The second $v$ derivative has opposite signs at $v=0,r_0$, defeating residual NEC for sufficiently small nonzero amplitude. The state plus classical source requirement of [4, (22) and following paragraph] is distinct from merely specifying this local tensor. Compare [1, Condition 1] and the absolute-convergence convention in [13, (83) and following paragraph]. Brown–Cassidy [7] is historical background only; its full text was unavailable for equation-level checking.
+
+The null transformation in [5, (2.3), (3.1)] agrees with §6. Their Theorem 1 requires a geodesically complete zero-null-curvature background and bounded Weyl exponent; our cut background is incomplete and the uncut exponent unbounded. In any event the condition there is geometric null convergence, not residual NEC. Kontou and Olum [6, §II.A–C (3)–(5), Theorem 1] require null convergence, a causally isolated tube, finite (not necessarily small) adapted curvature and transverse derivative bounds through order three, and a free massless minimally coupled field there in a Hadamard state. They exclude uniform convergence to negative averages throughout that congruence. Here null convergence fails on the axis itself and no open tube of complete generators exists. Flanagan and Wald [2, §I.C (1.10)–(1.12) and Table I] use reduced-order perturbations, long wavelengths, transverse averaging and restrictions on incoming data, not our exact, unsmeared line test.
+
+The closed de Sitter continuation in [9, (2.27)–(2.28)] is from a four-sphere equator, not a pinched domain. We could not check the original cosmological equations of [Fischetti–Hartle–Hu](https://doi.org/10.1103/PhysRevD.20.1757), [Anderson I](https://doi.org/10.1103/PhysRevD.28.271), [Anderson II](https://doi.org/10.1103/PhysRevD.29.615) or [Starobinsky](https://doi.org/10.1016/0370-2693(80)90670-X) in full text. No historical priority inference rests on abstracts or later descriptions.
 
 ## 8. Formal certificate and verification boundaries
 
@@ -417,7 +552,61 @@ Local comparator records ([`receipts.json`](../proofs/anec-wgh-full/receipts.jso
 - [`Challenge.lean`](../proofs/anec-wgh-full/Challenge.lean): `7076a5525346ce4eeac102190d29a188ac9f2ad2d2fec542174da2b8feb94242`
 - [`src/Main.lean`](../proofs/anec-wgh-full/src/Main.lean): `af321310a20b70abbb5060efa8ec73ca2f0ee371211e24f07a839d97defca907`
 
-The declaration audit lists `propext`, `Classical.choice` and `Quot.sound`. Replay instructions and provenance limits are documented in [`research/proofs.md`](../proofs.md); no independent third-party replay is claimed here, and human specialist review in quantum field theory on curved spacetime remains outstanding. **Formal versus analytical boundary:** the Lean declaration certifies the existential counterexample theorem of Section 2 for each eligible triple $(a,b,c)$ under `A_small ∧ A_gh` (amplitude-only smallness and Cauchy chart time); it does **not** certify the domain-width calculations, ambient extension and NEC-failure proof, invariant slow-variation diagnostics, WEC/DEC/SEC classification, sharp-amplitude benchmarks, boundary-$d=3/4$ obstruction, or any quantum-field interpretation in Section 7.
+**Definition map.** Challenge lines 19–64 fix the curvature, Hessian and both local signs. Lines 104–134, 158–191 and 199–221 require a smooth Lorentzian chart with timelike time differential, the global conformal representation (not surjectivity), smooth symmetric conserved sources, every field-equation component, all null directions for the residual, a nowhere-zero null affine tangent on the whole real line, no future timelike joining segment and **integrability of the total** before testing its sign. Lines 228–260 use real generalized eigenpairs and both bounded-clock endpoint implications for locally absolutely continuous causal curves. The FRW and radiation auxiliaries impose no conditions on lines 271–272. Negating the implication gives one witness **per triple**, not a common metric for all tolerances. Main lines 4509–4572 combine the sign kernel, pullback, rescaling, clock and separate integrability and strict-negativity conclusions.
+
+The [mirror statement](../proofs/anec-wgh-mirror/Challenge.lean) has the same first 260 lines but hypotheses $0<a,\ b<-3a/2,\ c>0$. See [mirror proof](../proofs/anec-wgh-mirror/src/Main.lean) lines 1131–1143 and 4435 onward, and [receipts 374/376](../proofs/anec-wgh-mirror/receipts.json) (plain/paranoid, accepted/0), target `MasterConjecture.wgh_mirror`. Challenge and Main SHA-256 respectively:
+`080fc447c952ac26684a68f41708b145c293a0a372f5647cbcc9ad3358359be5`,
+`b0a682bc5780fb913d41d0460e298e63226866c0c1571fd753e1b66051f3891b`.
+
+**Public inputs, internal runs.** The two nine-file exports match the public [full](https://github.com/benbromhead/alcubierre_metric/tree/ac594619384a5e967345031d24b2ecf6b5ba4809/research/proofs/anec-wgh-full) and [mirror](https://github.com/benbromhead/alcubierre_metric/tree/ac594619384a5e967345031d24b2ecf6b5ba4809/research/proofs/anec-wgh-mirror) snapshots. For each, the challenge and Main share the first 260 lines. Both comparator configurations select the one named target, enable nanoda and permit `propext`, `Classical.choice`, `Quot.sound`. The [full](../proofs/anec-wgh-full/lake-manifest.json) and [mirror](../proofs/anec-wgh-mirror/lake-manifest.json) manifests pin the same nine packages, including Mathlib at the hash above. The manifest `inputRev` is `v4.35.0`, unlike the full hash requested by Lake; the resolved revision and recorded export HEAD agree. Preserve the historical manifest warning, do not update the pins, and follow the [isolated replay instructions](../proofs.md) for each project and each mode. Building Main alone is insufficient.
+
+Recorded order (UTC): 12 December 2026, full comparator finishes 04:21 and 04:27 → [initial manuscript](https://github.com/benbromhead/alcubierre_metric/commit/09bb91e90f4167d3df0c4f1a0dae35d97789fbaa) `07679616` → [full statement backfill](https://github.com/benbromhead/alcubierre_metric/commit/8c403a4e258fbed3b7d139e198120925b7c16d23) → [revised manuscript](https://github.com/benbromhead/alcubierre_metric/commit/fdf8f323260ff7f56a8db2a3943a09c16c9a701b) `26d03a1e`; 13 December, mirror finishes 05:59 and 06:07 → [mirror statement export](https://github.com/benbromhead/alcubierre_metric/commit/e867c76955e3b9449f9cdb2de7fed9a7157cdcf7). The manuscript prefixes are SHA-256. This is not a complete pre-export revision history. The unsigned receipts report internal checks, not independently replayed historical environments; original caches, raw logs, exact checker builds and intermediate attempts are not reconstructed by the exports.
+
+Neither root certifies the sharp benchmarks, field reconstruction, stronger energy tests, extension and width claims, variation diagnostics, profile boundary, later hand cases or quantum interpretation. Earlier agent reviews of different bytes do not approve this revision. Independent replay, separate correctness and physical assessments of this exact revision, and human specialist review in quantum field theory on curved spacetime remain distinct requirements.
+
+### 8.1. Reproducing the tensor reduction
+
+The following standalone Python 3/SymPy calculation uses the coordinate metric, not the null-contraction formula, to compute the connection, Ricci tensor, scalar Hessian and both full correction tensors in normalized units. It checks the residual including the metric part via its divergence identity. The symbolic jets use $q_1=(\log f)'$, $\partial_s q_1=L$; the scalar is independent of both before it is differentiated again. No pulse-edge or global claim is checked by this algebra.
+
+```python
+import sympy as sp
+U,A,B,B1,B2,q1,L,d = sp.symbols("U A B B1 B2 q1 L d", nonzero=True)
+I = range(4)
+eta = sp.Matrix([[0,-1,0,0],[-1,0,0,0],[0,0,1,0],[0,0,0,1]])
+g, inv = eta/U, U*eta
+p, ell = sp.Matrix([q1,0,1,0]), sp.Matrix([1,0,0,0])
+def D(t):
+    return (-2*A*U*t.diff(U) + B*t.diff(A) + B1*t.diff(B) + B2*t.diff(B1))
+def pd(i,t):
+    return p[i]*D(t) + ell[i]*L*t.diff(q1)
+def mat(fn):
+    return sp.Matrix(4,4,fn).applyfunc(sp.expand)
+Gm = [mat(lambda i,j: sum(inv[k,l]*(pd(i,g[l,j])+pd(j,g[l,i])
+      -pd(l,g[i,j])) for l in I)/2) for k in I]
+Ric = mat(lambda i,j: sum(pd(k,Gm[k][i,j])-pd(j,Gm[k][i,k])
+      +sum(Gm[k][k,l]*Gm[l][i,j]-Gm[k][j,l]*Gm[l][i,k]
+           for l in I) for k in I))
+def tr(M):
+    return sp.expand((inv*M).trace())
+def zero(M):
+    assert all(sp.expand(t)==0 for t in M)
+r = tr(Ric)
+C,J,N = B-A**2, B+2*A**2, B+A**2
+zero(Ric+J*eta+2*C*p*p.T+2*A*L*ell*ell.T)
+assert sp.expand(r+6*U*N)==0
+Hess = mat(lambda i,j: pd(i,pd(j,r))-sum(Gm[k][i,j]*pd(k,r) for k in I))
+H1 = 2*Hess-2*g*tr(Hess)+g*r**2/2-2*r*Ric
+RR = Ric*inv*Ric
+H3 = RR-2*r*Ric/3-g*tr(RR)/2+g*r**2/4
+X = (Ric-r*g/2-H1/6+d*H3).applyfunc(sp.expand)
+P = 2*U*(D(D(N))-6*A*D(N)+6*A**2*N-2*d*C*A**2)-2*C
+Q = 2*U*(B1-2*(d-1)*A*B)-2*A
+Y = X[3,3]
+zero(X-Y*eta-P*p*p.T-Q*L*ell*ell.T)
+flux = sp.expand(U*(Y+P))
+assert not flux.has(B2)
+assert sp.expand(D(flux)+3*U*A*P)==0
+```
 
 ## References
 
@@ -430,7 +619,10 @@ The declaration audit lists `propext`, `Classical.choice` and `Quot.sound`. Repl
 7. L. S. Brown and J. P. Cassidy, [Stress tensors and their trace anomalies in conformally flat space-time](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.16.1712), *Physical Review D* **16**, 1712 (1977).
 8. M. Asorey, E. V. Gorbar and I. L. Shapiro, [Universality and Ambiguities of the Conformal Anomaly](https://arxiv.org/abs/hep-th/0307187), *Classical and Quantum Gravity* **21**, 163 (2004), arXiv:hep-th/0307187.
 9. S. W. Hawking, T. Hertog and H. S. Reall, [Trace anomaly driven inflation](https://arxiv.org/abs/hep-th/0010232), *Physical Review D* **63**, 083504 (2001), arXiv:hep-th/0010232.
-10. J. Z. Simon, [Higher-derivative Lagrangians, nonlocality, problems, and solutions](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.41.3720), *Physical Review D* **41**, 3720 (1990).
+10. J. Z. Simon, [Higher-derivative Lagrangians, nonlocality, problems, and solutions](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1990.pdf#page=11), *Physical Review D* **41**, 3720 (1990).
 11. L. Parker and J. Z. Simon, [Einstein equation with quantum corrections reduced to second order](https://arxiv.org/abs/gr-qc/9211002), *Physical Review D* **47**, 1339 (1993), arXiv:gr-qc/9211002.
 12. J. Santos, J. S. Alcaniz, M. J. Rebouças and F. C. Carvalho, [Energy conditions in $f(R)$-gravity](https://arxiv.org/abs/0708.0411), *Physical Review D* **76**, 083513 (2007), arXiv:0708.0411.
 13. E.-A. Kontou and K. Sanders, [Energy conditions in general relativity and quantum field theory](https://arxiv.org/abs/2003.01815), *Classical and Quantum Gravity* **37**, 193001 (2020), arXiv:2003.01815.
+14. J. Z. Simon, [Stability of flat space, semiclassical gravity, and higher derivatives](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1991.pdf#page=7), *Physical Review D* **43**, 3308 (1991).
+15. J. Z. Simon, [No Starobinsky inflation from self-consistent semiclassical gravity](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1992.pdf#page=6), *Physical Review D* **45**, 1953 (1992).
+16. Wedge, [Smallness + Cauchy time, remaining sectors](../anec/round2/smallrest.md), research note, §§0–3.4, 5–6, SHA-256 `02128100bafbaf1ed62392e59ba8d9790b9aaee6bc1f7ca6bf0ca5eee21e831c`. Hand arguments; the referenced scratch scripts are not an exported proof.
