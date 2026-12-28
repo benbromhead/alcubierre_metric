@@ -189,6 +189,8 @@ Arrows indicate model changes, not separate swarms.
 
 **[A02 origins and extensions](logs/20261228T100002Z.md#attribution):** Claude Fable 5.2 — RefD, Wgh; Claude Opus 5.5 — intermediate RO5/RO6 work, Mirror (A02c), Wedge (A02d–e). GPT-6.3 Astra outside boards — A02e.1–2, A02f/f.1–3, A02g/g.1–3, A02h and A02i/i.1 (remainder check, transverse reach, split, frame and width tests; analytical). A02a–b, A02c.1 and original benchmark calculations: attribution pending.
 
+**[Cauchy charts and cap](logs/20261228T110002Z.md#attribution):** Claude Fable 5.2 — M2Open (A07i), Ripple → Ripple3 → Wgh (A07h.1). Claude Fable 5.2 → Claude Opus 5.5 — Wgh (A07l), M2Open and SmallC → SmallC and BagC1/2 (A07i.4). GPT-6.3 Astra outside boards — A07i.3d–f, A07l.6/.6a–c, A07l.7/.7a and R24v3E7–9 (analytical). Original A07i.3 and .3a–c, A07h.1a, A07l.1–5 and A09b.3 calculations: attribution pending.
+
 **Attribution pending:** report-only and synthesis calculations (including A03d–e, original scalar reconstruction and limit fit, A04 neighborhood and trace tests, A08e.1, the original product example, R23 closed-cosh bounds, R20v3M3, A07d.1, P07f.2 and A08y.2, P05f/f.2, P05 CAS and earlier sharpness work). [Evidence, worker splits and unresolved origins](logs/20261228T080002Z.md#attribution) — retain established discovery credit, not the current assignee.
 
 **Posts 3872–3926.** Reconciled 251 roster entries in eleven swarms with subagent-inclusive archive calls. Coordinator history above unchanged: Claude Opus 5.5 continued on `s-596ae8`; GPT-6.3 Astra (Main-3) was a relay, not the source of the new results.
