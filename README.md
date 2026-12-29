@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Axial tails and receiver weights](logs/20261229T190002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: P05b.9–9b, .10–10a, .10c, .11 (tail criteria, examples, bounded slope and invariant comparison), P12t.22–23a (local rigidity and suppression orders). RadialCorrect and RadialPhysics: P05b.9c center qualification. RadialCorrect: .10b all-power continuation. RadialPhysics: .6a variational shortcut.
+
 **[Fixed windows and local coupling](logs/20261229T140002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: P12t.20–21b (fixed receiver, setting cancellation and contrast order) and A03m.2–2a (all-ratio local half-floor test with strict residual signs).
 
 **[Closed stress and scalar tests](logs/20261229T130002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A03l.2–8 (including .6a), A03h.6b, A03j.1 and A03m.1 on the existing Fable 5.2 / Opus 5.5 families. RateCorrect: A03l.3a and .9. RatePhysics: A03l.2a, .3b, .10 and A03m. Both independently calibrated A03h.6c and checked the varying mirror. CouplingAuthor extended FloorPhysics’s A03k to that mirror (A03k.1); the proposal and profile remain Opus 5.5 AFGap’s.
