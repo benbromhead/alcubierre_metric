@@ -4,7 +4,7 @@
 
 On a conformally flat $\mathbb R^4$ chart, prescribe $T^Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ and require the conserved residual $G-T^Q$ to obey the pointwise null energy condition. We ask when **all** admitted solutions have nonnegative affine integral of the **total** source $G$ on every two-sided complete achronal null geodesic with integrable contraction. This universal statement holds **if and only if** $\alpha=\beta=0$. At any other pair the contraction can be strictly negative everywhere on such a line and absolutely integrable. Reversing the causal type of a warped base reverses both coefficients in the residual inequality. Flat cosmologies and static planes cover all but two lines in coefficient space. A round hemisphere and a static wall with Poincaré-patch $\mathrm{AdS}_3$ fibres supply the missing cases.
 
-Only the chosen line must be complete. Both curved charts are incomplete and not globally hyperbolic. The line remains achronal in each natural extension; the full round cosmology is globally hyperbolic, neither static geometry is. In (17), (20) and both homogeneous choices, the scalar curvature and relative second derivative of the Ricci splitting each exceed the unit cutoff on the coefficient scale, and the null-Ricci multiplier is negative somewhere. In (20) at $\alpha=0$, $\lvert\beta R\rvert\in[27/2,18)$, $\lvert\beta\rvert\sup|Y''/Y|=6$ and $\inf J=-2$ despite $f_R=1$. In an equal-positive-coefficient cosmology, moving the first local term to the gravitational side leaves a **positive** right-hand-side average. This is an exact local-law classification, not a quantum-state construction or a disproof of semiclassical achronal ANEC.
+Only the chosen line must be complete. Both curved charts are incomplete and not globally hyperbolic. The line remains achronal in each natural extension; the full round cosmology is globally hyperbolic, neither static geometry is. In (17), (20) and both homogeneous choices, the two suprema $D_\star\sup|R|$ and $D_\star\sup|Y''/Y|$ each exceed one, and the null-Ricci multiplier $J$ is negative somewhere. Here $D_\star=\max(|\alpha|,|\beta|)$ and $2Y$ is the Ricci eigenvalue splitting. In (20) at $\alpha=0$, $|\beta R|\in[27/2,18)$, $|\beta|\sup|Y''/Y|=6$ and $\inf J=-2$ despite $f_R=1$. In an equal-positive-coefficient cosmology **with negative $f_R$ throughout**, moving the first local term to the gravitational side leaves a positive right-hand-side average. Other rates give either sign. We compare a closed bounce to an unreduced Maxwell vacuum equation and a flat bounce to a conformal scalar prescription. The classification neither assumes nor excludes state realizations; it does not establish a controlled violation of semiclassical achronal ANEC.
 
 [Exact statement](../proofs/anec-m2-iff/Challenge.lean) · [Proof of the classification](#completion-of-the-proof-of-theorem-1) · [Evidence and replay limits](#7-formal-certificate-and-verification-boundaries)
 
@@ -16,7 +16,7 @@ Prescribing a metric fixes the total source $G$ by the Einstein equation. It als
 
 ### 1.1. Conventions, notation, and statement
 
-Use Einstein units for stress (absorb $8\pi G_{\rm N}$) on $\mathbb R^4$ with coordinates $(t,x,y,z)$. For the flat and closed cosmologies, our $(w,F,f_R,J,S_{\rm res})$ are $(a,U,f,F,D)$ in the [FRW synthesis, §§1, 3.3](frw-classification.md#33-comparison-map). Its [§5.3, (9)–(10)](frw-classification.md#53-scheme-before-scale) denotes our full action coefficient $\eta$ by $\kappa$, and counts $2N_D$ Majorana fields. Here $\kappa$ is the gravitational conversion factor. The static sign and the global chart constructions distinguish the present question from the cosmological comparison.
+Use Einstein units for stress (absorb $8\pi G_{\rm N}$) on $\mathbb R^4$ with coordinates $(t,x,y,z)$. For the flat and closed cosmologies, our $(w,F,f_R,J,S_{\rm res})$ are $(a,U,f,F,D)$ in the [FRW synthesis, §§1, 3.3](frw-classification.md#33-comparison-map). Its [§5.3, (9)–(11)](frw-classification.md#53-scheme-before-scale) denotes our full action coefficient $\eta$ by $\kappa$, and counts $2N_D$ Majorana fields. Here $\kappa$ is the gravitational conversion factor. The static sign and the global chart constructions distinguish the present question from the cosmological comparison.
 
 | Symbol | Meaning |
 | --- | --- |
@@ -33,7 +33,9 @@ Use Einstein units for stress (absorb $8\pi G_{\rm N}$) on $\mathbb R^4$ with co
 | $K,C$ | curved inverse squared central radius $w_0^{-2}$ and squared rate $c^2$ |
 | $h_\infty,\nu,\xi,z_\star$ | positive limiting rate ($h$ or $c$), inverse variation length ($\mu$ or $c$), $\tanh^2(\nu r)$ and $1-\xi$ |
 | $b_\star,x_c,q_c$ | $Bh^2$ flat, $K/C$ curved, $(B+5A)/(B-A)$ in (20) |
-| $\psi,V$ | reconstructed scalar in Einstein units and its potential |
+| $\psi,V$ | reconstructed classical scalar in Einstein units and its potential |
+| $\Lambda,p_\star,b_0$ | cosmological constant; flat equal-coefficient power parameter and saturation value of $b_\star$ (§6.1) |
+| $W_0,W_g$ | restricted Minkowski vacuum kernel and candidate conformal scalar two-point kernel (§6.5) |
 | $\ell_{\rm P},\kappa,D_\star$ | Planck length, $8\pi G_{\rm N}$ and $\max(\lvert\alpha\rvert,\lvert\beta\rvert)$ |
 | $\theta,\lambda,k$ | conformal base parameter, affine parameter (11), and null tangent $d\Gamma/d\lambda$ |
 
@@ -140,13 +142,15 @@ In fact, at every nonzero pair there is a witness for which $S(k,k)<0$ at every 
 
 ### 1.2. Relation to earlier results
 
-Graham and Olum [1, pp. 2–3, Condition 1 and following discussion] require a self-consistent semiclassical solution and envisage curvature well below the Planck scale. Flanagan and Wald [2, §I.C, (1.9)–(1.12)] study reduced perturbations about Minkowski space with transverse smearing; (3) is unsmeared and unreduced. Urban and Olum [3, §III, (37)–(42)] obtain a negative average to second order in small amplitudes for a prescribed localized conformal transformation, not a test of $G-T^Q$. For general background only see [13].
+Graham and Olum [1, pp. 2–3, (1), Condition 1 and following discussion] require a self-consistent semiclassical solution and envisage curvature well below the Planck scale. Their (1) prints a strict positive sign; (3) permits zero and requires integrability. Flanagan and Wald [2, §I.C, (1.9)–(1.12)] study reduced perturbations about Minkowski space with transverse smearing; (3) is unsmeared and unreduced. Urban and Olum [3, §III, (37)–(42)] obtain a negative average to second order in small amplitudes for a prescribed localized conformal transformation, not a test of $G-T^Q$. Section 6.5 compares the underlying stress prescriptions separately from the question of which solutions to retain. For general background only see [13].
 
 **Which solutions are retained?** Simon [16, p. 3730, end of §V and §VI] distinguishes quantum origin from the separate requirement that corrections be small: in the latter interpretation radically different branches must be excluded. In his homogeneous isotropic, particle-free calculation [20, p. 1954, (6)–(9)], the two brackets in (9) are $2HF'-YF$ and $X^2$ here: substitute $F=w''/w+X$, $Y=w''/w-X$ and $X'=2HY$. For a cosmology (10) below gives
 $$
 \Pi/3=X-\alpha(2HF'-YF)-\beta X^2.
 $$
-With the cosmological constant represented by $\Pi=\Lambda$, the dictionary **in that equation** is $\alpha=6(\alpha_{\rm S}+\beta_{\rm S})$, $\beta=-\gamma_{\rm S}$. It is not an identification of individual tensor definitions. For positive $\Lambda$, closed slices, no matter and coefficients of order $\hbar$, requiring perturbative expandability removes the derivative correction to first order: [20, pp. 1957–58, (30)–(38)] gives $\widetilde\Lambda=\Lambda(1-\gamma_{\rm S}\Lambda/3)$ and a cosh solution with $C=K=\widetilde\Lambda/3$. Likewise the closed continuation in [12, (2.27)–(2.28)] has $cw_0=1$, hence $Y=0$; pole regularity fixes the radiation integration constant to half their counterterm parameter [12, (2.16) and text after (2.18)]. Neither calculation selects the $C>K$ profiles in §5.
+With $\Pi=\Lambda$, the dictionary **only for the printed Friedmann equation (9) of [20]** is $\alpha=6(\alpha_{\rm S}+\beta_{\rm S})$, $\beta=-\gamma_{\rm S}$. A unit static cylinder tests why this qualification matters. There $R=6$, $R_{ab}R^{ab}=12$ and the time curvatures and derivatives vanish. The expanded tensors [20, (3)–(5)] have $tt$ entries $-18,-6,3$. Hence (6)–(7) divided by three give $-2\beta_{\rm S}$ where (9) gives $-6\beta_{\rm S}$. Also, tracing the single final contraction in [20, (4); 17, v1, (2.4)] leaves the second tensor with trace $R_{ab}R^{ab}-2\Box R$, not the $-2\Box R$ implied by the one-third identity following [17, (2.4)]. These off-shell checks concern the displayed expressions, not an inferred correction or an action dictionary.
+
+For positive $\Lambda$, closed slices, no matter and coefficients of order $\hbar$, perturbative expandability removes the derivative correction to first order: [20, pp. 1957–58, (32)–(38)] gives $\widetilde\Lambda=\Lambda(1-\gamma_{\rm S}\Lambda/3)$ and a cosh solution with $C=K=\widetilde\Lambda/3$. Likewise the closed continuation in [12, (2.27)–(2.28)] has $cw_0=1$, hence $Y=0$; pole regularity fixes the radiation integration constant to half their counterterm parameter [12, (2.16) and text after (2.18)]. Neither calculation selects the $C>K$ profiles in §5.
 
 Parker and Simon [17, v1, pp. 13–14, (3.4)–(3.11)] use the opposite third base component, $+3X^2$, and reduce a radiation plus $\Lambda$ equation to first order in $\hbar$, explicitly dividing by the scale-factor velocity in deriving (3.8). We retain the full derivatives even at zero velocity. In their rescaled radiation example, expanding the minus term in (3.12) via (3.13) gives $-\widetilde\alpha_3/\widetilde a_0^6$ at first order, whereas (3.14) prints a plus [17, v1, pp. 15–16]. We use neither correction; the journal text remains unchecked.
 
@@ -637,6 +641,22 @@ $$
 $$
 Both numerators are **positive**. This is a comparison of specified tensors on the same solution, not an order reduction, and not evidence for a physical source with attractive gravity: $f_R<0$ throughout.
 
+**Same coefficients, other rates.** Keep $\alpha=\beta>0$ and the cosmological sign, but set $p=p_\star=1+\sqrt{2/3}$ and vary $b_\star=\beta h^2$. Since $3p(2-p)=1$, (15) and (9)–(10) give
+$$
+L_0=L_1=L=-2+4b_\star p(3-p),\qquad
+\frac{N}{h^2}=pL(1-\xi),\qquad
+\frac{\Pi}{h^2}=3(1-b_\star)+\tfrac32 L(1-\xi).
+$$
+At $b_0=1/[2p(3-p)]$ the residual is $-\Lambda g$ with $\Lambda=3h^2(1-b_0)>0$; the total still has (14). For $b_0\le b_\star<1$, $2\Pi-N=h^2[6(1-b_\star)+(3-p)L(1-\xi)]>0$. Residual DEC holds but SEC fails in the tails. The two diagnostics are $(12b_\star,4p^2b_\star)$, both greater than one even at saturation. The infima of $(f_R,J)$ are $(1-4b_\star,1-6b_\star)$.
+
+The derivative of $T(1-T^2)^{1+1/(2p)}$ integrates to zero in (14), giving $\langle\xi\rangle=p/(3p+1)$. Thus
+$$
+\frac{\mathcal I(S_{\rm res},\Gamma)}{\mathcal I}=-L/2,\qquad
+\frac{\mathcal I(S_{\rm tr},\Gamma)}{\mathcal I}
+=1-2b_\star\left[p+(2-p)\frac{p}{3p+1}\right].
+$$
+Take $b_\star=6/25$ or $1/3$. Both exceed $b_0$ since $p(3-p)=p+1/3$ and $9/5<p<11/6$. The transferred ratio is positive in the first case ($1-4b_\star>0$), negative in the second ($1-2b_\star p<0$). The **integral** is therefore negative then positive. In both cases its null bracket $L-4b_\star\xi$ tends to $-2+4b_\star(p-2/3)<0$. Even a positive integral need not mean pointwise NEC. This comparison varies the metric, not the field counts or the definition of the transferred tensor.
+
 ### 6.2. Spatially flat cosmology alone
 
 The line $\alpha=0$ illustrates the role of the geometry. For any smooth positive $w(t)$ on the spatially flat FRW chart, if $\alpha=0$ and a complete null geodesic exists, the law forces $H\equiv0$. To see this, (7) reduces to
@@ -705,7 +725,7 @@ $$
 
 For each test quadratic $a_2\xi^2+a_1\xi+a_0$, check $0,1$ and also $-a_1/(2a_2)$ if $a_2>0$ and the vertex is interior. A negative limit already fails at finite $r$. These are exact global tests, not samples.
 
-For flat rows define $b_\star=Bh^2$, $\Pi_0=3Ah^4p^2$, $N_0=h^2pL_0$. The residual tests below are necessary and sufficient **only on the indicated profiles**. “No” means failure somewhere; “?” means not determined by the hypotheses, not failure. The last two rows concern general solutions of (2) with $G=S$, not a claim of pointwise violations on all such solutions.
+For flat rows define $b_\star=Bh^2$, $\Pi_0=3Ah^4p^2$, $N_0=h^2pL_0$. The residual tests below are necessary and sufficient **only on the indicated profiles**. “No” means failure somewhere; “?” means not determined by the hypotheses, not failure. The general-law rows concern solutions of (2) with $G=S$, not a claim of pointwise violations on all such solutions.
 
 | Tensor and case | NEC | WEC | DEC | SEC |
 | --- | --- | --- | --- | --- |
@@ -718,8 +738,14 @@ For flat rows define $b_\star=Bh^2$, $\Pi_0=3Ah^4p^2$, $N_0=h^2pL_0$. The residu
 | Residual, homogeneous curved, static | yes | yes | yes | no |
 | Residual, curved equality in §6.1, cosmology / static | yes / yes | yes / no | yes / no | no / yes |
 | $S_{\rm tr}$, equal-positive homogeneous flat cosmology | yes | yes | yes | no |
+| Residual, flat cosmology $p=p_\star$, $\alpha=\beta>0$, $b_0\le b_\star<1$ | yes | yes | yes | no |
+| $S_{\rm tr}$, same at $b_\star=b_0,6/25,1/3$ or closed Maxwell match (§6.5) | no | no | no | no |
+| $-\beta H^{(3)}$, these transfers and the equal-positive homogeneous flat cosmology | no | no | no | no |
 | Residual, general law | yes | ? | ? | ? |
 | $G$ or $T^Q$, general law | ? | ? | ? | ? |
+| $S_{\rm tr}$, general law | ? | ? | ? | ? |
+
+For the two cosmological saturations in §6.5, $S_{\rm tr}$ has the same null coefficient as $-\beta H^{(3)}$, namely $-4\beta XY<0$ wherever $X>0$. At either saturation $S_{\rm res}=-\Lambda g$ passes NEC, WEC and DEC but fails SEC; $G+\Lambda g=T^Q$ fails all four. No microscopic interpretation is needed for these tests.
 
 **Flat choices.** With $L=(1-\xi)L_0+\xi L_1>0$, $\Pi_\xi=-3h^2L/2$, $N=h^2p(1-\xi)L$ and $\Pi_\infty=3h^2(1-b_\star)$. For $p>2$, both $3N-2\Pi$ and $N-\Pi$ are concave if $L$ increases, decreasing otherwise. For $A<0$, $\Pi$ starts negative and decreases. For $A>0$, $p<3$ and $2\Pi_0-N_0=h^2p[2+(4p-6)Ah^2p]>0$; $2\Pi-N$ is concave if $L$ decreases, decreasing otherwise. These endpoint checks give the flat rows. For $S_{\rm tr}$ the same computation at fixed geometry omits $B$, giving bracket $26/3+64\xi$, limiting density $3h^2$ and hence DEC but not SEC. The remaining model term $-\beta H^{(3)}$ fails all four globally since its null coefficient is $-4BXY<0$ away from the centre.
 
@@ -756,6 +782,40 @@ V_{,\psi\psi}=-\varepsilon\left(\frac{\psi'''}{\psi'}+3H'+3H\frac{\psi''}{\psi'}
 $$
 For cosmological $p=7/2$ this gives $-7h^2/4$, versus $8h^2/9$ at $p=8/3$. These are potential curvatures, not a mode or stability calculation. This constructs a canonical scalar **for the residual of each strict profile**, not a fixed universal potential, a source for $T^Q$ or a compatible Hadamard state. It does not refute [1].
 
+### 6.5. Two conditional vacuum comparisons
+
+Theorem 1 does not require a state. That does not rule out a state interpretation of an individual solution. At both cosmological saturations below the residual is just a positive cosmological constant on the matter side. Thus the equation to compare is $G+\Lambda g=T^Q$; the null average is the same on both sides and equals the negative total average. The value of $\Lambda$ is chosen **separately** in each case.
+
+**Closed slices: what the Maxwell formula would give.** Use the full $\mathbb R\times S^3$ extension, not a vacuum defined by boundary data at the equator. Take as input the closed conformal-vacuum tensor of Gao, Anderson and Link [5, pp. 9–10, 14–15, (2.13a,b), (3.1a,b) and footnote 1, (4.1)–(4.3b)], including the spin-one weights in (4.3). Their expanded tensors are $H^{(1)},-H^{(3)}$; with $G_{\rm N}$ restored, $(\alpha,\beta)=\kappa(\alpha_q,\beta_q)$. Set the **additional** radiation to zero, with no extra gravitational $R^2$ coupling. For $N_v>0$ Maxwell fields alone this gives $(\alpha,\beta)=(12,62)N_v\ell_{\rm P}^2/(360\pi)$.
+
+To solve the unreduced equation, set both brackets of (19) to zero. The end fixes $C=1/[2(\beta-\alpha)]$; the centre gives $x_c=(\beta-3\alpha)/(\beta+\alpha)$. Hence
+$$
+x_c=\frac{13}{37},\qquad
+\alpha C=\frac3{25},\qquad \beta C=\frac{31}{50},\qquad
+\Lambda=\Pi=3C(1-\beta C)=\frac{57}{50}C .
+$$
+Indeed $N\equiv0$ makes $\Pi$ constant by (9), and the limit in (10) fixes that constant. Thus $T^Q_{tt}=3X-\Lambda$ and $\operatorname{tr}T^Q=4\Lambda-6F$, precisely the density and trace required in [5, (3.1a,b)] after absorption. Isotropy fixes every spatial component, including at $H=0$. This is a tensor match, not just a trace match. A conserved isotropic traceless difference would have density proportional to $w^{-4}$ and pressure one third of it; the density equation leaves no such addition here.
+
+The spacetime is **not** the de Sitter ansatz [5, (4.4)–(4.5c)]: $X$ runs from $K$ towards $C$, with $Y>0$. We use their constant-curvature equation only to compare the two asymptotic ends, where $Y\to0$ and $X\to X_\infty=C$. For this limiting squared rate [5, (4.6a,b)] becomes
+$$
+X_\infty=\frac{1\pm\sqrt{1-4\beta\Lambda/3}}{2\beta}.
+$$
+Here $\beta C=31/50>1/2$ selects the **upper** root (the other gives $19/50$ after multiplication by $\beta$). The paragraph following (4.6) rejects the upper root because it diverges as $\beta\to0$ at fixed $\Lambda$. Our tuning instead keeps $\beta\Lambda$ fixed; it provides no perturbative selection or regular classical limit. The line has (18) even on the full sphere, with conformal duration $\pi\sqrt{13/37}<\pi$. The infima of $(f_R,J)$ are $(13/25,-18/25)$, and the two coefficient-scaled suprema are $(186/25,62/25)$. Both Planck tests are below one exactly for $N_v>216\pi/5$, i.e. at least 136, without lowering either coefficient-scaled value.
+
+Zero additional radiation does **not** mean zero vacuum energy on a static cylinder. At constant round radius $w$, (10) gives $T^Q_{tt}=3(\alpha+\beta)/w^4$. Per vector this is $222$ or $132$ in units $\ell_{\rm P}^2/(360\pi w^4)$ for $+12$ or $-18$. Changing the local subtraction but keeping the old vacuum number would manufacture a radiation offset. On the bounce an uncompensated switch changes $\alpha C$ by $-3/10$, making $M_0$ negative. Compare the [FRW synthesis, §5.3](frw-classification.md#53-scheme-before-scale) and the different radiation reference in [17, after (3.5)], which already includes a vacuum contribution for closed slices. We have not derived the Maxwell stress independently: identifying a global field-strength state and its transport from a specified cylinder ground state, including the vacuum constant in the same finite prescription, requires more than conformal invariance or stress conservation.
+
+**Flat slices: scalar kernel versus renormalized stress.** In conformal time the entire flat cosmology is $g=w^2m$ on the open strip $|\theta|<\int_0^\infty dr/w(r)<\infty$. Minkowski time is monotone on future causal curves, so the strip is causally convex. Its constant-time slices are Cauchy for both metrics by the spatial speed bound in §6.3. The identity from the flat strip to its rescaling preserves orientation and time orientation, with smooth positive $w$ in the interior. These are the hypotheses of Pinamonti [24, pp. 3–4, Definitions 1.1–1.2 and CLoc]. No smooth extension of $w$ to the strip ends is required.
+
+For a real massless conformally coupled scalar, restrict the Minkowski vacuum two-point distribution $W_0$ to the strip and take
+$$
+W_g(P,P')=\frac{W_0(P,P')}{w(P)w(P')}.
+$$
+Indeed $(-\Box_g+R/6)(w^{-1}f)=w^{-3}(-\Box_m f)$. With the metric volume forms, smearing $W_g$ sends each test function $f$ back to $w^3 f$, preserving compact support and positivity. The field equation, causal propagator and Hadamard wavefront condition transform as in [24, pp. 6–9, Lemmas 2.1–2.4]. This checks the two-point data, **not** the renormalized differentiated coincidence limit defining stress.
+
+For the latter, assume a local covariant prescription with zero Minkowski vacuum stress and the finite terms of [3, p. 7, (28)–(32)]. Its mixed-index state term is $w^{-4}$ times the flat vacuum stress, hence zero. With $\bar H=-H^{(3)}$, $\bar I=H^{(1)}$ and $\gamma_{\rm UO}=-2\beta_{\rm UO}=1/(2880\pi^2)$ the remaining tensor is (1) after absorption. The locality assumption matters: around any interior point choose a smaller causal diamond and replace $\log w$ by a smooth compactly supported cutoff of it on Minkowski space, unchanged on the diamond. The conformal kernels and metrics agree there, so a prescription depending only on their local coincidence data, with the **same** finite terms, gives the same stress there. This uses no uniform bound at the ends. It does not apply the excited-state construction of [3, (5)–(7)]: $w$ grows rather than shrinking to a localized perturbation of unity. Nor does it give a vacuum prescription on the non-globally-hyperbolic static domains.
+
+For $N_s>0$ such independent fields alone, with no further shift, $\alpha=\beta=N_s\ell_{\rm P}^2/(360\pi)$. Use §6.1 at $p=p_\star$, $b_\star=b_0$. This time $\beta h^2=b_0<1/4$ gives the **lower** limiting root of the same quadratic, not a closed de Sitter solution. At fixed shape $h^2=b_0/\beta$ still diverges as $\beta\to0$. Both Planck tests are below one iff $N_s>360\pi\,4p_\star^2 b_0$, since $p_\star^2>3$. The kernel does not select $\eta$: the addition in §1.1 leaves the two-point data and flat vacuum normalization unchanged but shifts the curved stress. At fixed gravitational operator this generally destroys saturation. Neither comparison estimates fluctuations, stability or omitted higher-order terms. Failure of the illustrative cutoffs does not prove the impossibility of a semiclassical interpretation either.
+
 ## 7. Formal certificate and verification boundaries
 
 The equivalence of Theorem 1 is the first conjunct of the Lean 4 / Mathlib declaration `MasterConjecture.m2_iff` in project [`anec-m2-iff`](../proofs/anec-m2-iff/). In the locked notation of [`Challenge.lean`](../proofs/anec-m2-iff/Challenge.lean) this conjunct is
@@ -775,7 +835,7 @@ The public files agree through line 242 and on the target at Challenge 253–257
 
 **Evidence and replay limits.** The internal record orders a failed declaration audit **84** (return $-15$, with a manifest warning), successful submission **85**, then **67** plain and **71** paranoid, both accepted with exit zero. The [public export](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-m2-iff) backfilled statement and solution together, not a public statement-first record. The seven [input hashes](../proofs/anec-m2-iff/SHA256SUMS) include the `Statements` import, [toolchain](../proofs/anec-m2-iff/lean-toolchain) Lean `v4.35.0`, [Lake request](../proofs/anec-m2-iff/lakefile.toml), [manifest with nine resolved revisions](../proofs/anec-m2-iff/lake-manifest.json) and [comparator configuration](../proofs/anec-m2-iff/comparator.json). Requested and resolved Mathlib and the reported export HEAD agree on `56a005855ea17e0b0958f73ec801ae140b0a1679`, although `inputRev` is `v4.35.0`. The comparator selects `Challenge` versus `Main` for `MasterConjecture.m2_iff`, enables nanoda and permits only `propext`, `Classical.choice`, `Quot.sound`. The receipts bind the statement and solution, not an authenticated historical dependency cache. The original execution and pre-export ordering are internal-only, not replayable from this archive. The manifest warning remains unresolved; see [replay instructions and limits](../proofs.md). No independent clean replay is claimed.
 
-**Reproducing the reduction.** For the [preceding text](https://github.com/benbromhead/alcubierre_metric/blob/8eb2cebf6fa5f09ac602d1fbb603c5d2125ad4bc/research/papers/anomaly-classification.md), [correctness report §7](anomaly-classification.review5.md#7-independent-executable-check) supplies a standalone exact coordinate calculation: run its Python block on standard input with `python3 -` and assertions enabled. It differentiates all four diagonal metrics with free warp derivatives and compares blocks, trace and divergences to §2; its `S` means the residual. The [second calculation, §8](anomaly-classification.review6.md#8-independent-executable-check) uses fourth-order metric jets at selected points and midpoint quadrature of the two transferred ratios. These samples are not bounds. The [version history](https://github.com/benbromhead/alcubierre_metric/commits/main/research/papers/anomaly-classification.md) and [earlier source comparisons](anomaly-classification.review5.md#6-formal-boundary-chronology-and-dispositions) document the order of prior drafts and reports. No previous verdict transfers; separate correctness and physical assessments on matching bytes and human QFT-on-curved-spacetime review remain necessary before submission.
+**Reproducing the reduction.** The [coordinate calculation](anomaly-classification.review5.md#7-independent-executable-check) differentiates all four diagonal metrics with free warp derivatives and compares blocks, trace and divergences to §2; its `S` means the residual. For the [preceding revision](https://github.com/benbromhead/alcubierre_metric/blob/d5ee60578ea88896ef67fbd34eff9e5b9398714f/research/papers/anomaly-classification.md), the [frame calculation](anomaly-classification.review7.md#8-independent-executable-check) starts from commutators and the [interpolation check](anomaly-classification.review8.md#8-independent-executable-check) starts from sectional curvatures, also checking the closed substitution and flat moments. Each supplies a standalone Python block for standard input to `python3 -` with assertions enabled. The [version history](https://github.com/benbromhead/alcubierre_metric/commits/main/research/papers/anomaly-classification.md) and [earlier source comparisons](anomaly-classification.review5.md#6-formal-boundary-chronology-and-dispositions) document prior drafts and reports. No previous verdict transfers; separate correctness and physical assessments on matching bytes and human QFT-on-curved-spacetime review remain necessary before submission.
 
 **Scope.** Only the biconditional is claimed here from the first conjunct. The unified signed reduction, strict pointwise negativity, evaluations (14) and (18), Lemma 3 necessity, homogeneous alternative and §6 (including both extensions) are analytical arguments, not additional receipt claims.
 
@@ -804,3 +864,4 @@ The public files agree through line 242 and on the target at Challenge 253–257
 21. E. D. Carlson, P. R. Anderson, J. R. Einhorn, B. Hicks and A. J. Lundeen, [Future singularities if the universe underwent Starobinsky inflation in the past](https://arxiv.org/pdf/1607.01699v5#page=13), arXiv:1607.01699v5, (2.9a)–(2.13).
 22. P. Anderson, [Erratum to [4]](https://journals.aps.org/prd/pdf/10.1103/PhysRevD.28.2695.2), *Physical Review D* **28**, 2695 (1983), lower correction, (3.3).
 23. P. Anderson, [Effects of quantum fields on singularities and particle horizons in the early universe. II](https://doi.org/10.1103/PhysRevD.29.615), *Physical Review D* **29**, 615 (1984).
+24. N. Pinamonti, [Conformal generally covariant quantum field theory: The scalar field and its Wick products](https://arxiv.org/pdf/0806.0803v2), arXiv:0806.0803v2, Definitions 1.1–1.2 and Lemmas 2.1–2.4.
