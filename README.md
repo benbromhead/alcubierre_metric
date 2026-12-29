@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Small-curvature cuts and Euler endpoints](logs/20261229T210002Z.md#findings-from-the-current-reports) · GPT-6.3 Astra outside boards.** LensRevision: A02e.12 (full-component bound). Review lead: A02e.13–13a, A02h.2, A02i.2–7 (scalar scales, free fall, sharp width and tilted cut), A16i.2–3 (gap correction and SEC threshold), A16k.6 (spacelike extension of the calculation). LensPhysics: A02e.13b–c, A02g.8 (recipe ceiling, trace sign and sensitivity), A16i.2 (small-cap SEC conclusion). LensMath and LensPhysics independently: A16k.5 (timelike completeness). Analytical, not new formal roots.
+
 **[Axial tails and receiver weights](logs/20261229T190002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: P05b.9–9b, .10–10a, .10c, .11 (tail criteria, examples, bounded slope and invariant comparison), P12t.22–23a (local rigidity and suppression orders). RadialCorrect and RadialPhysics: P05b.9c center qualification. RadialCorrect: .10b all-power continuation. RadialPhysics: .6a variational shortcut.
 
 **[Fixed windows and local coupling](logs/20261229T140002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: P12t.20–21b (fixed receiver, setting cancellation and contrast order) and A03m.2–2a (all-ratio local half-floor test with strict residual signs).
