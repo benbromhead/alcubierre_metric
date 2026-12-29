@@ -4,7 +4,9 @@
 
 We solve the unreduced fourth-order open Friedmann–Robertson–Walker (FRW) equation $G+\Lambda g=T^Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ globally for every $\alpha,\beta<0$. For $r=\beta/\alpha>0$ the tuned solution has $\Lambda|\alpha|=3r$ and a quartic minimum of radius $\sqrt{-\alpha}$. A first integral prevents recollapse. We obtain exponential lower bounds on the radius and limiting Hubble rates at both ends. The solution is nonperturbative: $|\alpha R(0)|=6$, $|\alpha\ddot R(0)/R(0)|=1+2r$, and the metric derivative and null coefficient start at $-1$ and $-1-2r$ and cross zero. The full hyperbolic spacetime is geodesically complete and $C^0$-inextendible. On a complete achronal null line the total source has an absolutely convergent, negative affine integral. The sign follows from the open FRW obstruction of Burwig and Easson; the contribution here is existence for the prescribed source.
 
-The Lean 4 record covers the chart counterexamples by a tuned construction. Separate analytic arguments give a quartic bounce for each prescribed $\Lambda>0$ and one simple bounce for a relatively open set of displaced homogeneous data. Arbitrarily near the quartic data there are also three-turn solutions. The residual is exactly $-\Lambda g$. The Euler sign is incompatible with the trace anomaly of unitary parity-preserving four-dimensional conformal field theories with a unique stress tensor, even after finite $R^2$ shifts. No quantum state is constructed.
+The Lean 4 record covers the chart counterexamples by a tuned construction. Analytically, for each prescribed $\Lambda>0$ we obtain a quartic bounce, a relatively open set of displaced homogeneous data with one simple bounce, and three-turn solutions arbitrarily near the quartic data. The residual is exactly $-\Lambda g$. No turn passes simultaneous unit bounds on curvature and relative scalar derivatives in the active coupling units. For $r\ge200$ a complete single-bounce solution attains the sharp **upper** bound on the null coefficient at a turn. A different mixed scalar–Ricci amplitude has unattained turn infimum $12/11$ as the parameters vary.
+
+The required Euler sign is incompatible with the anomaly of unitary parity-preserving four-dimensional conformal field theories with a unique stress tensor, even after finite $R^2$ shifts. We distinguish a trace match from a solution of the tensor equation. Within this open vacuum law with a minimum, a different coefficient triple can match the same trace only on an explicit $\cosh$ family with $0<r<1$. Matching a positive Euler coefficient there requires negative radiation in the residual. No quantum state is constructed.
 
 ## 1. The existence question
 
@@ -45,7 +47,7 @@ $$
 
 The superscript $Q$ labels a local tensor, not an asserted expectation value. In particular, *vacuum plus $\Lambda$* means precisely that the **residual tensor** $G-T^Q$ (called the classical part in the formal laws below) is $-\Lambda g$. It does not specify a vacuum state of a field theory.
 
-The negative signs refer to the parameters $\alpha,\beta$ of (1), **not** to two negative action coefficients. Moving the first term to the left gives the metric sector $R-\alpha R^2/6$ in Einstein–Hilbert normalization: the $R^2$ coefficient is positive since inverse-metric variation of that invariant gives $-H^{(1)}$ (§6.2). The other tensor is conserved on conformally flat metrics but is not a second local curvature-squared metric variation; compare [10, p. 7, (2.3)–(2.5) and following text], with the opposite third tensor.
+The negative signs refer to the parameters $\alpha,\beta$ of (1), **not** to two negative action coefficients. Moving the first term to the left gives the metric sector $R-\alpha R^2/6$ in Einstein–Hilbert normalization: the $R^2$ coefficient is positive since inverse-metric variation of that invariant gives $-H^{(1)}$ (§6.2). The other tensor is conserved on conformally flat metrics but is not a second local curvature-squared metric variation. We compare the **expanded tensors** in [10, v1, p. 7, (2.3)–(2.5) and following text] and [5, v1, p. 9, (2.13a–b)]: both have our first tensor and the opposite third. The inverse-metric variation printed before the expansion in [10, (2.3)] has a positive prefactor, unlike the explicit minus in [5, (2.13a)]. We use the direct variation below, not that shorthand; this comparison concerns the indicated preprints.
 
 **Notation.** The ODE symbols below are local to this companion. In particular, $U,D,F$ mean the synthesis's $U_s,D_s,\mathcal F_{\rm ode}$, **not** its scalar $R/6$, residual tensor or null coefficient.
 
@@ -64,6 +66,11 @@ The negative signs refer to the parameters $\alpha,\beta$ of (1), **not** to two
 | $h_*,\ a_\pm$ | Positive limiting magnitude of $h$ and future/past radius prefactors |
 | $\zeta,\ \zeta_E$ | Full Lorentzian and Euclidean $R^2$ counterterm coefficients |
 | $K_r,\ m_r,\ z_T$ | $1+r,\ \max(1,r),\ p-U$ at a turn (for $z_T$) |
+| $K,\ K_*,\ B_T$ | Frame Hessian tuple in §3, propagator bound in §6.1, mixed turn amplitude in §6.3 |
+| $\mathcal W,\ \mathcal J$ | Scaled Euler density divided by 24, $D(D+E)$; first-tensor part $2hA'-AE$ of $L$ |
+| $\kappa,\ U_c,\ N_c,\ Z_c$ | In the exceptional family: squared limiting dimensionless rate, central $U$, their sum, $\operatorname{sech}^2(\sqrt\kappa\,s)$ |
+| $\widetilde\alpha,\widetilde\beta,\widetilde\Lambda;\ \bar\alpha,\bar\beta,\bar d$ | Alternative dimensional constants; $\widetilde\alpha/\sigma^2,\widetilde\beta/\sigma^2,\widetilde\Lambda\sigma^2/3$ in the **original** units |
+| $C_{\rm rad},\ \omega$ | Signed coefficient of $a^{-4}$ in geometric density; $\widetilde\alpha/\widetilde\beta$ for $\widetilde\beta>0$ |
 
 **Theorem 1 (open vacuum bounce).** For every pair of real numbers $\alpha<0$, $\beta<0$, put
 
@@ -375,7 +382,7 @@ M_*=\begin{pmatrix}
 0&0&-2h_*
 \end{pmatrix}.
 $$
-The eigenvalues are $-2h_*$ and the roots of $\mu^2+3h_*\mu+1+2rh_*^2=0$, all with negative real part. Thus $\|e^{M_*v}\|\le K e^{-2\nu v}$ for $v\ge0$ and some $K,\nu>0$ (absorb any Jordan polynomial by decreasing $\nu$). Choose a late $s_1$ so the remainder is bounded by $\nu|\xi|/K$ thereafter. Variation of constants and Grönwall applied to $e^{2\nu(s-s_1)}|\xi(s)|$ give $|\xi(s)|\le K|\xi(s_1)|e^{-\nu(s-s_1)}$. Hence $h-h_*$ is integrable in the outward coordinate and $\ell-h_*|s|$ has finite limits. This argument applies after entry, not to arbitrary initial data or to inhomogeneous perturbations.
+The eigenvalues are $-2h_*$ and the roots of $\mu^2+3h_*\mu+1+2rh_*^2=0$, all with negative real part. Thus $\|e^{M_*v}\|\le K_* e^{-2\nu v}$ for $v\ge0$ and some $K_*,\nu>0$ (absorb any Jordan polynomial by decreasing $\nu$). Choose a late $s_1$ so the remainder is bounded by $\nu|\xi|/K_*$ thereafter. Variation of constants and Grönwall applied to $e^{2\nu(s-s_1)}|\xi(s)|$ give $|\xi(s)|\le K_*|\xi(s_1)|e^{-\nu(s-s_1)}$. Hence $h-h_*$ is integrable in the outward coordinate and $\ell-h_*|s|$ has finite limits. This argument applies after entry, not to arbitrary initial data or to inhomogeneous perturbations.
 
 ### 6.2. Trace at fixed constants and the field dictionary
 
@@ -395,7 +402,11 @@ $$
 $$
 where $R_b=R(0)$. These differences from the central values have opposite signs near zero but are both positive late on the expanding end. They cannot be proportional. Hence $1,R,E_4$ are linearly independent, and so are $1,\Box R,E_4$ by (15) and $\alpha\ne0$. Subtracting any two equations of form (15) now fixes **all three** constants $(\Lambda,\alpha,\beta)$. This does not compare different geometries, add traceful matter or determine $G_{\rm N}$ independently of the rescaled coefficients.
 
-Set $\hbar=c_{\rm light}=1$, $\ell_{\rm P}^2=G_{\rm N}$. Multiply physical stresses by $8\pi G_{\rm N}$; $\alpha,\beta$ have units of length squared. Herzog and Huang [6, (1)–(2), discussion after (2), (7), (23)] normalize flat-space stress to zero and remove the local $\Box R$ term by scheme choice. Their four-dimensional Euler trace is $-a_4 E_4/(4\pi)^2$ and their tensor bracket in (23) is twice our raised $H^{(3)}$. Consequently $\beta=2(8\pi G_{\rm N})a_4/(4\pi)^2$. For the four-dimensional unitary parity-preserving conformal field theories with a unique stress tensor of [7, (1.1), pp. 3–4], $a_4/c_4\ge1/3$ with $c_4>0$, so $\beta>0$.
+The independence test also works **near** each quartic datum at fixed $r,d$: take the rows $(1,R,E_4)$ at zero, at a small positive time and at a sufficiently late but finite time. The sign comparison makes their determinant nonzero. Compact-time continuous dependence keeps it nonzero on a possibly smaller neighborhood in §6.1, including nonsymmetric displacements. This test alone says nothing about distant simple minima.
+
+For the radiation ambiguity we use $\dot\rho+3H(\rho+P)=0$, hence $d(a^4\rho)/dt=-a^4H(-\rho+3P)$ for any homogeneous isotropic conserved tensor. Compare [14, v4, p. 8, (2.12)–(2.16)]: their Euclidean density convention gives $-\rho+3P$ for the trace. Expanding their $(b^4\rho)'$ in (2.15) requires $3b'/b$ multiplying $\rho+P$, not the printed $3b/b'$ in (2.14). We do not use (2.14) or import a state from the Euclidean problem.
+
+Set $\hbar=c_{\rm light}=1$, $\ell_{\rm P}^2=G_{\rm N}$. Multiply physical stresses by $8\pi G_{\rm N}$; $\alpha,\beta$ have units of length squared. Herzog and Huang [6, pp. 2, 4, 7, (1)–(2), discussion after (2), (7), (23)] normalize flat-space stress to zero and remove the local $\Box R$ term by scheme choice. Their four-dimensional Euler trace is $-a_4 E_4/(4\pi)^2$ and their tensor bracket in (23) is twice our raised $H^{(3)}$. Consequently $\beta=2(8\pi G_{\rm N})a_4/(4\pi)^2$. For the four-dimensional unitary parity-preserving conformal field theories with a unique stress tensor in [7, pp. 3–4, (1.1); §5; App. C.3, pp. 36–37, after (C.31) and (C.32)], $1/3\le a_4/c_4\le31/18$. The sign uses more than the ratio: $c_4=\pi^4 C_T/40>0$ by positivity of the nonzero stress two-point normalization $C_T$. Thus $\beta>0$.
 
 For $n_s$ real conformal scalars, $n_D$ massless Dirac fermions (half per Weyl or Majorana fermion), and $n_v$ Maxwell fields, write $N_E=n_s+11n_D+62n_v$. Matching [14, (2.3)–(2.9)] gives
 $$
@@ -495,7 +506,179 @@ The synthesis also uses global ratios $D_j=\mathcal M^{j/2}\|\partial_t^jY\|_\in
 
 The first correction has $\sigma^2(\rho+P)=-2(1+2rD)E$ by (6). From $D<0$ at the minimum and $D\to h_*^2>0$, the mean value theorem between two increasing positive levels gives a point with $D>0$ and $D'=2hE>0$ on the expanding side. There the null sum is negative, even if it is nonnegative at the minimum. Both correction multipliers are positive, so the unscaled tensors have the same verdicts. These verdicts extend to §6.1: the residual has $\sigma^2\rho=3d>0$, the total and model have null sum $-2E/\sigma^2$ at a minimum with $E=p+U>0$, and the third-tensor correction has scaled null sum $-4rUE<0$ there. The same positive-level argument applies to the first correction.
 
-Simon [15, p. 3730, §§V–VI] distinguishes exact higher-derivative dynamics from solutions selected by perturbative constraints. In Parker and Simon [10, (3.3)–(3.11), (3.16)–(3.18)] the third tensor is opposite to ours on the left, so $\hbar\alpha_3=-\beta$; the step after (3.8) assumes $\dot a\ne0$. Instead substitute the classical vacuum directly at **fixed** $\Lambda$: $X_0=\Lambda/3$, $Y_0=0$, $H^{(1)}=0$ and $\rho_3=-3X_0^2$. The first-order reduced equation is $H^2=a^{-2}+X_0+\beta X_0^2$, strictly positive for $|\beta|X_0\ll1$. The tuned $\Lambda$ itself varies with the couplings. The unreduced bounces do not show persistence under order reduction, control of omitted terms, or the existence of a self-consistent quantum state as required for the conjecture of Graham and Olum [8, Condition 1, pp. 2–3].
+Simon [15, p. 3730, §§V–VI] distinguishes exact higher-derivative dynamics from solutions selected by perturbative constraints. In Parker and Simon [10, (3.3)–(3.11), (3.16)–(3.18)] the expanded third tensor is opposite to ours on the left, so $\hbar\alpha_3=-\beta$; the division used to obtain (3.8) assumes $\dot a\ne0$. Instead substitute the classical vacuum directly at **fixed** $\Lambda$: $X_0=\Lambda/3$, $Y_0=0$, $H^{(1)}=0$ and $\rho_3=-3X_0^2$. The first-order reduced equation is $H^2=a^{-2}+X_0+\beta X_0^2$, strictly positive for $|\beta|X_0\ll1$. The tuned $\Lambda$ itself varies with the couplings. The unreduced bounces do not show persistence under order reduction, control of omitted terms, or the existence of a self-consistent quantum state as required for the conjecture of Graham and Olum [8, Condition 1, pp. 2–3].
+
+### 6.5. Sharp turn bounds on complete single-bounce solutions
+
+Both results below are analytic. The optimization is **at a turn**, not over all times. In each construction $h=q=0$ initially and $p>0$. In particular $U(0)>U_b$ by (17), so the expanding-region proof (14) cannot be invoked at the initial time. We prove a short interval of expansion reaching $U<U_b$ first.
+
+**Attainment of the null-coefficient ceiling.** Fix $r\ge200$ and any $d>0$. To attain $F_{\rm eff}=-\sqrt{4rd+r/K_r}$ take
+$$
+p(0)=\frac{2K_rU_b-1}{2\sqrt{K_rr}},\qquad
+U(0)=p(0)+\frac1{2K_r}.
+$$
+Indeed $rp(0)^2=d+1/(4K_r)$, so these are the equality data of §6.3. Put $\theta=\sqrt{rU_b}\,s$ and
+$$
+\widehat h=\sqrt{r/U_b}\,h,\quad \widehat p=p/U_b,\quad
+\widehat q=q/(\sqrt r\,U_b^{3/2}),\quad \widehat U=U/U_b.
+$$
+The first three evolution rules are $d\widehat h/d\theta=\widehat p$, $d\widehat p/d\theta=\widehat q$, $d\log\widehat U/d\theta=-2\widehat h/r$. Dividing (7) by $rU_b^2$ gives
+$$
+\frac{d\widehat q}{d\theta}
+=\left[2(\widehat U-\widehat h^2/r)-\frac1{rU_b}\right](\widehat p+\widehat U)
++\frac{-3\widehat h\widehat q-6\widehat p^2-2\widehat p\widehat U+
+2\widehat h^2\widehat U/r+2\widehat U^2}{r}.
+\tag{20}
+$$
+As $0<1/U_b<K_r$, the starting slope $\widehat p_0=(1-1/(2K_rU_b))\sqrt{K_r/r}$ lies in $(1/2,1.01)$. Also $\widehat U(0)-1=\widehat p_0(1-\sqrt{r/K_r})<\widehat p_0/(2r)$ by convexity of $(1+x)^{-1/2}$.
+
+Up to $\theta=3/4$ use the box
+$$
+0\le\widehat h\le3,\quad 1/2\le\widehat p\le4,\quad
+0\le\widehat q\le8,\quad .97\le\widehat U\le1.01 .
+$$
+On this box the right side of (20) is bounded below and above respectively by
+$$
+\begin{aligned}
+[2(.97-9/200)-1.005]\cdot(.5+.97)-(72+96+8.08)/200&=1447/4000>0,\\
+2(1.01)(5.01)+2(1.01)(9/200+1.01)/200&<10.2 .
+\end{aligned}
+$$
+Positive derivatives start the two zero components into the box. For $\theta>0$ integration gives $0<\widehat q\le10.2\theta<8$, $\widehat p_0\le\widehat p\le1.01+5.1\theta^2<4$, $\widehat p_0\theta\le\widehat h<4\theta\le3$ and $.97<e^{-6\theta/r}\le\widehat U\le\widehat U(0)<1.01$. These strict improvements and smooth continuation exclude a first exit. The lower bound on $\widehat h$ now yields
+$$
+\log\widehat U(3/4)<\frac{\widehat p_0}{2r}
+ -\frac{\widehat p_0}{r}(3/4)^2=-\frac{\widehat p_0}{16r}<0.
+$$
+This proves strict entry. The threshold 200 is sufficient, not asserted necessary; the proof takes $q(0)=0$, not arbitrary local equality data.
+
+At this minimum $f=r/K_r>0$ despite $F_{\rm eff}<0$. We have $\dot R=0$ there, but
+$$
+\mathcal M|R|=3r/K_r>1,\qquad
+\mathcal M|\ddot R/R|=2rK_r(-F_{\rm eff})E>1
+$$
+by $A=-1/(2K_r)$, $A''=-F_{\rm eff}E$, $E>1/(2K_r)$ and $-F_{\rm eff}\ge\sqrt{r/K_r}$. Optimizing the null coefficient does not produce a small, slowly varying witness.
+
+**Unattained mixed-amplitude infimum.** Over all $r,d>0$ and turns, even restricting to complete single-bounce solutions, $\inf B_T=12/11$. To prove the lower bound set $y_T=p/U$, $m_T=\max(3|y_T|,|y_T-2|)$, $T_T=\max(6|1-y_T|,r m_T)$. Equation (17) gives $U(1+r-y_T^2)=1+d/U>1$, so
+$$
+ B_T=UT_T>\frac{T_T}{1+r-y_T^2}.
+$$
+For $|y_T|\ge1$ the fraction is at least three. For $-1<y_T<1$ its reciprocal satisfies
+$$
+\frac{1+r-y_T^2}{T_T}\le\frac{1+y_T}{6}+\frac1{m_T}\le\frac{11}{12}.
+$$
+Indeed $m_T=2-y_T$ up to $1/2$, then $3y_T$; the sum increases up to $1/2$ and has derivative $1/6-1/(3y_T^2)<0$ thereafter. Strictness for $B_T$ uses $d>0$. At $r=2$, choose $p(0)=U(0)/2$ with $(11/4)U(0)^2-U(0)=d$. Then $B_T=3U(0)\to12/11$ as $d\downarrow0$.
+
+To justify global existence along this approach, use **only a finite interval** at $d=0$. Start at $U=4/11$, $p=2/11$. Until $s=3/4$ or a first hit of $U=1/3$, assume $.16\le p\le.26$. Thus $0\le h\le.26s$, $1/3\le U\le4/11$. With $r=2$ equation (7) becomes
+$$
+q'+3hq=(6U-1)U+(2U-1)p-6p^2-(4p+2U)h^2.
+\tag{21}
+$$
+The right side is at most $56/121-(3/11)(.16)-6(.16)^2<.27$. The integrating kernel $\exp(-3\int_v^s h)$ is in $(0,1]$ for $0\le v\le s$, so $q\le.27s$ and $p\le2/11+.135s^2<.26$. This improves $p^2$ to at most $(2/11)^2+.44(.135)s^2$ since $4/11+.135(3/4)^2<.44$. Hence the same right side is at least
+$$
+\frac13-\frac{2/11+.135s^2}{3}
+-6\big[(2/11)^2+.44(.135)s^2\big]-(4(.26)+8/11)(.26s)^2
+=\frac9{121}-\frac{716193}{1375000}s^2\ge-.53s^2 .
+$$
+Thus $q\ge-.53s^3/3$ and $p\ge2/11-.53s^4/12>.16$. This closes the bounds and gives continuation to the hit or the time limit. Without a hit we would have $U(3/4)\le(4/11)e^{-.09}<1/3$, since $1+.09+.09^2/2>12/11$. At the hit $U'<0$, so take a slightly later time with $U<1/3$ and $p$ still positive throughout. Compact-time dependence gives $p>0$ up to that time and $U<U_b(d)$ there for all sufficiently small **positive** $d$ on our data curve. No global conclusion at zero constant is needed.
+
+At these turns $f=1-U$, $F_{\rm eff}=1-5U$, $\dot R=0$ and
+$$
+\mathcal M|R|=6U\longrightarrow24/11,\qquad
+\mathcal M|\ddot R/R|=6(5U-1)\longrightarrow54/11.
+$$
+Thus (19) still fails. The limiting mixed amplitude is not a supremum estimate along an orbit.
+
+**Common conclusions.** In both constructions (14) now gives the entire expanding end. Reversal gives the contracting end and a unique simple minimum. The positive radius floor, exponential tails and bounded $H,Y$ give all §5 conclusions, including absolute convergence, full geodesic completeness and $C^0$-inextendibility. Table 1's verdicts apply by the same minimum and positive-level arguments. The lower estimates in (18) use $U(0)$ in place of $U_b$, with $C_P$ bounding the compact part and the two tails. Both coefficients have attained minima since both limiting values exceed their turn values. The sharp ceiling at the turn need not locate either minimum.
+
+There is also a short trace test for these two examples. Put $\mathcal W=D(A-D)=\sigma^4 E_4/24$. At each symmetric minimum $A<0$, $\mathcal W=-Up<0$, $A'=D'=0$, $A''=-F_{\rm eff}E>0$. Since $D''=2pE$, (17) gives
+$$
+\mathcal W''=2pE^2+U F_{\rm eff}E=E(4pU-U-2d).
+$$
+The parenthesis equals $(4-2r)p^2+(2/K_r-1)p<0$ in the first construction and tends to $-12/121$ in the second. The changes of $A,\mathcal W$ from the turn therefore have opposite signs nearby but are both positive late. As in §6.2, even varying the constant cannot change the coefficients of (15) on these geometries.
+
+### 6.6. An exception to trace identification
+
+**Scope.** Take a connected solution of the original vacuum equations (6)–(8) with $r,d>0$, $L=d$, allowing general initial data, and an interior minimum of $a$. Compare only equations of form (15) on this **same** metric, with fixed Einstein normalization, no additional traceful terms, and all three constants allowed to vary. In this class a different triple matches the trace if and only if, up to time translation and restriction, the solution is
+$$
+\begin{gathered}
+0<r<1,\qquad \kappa=\frac1{2(1-r)},\qquad
+U_c=\kappa\frac{3-r}{1+r},\qquad d=\kappa+r\kappa^2,\\
+Z_c=\operatorname{sech}^2(\sqrt\kappa\,s),\qquad
+a(t)=\frac{\sigma}{\sqrt{U_c Z_c}}.
+\end{gathered}\tag{22}
+$$
+This classification concerns trace ambiguity, not all open bounces or all solutions of a trace equation.
+
+**Necessity.** In the original units (15) reads $A''+3hA'=2d-A-2r\mathcal W$. Near the minimum $E=p+U>0$ and $D'=2hE$ is not identically zero: a static interval would have $p=q=0$ and $q'=2d+U>0$. Thus $D$ varies. Constant $A$ would imply constant $\mathcal W$ by the trace, impossible for $\mathcal W=D(A-D)$ with varying $D$. Since $\alpha\ne0$, a second triple would give a nontrivial linear dependence of $1,A,\mathcal W$, necessarily $\mathcal W=\kappa A+\kappa_0$.
+
+Write $y_c=D-\kappa$ and $k_c=\kappa^2+\kappa_0$. Then $y_c E=k_c-y_c^2$. Differentiating gives $(y_c^2-k_c)'=-4h(y_c^2-k_c)$, so
+$$
+y_c^2-k_c=M_c U^2,\qquad M_c\ne0 .
+$$
+This holds on the connected interval **without dividing by $y_c$**; zero $M_c$ would make $D$ constant. On a subinterval where $D$ varies and $y_c\ne0$,
+$$
+A=2\kappa+y_c+k_c/y_c,\qquad E=-y_c+k_c/y_c .
+$$
+Use subscript $D$ for differentiation of these rational functions. Then
+$$
+ A''+3hA'=2(E-U)EA_D+4(D+U)E(EA_D)_D+6(D+U)EA_D .
+$$
+The coefficient of $U$ is $4E[(EA_D)_D+A_D]=12k_c(y_c^2-k_c)^2/y_c^5$. The remaining terms and the trace right side are rational in $y_c$. If $k_c\ne0$, this would express $U$ as a rational function there. Squaring gives a rational identity with $(y_c^2-k_c)/M_c$, impossible since the latter has simple complex zeros whereas rational squares have even orders. Thus $k_c=0$. The global identity now implies $y_c\ne0$ everywhere, hence $D+E=\kappa$ everywhere.
+
+At the minimum $\kappa=p\ge0$; zero would give $h\equiv0$ by uniqueness for $h'=\kappa-h^2$. Thus $\kappa>0$, and centering there gives $h=\sqrt\kappa\tanh(\sqrt\kappa\,s)$, $U=U_c Z_c$ for some $U_c>0$. With $N_c=\kappa+U_c$,
+$$
+D=\kappa-N_c Z_c,\quad E=N_c Z_c,\quad A=2\kappa-N_c Z_c,\quad
+\mathcal W=\kappa D,\quad
+\mathcal J=2hA'-AE=2\kappa N_c Z_c+N_c(U_c-3\kappa)Z_c^2 .
+$$
+In $L=D+rD^2+\mathcal J$ the linear and quadratic coefficients in $Z_c$ are $N_c[2\kappa(1-r)-1]$ and $N_c[rN_c+U_c-3\kappa]$. Their vanishing and the constant term give (22). Conversely $L=d$ identically there, so $L'=2h(q'-F)$ gives the evolution off the central slice, then continuity gives it there too. The existence of distinct matching traces follows below.
+
+**Geometry and costs.** This is not de Sitter: $D$ varies. The full continuation (22) has a positive floor, exponential ends and bounded $H,Y$. Section 5 applies without a spatial cut. On its complete achronal line the integral is $-\pi N_c\sqrt{U_c/\kappa}/\sigma^2$, by integrating $-2Y/a$ with $\int_{\mathbb R}\operatorname{sech}^3 v\,dv=\pi/2$. Table 1 applies as to §6.5 since $E>0$ and $D$ changes from negative to positive on expansion. Both coefficient minima occur at the center:
+$$
+\min f=\frac{r-1}{1+r},\qquad \min F_{\rm eff}=-2\kappa .
+$$
+Here $\mathcal M=\sigma^2$; centrally $\mathcal M|R|=6/(1+r)>3$, $\dot R=0$, $\mathcal M|\ddot R/R|=8\kappa^2>1$. These follow from $A(0)=-1/(1+r)$ and $A''(0)=2\kappa N_c$. The center and both §6.5 examples also have scalar zeros between the turn and the tails, so the global first-derivative obstruction in §6.3 applies separately.
+
+### 6.7. Matching the trace versus paying for radiation
+
+On (22), $A''+3hA'=2\kappa N_c Z_c$. Comparing constants and linear coefficients in $-A+2\bar d=-\bar\alpha(A''+3hA')-2\bar\beta\mathcal W$ gives precisely
+$$
+\bar\beta-\bar\alpha=1-r,\qquad \bar d=\kappa-\bar\beta\kappa^2 .
+\tag{23}
+$$
+This leaves a free parameter if the constant can change; fixing it fixes both coefficients. In contrast, the residual density computed using (6) is
+$$
+\frac{\sigma^2}{3}\widetilde\rho_{\rm cl}
+=D-\bar\beta D^2-\bar\alpha\mathcal J
+=\bar d-(1-r)(\bar\beta+r)N_c^2 Z_c^2.
+\tag{24}
+$$
+Only $\bar\beta=-r,\bar\alpha=-1$ gives a pure cosmological residual. The extra term is conserved radiation with pressure one third of its density, by isotropy and its zero trace. For $\widetilde\beta>0$ its density is **negative**, not a positive-energy realization.
+
+Fix now $\widetilde\alpha,\widetilde\beta$ with $\widetilde\beta>0$, require $\widetilde\Lambda\ge0$, and vary the original parameters subject to (22)–(23). The required scale is $\sigma^2=(\widetilde\beta-\widetilde\alpha)/(1-r)$. Using $a^4=\sigma^4/(U_c Z_c)^2$ in (24) yields
+$$
+\begin{aligned}
+H_\infty^2&=\frac1{2(\widetilde\beta-\widetilde\alpha)},&
+\widetilde\Lambda&=\frac{3(\widetilde\beta-2\widetilde\alpha)}
+{4(\widetilde\beta-\widetilde\alpha)^2},\\
+\widetilde\rho_{\rm cl}&=\widetilde\Lambda+C_{\rm rad}/a^4,&
+C_{\rm rad}&=-\frac{48(\widetilde\beta-r\widetilde\alpha)}{(3-r)^2}.
+\end{aligned}\tag{25}
+$$
+Here $H_\infty^2$ is the limiting squared Hubble rate. The factor 48 includes the density factor three and $(N_c/U_c)^2=16/(3-r)^2$. The signed $C_{\rm rad}$ has units of length squared; divide the geometric density by $8\pi G_{\rm N}$ for physical stress. Thus $\omega\le1/2$ is necessary and sufficient for a nonnegative matched constant, whose value must be (25) if specified. The derivative of $(1-r\omega)/(3-r)^2$ is $[2-(3+r)\omega]/(3-r)^3>0$. Consequently the exact range on this branch is
+$$
+\frac{16}{3}<-\frac{C_{\rm rad}}{\widetilde\beta}<12(1-\omega)
+$$
+with both endpoints **limiting**, not attained. For a nonempty unshifted field list in (16), $\omega\le1/2$ means $n_s+n_D\le(62-2\chi_{\rm vec})n_v$; scalars alone do not work. A finite counterterm changes this selection through $\widetilde\alpha$, not the sign of the radiation. This cost applies only to the trace matches of (22), not to general open models with radiation.
+
+**Alternative-law checks** ($\widetilde\beta>0$, $\widetilde\Lambda\ge0$). Put $\bar m=\max(|\bar\alpha|,\bar\beta)\ge(1-r)/2$ by (23). In units of $\sigma^2\bar m$ the central scalar amplitude is $6\bar m/(1+r)$ and the relative second derivative is $8\bar m\kappa^2\ge1/(1-r)>1$; $\dot R=0$ there. The simultaneous unit test still fails. For the alternative metric and null coefficients take the two affine functions
+$$
+1-4\bar\alpha\kappa+2\bar\alpha N_c Z_c,\qquad
+1-(4\bar\alpha+2\bar\beta)\kappa+2(\bar\alpha+\bar\beta)N_c Z_c .
+$$
+Their exact infima are the respective constant terms plus the smaller of zero and the coefficient of $Z_c$; a strictly positive slope gives only a limiting infimum at $Z_c=0$.
+
+The total, negative radiation and combined residual each violate NEC and hence all four conditions. The cosmological term alone saturates NEC and passes WEC and DEC, failing SEC unless zero. For the alternative local tensor the scaled null sum is $-2E+4(1-r)(\bar\beta+r)E^2$, negative late; its third correction gives $-4\bar\beta DE<0$ late. Both fail all four. The first correction has scaled density $3\bar\alpha(2\kappa E-rE^2)$ and scaled null sum $4\bar\alpha E(\kappa-rE)$, by $\mathcal J$ and conservation. If $\bar\alpha<0$ it fails all four late; if zero it passes all four. For $\bar\alpha>0$ it fails all four at the center when $r>1/3$ since $rN_c/\kappa=4r/(1+r)>1$. Otherwise it passes NEC, WEC and DEC ($0\le\rho+P\le2\rho$), but fails SEC since $\sigma^2(\rho+3P)=-6\bar\alpha r E^2<0$. Independent state stress remains unknown in all four tests. No assertion about existence or nonexistence of a quantum state follows.
 
 ## 7. Formal statement and provenance
 
@@ -518,15 +701,17 @@ The project record orders creation on 2026-12-12 at 04:21:22 UTC, proved submiss
 
 All nine files of the [public snapshot](https://github.com/benbromhead/alcubierre_metric/tree/ac594619384a5e967345031d24b2ecf6b5ba4809/research/proofs/anec-m2gh-u3-all) matched this checkout byte for byte, including [checksums](../proofs/anec-m2gh-u3-all/SHA256SUMS) and [Statements](../proofs/anec-m2gh-u3-all/src/Statements.lean). The [toolchain](../proofs/anec-m2gh-u3-all/lean-toolchain) is Lean 4.35.0. The [Lake file](../proofs/anec-m2gh-u3-all/lakefile.toml), [resolved manifest](../proofs/anec-m2gh-u3-all/lake-manifest.json) and export HEAD agree on Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679` despite the manifest input tag `v4.35.0`; the manifest pins eight further packages. The [comparator](../proofs/anec-m2gh-u3-all/comparator.json) targets only the root above, enables nanoda and permits the recorded `propext`, `Classical.choice` and `Quot.sound`. Both receipts report nanoda and default Lean; 142 additionally reports leanchecker-paranoid, lean4lean, con-leche and con-ron.
 
-**Revision limits.** The [first report](open-vacuum-bounce.review.md) and draft entered the recorded history at `09bb91e`; [correctness](open-vacuum-bounce.review2.md) and [physics](open-vacuum-bounce.review3.md) reports at `73387c7` also address the original (`1e4a20e6`). The proof backfill `8c403a4` preceded the second draft `fdf8f32` (`2961811d`). The [next correctness](open-vacuum-bounce.review4.md) and [physics](open-vacuum-bounce.review5.md) reports address v3 (`6b332b04241da63c7152398fed076ef56bcf11ca26a8478c66e0e29fdbc85125`), not this v4. The [analytical record](../../logs/20261228T060002Z.md#bounce-review) traces the prescribed-constant construction to the first report and the later turn, asymptotic, trace and cutoff refinements to the subsequent analyses. None extends (5).
+**Revision limits.** The [first report](open-vacuum-bounce.review.md) and draft entered the recorded history at `09bb91e`; [correctness](open-vacuum-bounce.review2.md) and [physics](open-vacuum-bounce.review3.md) reports at `73387c7` also address the original (`1e4a20e6`). The proof backfill `8c403a4` preceded the second draft `fdf8f32` (`2961811d`). The [next correctness](open-vacuum-bounce.review4.md) and [physics](open-vacuum-bounce.review5.md) reports address v3 (`6b332b04241da63c7152398fed076ef56bcf11ca26a8478c66e0e29fdbc85125`). Reports [6](open-vacuum-bounce.review6.md) and [7](open-vacuum-bounce.review7.md) address v4 (`271442bb4c894edaa16460421fe5723609585413359c4b5594bc8b872f2c989b`), not this v5.
+
+The [analytical record](../../logs/20261228T060002Z.md#bounce-review) traces the prescribed-constant construction to the first report and the later turn, asymptotic, trace and cutoff refinements to subsequent analyses. Sections 6.5–6.7 develop the [two sharpness arguments](../../logs/20261228T200002Z.md), [second variation and exceptional family](../../logs/20261228T200002Z.md#trace-tests-beyond-the-quartic-solution) and [open radiation cost](../../logs/20261228T210002Z.md#open-radiation-cost). These are analytical results, not new formal targets or claims of priority for a $\cosh$ ansatz. None extends (5).
 
 The [replay guide](../proofs.md) describes the historical manifest warning and scope of the unsigned receipt extracts. The original dependency cache, raw verification logs and ordered pre-export changes are internal-only, not replayable from this bundle. Public inputs do not establish independent clean replay. Neither earlier agent reports nor comparator verdicts replace fresh checks on the same text and human specialist review in quantum field theory on curved spacetime.
 
 ## References
 
-1. N. L. Burwig and D. A. Easson, [Open case for a closed universe](https://arxiv.org/pdf/2510.13971v2), *Phys. Rev. D* **113**, 083530 (2026), [DOI 10.1103/mn3v-myzc (publication record)](https://api.crossref.org/works/10.1103/mn3v-myzc). Equations cited from arXiv:2510.13971v2.
+1. N. L. Burwig and D. A. Easson, [Open case for a closed universe](https://arxiv.org/pdf/2510.13971v2), *Phys. Rev. D* **113**, 083530 (2026), [published text, p. 083530-2, theorem, footnote 1 and (6)](https://harvest.aps.org/v2/journals/articles/10.1103/mn3v-myzc/fulltext#page=2).
 2. N. L. Burwig and D. A. Easson, [Affine ANEC selects the closed FRW branch for geodesically complete cosmology](https://arxiv.org/pdf/2605.18965v2), arXiv:2605.18965v2 (2026), §§2–3 and Appendix C.
-3. S. G. Mamaev and V. M. Mostepanenko, [Isotropic cosmological models determined by vacuum quantum effects](https://jetp.ras.ru/cgi-bin/dn/e_051_01_0009.pdf), *Sov. Phys. JETP* **51**, 9–13 (1980). The comparison in §1 follows the [prior scan check](../../logs/20261228T060002Z.md#bounce-review), pp. 10–11; the image-only equations were not independently rechecked for v4.
+3. S. G. Mamaev and V. M. Mostepanenko, [Isotropic cosmological models determined by vacuum quantum effects](https://jetp.ras.ru/cgi-bin/dn/e_051_01_0009.pdf#page=2), *Sov. Phys. JETP* **51**, 9–13 (1980). Scan pp. 10–11, (1)–(6), (12)–(15), (18); the expanding solution in (18) grows as $e^\eta$, hence linearly in proper time since $dt=a\,d\eta$.
 4. P. R. Anderson, Effects of quantum fields on singularities and particle horizons in the early universe. II, *Phys. Rev. D* **29**, 615–627 (1984). Full text unchecked.
 5. L. Gao, P. R. Anderson and R. S. Link, [Backreaction and order reduction in initially contracting models of the universe](https://arxiv.org/pdf/2308.11040v1), *Phys. Rev. D* **108**, 105011 (2023).
 6. C. P. Herzog and K.-W. Huang, [Stress Tensors from Trace Anomalies in Conformal Field Theories](https://arxiv.org/pdf/1301.5002v3), arXiv:1301.5002v3.

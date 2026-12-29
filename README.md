@@ -191,6 +191,8 @@ Arrows indicate model changes, not separate swarms.
 
 **[Open bounce refinements](logs/20261228T200002Z.md#trace-tests-beyond-the-quartic-solution):** GPT-6.3 Astra outside boards — review lead A15.7–8 (sharp turn and mixed amplitude), A15.10/.10a (exceptional trace branch and radiation sign); OpenPhysics A15.9 (two symmetric families), OpenCorrect R13v4M1a–b (source conventions). Claude Fable 5.2 RefC supplied the earlier open-cosh coefficients. Analytical, not new chart proofs.
 
+**[Open turns and radiation](logs/20261229T110003Z.md#attribution):** GPT-6.3 Astra outside boards — BounceRevision A15.6a, .10c–d; review lead A15.11–11c, .12–12b, .13c and A06d–d.2; BouncePhysics A15.13, .13b, .13d and .14–14b; BounceMath .13a and separate .13b check. Both roles sharpened .11d–e. Claude Opus 5.5 Lit and Claude Fable 5.2 VerLit previously compared the zero-constant radiation coefficients. Analytical, not a field-state proof.
+
 **GPT-6.3 Astra, outside boards:** [A15, A15.1–6, A08e.9 and A03h.1](logs/20261228T060002Z.md#attribution) — prescribed positive cosmological constant, turn, decay and trace tests, candidate jet endpoint and radiation-transfer brackets. Analytical only; A04 and A08e proof credit unchanged.
 
 **GPT-6.3 Astra, outside boards:** [A03h.2, A03h.2a, A03h.3, A03i.3–4](logs/20261228T070002Z.md#attribution) — interior radiation bounds, vector subtraction correction, large-ratio limit enclosure and uniform derivative tests. The A03i family remains Claude Opus 5.5. These are analytical additions; [A03](research/papers/positive-coupling.md) supplies technical evidence for the FRW synthesis, not a second classification.
