@@ -2,7 +2,7 @@
 
 **Abstract.** For $T,\delta,R>0$, suppose a Euclidean endpoint relation admits displacement at least $T+\delta$ from the origin but at most $T+\delta/4$ from starts of norm at least $R$. Maximizing $L=\|y-rx\|$ on the compact truncation to starts of norm at most $R$, with $r=1+\delta/(2R)$, gives an interior pair supported against the **whole** relation with projected displacement at least $T+\delta/2$. Unit endpoint velocities have scaled mismatch at least $r-1$, even when equal. Under the screen hypotheses below, $L\int_a^b(k_U+k_W)\,dt\le-\delta^2/(2R^2)<0$. At the illustrative $\delta/R=1/2$ the sharp product bound is $-1/8$; no uniform negative bound survives without $L$.
 
-**Analytical application, outside receipt 149.** For one smooth compact flow on all of $\mathbb R^4$ we construct the screens using the full causal relation. In units of length $L_0$, $T=\delta=1$, $R=6$, displacement ceiling $M=2$, $r=13/12$. A complete achronal null line with final affine time speed one has $\int\mathrm{Ric}(K,K)\,d\lambda\le-1/(180L_0)$ in physical units. At $L_0=10^{16}\ell_P$ the curvature and its first two covariant derivatives in the Eulerian frame are simultaneously small in Planck units. Yet for $\mathcal P=\mathrm{Ric}(K,K)$ no finite constant $C_*\ge0$ gives $|d^2\mathcal P/d\lambda^2|\le C_*|\mathcal P|$ pointwise along this line. This failure concerns affine derivatives, not ratios of global suprema. This is a geometry, not a matter realization or quantum state.
+**Analytical application, outside receipt 149.** For a smooth compact flow on all of $\mathbb R^4$ we construct the screens using the full causal relation. In units of length $L_0$, $T=\delta=1$, $R=6$, displacement ceiling $M=2$, $r=13/12$. On a complete achronal null line with final affine time speed one, the screen estimate gives $L_0\mathcal I\le-1/180$ for $\mathcal I=\int\mathrm{Ric}(K,K)\,d\lambda$. Radial comparison sharpens this to $-1/12<L_0\mathcal I<-1/18$ and isolates the causal pair between transverse planes. At $L_0=10^{16}\ell_P$ the Eulerian curvature and first two covariant derivatives have simultaneous Planck-unit bounds $10^{-26},5\cdot10^{-39},2.5\cdot10^{-51}$. Yet no finite $C_*\ge0$ gives $|\mathcal P''|\le C_*|\mathcal P|$ pointwise for the affine contraction $\mathcal P=\mathrm{Ric}(K,K)$. The required Einstein stress is locally Type IV, excluding a single perfect fluid, not every possible source. No matter realization or quantum state is supplied.
 
 ## 1. Statement
 
@@ -22,11 +22,17 @@
 | $E_i,J_i,Z_i,\zeta_i,f,O$ | Parallel vectors, variation fields, spatial parts, control variations, common weight, transverse transport matrix |
 | $\mathcal R,\mathcal P,D_\mu,\Theta$ | Curvature operator, null Ricci contraction, Eulerian frame, symmetric flow gradient |
 | $\mathsf C,\Gamma,N_\pm,\varrho,\chi_{\rm rad}$ | Frame brackets, connection coefficients, axial null directions, spatial radius, radial profile |
-| $\sigma_0,\mathcal Z,\beta,\mathcal I$ | Negative initial axial coordinate, axial trajectory, longitudinal flow derivative there, complete null Ricci integral |
+| $\sigma_0,\mathcal Z,\mathcal H,\beta$ | Negative initial projection, axial comparison trajectory, drift gain, longitudinal flow derivative on the incoming axis |
+| $\Delta_r,\Delta_{\rm crit},\mathcal I,I_{\rm line}$ | Tilt excess, radial transition value, physical complete null Ricci integral, its dimensionless value |
+| $w_{\max},m_{\rm pk},J_{\rm wall},E_{\rm pk}$ | Peak pulse, central unit kernel height, radial gradient cost, magnitude of peak negative slice energy |
+| $\varpi,\mathcal C,\mathcal L,A_{\rm out},A_{\rm in}$ | Reciprocal radius, cutoff in this variable, accumulated speed loss, two edge factors |
 | $D_*,C_*$ | Guaranteed integral deficit magnitude and candidate pointwise relative bound |
 | $\mathsf A,j_0,j_1$ | Frame component array, tensor rank and remaining coordinate derivative order |
 | $L_0,\ell_P,G_N,G,\Lambda,\kappa$ | Length unit, Planck length, Newton constant, Einstein tensor, cosmological constant, gravitational coupling |
 | $\mathcal T,\mathcal Q,\mathcal D$ | Total stress, model term in geometric units, residual |
+| $f_{\rm ax},p_\perp,\mathsf H,\mathsf g,\mathsf E$ | Axial covariant flux, transverse diagonal, mixed Einstein matrix, frame metric, covariant perturbation |
+| $v_*,z_*,\lambda_*,b_*$ | Euclidean-unit candidate eigenvector, axial-plane weight, real eigenvalue, required correction vector |
+| $B_{\rm loc},D_{\rm loc}$ | Absolute coefficient budget for one expanded contraction, derivative bound factor |
 
 Write $V=\mathbb R^3$ with its Euclidean inner product. For $S\subset V\times V$, $p=(x,y)$ and $r\in\mathbb R$, put
 
@@ -247,7 +253,7 @@ $$
 $$
 The second follows by differentiating the time momentum $-\alpha-\boldsymbol b\cdot\boldsymbol P$ and using the first. Both hold with $\boldsymbol P=\boldsymbol\pi$. Thus this is an affine null geodesic with straight tails in direction $e$ and constant time speeds $r,1$ respectively. Since $\|\nabla\chi\|\le5$ (one box bounds $\|m_{1/10}\|_\infty$), $\int\|\mathsf B\|_{\rm op}\,d\tau\le5$. The adjoint bounds $|d\log\alpha/d\tau|$ by $\|\mathsf B\|_{\rm op}$, so $\exp(-5)\le\alpha,\ell\le\exp(5)$. Both tails are affinely infinite.
 
-**Achronality.** For $r=13/12$, §2 gives support on *all* of $S$, independently of hypothesis 4. Given a timelike bypass anywhere on the line, extend along the line at both ends to times bracketing both the bypass and the cuts strictly. From these fixed outer points reduce the spatial speeds slightly on short flat pieces, then propagate the original controls forward and backward respectively to the bypass times. The perturbed bypass endpoints remain timelike related by openness (perturb the ends inside short timelike segments). The resulting causal chain has strict distance slack on each flat leg. Its cut crossings satisfy $e\cdot u<e\cdot x$ and $e\cdot v>e\cdot y$, impossible by (1). Even for another tilt a bypass confined between the cuts is impossible: append legs of duration less than $(R-\|x\|)/2$ so every new launch stays in the truncation and strict improvement contradicts projected maximality. No global support at arbitrary tilts is used.
+**Achronality.** For $r=13/12$, §2 gives support on *all* of $S$, independently of hypothesis 4. Given a timelike bypass anywhere on the line, extend along the line at both ends to times bracketing both the bypass and the cuts strictly. From these fixed outer points reduce the spatial speeds slightly on short flat pieces outside both intervals, then propagate the original controls forward and backward respectively to the bypass times. The perturbed bypass endpoints remain timelike related by openness. The resulting causal chain has strict distance slack on each flat leg. Its cut crossings satisfy $e\cdot u<e\cdot x$ and $e\cdot v>e\cdot y$, impossible by (1). Even for another tilt a bypass confined between the cuts is impossible: append legs of duration less than $(R-\|x\|)/2$ so every new launch stays in the truncation and strict improvement contradicts projected maximality. Global support at other interior winners will follow separately from radial comparison.
 
 **Spacetime versus slab.** The open slab alone cuts off the line at finite affine times. In the full chart every inextendible causal curve crosses each time slice: at a finite time end (7) gives a limiting position and hence continuation. Geodesic completeness, including spacelike directions, needs a separate check. For (8) rescale a nonconstant geodesic so $\|\boldsymbol P\|^2-\alpha^2\in\{-1,0,1\}$. On each excursion $|\alpha|>1$ time is monotone and
 $$
@@ -353,23 +359,39 @@ $$
 $$
 The constant, linear and half-quadratic envelopes from the nearer endpoint integrate to $\ell,\ell^2/4,\ell^3/24$ times the respective suprema. In contrast, $|\mathcal P''|\le C_*|\mathcal P|$ pointwise for any fixed finite $C_*\ge0$ would force zero. Starting from zero data on an interval of length $\Delta$, the supremum is at most $C_*\Delta^2/2$ times itself; choose this factor below one and iterate. Imposing the inequality only where nonzero gives it everywhere by continuity and on open zero sets. Dilation cannot pass **that** relative test.
 
-**Sign on the selected line.** A separate radial argument [11] gives information absent from (10) alone. Return to unit lengths and $r=13/12$. For any unit projection direction $e$, (7) and radial monotonicity give
+**Joint optimization and sign [11,12].** Return to unit lengths. The comparison works for any smooth nonnegative unit-mass pulse supported inside $(0,1)$ and any smooth nonincreasing radial cutoff with the same core and exterior radii. Write $\Delta_r=r-1>0$. For a **fixed** unit projection direction $e$, (7) gives
 $$
  \frac{d}{d\tau}(e\cdot\mathbf x)\le1+w\chi_{\rm rad}(|e\cdot\mathbf x|).
 $$
-Let $\mathcal Z$ solve the equality equation starting at $-\sigma_0=e\cdot x$. The projection stays at or below $\mathcal Z$: the difference satisfies a linear equation with bounded divided-difference coefficient and nonnegative forcing, so a strict loss on a set of positive measure persists to the end. The bound $\mathcal Z(1)+r\sigma_0$ on the projected objective is attained along $n$ by launching at $-\sigma_0 n$ with control $n$. Thus the maximum of $L_r$ is the maximum of this scalar objective over $[-6,6]$ (take $e$ aligned for the upper bound).
+Let $\mathcal Z$ solve the equality equation starting at $-\sigma_0=e\cdot x$, and put $\mathcal H(\sigma_0)=\mathcal Z(1)+\sigma_0-1$. The difference $\mathcal Z-e\cdot\mathbf x$ satisfies a linear equation with bounded divided-difference coefficient and nonnegative forcing. Its integrating factor shows that a loss on a set of positive measure persists to the end. Thus $e\cdot(y-rx)\le1+\mathcal H(\sigma_0)+\Delta_r\sigma_0$.
 
-At $\sigma_0=2$ the gain $\mathcal Z(1)+\sigma_0-1$ is one, its greatest possible value. No smaller $\sigma_0$ wins; smoothness gives zero gain derivative there, so the objective still increases at 2. Zero gain cannot win either since $1+6(r-1)<2$. Hence at a maximum $\sigma_0>2$, $\mathcal Z<0$ throughout the strip and equality forces $e=n$, $\nu=n$ a.e. by positive gain. The transverse offset is constant. At an interior maximum differentiation in $\sigma_0$ gives
+Attainment uses a **new choice $e=n$**, launch $-\sigma_0 n$ and control $n$. For example at $e=-n$, $\sigma_0=2$, drift projects nonpositively, giving at most $1+2\Delta_r$ instead of $2+2\Delta_r$. Taking the aligned direction for the upper bound and the axial choice for the lower gives the joint identity
+$$
+ \max_{K_6}L_r=\max_{(x,y)\in K_6,\ \|e\|=1}e\cdot(y-rx)
+ =1+\max_{-6\le\sigma_0\le6}\{\mathcal H(\sigma_0)+\Delta_r\sigma_0\}.
+$$
+We have $0\le\mathcal H\le1=\mathcal H(2)$, so no smaller depth wins; smoothness gives $\mathcal H'(2)=0$, so 2 itself loses. From depth four onward the ray never enters the wall during the pulse and the gain is zero. At **any interior winner**, comparison with depth six gives $\mathcal H\ge\Delta_r(6-\sigma_0)>0$. Thus $2<\sigma_0<4$, and the displacement projects to $1+\mathcal H>1$. This excludes every exterior dominator even at a boundary tie, by the actual unit tail cap of §4.1. The maximality argument of §2 and bypass argument of §4.2 now give global support and achronality at every such winner.
+
+In fact the boundary maximum is $1+6\Delta_r$. Comparing it with the scalar objective shows that all winners are interior below $\Delta_{\rm crit}=\max_{[2,4]}\mathcal H(\sigma_0)/(6-\sigma_0)$, both kinds occur at equality and none is interior above. The quotient increases at 2 and vanishes at 4, hence $1/4<\Delta_{\rm crit}<1/2$. This is a profile-dependent transition, not the universal threshold in §3.
+
+At an interior winner $\mathcal Z<0$ throughout the strip since travel is at most two. Equality requires $e\cdot\nu=1$ a.e. and $e=n$ by positive gain, so the transverse offset is constant. Differentiation in $\sigma_0$ gives
 $$
  r=-\partial_{\sigma_0}\mathcal Z(1)=\exp\!\left(\int_0^1\beta\,d\tau\right),\qquad
  \beta=-w\chi_{\rm rad}'(|\mathcal Z|)\ge0 .
 $$
-Thus $\beta>0$ on an interval, where a nonzero offset would strictly reduce the flow, contradicting equality. The selected line is axial, $K=\alpha N_+$, and (12) gives $\mathcal P=-2\alpha^2\beta/|\mathcal Z|\le0$ on the strip and zero on the tails. In fact $\dot\alpha=-\alpha\beta$ by (8), so $\int_0^1\alpha\beta\,d\tau=r-1$. Since the strict drop lies in $2<|\mathcal Z|<3$, restoring lengths yields
+Thus $\beta>0$ on an interval, where a nonzero offset would strictly reduce the flow, contradicting equality. The line is axial, $K=\alpha N_+$, and (12) gives $\mathcal P=-2\alpha^2\beta/|\mathcal Z|\le0$ on the strip and zero on the tails. In fact $\dot\alpha=-\alpha\beta$ by (8), so $\int_0^1\alpha\beta\,d\tau=\Delta_r$. The strict drop lies in $2<|\mathcal Z|<3$. Hence $-\Delta_r<I_{\rm line}:=L_0\mathcal I<-2\Delta_r/3$; at $r=13/12$ this reads
 $$
  -\frac1{12L_0}<\mathcal I:=\int_{\mathbb R}\mathcal P\,d\lambda
  =-\frac2{L_0}\int_0^1\frac{\alpha\beta}{|\mathcal Z|}\,d\tau
  <-\frac1{18L_0}. \tag{13}
 $$
+Since $1\le\alpha\le r$, the physical affine cut length is in $[L_0/r,L_0]$. The nearer-end envelopes above and (13) force
+$$
+ \|\mathcal P\|_\infty>\frac1{18L_0^2},\qquad
+ \|\mathcal P'\|_\infty>\frac2{9L_0^3},\qquad
+ \|\mathcal P''\|_\infty>\frac4{3L_0^4}.
+$$
+These lower bounds decay under dilation. Neither the comparison nor the bounds require uniqueness of the maximizing depth.
 
 ### 4.5 Energy interpretation [Analytical]
 
@@ -388,23 +410,104 @@ The tails contribute zero; there is no model-independent numerical floor for thi
 
 **Conservation is separate.** For the full tensor law with constant $\Lambda$, smooth $\kappa(\tau)>0$ and separately conserved $\mathcal T$, the contracted Bianchi identity requires $\mathcal T(\nabla\kappa,\cdot)=0$. Since $\nabla\tau=-D_0$, a nonzero derivative requires the entire Eulerian row to vanish on that slice. The flat exterior then forces $\Lambda=0$, while (11) is strictly negative somewhere on every slice with $w>0$. Thus the coupling must be constant on each connected active interval, and everywhere if $\Lambda\ne0$. A null contraction alone gives no such conservation statement.
 
-For a zero-model benchmark set $\Lambda=0$, scalar, spinor and vector counts all zero and finite curvature counterterms zero. Then $\mathcal Q=0$ in either species-count convention, $\mathcal D=G-\mathcal Q=G$ is a **residual**, and (11) divided by $8\pi\ell_P^2L_0^2$ gives the required physical density from the unit profile. The compact shift is **not** a vacuum solution. No nonzero field content, subtraction scheme, state or variable effective coupling is deduced. With an unspecified model in geometric units, residual NEC would require $\mathcal Q(K,K)\le G(K,K)<0$ wherever $\mathcal P<0$, not a norm inequality.
+For a zero-model benchmark set $\Lambda=0$, scalar, spinor and vector counts all zero and finite curvature counterterms zero. Then $\mathcal Q=0$ in either species-count convention, $\mathcal D=G-\mathcal Q=G$ is a **residual**, and (11) divided by $8\pi\ell_P^2L_0^2$ gives the required physical density from the unit profile. The transverse mean-value witness gives $-10^{-32}\ell_P^{-4}/(8\pi)$ at the stated large scale; the stress integral $\mathcal I/\kappa$ has units of inverse length cubed. The compact shift is **not** a vacuum solution. No nonzero field content, subtraction scheme, state or variable effective coupling is deduced.
+
+**No single perfect fluid [12–14].** On an active axial drop, (11) and the sum and difference of (12) give $G_{00}=G_{11}=0$ and $G_{01}=f_{\rm ax}=w\chi_{\rm rad}'(\varrho)/(\varrho L_0^2)<0$, using orthonormal components and unit-profile arguments. Rotational invariance eliminates transverse cross terms and gives a common transverse diagonal $p_\perp$. Raising the first index gives
+$$
+ \mathsf H=G^\mu{}_\nu=
+ \begin{pmatrix}0&-f_{\rm ax}\\ f_{\rm ax}&0\end{pmatrix}\oplus p_\perp I_2 .
+$$
+The pair $\pm i f_{\rm ax}$ makes this Hawking–Ellis Type IV; every real eigenvector is spacelike. Adding $\Lambda g$ shifts the mixed eigenvalues by $\Lambda$ and dividing by positive $\kappa$ preserves the nonreal pair. A perfect fluid always has a timelike eigenvector, regardless of the sign of its pressure. Moreover the unit observer $\cosh(t)D_0+\sinh(t)D_1$ measures $(f_{\rm ax}\sinh(2t)-\Lambda)/\kappa$, unbounded below under boosts at this event. This is not a proof of nonexistence of other conserved or quantum sources.
+
+**Local stability, not dynamics.** The isolated nonreal pair persists under small real symmetric covariant perturbations, hence also in an open spacetime neighborhood. A Lorentz-self-adjoint operator with such a pair has no timelike eigenvector: its orthogonal complement would be positive definite and invariant. For a nonreal eigenvalue $\lambda_{\rm c}$ and eigenvector $v_{\rm c}$, self-adjointness already forces $(\lambda_{\rm c}-\bar\lambda_{\rm c})g(v_{\rm c},\bar v_{\rm c})=0$ by complex bilinear extension. This orthogonality is not a separate tuning condition.
+
+More precisely, in this **fixed frame** take the Euclidean operator norm of a real symmetric covariant perturbation $\mathsf E$ to $G$, with $\mathsf g=\operatorname{diag}(-1,1,1,1)$. The infimum needed for $\mathsf H+\mathsf g\mathsf E$ to admit a timelike eigenvector is
+$$
+ \min\!\left\{|f_{\rm ax}|,\sqrt{f_{\rm ax}^2/2+p_\perp^2/4}\right\}. \tag{14}
+$$
+Indeed for a Euclidean-unit timelike candidate $v_*$, $z_*=v_{*0}^2+v_{*1}^2>1/2$. A real eigenvalue $\lambda_*$ requires $\mathsf E v_*=\mathsf g(\lambda_* I-\mathsf H)v_*=:b_*$. Thus
+$$
+ \|\mathsf E\|_{\rm op}^2\ge\|b_*\|^2
+ =(f_{\rm ax}^2+\lambda_*^2)z_*+(p_\perp-\lambda_*)^2(1-z_*)
+ \ge f_{\rm ax}^2z_*+p_\perp^2z_*(1-z_*).
+$$
+The last polynomial is concave, so its infimum is at an endpoint of $[1/2,1]$. For each $1/2<z_*\le1$ choose $v_*=(\sqrt{z_*},0,\sqrt{1-z_*},0)$ and $\lambda_*=p_\perp(1-z_*)$. A reflection normal to $v_*-b_*/\|b_*\|$ sends $v_*$ to $b_*/\|b_*\|$ (use the identity if equal). Scaling it by $\|b_*\|$ attains the directional cost with a symmetric matrix. The endpoint $1/2$ is only a timelike limit. This is distance to a rest frame, not to a perfect fluid or a field solution.
+
+**Conditional local contraction test [12].** Residual NEC requires $\mathcal Q(N_+,N_+)\le G(N_+,N_+)$, not a norm comparison. Suppose this model contraction consists **only** of $\ell_P^2$ times products of two curvature components or components of $\nabla^2\mathcal R$, with absolute coefficient sum at most $B_{\rm loc}$ **after** expanding all contractions in the Eulerian frame. For the specified pulse §4.4 gives
+$$
+ |\mathcal Q(N_+,N_+)|\le B_{\rm loc}D_{\rm loc}\ell_P^2/L_0^4,\qquad
+ D_{\rm loc}=749568\cdot4672\cdot3520>749568^2.
+$$
+Since $\int_0^1\beta\,d\tau=\log r$ and the pulse occupies at most $26/32$ of the interval, somewhere on the selected line $-L_0^2G(N_+,N_+)>2(32/26)\log r/3$ by (12). This uses $N_+$, not the affinely scaled $K$. At $r=13/12$, $L_0/\ell_P=10^{16}$, residual NEC there requires
+$$
+ B_{\rm loc}>\frac{2(32/26)\log(13/12)}{3D_{\rm loc}}10^{32}>5.32\cdot10^{17}.
+$$
+
+Global residual NEC imposes a stronger test at $\tau=1/2$, radius $5/2$ on axis, not necessarily on that ray. Let $m_{\rm pk}=m_1(0)$ for the unit-width kernel of §4.1. The four-box cumulative distribution on $[-4,0]$ is $((t+4)^4-4(t+2)_+^4)/384$ by simplex volume minus the four single-face excesses. Differentiate, reflect and average against $\psi_1$: $m_{\rm pk}$ is the average of $(32-12t^2+3|t|^3)/96$ under this mollifier. It exceeds $115/384$, the uniform average on $[0,1]$, because the polynomial there and the mollifier are both strictly decreasing (integrate the product of their differences over the unit square). Centered box averaging preserves even decrease by differentiation at the two edges. Thus $|\chi_{\rm rad}'|$ peaks at $10m_{\rm pk}$, and the **attained** minimum of $L_0^2 G_{00}$ is $-100m_{\rm pk}^2$ on the transverse equator at the same time and radius, not the loose $-25$. On the **axis** instead, (12) gives $-L_0^2G(N_+,N_+)=16m_{\rm pk}>115/24$, so
+$$
+ B_{\rm loc}>\frac{115}{24D_{\rm loc}}10^{32}>3.88\cdot10^{19}.
+$$
+Both tests are necessary only for the stated local ansatz. Neither threshold is a species count, a sufficient condition, or a bound on nonlocal, lower-order or independent state contributions.
 
 | Object on the full indicated domain | NEC | WEC | DEC | SEC |
 |---|---|---|---|---|
 | Scalar relations and fluxes | undefined | undefined | undefined | undefined |
 | Stipulated $\mathcal Q=0$ in either geometry | saturated | saturated | saturated | saturated |
 | Flat control $G$, zero stress and zero-model residual | saturated | saturated | saturated | saturated |
-| Compact shift $G$ and zero-model residual | fails | fails | fails | fails |
+| Isolated left-side $\Lambda g$ in either metric | saturated | iff $\Lambda\le0$ | iff $\Lambda\le0$ | iff $\Lambda\ge0$ |
+| Compact shift $G$, $G+\Lambda g$ and zero-model residual | fails | fails | fails | fails |
 | Required compact-shift total $\mathcal T$ under the stated law | fails | fails | fails | fails |
 | Unspecified model $\mathcal Q$ and corresponding residual $\mathcal D$ | unknown | unknown | unknown | unknown |
 | Physical stress without a sourcing law | unknown | unknown | unknown | unknown |
 
 A negative null contraction somewhere follows from (10); WEC and SEC imply NEC by a null limit, DEC implies WEC. These are failures of global conditions, not negativity everywhere. No residual NEC witness, self-consistent semiclassical ANEC counterexample, cosmology or propulsion result follows.
 
+### 4.6 Two finite-budget gaps [Analytical]
+
+For the radial class of §4.4 take **an interior winner** and $w_{\max}=\max w$. In the zero-model constant-coupling benchmark, integrating (11) with transverse angular factor $8\pi/3$ gives the magnitude of the most negative Eulerian slice integral:
+$$
+ E_{\rm pk}=\frac{L_0 w_{\max}^2 J_{\rm wall}}{12G_N},\qquad
+ J_{\rm wall}=\int_2^3 \varrho^2(\chi_{\rm rad}'(\varrho))^2\,d\varrho .
+$$
+This energy has inverse-length units. It is not ADM mass or an apparatus cost. With $\varpi=1/\varrho$ and $\mathcal C(\varpi)=\chi_{\rm rad}(1/\varpi)$, $J_{\rm wall}=\int_{1/3}^{1/2}(\mathcal C')^2\,d\varpi>6$ by Cauchy–Schwarz: the unit rise over width $1/6$ cannot have constant slope at smooth flat joins. At $w_{\max}=2$ the signed peak is below $-2L_0/\ell_P^2$, growing in magnitude under dilation at fixed shape.
+
+The same budget separates the selected line from **both** edges in §4.4 [12]. Along it $\varpi=1/|\mathcal Z|$ increases with $\dot\varpi=\varpi^2(1+w\mathcal C)$. In this paragraph primes denote $\varpi$ derivatives. Put $\mathcal L=r-\alpha$ on the visited wall and extend by zero before it and by $\Delta_r$ after it, setting $w=0$ on unvisited portions. This loses no speed change: $\beta$ vanishes off the wall and near both cuts. With integrals over the whole reciprocal wall,
+$$
+ \mathcal L'=\frac{\alpha w\mathcal C'}{1+w\mathcal C},\qquad
+ I_{\rm line}=-2\int\varpi\,d\mathcal L,\qquad
+ [\alpha(1+w_{\max}\mathcal C)]'
+ =\frac{\alpha(w_{\max}-w)\mathcal C'}{1+w\mathcal C}\ge0 ,
+$$
+where $\alpha=r-\mathcal L$ on the extension. The endpoint values $r,1+w_{\max}$ imply
+$$
+ \mathcal C\ge\frac{\mathcal L}{w_{\max}\alpha},\qquad
+ 1-\mathcal C\ge\frac{(1+w_{\max})(\Delta_r-\mathcal L)}{w_{\max}\alpha}.
+$$
+Integration by parts expresses the dimensionless outer and inner gaps as $2\int(\Delta_r-\mathcal L)\,d\varpi$ and $2\int\mathcal L\,d\varpi$. For each square-root weight $h_*=\sqrt{\Delta_r-\mathcal L}$ or $\sqrt{\mathcal L}$, Cauchy–Schwarz gives $J_{\rm wall}\int h_*^2\,d\varpi>(\int h_*\,d\mathcal C)^2$. Equality would force $\mathcal C'$ proportional to $h_*$ by a nonzero constant even at the edge where the slope vanishes but the weight is positive.
+
+For the decreasing weight integrate by parts against $\mathcal C$; for the increasing one use $-(1-\mathcal C)$. The boundary products vanish. Insert the respective lower bounds above and integrate back, using $d(\mathcal L/\alpha)=r\,d\mathcal L/\alpha^2$ and $-d((\Delta_r-\mathcal L)/\alpha)=d\mathcal L/\alpha^2$. This Stieltjes argument allows plateaus. Substituting the speed loss $t$ gives the two factors
+$$
+ \begin{aligned}
+ A_{\rm out}&=r\int_0^{\Delta_r}\frac{\sqrt{\Delta_r-t}}{(r-t)^2}\,dt
+ =r\arctan\sqrt{\Delta_r}-\sqrt{\Delta_r},\\
+ A_{\rm in}&=(1+w_{\max})\int_0^{\Delta_r}\frac{\sqrt t}{(r-t)^2}\,dt
+ =(1+w_{\max})\left(\sqrt{\Delta_r}-\frac{\operatorname{artanh}\sqrt{\Delta_r/r}}{\sqrt r}\right),
+ \end{aligned}
+$$
+by substituting the respective square roots. Thus
+$$
+ -2\Delta_r/3-I_{\rm line}>\frac{2A_{\rm out}^2}{w_{\max}^2J_{\rm wall}},\qquad
+ \Delta_r+I_{\rm line}>\frac{2A_{\rm in}^2}{w_{\max}^2J_{\rm wall}}. \tag{15}
+$$
+Each controls **only its own edge**. Together they exclude both limits at fixed tilt and bounded $w_{\max}^2J_{\rm wall}$. Divide each gap by $L_0$ for physical Ricci integrals. Smooth strictness does not prove a larger uniform constant or optimality. Without a common budget the two limits are approached separately at $\Delta_r=1/12$ by concentrating the smooth radial drop near one edge: the optimizer remains interior and the reciprocal-radius moment is squeezed to that edge. Such narrowing does not preserve the derivative estimates for (6).
+
 ## 5. Comparisons
 
-The Hessian [1] is elementary; the point here is using one scale for both competitor exclusion and velocity mismatch. Olum [2] requires geodesically generated spacelike surfaces isolating one causal pair, and uses genericity and the negative Ricci term in the expansion equation. Projection ties in (1) need not isolate a pair.
+The Hessian [1] is elementary; the point here is using one scale for both competitor exclusion and velocity mismatch. Abstract support (1) permits projection ties. Olum [2] requires geodesically generated spacelike surfaces isolating one causal pair, and uses path genericity and the negative Ricci term in the expansion equation.
+
+**The actual pulse meets this stronger isolation test [12].** Take the entire transverse planes at the cuts through the selected events, fixing only the two axial coordinates. For any connecting causal arc, projection onto $n$ starts at the same axial value and must reach the same final value as $\mathcal Z$. By §4.4 no positive-measure loss is possible. Thus $\nu=n$ a.e., the transverse offset is constant, and the open interval of strict axial drop rules out any nonzero offset. This proves uniqueness of the pair and of the connecting arc up to parametrization, without truncating the planes or assuming uniqueness of the optimal depth. Small disks in these planes contain their straight radial spacelike geodesics because the collars are flat. These are Olum's Condition 1(i–ii), not a consequence of (1) alone.
+
+At an active drop the null Ricci trace is nonzero, hence some transverse tidal component is nonzero. Contracting the outer slots of $K_{[a}R_{b]cd[e}K_{f]}K^cK^d$ with a complementary null vector pairing to $-1$ with $K$, and the other free slots with transverse vectors, recovers that component up to sign and a nonzero factor. This gives genericity **on the path**, not on all null geodesics: some stay entirely in the flat exterior. The comparison with [2] is the normalized complete-line estimate with zero tails, not a new qualitative WEC obstruction.
 
 Gao and Wald [3] assume null convergence and null genericity in both theorems. Their Theorem 1 adds null geodesic completeness: given a compact region, there is a larger compact set such that if **both** events lie outside it and the second is causally but not chronologically to the future of the first, every connecting causal curve avoids the original region. Theorem 2 instead assumes a smooth conformal completion with timelike boundary, strong causality and compact causal diamonds in the completion. For a boundary point and a point on the relative boundary of its interior-reachable set, connecting causal curves stay on the conformal boundary. This is not a second general null-completeness hypothesis or a comparison of two finite cuts.
 
@@ -412,12 +515,9 @@ Graham and Olum [4] order arrivals and departures at null infinity in a simply c
 
 Santiago, Schuster and Visser [7] write the same metric with their **flow** equal to $\boldsymbol b$, explicitly minus their ADM shift after (2.1). Their symmetric gradient is $\Theta$ and their Eulerian density is (11) divided by $8\pi$ for $G_N=1$. It does not by itself locate an achronal line or give its integrated cost. We instantiate the control route of [8] for (6), not a general stability, distinct-line or priority claim.
 
-Lobo and Visser [9] tie the velocity to a moving center; (6) has a fixed center. With their axis relabeled 1 and $G_N=1$, their (15) agrees locally with (12) divided by $8\pi$ at matching spatial jets. Their (16) averages **directions**, cancelling the transverse Laplacian, not averaging along a geodesic. Their (13) is a spatial integral, not ADM mass. Indeed integrating (11) in the zero-model benchmark gives
-$$
- \int_{\tau=\mathrm{const}}\mathcal T(D_0,D_0)\,d{\rm vol}
- =-\frac{L_0 w^2}{12\ell_P^2}\int_2^3(\chi_{\rm rad}'(\varrho))^2\varrho^2\,d\varrho ,
-$$
-using unit-profile arguments and angular integral $8\pi/3$ for the transverse fraction. Cauchy–Schwarz gives radial integral at least $1/\int_2^3\varrho^{-2}d\varrho=6$, strictly greater since a smooth flat join excludes a derivative proportional to $\varrho^{-2}$. At peak the slice energy is below $-2L_0/\ell_P^2$ despite the small local amplitudes at large $L_0$.
+Lobo and Visser [9] tie the velocity to a moving center; (6) has a fixed center. With their axis relabeled 1 and $G_N=1$, their (15) agrees locally with (12) divided by $8\pi$ at matching spatial jets. Their (16) averages **directions**, cancelling the transverse Laplacian, not averaging along a geodesic. Their (13) gives the signed slice integral of §4.6 at matching instantaneous amplitude. Bobrick and Martire [15] optimize the same radial quadratic functional with decay at infinity, obtaining an inverse-radius tail, not a smooth finite wall or a constraint on a selected affine line.
+
+Martín–Moruno and Visser [13] give the Type IV block with contravariant flux $-f_{\rm ax}$ in our notation. The transverse pressure need not vanish here; we do not identify the tensor with their stripped core. Rodal [14] uses the minus-flow metric and reports Type IV numerically on an Alcubierre axial cut. An all-radii description cannot apply in our flat regions. For real symmetric stress perturbations we agree with [13, §5], not the instability inference in [14, §4.1.2]: the conjugate orthogonality there is automatic, as shown in §4.5. Neither the local spectral statement nor (14) establishes dynamical stability of a source.
 
 Le [10] uses $G=8\pi\mathcal T$ in geometric units. Table 8(a) gives numerical finite-window geodesic integrals, with initial Eulerian frequency one by (35); neither omitted tail is bounded there. Table 8(b) instead projects null directions along coordinate paths, not necessarily their tangents. Neither diagnostic is a complete-line bound. Here both tails are exactly flat, the **final** frequency is one, and changing to initial-unit frequency on this same line divides (13)'s integral by $r$. The metrics and searches differ; this normalization check is not a comparison of numerical minima.
 
@@ -429,13 +529,17 @@ In the [project archive](../proofs/achronal-endpoint-deficit/), [Challenge](../p
 * Main SHA-256: `6ce5a566ea45863a6bb99208d3ed2d712bf9a5e65da622e9318ba7449c466d61`
 * Prior manuscript v3 SHA-256: `cdbfa91a293cefd0417bcf8584ae4b7bac9d7c76b01a9bfef9fcaf347329302d`
 * Prior manuscript v4 SHA-256: `4727c47b4fcbb55ceab744cda69ff3fcc0510b6b9b754403fbaef5dac244dc7c`
+* Prior manuscript v5 SHA-256: `8e0acb887453dcc76d1d29b1020a6b4eee29ee887a9465a39aa0b3dc78781cd3`
 * Receipt file SHA-256: `2364ea3e0b791efc999f1da8ee7b5a43f89309e699e3ff6e8201242a1db0df4e`
 
-**Order and access.** On 12 December 2026 UTC, [agent report 2](endpoint-deficit.review2.md) records creation 05:56:51 → submission **186** 06:00:47 (zero errors/sorries; `propext`, `Classical.choice`, `Quot.sound`) → [receipt **149**](../proofs/achronal-endpoint-deficit/receipts.json) 06:00:52–06:01:52, `plain`, `accepted`, exit 0, reported `nanoda` and `lean-default`. The `sorry` belongs to the frozen statement at line 66. Public order: [06:17:31 v1 `a7f5001c` and first report](https://github.com/benbromhead/alcubierre_metric/commit/6d93a11d64c2200623842ef7c4efa9b20094d338) → [08:25:07 reports 2–3 on v1](https://github.com/benbromhead/alcubierre_metric/commit/73387c733b9058afaade6408544d7c2d2ec32cac) → [09:11:40 joint statement/proof backfill](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/achronal-endpoint-deficit) → [19:14:16 v2 `8dc0118a`](https://github.com/benbromhead/alcubierre_metric/commit/fdf8f323260ff7f56a8db2a3943a09c16c9a701b) (no matched review pair) → [13 December 06:19:18 v3 `cdbfa91a`, reports 4–5](https://github.com/benbromhead/alcubierre_metric/commit/eb79c1fb37feda5a49d209203fc367d55c52df20) → [28 December v4 `4727c47b`, reports 6–7](../../logs/20261228T160002Z.md#endpoint-review) → this v5.
+**Order and access.** Internal read-only status and the export give, on 12 December 2026 UTC, creation 05:56:51 → submission **186** 06:00:47 (zero errors/sorries; `propext`, `Classical.choice`, `Quot.sound`) → [receipt **149**](../proofs/achronal-endpoint-deficit/receipts.json) 06:00:52–06:01:52, `plain`, `accepted`, exit 0, reported `nanoda` and `lean-default`. The submitted root matches the archived Main. The `sorry` belongs to the frozen statement at line 66. Public revision order, UTC:
 
-The [first report](endpoint-deficit.review.md) records the equality family, report 2 the tie argument and [report 3](endpoint-deficit.review3.md) the flat control; these records do not establish first authorship. [Report 4](endpoint-deficit.review4.md) gave the projection infimum; [report 5](endpoint-deficit.review5.md) tested the index sign and affine derivative bounds. Both flagged constant coupling. The v4 pulse construction and the review lead's radial selection and sign argument are recorded in [11]. [Report 6](endpoint-deficit.review6.md) and [report 7](endpoint-deficit.review7.md) identify the rank/order error in v4; report 7 also derives the directional, slice and conservation checks. None of these analytical additions changes the receipt. No prior review transfers.
+* 12 December [06:17:31 v1 `a7f5001c` and first report](https://github.com/benbromhead/alcubierre_metric/commit/6d93a11d64c2200623842ef7c4efa9b20094d338) → [08:25:07 reports 2–3 on v1](https://github.com/benbromhead/alcubierre_metric/commit/73387c733b9058afaade6408544d7c2d2ec32cac) → [09:11:40 joint statement/proof backfill](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/achronal-endpoint-deficit) → [11:11:33 revision `2241023`](https://github.com/benbromhead/alcubierre_metric/tree/224102343a2c39b59572ab8c65d300fd08bbb081/research/proofs/achronal-endpoint-deficit) → [19:14:16 v2 `8dc0118a`](https://github.com/benbromhead/alcubierre_metric/commit/fdf8f323260ff7f56a8db2a3943a09c16c9a701b), [missing both reviews](../../logs/029-draft-and-request-reconciliation.md#L13), [HOLD-EXCLUDE](../../logs/003-review-requests.md#L45).
+* [13 December 06:19:18 v3 `cdbfa91a`, reports 4–5](https://github.com/benbromhead/alcubierre_metric/commit/eb79c1fb37feda5a49d209203fc367d55c52df20), [application held](../../logs/049-review-endpoint-deficit.md) → [28 December 16:28:42 v4 `4727c47b`, reports 6–7](https://github.com/benbromhead/alcubierre_metric/commit/6fc3975a895d0803188042586b14d4a786ed36bb), [derivative estimate challenged](../../logs/20261228T160002Z.md#endpoint-review) → [29 December 07:23:17 v5 `8e0acb88`, reports 8–9](https://github.com/benbromhead/alcubierre_metric/commit/78c05c7447f9f5e2a3af2891193a6b5d389963e4), [projection and source questions open](../../logs/20261229T070002Z.md#endpoint-review) → this revision, v6.
 
-All nine archive files matched public bytes at backfill, [revision `2241023`](https://github.com/benbromhead/alcubierre_metric/tree/224102343a2c39b59572ab8c65d300fd08bbb081/research/proofs/achronal-endpoint-deficit) and [v3](https://github.com/benbromhead/alcubierre_metric/tree/eb79c1fb37feda5a49d209203fc367d55c52df20/research/proofs/achronal-endpoint-deficit). `SHA256SUMS` and the receipt cover seven inputs including the Mathlib-only `src/Statements.lean`. `comparator.json` targets only `Arrival.advance` in Challenge/Main with those three permitted axioms and nanoda enabled. The receipt reports run-file config and matched build sidecar. Lean is `leanprover/lean4:v4.35.0`; the [manifest](../proofs/achronal-endpoint-deficit/lake-manifest.json) resolves plausible `dfa4f381`, LeanSearchClient `d6b4c7be`, importGraph `a41f0e9a`, proofwidgets `df72b022`, aesop `4a174c49`, Qq `dce0ad79`, batteries `66e46918`, Cli `c24fe607`. Mathlib `inputRev` tag `v4.35.0` differs from the Lake request (historical warning), but resolved `rev`, Lake pin and export-time HEAD agree at `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+The [first report](endpoint-deficit.review.md) records the equality family, [report 2](endpoint-deficit.review2.md) the tie argument and [report 3](endpoint-deficit.review3.md) the flat control; these records do not establish first authorship. [Report 4](endpoint-deficit.review4.md) gave the projection infimum; [report 5](endpoint-deficit.review5.md) tested the index sign and affine derivative bounds. Both flagged constant coupling. The earlier control route [8] precedes Interacting's Euclidean formalization and FreshVerify's check. The v4 pulse specialization by ShiftAuthor and the review lead's radial argument are recorded in [11]. [Report 6](endpoint-deficit.review6.md) and [report 7](endpoint-deficit.review7.md) identify the rank/order error in v4; report 7 also derives the directional, slice and conservation checks. [Report 8](endpoint-deficit.review8.md) gives the counterprojection, support and strictness checks; [report 9](endpoint-deficit.review9.md) gives the disks, mixed block and local model test. The review lead's two penalties, plane extension, distance and refined coefficient bounds are recorded in [12]. Both reports distinguish the two one-sided gaps. No analytical addition changes the receipt, and no prior review transfers.
+
+All nine archive files matched public bytes at backfill, `2241023`, v3, v4 and [v5](https://github.com/benbromhead/alcubierre_metric/tree/78c05c7447f9f5e2a3af2891193a6b5d389963e4/research/proofs/achronal-endpoint-deficit). [Checksums](../proofs/achronal-endpoint-deficit/SHA256SUMS) and the receipt cover seven inputs including the Mathlib-only `src/Statements.lean`. The [comparator](../proofs/achronal-endpoint-deficit/comparator.json) targets only `Arrival.advance` in Challenge/Main with those three permitted axioms and nanoda enabled. The receipt reports run-file config and matched build sidecar. Lean is `leanprover/lean4:v4.35.0`; the [manifest](../proofs/achronal-endpoint-deficit/lake-manifest.json) resolves plausible `dfa4f381`, LeanSearchClient `d6b4c7be`, importGraph `a41f0e9a`, proofwidgets `df72b022`, aesop `4a174c49`, Qq `dce0ad79`, batteries `66e46918`, Cli `c24fe607`. Mathlib `inputRev` tag `v4.35.0` differs from the Lake request (historical warning), but resolved `rev`, Lake pin and export-time HEAD agree at `56a005855ea17e0b0958f73ec801ae140b0a1679`. Package configurations at all nine pins were publicly accessible.
 
 Public inputs are not an authenticated challenge-first history. Original logs, exact historical imports, checker builds and pre-backfill revisions remain internal-only or unavailable; the historical run is not independently replayable from this extract. See the [replay guide and limits](../proofs.md). No clean replay, paranoid run or human review is claimed. Retain as an internal helper with an analytical example. Independent clean replay, separate correctness and physical-relevance reviews of the same revision and human QFT-on-curved-spacetime specialist review are required before submission.
 
@@ -455,10 +559,18 @@ Public inputs are not an authenticated challenge-first history. Original logs, e
 
 [7] J. Santiago, S. Schuster and M. Visser, [*Generic warp drives violate the null energy condition*](https://arxiv.org/html/2105.03079v2), §2 (2.1), (2.3), §3 (3.2), (3.19), §4 (4.1).
 
-[8] P07f.1, [earlier analytical result](../../logs/009-hourly-reconciliation-2026-12-12-utc-posts-10221239.md#L49-L53) and [construction record](../../logs/041-hourly-findings-posts-38453871.md#L45-L51): TimeTransfer 235/1094 §§1–3, JointEnergy 236/1099 §§1–2, CheckRoutes 237/1127. Internal attribution via these records; original attachments not independently checked. The specialized proof is given in §§4.1–4.3.
+[8] P07f.1, [earlier analytical result](../../logs/009-hourly-reconciliation-2026-12-12-utc-posts-10221239.md#L49-L53) and [construction record](../../logs/041-hourly-findings-posts-38453871.md#L45-L51): TimeTransfer 235/1094 §§1–3, JointEnergy 236/1099 §§1–2, CheckRoutes 237/1127. The current provenance review reports recovered internal copies matching both recorded note hashes (`48ee7fa4…`, `e737f68c…`), not publicly authenticated attachments. No authenticated standalone 237 artifact established. The specialized proof is given in §§4.1–4.3.
 
 [9] F. S. N. Lobo and M. Visser, [*Fundamental limitations on “warp drive” spacetimes*](https://arxiv.org/html/gr-qc/0406083v2#S2.E13), §II (1)–(2), §II.1 (4)–(5), (10)–(13), (15)–(16).
 
 [10] A. T. Le, [*Observer-robust energy condition verification for warp drive spacetimes*](https://arxiv.org/html/2602.18023v6#S3.SS5), (8), §3.5 (35), [Table 8(a–b)](https://arxiv.org/html/2602.18023v6#S3.T8).
 
-[11] [Analytical pulse record](../../logs/20261228T160002Z.md#which-line-is-selected), P07f.7–11 (construction, projection and wall integral), .11a and .15 (conservation and directions); [attribution](../../logs/20261228T160002Z.md#attribution). Internal analytical evidence, not a formal proof.
+[11] [Analytical pulse record](../../logs/20261228T160002Z.md#which-line-is-selected), P07f.7–13 (construction, projection, wall integral, kernel and slice cost), .11a and .15 (conservation and directions); [attribution](../../logs/20261228T160002Z.md#attribution). Internal analytical evidence, not a formal proof.
+
+[12] [Two wall penalties](../../logs/20261229T070002Z.md#two-different-costs-of-approaching-the-wall-limits), P07f.14a–b; [further checks](../../logs/20261229T070002Z.md#further-checks-on-the-selected-line), .9b, .10c, .14c, .17–17a; [source tests](../../logs/20261229T070002Z.md#what-could-source-the-pulse), .18–19a; [subsequent assessment](../../logs/20261229T080002Z.md#incoming-endpoint-evidence). Analytical records only.
+
+[13] P. Martín–Moruno and M. Visser, [*Essential core of the Hawking–Ellis types*](https://arxiv.org/html/1802.00865v2), §2 (21)–(24), §5 conclusion after the perturbation examples.
+
+[14] J. Rodal, [*A Warp Drive with Predominantly Positive Invariant Energy Density and Global Hawking–Ellis Type I*](https://arxiv.org/html/2512.18008v1), §3 (8), (11)–(12), §4.1.2 “Structural stability”, §4.2.1 “Alcubierre warp drive”, Fig. 6(a,c).
+
+[15] A. Bobrick and G. Martire, [*Introducing Physical Warp Drives*](https://arxiv.org/html/2102.06824#A1.SS3), Appendix A.3 (27)–(29) and following inverse-radius solution.
