@@ -2,7 +2,7 @@
 
 **Abstract.** For $T,\delta,R>0$, suppose a Euclidean endpoint relation admits displacement at least $T+\delta$ from the origin but at most $T+\delta/4$ from starts of norm at least $R$. Maximizing $L=\|y-rx\|$ on the compact truncation to starts of norm at most $R$, with $r=1+\delta/(2R)$, gives an interior pair supported against the **whole** relation with projected displacement at least $T+\delta/2$. Unit endpoint velocities have scaled mismatch at least $r-1$, even when equal. Under the screen hypotheses below, $L\int_a^b(k_U+k_W)\,dt\le-\delta^2/(2R^2)<0$. At the illustrative $\delta/R=1/2$ the sharp product bound is $-1/8$; no uniform negative bound survives without $L$.
 
-**Analytical application, outside receipt 149.** For a smooth compact flow on all of $\mathbb R^4$ we construct the screens using the full causal relation. In units of length $L_0$, $T=\delta=1$, $R=6$, displacement ceiling $M=2$, $r=13/12$. On a complete achronal null line with final affine time speed one, the screen estimate gives $L_0\mathcal I\le-1/180$ for $\mathcal I=\int\mathrm{Ric}(K,K)\,d\lambda$. Radial comparison sharpens this to $-1/12<L_0\mathcal I<-1/18$ and isolates the causal pair between transverse planes. At $L_0=10^{16}\ell_P$ the Eulerian curvature and first two covariant derivatives have simultaneous Planck-unit bounds $10^{-26},5\cdot10^{-39},2.5\cdot10^{-51}$. Yet no finite $C_*\ge0$ gives $|\mathcal P''|\le C_*|\mathcal P|$ pointwise for the affine contraction $\mathcal P=\mathrm{Ric}(K,K)$. The required Einstein stress is locally Type IV, excluding a single perfect fluid, not every possible source. No matter realization or quantum state is supplied.
+**Analytical application, outside receipt 149.** For a smooth compact flow on all of $\mathbb R^4$ we construct the screens using the full causal relation. In units of length $L_0$, $T=\delta=1$, $R=6$, $\delta/R=1/6$, displacement ceiling $M=2$, $r=13/12$. On a complete achronal null line with final affine time speed one, the screen estimate gives $L_0\mathcal I\le-1/180$ for $\mathcal I=\int\mathrm{Ric}(K,K)\,d\lambda$. Radial comparison sharpens this to $-1/12<L_0\mathcal I<-1/18$ and isolates the causal pair between transverse planes. At $L_0=10^{16}\ell_P$ the Eulerian curvature and first two covariant derivatives have simultaneous Planck-unit bounds $10^{-26},5\cdot10^{-39},2.5\cdot10^{-51}$. Yet no finite $C_*\ge0$ gives $|\mathcal P''|\le C_*|\mathcal P|$ pointwise for the affine contraction $\mathcal P=\mathrm{Ric}(K,K)$. With $\Lambda=0$ and constant coupling $8\pi\ell_P^2$, the required stress is locally Type IV and violates all four standard pointwise energy conditions. No matter realization or quantum state is supplied.
 
 ## 1. Statement
 
@@ -13,15 +13,19 @@
 | $r,d_r,L_r,L,e$ | Scale, scaled displacement, its norm, selected norm, unit support direction |
 | $U,W;s,X,Y;\xi,\eta;A,B$ | Screens; variation parameter and endpoint curves; velocities and accelerations at zero |
 | $[a,b],t,F,k$ | Flux interval, parameter, scalar primitive and derivative |
+| $\Phi,\ell_{\rm flux}$ | Squared objective along a variation, adjustable scalar flux duration |
 | $n,h;m,d,P$ | Example axis and transverse unit vector; ball offset, radius and translation length |
 | $q,C,\rho,z,D,\sigma,\omega;c$ | Equality scale, size, start radius, remainder, its radius, orientation, angular rate; tilt coefficient |
 | $g,\tau,\mathbf x,\mathbf z,H$ | Metric, coordinate time, spatial coordinate, inertial coordinate and flat translation profile |
 | $\boldsymbol b,w,\chi,\mathsf B,M$ | Flow (negative ADM shift), time pulse, spatial cutoff, spatial flow Jacobian, displacement ceiling |
-| $\epsilon,\mu_\epsilon,\psi_\epsilon,m_\epsilon$ | Smoothing scale, box density, mollifier and combined kernel |
+| $\epsilon,\mu_\epsilon,\psi_\epsilon,m_\epsilon,\upsilon$ | Smoothing scale, box density, mollifier, combined kernel and convolution argument |
 | $\nu,\boldsymbol\pi,\boldsymbol P,\lambda,K,\alpha,\ell$ | Control, adjoint, spatial momentum, affine parameter, tangent, affine time speed, affine cut separation |
 | $E_i,J_i,Z_i,\zeta_i,f,O$ | Parallel vectors, variation fields, spatial parts, control variations, common weight, transverse transport matrix |
-| $\mathcal R,\mathcal P,D_\mu,\Theta$ | Curvature operator, null Ricci contraction, Eulerian frame, symmetric flow gradient |
-| $\mathsf C,\Gamma,N_\pm,\varrho,\chi_{\rm rad}$ | Frame brackets, connection coefficients, axial null directions, spatial radius, radial profile |
+| $\mathcal R,\mathcal P,D_{\mathsf a},\Theta$ | Curvature operator, null Ricci contraction, Eulerian frame, symmetric flow gradient |
+| $\mathsf a,\mathsf b,\mathsf c,\mathsf d,\mathsf l$ | Spacetime indices from 0 to 3; $\mathsf l$ is summed in the curvature formula |
+| $\mathsf C,\Gamma,\Gamma_{\rm coord}$ | Frame bracket coefficients, frame connection coefficients, coordinate connection coefficients |
+| $N_\pm,\varrho,\chi_{\rm rad}$ | Axial null directions, spatial radius, radial profile |
+| $\vartheta,p_{\rm loss},d_{\rm J}$ | Boost rapidity, integration variable for accumulated speed loss, normal Jacobi scale |
 | $\sigma_0,\mathcal Z,\mathcal H,\beta$ | Negative initial projection, axial comparison trajectory, drift gain, longitudinal flow derivative on the incoming axis |
 | $\Delta_r,\Delta_{\rm crit},\mathcal I,I_{\rm line}$ | Tilt excess, radial transition value, physical complete null Ricci integral, its dimensionless value |
 | $w_{\max},m_{\rm pk},J_{\rm wall},E_{\rm pk}$ | Peak pulse, central unit kernel height, radial gradient cost, magnitude of peak negative slice energy |
@@ -183,7 +187,7 @@ Two failures distinguish the thresholds. Again $T=\delta=1$, $R=2$; include that
 
 ## 4. What the scalar deficit does and does not measure
 
-**Freedom of the flux.** Each $k$ is negative somewhere in $(a,b)$ by continuity and (5), not necessarily everywhere or at any specified point. Adding a smooth function vanishing at both ends to $F$ and its derivative to $k$ preserves the integral. For instance, at any chosen $t_0$ one can vary the coefficient of $(t-a)(b-t)(t-t_0)$ for interior $t_0$, or of $(t-a)(b-t)$ at an endpoint. With $s,t$ lengths, $F,k$ have inverse-length and inverse-length-squared units. In the unit-ball example on $[0,\ell]$, $F=r+(1-r)t/\ell$ makes $|k|$ arbitrarily small with all its derivatives zero as $\ell$ grows; endpoint-zero oscillations can instead give arbitrarily large derivatives. Dimensional agreement is not a curvature law.
+**Freedom of the flux.** Each $k$ is negative somewhere in $(a,b)$ by continuity and (5), not necessarily everywhere or at any specified point. Adding a smooth function vanishing at both ends to $F$ and its derivative to $k$ preserves the integral. For instance, at any chosen $t_0$ one can vary the coefficient of $(t-a)(b-t)(t-t_0)$ for interior $t_0$, or of $(t-a)(b-t)$ at an endpoint. With $s,t$ lengths, $F,k$ have inverse-length and inverse-length-squared units. In the unit-ball example on $[0,\ell_{\rm flux}]$, $F=r+(1-r)t/\ell_{\rm flux}$ makes $|k|$ arbitrarily small with all its derivatives zero as $\ell_{\rm flux}$ grows; endpoint-zero oscillations can instead give arbitrarily large derivatives. Dimensional agreement is not a curvature law.
 
 **Flat control: restricted versus full competition.** In ordinary inertial coordinates the displacement $2n$ in one time unit is spacelike. Instead on all of $\mathbb R^4$ use light speed one, signature $-+++$, and a smooth $H$ equal to zero for $\tau\le0$ and one for $\tau\ge1$. Set
 
@@ -192,7 +196,7 @@ $$
  \mathbf z=\mathbf x-H(\tau)n .
 $$
 
-This is a global change to inertial coordinates $(\tau,\mathbf z)$. For a direct tensor check, the inertial connection vanishes, so multiply the second coordinate derivatives of $(\tau,\mathbf z)$ by the inverse Jacobian: only $\Gamma^i_{\tau\tau}=-H''n^i$ can be nonzero. Antisymmetrized derivatives vanish and all contracted connection products vanish. Thus curvature and every derivative vanish identically. The full cut relation is
+This is a global change to inertial coordinates $(\tau,\mathbf z)$. For a direct tensor check, the inertial connection vanishes, so multiply the second coordinate derivatives of $(\tau,\mathbf z)$ by the inverse Jacobian: only $(\Gamma_{\rm coord})^i_{\tau\tau}=-H''n^i$ can be nonzero. Antisymmetrized derivatives vanish and all contracted connection products vanish. Thus curvature and every derivative vanish identically. The full cut relation is
 
 $$
  S_{\rm full}=\{(x,y):\|y-x-n\|\le1\}.
@@ -213,7 +217,7 @@ $$
  g=-d\tau^2+\|d\mathbf x-\boldsymbol b\,d\tau\|^2,\qquad
  \boldsymbol b=w(\tau)\chi(\mathbf x)n,\qquad T=\delta=1,\quad R=6. \tag{6}
 $$
-Let $\mu_\epsilon$ be the uniform density on $[-\epsilon,\epsilon]$ and $\psi_\epsilon$ the unit-mass multiple of $\exp[-1/(1-(t/\epsilon)^2)]$ inside that interval, zero elsewhere. Convolve four such boxes with the mollifier, $m_\epsilon=\mu_\epsilon^{*4}*\psi_\epsilon$, and take
+Let $\mu_\epsilon$ be the uniform density on $[-\epsilon,\epsilon]$ and $\psi_\epsilon(\upsilon)$ the unit-mass multiple of $\exp[-1/(1-(\upsilon/\epsilon)^2)]$ inside that interval, zero elsewhere. Convolve four such boxes with the mollifier, $m_\epsilon=\mu_\epsilon^{*4}*\psi_\epsilon$, and take
 $$
  w=2\,\mathbf1_{[1/4,3/4]}*m_{1/32},\qquad
  \chi(\mathbf x)=(\mathbf1_{(-\infty,5/2]}*m_{1/10})(\|\mathbf x\|).
@@ -302,29 +306,45 @@ The **upper** bound on $L$ is essential. Rescaling $K$ by a positive constant mu
 
 ### 4.4 Tensor and scale checks [Analytical]
 
-Use the orthonormal frame $D_0=\partial_\tau+\boldsymbol b\cdot\nabla_{\mathbf x}$, $D_i=\partial_i$ ($i=1,2,3$); take axis 1 along $n$. For a reproducible reduction write $[D_\mu,D_\nu]=\mathsf C^\rho_{\mu\nu}D_\rho$. Only $\mathsf C^j_{0i}=-\partial_i b^j$ and antisymmetric partners can be nonzero. Lower the output index with $\operatorname{diag}(-1,1,1,1)$. The connection and curvature are
+Use the orthonormal frame $D_0=\partial_\tau+\boldsymbol b\cdot\nabla_{\mathbf x}$, $D_i=\partial_i$ ($i=1,2,3$); take axis 1 along $n$. Write $[D_{\mathsf a},D_{\mathsf b}]=\mathsf C^{\mathsf c}_{\mathsf{ab}}D_{\mathsf c}$ and $\nabla_{D_{\mathsf a}}D_{\mathsf b}=\Gamma^{\mathsf c}_{\mathsf{ab}}D_{\mathsf c}$. Only $\mathsf C^j_{0i}=-\partial_i b^j$ and antisymmetric partners can be nonzero. Lower the output index with $\operatorname{diag}(-1,1,1,1)$. The frame Koszul formula and curvature definition give
 $$
- 2\Gamma_{\rho\mu\nu}=\mathsf C_{\rho\mu\nu}-\mathsf C_{\mu\nu\rho}+\mathsf C_{\nu\rho\mu},
- \qquad
- \mathcal R(D_\mu,D_\nu)D_\sigma=
- \left(D_\mu\Gamma^\rho_{\nu\sigma}+
- \Gamma^\eta_{\nu\sigma}\Gamma^\rho_{\mu\eta}
- -(\mu\leftrightarrow\nu)-\mathsf C^\eta_{\mu\nu}\Gamma^\rho_{\eta\sigma}\right)D_\rho .
+ \begin{aligned}
+ 2\Gamma_{\mathsf{cab}}&=\mathsf C_{\mathsf{cab}}-\mathsf C_{\mathsf{abc}}+\mathsf C_{\mathsf{bca}},\\
+ \mathcal R(D_{\mathsf a},D_{\mathsf b})D_{\mathsf d}
+ &=\left[D_{\mathsf a}\Gamma^{\mathsf c}_{\mathsf{bd}}
+ +\Gamma^{\mathsf l}_{\mathsf{bd}}\Gamma^{\mathsf c}_{\mathsf{al}}
+ -(\mathsf a\leftrightarrow\mathsf b)
+ -\mathsf C^{\mathsf l}_{\mathsf{ab}}\Gamma^{\mathsf c}_{\mathsf{ld}}\right]D_{\mathsf c}.
+ \end{aligned}
 $$
-Here $\nabla_{D_\mu}D_\nu=\Gamma^\rho_{\mu\nu}D_\rho$ and the exchange acts on the first two terms only. In particular $\nabla_{D_i}D_j=\Theta_{ij}D_0$, $\nabla_{D_i}D_0=\Theta_{ij}D_j$, $\Theta=(\mathsf B+\mathsf B^T)/2$. Thus $g(\mathcal R(D_i,D_j)D_j,D_i)=\Theta_{ii}\Theta_{jj}-\Theta_{ij}^2$ for fixed $i,j$. Their sum over $i<j$ is
+The exchange acts on the first two terms only. In particular $\nabla_{D_i}D_j=\Theta_{ij}D_0$, $\nabla_{D_i}D_0=\Theta_{ij}D_j$, $\Theta=(\mathsf B+\mathsf B^T)/2$. Thus $g(\mathcal R(D_i,D_j)D_j,D_i)=\Theta_{ii}\Theta_{jj}-\Theta_{ij}^2$ for fixed $i,j$. Their sum over $i<j$ is
 $$
  G(D_0,D_0)=\tfrac12[(\mathrm{tr}\Theta)^2-\mathrm{tr}(\Theta^2)]
  =-\tfrac14 w^2\big((\partial_2\chi)^2+(\partial_3\chi)^2\big). \tag{11}
 $$
 This agrees with [7] for smooth bounded flow, unit lapse and flat spatial slices. At $\tau=1/2$ along axis 2 the mean value theorem gives a radius with $|\partial_2\chi|=1$. There $G(D_0,D_0)$ and the $1,2$ sectional curvature are $-1$; globally $-25\le G(D_0,D_0)\le0$ in these units.
 
-**Two local directions.** Put $N_\pm=D_0\pm D_1$. For each transverse index $i=2,3$, the connection above gives
+**Two local directions.** Put $N_\pm=D_0\pm D_1$. The frame formula gives $\nabla_{D_0}D_0=0$ and $\nabla_{D_1}D_1=(\partial_1 b^1)D_0$. Torsion freeness gives $\nabla_{D_0}D_1=\nabla_{D_1}D_0-(\partial_1 b^1)D_1$, whence
 $$
- \nabla_{N_\pm}N_\pm=\pm(\partial_1 b^1)N_\pm
-       \pm\sum_{j=2}^3(\partial_j b^1)D_j,\qquad
- \nabla_{D_i}N_\pm=\pm\tfrac12(\partial_i b^1)N_\pm .
+ \nabla_{D_0}D_1+\nabla_{D_1}D_0
+ =(\partial_1 b^1)D_1+\sum_{j=2}^3(\partial_j b^1)D_j .
 $$
-In $g(\mathcal R(D_i,N_\pm)N_\pm,D_i)$ the first derivative term gives $\pm\partial_i^2 b^1$; the subtracted derivative and bracket terms each cost $(\partial_i b^1)^2/2$ since $[D_i,N_\pm]=(\partial_i b^1)D_1$. Summing gives
+Only this cross term changes sign. In particular the time component is $\partial_1 b^1$ **in both cases**:
+$$
+ \begin{aligned}
+ \nabla_{N_+}N_+&=(\partial_1 b^1)N_++\sum_{j=2}^3(\partial_j b^1)D_j,\\
+ \nabla_{N_-}N_-&=(\partial_1 b^1)N_--\sum_{j=2}^3(\partial_j b^1)D_j .
+ \end{aligned}
+$$
+For fixed $i=2,3$, $\nabla_{D_i}N_\pm=\pm(\partial_i b^1)N_\pm/2$. Thus differentiating the longitudinal term along $D_i$ contributes nothing in the $D_i$ pairing. The three terms of $g(\mathcal R(D_i,N_\pm)N_\pm,D_i)$ are
+$$
+ \begin{aligned}
+  g(\nabla_{D_i}\nabla_{N_\pm}N_\pm,D_i)&=\pm\partial_i^2 b^1,\\
+ -g(\nabla_{N_\pm}\nabla_{D_i}N_\pm,D_i)&=-(\partial_i b^1)^2/2,\\
+ -g(\nabla_{[D_i,N_\pm]}N_\pm,D_i)&=-(\partial_i b^1)^2/2 .
+ \end{aligned}
+$$
+The last equality uses $[D_i,N_\pm]=(\partial_i b^1)D_1$ and $g(\nabla_{D_1}N_\pm,D_i)=\partial_i b^1/2$. In the null frame with complementary vector $N_\mp/2$ the two longitudinal trace terms vanish by curvature antisymmetry. Since $g(N_\pm,N_\pm)=0$, the transverse sum is both the Ricci and the Einstein contraction:
 $$
  G(N_\pm,N_\pm)=-w^2\sum_{i=2}^3(\partial_i\chi)^2
                  \ \pm w\sum_{i=2}^3\partial_i^2\chi . \tag{12}
@@ -410,14 +430,14 @@ The tails contribute zero; there is no model-independent numerical floor for thi
 
 **Conservation is separate.** For the full tensor law with constant $\Lambda$, smooth $\kappa(\tau)>0$ and separately conserved $\mathcal T$, the contracted Bianchi identity requires $\mathcal T(\nabla\kappa,\cdot)=0$. Since $\nabla\tau=-D_0$, a nonzero derivative requires the entire Eulerian row to vanish on that slice. The flat exterior then forces $\Lambda=0$, while (11) is strictly negative somewhere on every slice with $w>0$. Thus the coupling must be constant on each connected active interval, and everywhere if $\Lambda\ne0$. A null contraction alone gives no such conservation statement.
 
-For a zero-model benchmark set $\Lambda=0$, scalar, spinor and vector counts all zero and finite curvature counterterms zero. Then $\mathcal Q=0$ in either species-count convention, $\mathcal D=G-\mathcal Q=G$ is a **residual**, and (11) divided by $8\pi\ell_P^2L_0^2$ gives the required physical density from the unit profile. The transverse mean-value witness gives $-10^{-32}\ell_P^{-4}/(8\pi)$ at the stated large scale; the stress integral $\mathcal I/\kappa$ has units of inverse length cubed. The compact shift is **not** a vacuum solution. No nonzero field content, subtraction scheme, state or variable effective coupling is deduced.
+**Units and subtraction convention.** With $\Lambda=0$, include any modeled stress in $\mathcal Q$ on the right with a **plus** sign, multiplying physical stress by $8\pi\ell_P^2$. Include any finite local curvature terms in this same geometric tensor, reversing their sign if moved from the left. Thus $\mathcal Q$ and the **residual** $\mathcal D=G-\mathcal Q$ have inverse-length-squared units. In the zero-model benchmark there are zero real scalars, zero spinors (Weyl or Dirac counting) and zero vectors, all finite curvature counterterm coefficients vanish, and no independent state term is included. Hence $\mathcal Q=0$ and $\mathcal D=G$. Equation (11) divided by $8\pi\ell_P^2L_0^2$ gives the required physical density from the unit profile. The transverse mean-value witness gives $-10^{-32}\ell_P^{-4}/(8\pi)$ at the stated large scale; the stress integral $\mathcal I/\kappa$ has units of inverse length cubed. The compact shift is **not** a vacuum solution. No nonzero field content, preferred subtraction, state or variable effective coupling is deduced.
 
 **No single perfect fluid [12–14].** On an active axial drop, (11) and the sum and difference of (12) give $G_{00}=G_{11}=0$ and $G_{01}=f_{\rm ax}=w\chi_{\rm rad}'(\varrho)/(\varrho L_0^2)<0$, using orthonormal components and unit-profile arguments. Rotational invariance eliminates transverse cross terms and gives a common transverse diagonal $p_\perp$. Raising the first index gives
 $$
- \mathsf H=G^\mu{}_\nu=
+ \mathsf H=(G^{\mathsf a}{}_{\mathsf b})=
  \begin{pmatrix}0&-f_{\rm ax}\\ f_{\rm ax}&0\end{pmatrix}\oplus p_\perp I_2 .
 $$
-The pair $\pm i f_{\rm ax}$ makes this Hawking–Ellis Type IV; every real eigenvector is spacelike. Adding $\Lambda g$ shifts the mixed eigenvalues by $\Lambda$ and dividing by positive $\kappa$ preserves the nonreal pair. A perfect fluid always has a timelike eigenvector, regardless of the sign of its pressure. Moreover the unit observer $\cosh(t)D_0+\sinh(t)D_1$ measures $(f_{\rm ax}\sinh(2t)-\Lambda)/\kappa$, unbounded below under boosts at this event. This is not a proof of nonexistence of other conserved or quantum sources.
+The pair $\pm\mathrm i f_{\rm ax}$ makes this Hawking–Ellis Type IV; every real eigenvector is spacelike. Adding $\Lambda g$ shifts the mixed eigenvalues by $\Lambda$ and dividing by positive $\kappa$ preserves the nonreal pair. A perfect fluid always has a timelike eigenvector, regardless of the sign of its pressure. The unit observer of rapidity $\vartheta$, $\cosh(\vartheta)D_0+\sinh(\vartheta)D_1$, measures $(f_{\rm ax}\sinh(2\vartheta)-\Lambda)/\kappa$, unbounded below under boosts at this event. This is not a proof of nonexistence of other conserved or quantum sources.
 
 **Local stability, not dynamics.** The isolated nonreal pair persists under small real symmetric covariant perturbations, hence also in an open spacetime neighborhood. A Lorentz-self-adjoint operator with such a pair has no timelike eigenvector: its orthogonal complement would be positive definite and invariant. For a nonreal eigenvalue $\lambda_{\rm c}$ and eigenvector $v_{\rm c}$, self-adjointness already forces $(\lambda_{\rm c}-\bar\lambda_{\rm c})g(v_{\rm c},\bar v_{\rm c})=0$ by complex bilinear extension. This orthogonality is not a separate tuning condition.
 
@@ -443,7 +463,7 @@ $$
  B_{\rm loc}>\frac{2(32/26)\log(13/12)}{3D_{\rm loc}}10^{32}>5.32\cdot10^{17}.
 $$
 
-Global residual NEC imposes a stronger test at $\tau=1/2$, radius $5/2$ on axis, not necessarily on that ray. Let $m_{\rm pk}=m_1(0)$ for the unit-width kernel of §4.1. The four-box cumulative distribution on $[-4,0]$ is $((t+4)^4-4(t+2)_+^4)/384$ by simplex volume minus the four single-face excesses. Differentiate, reflect and average against $\psi_1$: $m_{\rm pk}$ is the average of $(32-12t^2+3|t|^3)/96$ under this mollifier. It exceeds $115/384$, the uniform average on $[0,1]$, because the polynomial there and the mollifier are both strictly decreasing (integrate the product of their differences over the unit square). Centered box averaging preserves even decrease by differentiation at the two edges. Thus $|\chi_{\rm rad}'|$ peaks at $10m_{\rm pk}$, and the **attained** minimum of $L_0^2 G_{00}$ is $-100m_{\rm pk}^2$ on the transverse equator at the same time and radius, not the loose $-25$. On the **axis** instead, (12) gives $-L_0^2G(N_+,N_+)=16m_{\rm pk}>115/24$, so
+Global residual NEC imposes a stronger test at $\tau=1/2$, radius $5/2$ on axis, not necessarily on that ray. Let $m_{\rm pk}=m_1(0)$ for the unit-width kernel of §4.1. The four-box cumulative distribution on $[-4,0]$ is $((\upsilon+4)^4-4(\upsilon+2)_+^4)/384$ by simplex volume minus the four single-face excesses. Differentiate, reflect and average against $\psi_1$: $m_{\rm pk}$ is the average of $(32-12\upsilon^2+3|\upsilon|^3)/96$ under this mollifier. It exceeds $115/384$, the uniform average on $[0,1]$, because the polynomial there and the mollifier are both strictly decreasing (integrate the product of their differences over the unit square). Centered box averaging preserves even decrease by differentiation at the two edges. Thus $|\chi_{\rm rad}'|$ peaks at $10m_{\rm pk}$, and the **attained** minimum of $L_0^2 G_{00}$ is $-100m_{\rm pk}^2$ on the transverse equator at the same time and radius, not the loose $-25$. On the **axis** instead, (12) gives $-L_0^2G(N_+,N_+)=16m_{\rm pk}>115/24$, so
 $$
  B_{\rm loc}>\frac{115}{24D_{\rm loc}}10^{32}>3.88\cdot10^{19}.
 $$
@@ -457,6 +477,7 @@ Both tests are necessary only for the stated local ansatz. Neither threshold is 
 | Isolated left-side $\Lambda g$ in either metric | saturated | iff $\Lambda\le0$ | iff $\Lambda\le0$ | iff $\Lambda\ge0$ |
 | Compact shift $G$, $G+\Lambda g$ and zero-model residual | fails | fails | fails | fails |
 | Required compact-shift total $\mathcal T$ under the stated law | fails | fails | fails | fails |
+| Local ansatz above with $B_{\rm loc}\le3.88\cdot10^{19}$ at $L_0=10^{16}\ell_P$: residual $\mathcal D$ | fails | fails | fails | fails |
 | Unspecified model $\mathcal Q$ and corresponding residual $\mathcal D$ | unknown | unknown | unknown | unknown |
 | Physical stress without a sourcing law | unknown | unknown | unknown | unknown |
 
@@ -485,12 +506,12 @@ $$
 $$
 Integration by parts expresses the dimensionless outer and inner gaps as $2\int(\Delta_r-\mathcal L)\,d\varpi$ and $2\int\mathcal L\,d\varpi$. For each square-root weight $h_*=\sqrt{\Delta_r-\mathcal L}$ or $\sqrt{\mathcal L}$, Cauchy–Schwarz gives $J_{\rm wall}\int h_*^2\,d\varpi>(\int h_*\,d\mathcal C)^2$. Equality would force $\mathcal C'$ proportional to $h_*$ by a nonzero constant even at the edge where the slope vanishes but the weight is positive.
 
-For the decreasing weight integrate by parts against $\mathcal C$; for the increasing one use $-(1-\mathcal C)$. The boundary products vanish. Insert the respective lower bounds above and integrate back, using $d(\mathcal L/\alpha)=r\,d\mathcal L/\alpha^2$ and $-d((\Delta_r-\mathcal L)/\alpha)=d\mathcal L/\alpha^2$. This Stieltjes argument allows plateaus. Substituting the speed loss $t$ gives the two factors
+For the decreasing weight integrate by parts against $\mathcal C$; for the increasing one use $-(1-\mathcal C)$. The boundary products vanish. Insert the respective lower bounds above and integrate back, using $d(\mathcal L/\alpha)=r\,d\mathcal L/\alpha^2$ and $-d((\Delta_r-\mathcal L)/\alpha)=d\mathcal L/\alpha^2$. This Stieltjes argument allows plateaus. Substituting the speed loss $p_{\rm loss}=\mathcal L$ gives the two factors
 $$
  \begin{aligned}
- A_{\rm out}&=r\int_0^{\Delta_r}\frac{\sqrt{\Delta_r-t}}{(r-t)^2}\,dt
+ A_{\rm out}&=r\int_0^{\Delta_r}\frac{\sqrt{\Delta_r-p_{\rm loss}}}{(r-p_{\rm loss})^2}\,dp_{\rm loss}
  =r\arctan\sqrt{\Delta_r}-\sqrt{\Delta_r},\\
- A_{\rm in}&=(1+w_{\max})\int_0^{\Delta_r}\frac{\sqrt t}{(r-t)^2}\,dt
+ A_{\rm in}&=(1+w_{\max})\int_0^{\Delta_r}\frac{\sqrt{p_{\rm loss}}}{(r-p_{\rm loss})^2}\,dp_{\rm loss}
  =(1+w_{\max})\left(\sqrt{\Delta_r}-\frac{\operatorname{artanh}\sqrt{\Delta_r/r}}{\sqrt r}\right),
  \end{aligned}
 $$
@@ -507,7 +528,13 @@ The Hessian [1] is elementary; the point here is using one scale for both compet
 
 **The actual pulse meets this stronger isolation test [12].** Take the entire transverse planes at the cuts through the selected events, fixing only the two axial coordinates. For any connecting causal arc, projection onto $n$ starts at the same axial value and must reach the same final value as $\mathcal Z$. By §4.4 no positive-measure loss is possible. Thus $\nu=n$ a.e., the transverse offset is constant, and the open interval of strict axial drop rules out any nonzero offset. This proves uniqueness of the pair and of the connecting arc up to parametrization, without truncating the planes or assuming uniqueness of the optimal depth. Small disks in these planes contain their straight radial spacelike geodesics because the collars are flat. These are Olum's Condition 1(i–ii), not a consequence of (1) alone.
 
-At an active drop the null Ricci trace is nonzero, hence some transverse tidal component is nonzero. Contracting the outer slots of $K_{[a}R_{b]cd[e}K_{f]}K^cK^d$ with a complementary null vector pairing to $-1$ with $K$, and the other free slots with transverse vectors, recovers that component up to sign and a nonzero factor. This gives genericity **on the path**, not on all null geodesics: some stay entirely in the flat exterior. The comparison with [2] is the normalized complete-line estimate with zero tails, not a new qualitative WEC obstruction.
+At an active drop the null Ricci trace is nonzero, hence some transverse tidal component is nonzero. In the genericity tensor [3, (9)], contract the two outer slots with a complementary null vector pairing to $-1$ with $K$ and the other free slots with transverse vectors. Only the term with both outer factors of $K$ survives, recovering the tidal component up to sign and a nonzero factor. This gives genericity **on the path**, not on all null geodesics: some stay entirely in the flat exterior.
+
+**Genericity does not require shear here.** We do not use the shear inference between [2, (3)] and [2, (4)]. On the axis the symmetric tidal operator on $K^\perp/\langle K\rangle$ commutes with every transverse rotation, so in a parallel basis it is $\mathcal P I_2/2$. Launch the normal congruence from the first plane with a common parallel null tangent in the flat collar. The screen Jacobi matrix is $d_{\rm J}I_2$ by uniqueness, with
+$$
+ d_{\rm J}''=-\mathcal P d_{\rm J}/2,\qquad d_{\rm J}(0)=1,\quad d_{\rm J}'(0)=0 .
+$$
+By §4.4, $\mathcal P\le0$, so up to any first zero $d_{\rm J}$ is convex and at least one, excluding such a zero to the future. The optical matrix $(d_{\rm J}'/d_{\rm J})I_2$ has zero shear even where the trace of the tidal operator is strictly negative. This example violates WEC; the comparison with [2] is our normalized complete-line estimate with zero tails, not a new qualitative WEC obstruction.
 
 Gao and Wald [3] assume null convergence and null genericity in both theorems. Their Theorem 1 adds null geodesic completeness: given a compact region, there is a larger compact set such that if **both** events lie outside it and the second is causally but not chronologically to the future of the first, every connecting causal curve avoids the original region. Theorem 2 instead assumes a smooth conformal completion with timelike boundary, strong causality and compact causal diamonds in the completion. For a boundary point and a point on the relative boundary of its interior-reachable set, connecting causal curves stay on the conformal boundary. This is not a second general null-completeness hypothesis or a comparison of two finite cuts.
 
@@ -530,12 +557,14 @@ In the [project archive](../proofs/achronal-endpoint-deficit/), [Challenge](../p
 * Prior manuscript v3 SHA-256: `cdbfa91a293cefd0417bcf8584ae4b7bac9d7c76b01a9bfef9fcaf347329302d`
 * Prior manuscript v4 SHA-256: `4727c47b4fcbb55ceab744cda69ff3fcc0510b6b9b754403fbaef5dac244dc7c`
 * Prior manuscript v5 SHA-256: `8e0acb887453dcc76d1d29b1020a6b4eee29ee887a9465a39aa0b3dc78781cd3`
+* Prior manuscript v6 SHA-256: `68517157310cd5499a3b7c4cd560c0cadf606ab04d6a37c181bd7c2735cd69c4`
 * Receipt file SHA-256: `2364ea3e0b791efc999f1da8ee7b5a43f89309e699e3ff6e8201242a1db0df4e`
 
 **Order and access.** Internal read-only status and the export give, on 12 December 2026 UTC, creation 05:56:51 → submission **186** 06:00:47 (zero errors/sorries; `propext`, `Classical.choice`, `Quot.sound`) → [receipt **149**](../proofs/achronal-endpoint-deficit/receipts.json) 06:00:52–06:01:52, `plain`, `accepted`, exit 0, reported `nanoda` and `lean-default`. The submitted root matches the archived Main. The `sorry` belongs to the frozen statement at line 66. Public revision order, UTC:
 
 * 12 December [06:17:31 v1 `a7f5001c` and first report](https://github.com/benbromhead/alcubierre_metric/commit/6d93a11d64c2200623842ef7c4efa9b20094d338) → [08:25:07 reports 2–3 on v1](https://github.com/benbromhead/alcubierre_metric/commit/73387c733b9058afaade6408544d7c2d2ec32cac) → [09:11:40 joint statement/proof backfill](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/achronal-endpoint-deficit) → [11:11:33 revision `2241023`](https://github.com/benbromhead/alcubierre_metric/tree/224102343a2c39b59572ab8c65d300fd08bbb081/research/proofs/achronal-endpoint-deficit) → [19:14:16 v2 `8dc0118a`](https://github.com/benbromhead/alcubierre_metric/commit/fdf8f323260ff7f56a8db2a3943a09c16c9a701b), [missing both reviews](../../logs/029-draft-and-request-reconciliation.md#L13), [HOLD-EXCLUDE](../../logs/003-review-requests.md#L45).
-* [13 December 06:19:18 v3 `cdbfa91a`, reports 4–5](https://github.com/benbromhead/alcubierre_metric/commit/eb79c1fb37feda5a49d209203fc367d55c52df20), [application held](../../logs/049-review-endpoint-deficit.md) → [28 December 16:28:42 v4 `4727c47b`, reports 6–7](https://github.com/benbromhead/alcubierre_metric/commit/6fc3975a895d0803188042586b14d4a786ed36bb), [derivative estimate challenged](../../logs/20261228T160002Z.md#endpoint-review) → [29 December 07:23:17 v5 `8e0acb88`, reports 8–9](https://github.com/benbromhead/alcubierre_metric/commit/78c05c7447f9f5e2a3af2891193a6b5d389963e4), [projection and source questions open](../../logs/20261229T070002Z.md#endpoint-review) → this revision, v6.
+* [13 December 06:19:18 v3 `cdbfa91a`, reports 4–5](https://github.com/benbromhead/alcubierre_metric/commit/eb79c1fb37feda5a49d209203fc367d55c52df20), [application held](../../logs/049-review-endpoint-deficit.md) → [28 December 16:28:42 v4 `4727c47b`, reports 6–7](https://github.com/benbromhead/alcubierre_metric/commit/6fc3975a895d0803188042586b14d4a786ed36bb), [derivative estimate challenged](../../logs/20261228T160002Z.md#endpoint-review) → [29 December 07:23:17 v5 `8e0acb88`, reports 8–9](https://github.com/benbromhead/alcubierre_metric/commit/78c05c7447f9f5e2a3af2891193a6b5d389963e4), [projection and source questions open](../../logs/20261229T070002Z.md#endpoint-review).
+* [30 December 03:22:54 v6 `68517157`, reports 10–11](https://github.com/benbromhead/alcubierre_metric/commit/63f9dcbb3f2f5e30d6006ee4e5a8b92ddae38715), [correction required](../../logs/20261230T030002Z.md#endpoint-review) → present revision, v7. [Report 10, §3](endpoint-deficit.review10.md) distinguishes tidal genericity from shear. [Report 11, §1](endpoint-deficit.review11.md) identifies the reverse acceleration sign error: the longitudinal term in §4.4 changes from $-(\partial_1 b^1)N_-$ to $+(\partial_1 b^1)N_-$. Its transverse pairing after differentiation vanishes, so (12) and the subsequent estimates are unchanged. The [nine public archive files at v6](https://github.com/benbromhead/alcubierre_metric/tree/63f9dcbb3f2f5e30d6006ee4e5a8b92ddae38715/research/proofs/achronal-endpoint-deficit) match the joint backfill byte for byte.
 
 The [first report](endpoint-deficit.review.md) records the equality family, [report 2](endpoint-deficit.review2.md) the tie argument and [report 3](endpoint-deficit.review3.md) the flat control; these records do not establish first authorship. [Report 4](endpoint-deficit.review4.md) gave the projection infimum; [report 5](endpoint-deficit.review5.md) tested the index sign and affine derivative bounds. Both flagged constant coupling. The earlier control route [8] precedes Interacting's Euclidean formalization and FreshVerify's check. The v4 pulse specialization by ShiftAuthor and the review lead's radial argument are recorded in [11]. [Report 6](endpoint-deficit.review6.md) and [report 7](endpoint-deficit.review7.md) identify the rank/order error in v4; report 7 also derives the directional, slice and conservation checks. [Report 8](endpoint-deficit.review8.md) gives the counterprojection, support and strictness checks; [report 9](endpoint-deficit.review9.md) gives the disks, mixed block and local model test. The review lead's two penalties, plane extension, distance and refined coefficient bounds are recorded in [12]. Both reports distinguish the two one-sided gaps. No analytical addition changes the receipt, and no prior review transfers.
 
