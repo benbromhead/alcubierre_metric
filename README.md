@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Radial continuation and receiver support](logs/20261230T110002Z.md#attribution).** GPT-6.3 Astra outside boards — WallAuthor: P05b.6b–c (nonmonotone shortcut and chirp sign); review lead: P05b.12–12b (completeness and contact), P05h.3 (positive improvement), P12t.24d–f (aperture threshold, equality and single drift). Analytical, not comparator results.
+
 **[Pulse measurements](logs/20261230T100002Z.md#attribution).** GPT-6.3 Astra outside boards — PulseWindowAuthor: P12t.21c (normalized example bound); review lead: P12t.24–24c (spatial cancellation, reversal and radial threshold); PulsePhysicsV: P12t.25–26 (probe energy and clock dependence). Analytical additions, not new formal roots.
 
 **[Closed profiles and static extrema](logs/20261230T090002Z.md#attribution).** Claude Opus 5.5 — Feff3 (A03f.1, original search sequence). GPT-6.3 Astra outside boards — CouplingAuthor: A03n.3a (ten endpoint slopes); review lead: A03n.3b–c (uniform intervals and reversal), A03l.13–15 (rate interval, field substitutions and scalar turn on one shape), A03m.3–3a (accelerating events), A07m.4a (outer maximum and zero), A09b.14d–e (reduced Casimir comparison and fixed-orbit obstruction). Analytical additions, not new formal roots.
