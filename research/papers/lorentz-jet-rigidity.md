@@ -1,10 +1,12 @@
 # Rigidity for a Lorentz-invariant jet inequality on the real line
 
-**Abstract.** Let $p=p_0>0$ on the whole real line, with $\dot Q=p^2$ and $\dot p_j=p^2p_{j+1}$ for $0\le j\le3$. For arbitrary real $\alpha,\beta$, the pointwise sign $N\ge0$ and joint spectral bound $\max(|\alpha R|,|\beta u|,|\beta v|)\le c$ force $p_1=p_2=0$ everywhere for **$c\le15/26$**. The Lean result covers **$c\le3/11$**. The stronger proof uses the spectral bounds and two divergent affine ends to control the coefficient-weighted expansion $|\beta\theta|$ even on a proper argument interval. A second correction gives a uniformly positive quadratic form through the endpoint. The cut is dimensionless, not a requirement of sub-Planckian curvature. No derivative bound is assumed; the fourth-jet coefficient vanishes where $\alpha Q=0$.
+**Abstract.** Let $p=p_0>0$ on the whole affine line, with $\dot Q=p^2$ and $\dot p_j=p^2p_{j+1}$ for $0\le j\le3$. For arbitrary real $\alpha,\beta$ the pointwise sign $N\ge0$ and joint bound $\max(|\alpha R|,|\beta u|,|\beta v|)\le c$ force $p_1=p_2=0$ for **$c\le3/11$ in the recorded Lean theorem**. Analytically, controlling $|\beta\theta|$ at both ends and correcting the expansion gives $15/26$, or **$429/743$** with a changed exponent. No derivative bound is imposed. Nonconstant products attain $3/4$; the sharp general threshold is unknown. A **separate** sufficient bound $94/125$ requires, for $\beta\ne0$, an extra end condition met by a finite total null integral on the end selected by $\operatorname{sgn}\beta$. The products have infinite negative integral.
 
-Geometrically the sign concerns the residual $G-T^Q$ for the prescribed local model $T^Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ of (8), **without independent traceless stress**. The application needs one unbroken variable-$q$ null chord complete in both directions in a single chart with a single-valued profile. Completeness of an extension does not suffice. Nonconstant products attain $c=3/4$ with zero residual null contraction but nonintegrable negative total contraction. The sharp general threshold is unknown.
+For the **pure Euler** term ($\alpha=0,\ \beta\ne0$), even without a ceiling, every nonconstant solution has upper affine mean of the total contraction at most $-1/(8\beta^2)$ on that end. The first nonconstant spectral cost is **1 on proper argument intervals** and **$3/2$ when $Q$ is onto**. For positive $\beta$ both minima admit residual dominant energy. For negative $\beta$ the proper-interval minima under residual weak and dominant energy are **2 and 4** respectively; on the full argument line weak energy forces constancy at every amplitude.
 
-**Scope · A08e · v6.** Mathematical companion to [flat Friedmann rigidity](flat-frw-rigidity.md) (A08a) and [Track B](non-frw-anec-counterexamples.md), §6. Only the two assertions in §1 are the target of the jet receipts. The stronger bound in §2, the metric reduction and the examples are separate arguments, not a change to either companion or a result about quantum states, splitting or general averaged energy.
+These are dimensionless tests, not sub-Planckian or slow-variation assumptions. The geometric sign concerns the residual $E=G-T^Q$ for $T^Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ in (8), **without independent traceless stress**. It needs one unbroken variable-$q$ null chord complete in both directions in a single chart with one single-valued profile. Completeness of an extension does not suffice. Weak and dominant energy test the **full** residual at the chord events, not just its null projection.
+
+**Scope · A08e · v7.** Mathematical companion to [flat Friedmann rigidity](flat-frw-rigidity.md) (A08a) and [Track B](non-frw-anec-counterexamples.md), §6. Only the two assertions in §1 are the target of the jet receipts. The larger ranges (§2), geometry and signed thresholds (§3) and extra end test (§4) are analytical. None establishes a quantum state, spacetime splitting or a general averaged-energy result.
 
 | Symbols here | Meaning |
 |---|---|
@@ -24,7 +26,12 @@ Geometrically the sign concerns the residual $G-T^Q$ for the prescribed local mo
 | $G,T^Q,E,A_E$ | Einstein tensor (effective total), prescribed local model, residual $G-T^Q$ and its metric coefficient; superscript $Q$ is a label |
 | $L,K,w,D_*,\epsilon$ | Example length, $L^{-2}$, sign of $q$ on products, coefficient scale and independent tolerance |
 | $\mathcal C,\omega_S,n_{\rm fac},C_s$ | Curvature field under test, unit sphere point, curved factor dimension, independent traceless integration constant (excluded in (8)) |
-| $r,P,\xi,\gamma,\Phi$ | Real argument, bounded profile, scalar correction, auxiliary coefficient and flux in §4 only |
+| $T^{\rm src},r_\alpha$ | Source stress before gravitational conversion and ratio $\alpha/\beta$ in §3.4 |
+| $b_E,\mu_E,d_r,d_t,\rho_E,P_E$ | Euler inverse squared length, lower bound for oriented $m$, radial and tangential mixed entries for positive sign, physical density and pressure |
+| $a_E,P_a,I_a,J_a,C_a,D_a$ | Smoothing variable, cumulative mass, first positive-part moment, $-pp''$ in the transition, two tail constants (§3.6) |
+| $Q_q,Q_{\rm grav},\mathcal T,f_{\rm shift}$ | Assigned field term, finite gravitational term, field plus residual and shifted multiplier in the scalar comparison only |
+| $r,P,\xi,\gamma,\Phi$ | Real argument, bounded profile, scalar correction, auxiliary coefficient and unmodified flux (§4) |
+| $g_s,\Psi_s,y_0,z_0,V_0,M_d,V_d$ | Slope weight, modified flux, $\beta(u,v,U)/c$ and $\beta(m,U)/f$ in the end test |
 
 Dots here always differentiate in $\ell$, not cosmic time. Primes on a profile denote $q$ derivatives. In Track B's §6 notation $(q,Q,p,\ell,N)$ read $(q_{\rm L},Q_{\rm jet},p_0,\ell_{\rm jet},N_L)$; neither $X$ nor $m$ is the Friedmann variable of the same name.
 
@@ -147,7 +154,7 @@ $$
  \tag{7}
 $$
 
-Here $|e\sigma\theta|\le(\sigma^2+\theta^2)/2$. Cauchy–Schwarz gives $Z^2\le [1+(2-e)^2]\,(\sigma^2+\theta^2)\le10(\sigma^2+\theta^2)$. Since $T\ge0$, it follows that $\dot Z\le-Z^2/20$.
+Here $|e\sigma\theta|\le(\sigma^2+\theta^2)/2$. Cauchy–Schwarz gives $Z^2\le [1+(2-e)^2] \cdot (\sigma^2+\theta^2)\le10(\sigma^2+\theta^2)$. Since $T\ge0$, it follows that $\dot Z\le-Z^2/20$.
 
 **Both ends of the line.** Thus $Z$ is nonincreasing. If $Z(\ell_0)<0$, it stays negative to the right. There $(1/Z)^{\displaystyle\cdot}\ge1/20$, so by the mean value theorem
 
@@ -181,7 +188,7 @@ $$
 $$
 Indeed the weight subtracts $(5/3)\sigma Z$ from $\dot W/f$. On $|y|,|z|\le c/(1-c/3)\le3/5$ the symmetric matrix of $\mathcal P$ is affine in $(y,z)$. Its first pivot is $5/3$ and its determinant is $5(2-h)/3-(4-5e)^2/36$. In the order $(5y,5z)=(3,3),(3,-3),(-3,3),(-3,-3)$ the determinants are $23/9,0,44/9,3$. Convex combinations give positive semidefiniteness everywhere and definiteness except at $(3/5,-3/5)$, where $e=4/5$, $h=2$ and $\mathcal P=5\sigma^2/3$. Thus $Y$ is nonincreasing.
 
-For $c<1/2$ the smaller closed square stays clear of that corner; so does the attainable set if $\alpha=0$ ($f=1$) or $\beta=0$ ($y=z=0$). Compactness gives $\mathcal P\ge d_{\rm half}(\sigma^2+\theta^2)$ for a constant $d_{\rm half}>0$. Since $Y^2\le f^{-4/3}[1+(2-e)^2]\,(\sigma^2+\theta^2)$, (7a) gives $\dot Y\le-\delta Y^2$ for some $\delta>0$. The two-ended argument above forces $Y=0$.
+For $c<1/2$ the smaller closed square stays clear of that corner; so does the attainable set if $\alpha=0$ ($f=1$) or $\beta=0$ ($y=z=0$). Compactness gives $\mathcal P\ge d_{\rm half}(\sigma^2+\theta^2)$ for a constant $d_{\rm half}>0$. Since $Y^2\le f^{-4/3}[1+(2-e)^2] \cdot (\sigma^2+\theta^2)$, (7a) gives $\dot Y\le-\delta Y^2$ for some $\delta>0$. The two-ended argument above forces $Y=0$.
 
 **Control on both tails.** It remains to treat $c=1/2$, $\alpha\beta\ne0$. Now $m,X$ are bounded. With $\lambda=Q/p^2$,
 $$
@@ -285,6 +292,12 @@ print(min(determinant(a, b, sign) for a, b in base for sign in (-1, 1)))
 
 The minimum over these twelve vertices is $29279/12250000$, attained at $(\hat y,\hat z,\hat t)=(1,-3/5,-371/1000)$. Since $|h_d|\le(5/6+1/4+6\cdot371/1000)5/7$, the trace is below seven. Thus at every vertex the smaller eigenvalue is at least $29279/(7\cdot12250000)$. The **matrix**, not the determinant, is affine, so the same lower bound holds throughout (7e) by convex combination of quadratic forms. Since $Y_d=f^{1-\nu}[\sigma+(2-e_d)\theta]$ with bounded coefficients, (7d) implies $\dot Y_d\le-\delta Y_d^2$ for some $\delta>0$. The two-ended reciprocal comparison forces $Y_d=0$, and then $\theta=0$ by the positive form. Equations (2) give $p_1=p_2=0$. This proof stops at $15/26$; it does not locate the sharp threshold or rule out larger sufficient ceilings.
 
+**Changing just the exponent (analytical corollary).** The identities through (7d) hold for constant $d,\nu$ wherever $f>0$; (7c) used no numerical ceiling. Keep $d=3$. For $c\le429/743$, $f\ge600/743$, $F\ge28/743$ and $B_c\le143/200$. Enclose by (7e) at this new radius: the same twelve normalized vertices apply. In the calculation above replace `Qr(5, 7)` by `Qr(143, 200)`. The minimum for $\nu=12/5$ becomes $-749997529/250000000000$; this defeats the enclosure, not rigidity. Now replace `Qr(12, 5)` by `Qr(73, 30)`. The minimum is
+$$
+ \frac{259202907551}{144000000000000}>0
+$$
+at the same normalized lower crease vertex. The trace is at most $73/30+2+(5/6+1/4+6\cdot371/1000)143/200<7$. The convexity and two-ended comparison therefore give the same conclusion through **$429/743$**. This [exponent adjustment](../../logs/20261229T090002Z.md#new-findings-from-the-two-reports) needs neither an integral nor a coefficient ratio. It bounds the expansion only after multiplication by $\beta$: with zero coefficients and the sign removed, $p=2+\sin(q^2)$ has both affine ends infinite but $U=4q$ at $q^2=2\pi j$ for positive integers $j$.
+
 ## 3. From a metric to the jets (analytical)
 
 ### 3.1. Tensor and sign conventions
@@ -337,7 +350,7 @@ $$
 
 In particular the transported **residual** sign is exactly $N\ge0$, not $\kappa\ge0$; reversing the tangent changes neither sign. Wherever $G_{kk}<0\le E_{kk}$, (10) gives $T^Q_{kk}\le G_{kk}<0$. This compares one projection, not tensor norms. With $x$ a length and $\ell$ a length squared, $k$ has inverse length units: these contractions have inverse fourth-power units, unlike the inverse-square orthonormal components of (8). If $b=0$, $q$ is constant and (9) vanishes independently of $N$; one cannot impose $\dot Q=p^2$ this way.
 
-Suppose the positive integral in (10) diverges towards **each end of that interval**, with no break or continuation outside the chart. Then $\ell$ ranges over $\mathbb R$ and the chain rule gives all five laws (2). The three amplitude bounds and $E_{kk}\ge0$ along the chord imply constancy there by §1 for $c\le3/11$, or analytically by §2 through $c=15/26$. Only **now** is $Q=p^2\ell+Q_0$ onto, so every real argument is sampled. Single-valuedness forces the same constant $\psi$ throughout the domain. A straight chord is achronal there because a timelike shortcut would also be one in Minkowski space. This does not prove achronality in arbitrary extensions, absence of holes elsewhere, global hyperbolicity or completeness of other geodesics. Minkowski space minus a point off the chord illustrates the distinction.
+Suppose the positive integral in (10) diverges towards **each end of that interval**, with no break or continuation outside the chart. Then $\ell$ ranges over $\mathbb R$ and the chain rule gives all five laws (2). The three amplitude bounds and $E_{kk}\ge0$ along the chord imply constancy there by §1 for $c\le3/11$, or analytically by §2 through $c=429/743$. Only **now** is $Q=p^2\ell+Q_0$ onto, so every real argument is sampled. Single-valuedness forces the same constant $\psi$ throughout the domain. A straight chord is achronal there because a timelike shortcut would also be one in Minkowski space. This does not prove achronality in arbitrary extensions, absence of holes elsewhere, global hyperbolicity or completeness of other geodesics. Minkowski space minus a point off the chord illustrates the distinction.
 
 Single-valuedness matters for this **along-chord** test. On all Minkowski coordinates set the inverse factor to one plus a smooth nonnegative nonzero bump in $-2<q<-1$ on the past timelike sheet only, and to one elsewhere. The line $(t,t-1,0,0)$ has $q=1-2t$, covers every argument, yet misses the bump completely. All line tests hold there with zero curvature. With $\alpha=\beta=0$ the global sign fails: somewhere on the bump its second $q$ derivative is negative.
 
@@ -371,7 +384,7 @@ $$
  =\frac{(n_s+3n_M-18n_v,\ n_s+11n_M/2+62n_v)}{360\pi}.
 $$
 
-In [2] use $n_M=2n_D$ for Dirac counting and replace $-18$ by $+12$; their third tensor is the negative of ours. These vector weights correspond respectively to zeta/point splitting and dimensional regularization [3]. With $T_{ab}=-2(\sqrt{-g})^{-1}\delta S/\delta g^{ab}$, adding $+\hbar\zeta\int\sqrt{-g}\,R^2$ to the Lorentzian source action adds $2\hbar\zeta H^{(1)}$ before conversion by [2] (2.13a). Thus $\Delta\alpha/\ell_P^2=-96\pi\zeta$, $\Delta\beta=0$. A nonempty list gives $\beta>0$, excluding the negative product tuning.
+In [2] use $n_M=2n_D$ for Dirac counting and replace $-18$ by $+12$; their third tensor is the negative of ours. These vector weights correspond respectively to zeta/point splitting and dimensional regularization [3]. With $T^{\rm src}_{ab}=-2(\sqrt{-g})^{-1}\delta S/\delta g^{ab}$, adding $+\hbar\zeta\int\sqrt{-g}\,R^2$ to the Lorentzian source action adds $2\hbar\zeta H^{(1)}$ before conversion by [2] (2.13a). Thus $\Delta\alpha/\ell_P^2=-96\pi\zeta$, $\Delta\beta=0$. A nonempty list gives $\beta>0$, excluding the negative product tuning.
 
 For one scalar the scalar test alone permits $|R|\ell_P^2\le360\pi c$, hence up to $1080\pi/11$ in §1 or $2700\pi/13$ at $15/26$. These are not bounds below the Planck scale. The de Sitter choice then has $L^2/\ell_P^2=2/(15\pi)$, $R\ell_P^2=90\pi$. The $w=+1$ product matches the coefficient ratio with $(n_s,n_v)=(58,1)$ in [1] or $(13,1)$ in [2], no fermions, giving $L^2/\ell_P^2=8/(9\pi)$ or $5/(9\pi)$ and $R\ell_P^2=27\pi/4$ or $54\pi/5$, respectively. Replicating the fields scales $L^2$ but leaves the amplitude $3/4$. Trace matching neither fixes a traceless state contribution nor constructs a Hadamard state.
 
@@ -407,6 +420,9 @@ At the nilpotent point $dR=-144x_a\,dx^a\ne0$ violates the relative test, and bo
 | Entire positive polynomial component | NNNN | NNNN | NNNN |
 | Product $w=-1$ | NNNN | NNNN | YNNY |
 | Product $w=+1$ | NNNN | NNNN | YYYN |
+| Pure Euler product at cost 1, positive / negative $\beta$ | NNNN | NNNN | YYYN / YNNY |
+| Pure Euler full-axis example §3.6, positive / negative $\beta$ | NNNN | NNNN | YYYN / YNNY |
+| Pure Euler negative $\beta$ products at cost 2 / 4 (§3.7) | NNNN | NNNN | YYNY / YYYY |
 
 At the nilpotent point $G=-8J$, $T^Q=-144g-128J$, $E=144g+120J$. Boosts make $J$ arbitrarily small on timelike unit vectors, defeating residual WEC. More generally, (8)–(9) and the trace give
 $$
@@ -423,11 +439,133 @@ It is not a realization of $T^Q$. Even within radial tensors, a traceless conser
 
 The exclusion matters even for the simultaneous test. On a product $p^4/q^2=L^{-4}$, so the addition in radial-first mixed indices is $(C_s/4)H^{(3)}$. The summed coefficient $\alpha+\beta$ in the model becomes $\alpha+\beta-C_s/4$. Choosing $C_s=4(\alpha+\beta)-2wL^2$ restores the tuned residual while the original spectral and adapted curvature costs go to zero at fixed $\alpha,\beta$ as $L$ increases. This changes (9): the extra term is not measured by those costs and (1) no longer tests the new residual. The total integral is still nonfinite. No state is supplied; all four conditions for an unspecified state remain unknown.
 
+### 3.5. Pure Euler: a sign barrier and a sharp affine mean
+
+**Proposition (analytical).** Assume (2), $N\ge0$, $\alpha=0$ and $\beta\ne0$. Select the end $\ell\to+\infty$ for $\beta>0$ and $\ell\to-\infty$ for $\beta<0$, not necessarily the physical future. Either $p$ is constant or, for each fixed $\ell_0$,
+$$
+ \limsup_{s_E\to\infty}\frac1{s_E}
+ \int_0^{s_E}\kappa(\ell_0+\operatorname{sgn}(\beta)\tau)\,d\tau
+ \ \le\ -\frac1{8\beta^2}.
+ \tag{11}
+$$
+No slope, spectral or integrability bound is used. This is an upper mean in the normalization (10), not a claim of convergence of the mean. In particular an ordinary finite integral on that end suffices for rigidity. We give the [barrier argument](../../logs/20261230T060002Z.md#a-sign-barrier-for-the-pure-euler-jets) because the case where the coefficient of $\kappa$ vanishes cannot be treated by division.
+
+**Orientation.** When necessary replace $Q(\ell)$ by $-Q(-\ell)$, $p_j(\ell)$ by $(-1)^jp_j(-\ell)$ and both coefficients by their negatives. This reverses $m,X,R,u,v,U$ in sign at corresponding points but preserves $N,\kappa,f,F$ and the bounds. Use the resulting increasing $q=Q$ with $\beta>0$ below. Put $b_E=1/(8|\beta|)$; $H=p^2$, $U=pp'$, $w_q=qU/H$ as in §2. The argument image is an open interval with $\int dq/H$ divergent at both ends. We have
+$$
+ m=U(1-w_q),\quad F=1-m/b_E,\quad N=2Fpp'',\quad
+ (F^2)'=-(1-2w_q)N/b_E,\quad \dot w_q=m+X .
+ \tag{12}
+$$
+Indeed $m'=(1-2w_q)pp''$. If $F>0$ throughout then $p$ is convex. Any nonzero tangent gives a positive linear lower support growing toward one end; the integral of its inverse square is finite there, even for a finite argument end. This forces constancy and also covers $\alpha=\beta=0$.
+
+**Once $F\le0$, it cannot become positive to the right.** First, at every point with $F\le0$ we have $m\ge b_E$ and in fact $U>0$. Otherwise $U<0$, $w_q>1$, $q<0$. On the component $w_q>1$, $F^2$ is nondecreasing, so $F\le0$ persists to the left: an earlier zero forces zero further left. There is no interior left endpoint with $w_q=1$ since $m\ge b_E$. Integrating $(\log p)'=w_q/q<1/q$ back from $q_0$ gives $p(q)\ge p(q_0)|q/q_0|$, contradicting past affine divergence. Thus $U>0$ and $w_q<1$ at every nonpositive point.
+
+Any later component of $F>0$ would start at an interior zero with $w_q\ge1/2$; otherwise (12) makes $F^2$ nonincreasing just to its right. At that zero $q>0$, $p'>0$. On the component $p''\ge0$, and
+$$
+ q w_q'=w_q(1-w_q)+q^2p''/p
+$$
+prevents crossing $1/2$ downwards. Now $F^2$ cannot decrease to zero, so the component reaches the upper end. The positive tangent again contradicts affine divergence.
+
+**Mean.** For a nonconstant solution there is consequently a tail with $F\le0$, $p'>0$, $p''\le0$. For the last assertion use $N\ge0$ where $F<0$, continuity at its limit points, and $m'=0$ inside zero intervals: wherever $p''\ne0$ there, $w_q=1/2$ locally, hence $p\propto\sqrt q$ and $p''<0$. The upper end must be $+\infty$ since $p$ increases. On the part with $q>0$,
+$$
+ 0<w_q<1,\qquad m=(H/q)w_q(1-w_q)\ge b_E .
+$$
+More generally let $m\ge\mu_E>0$ there. Then $H\ge4\mu_E q$ and $(q/H)^{\displaystyle\cdot}=1-2w_q$, so the affine mean of $w_q$ tends to $1/2$. Also $U\ge\mu_E/(1-w_q)$ and $-\kappa/2=U^2-\dot U\ge0$. To avoid an uncontrolled endpoint slope take a bounded primitive $A_E^*$ on $[\mu_E,\infty)$ of $a_E^*(U)=\min(1,12\mu_E^2/U^2)$. The tangent to $(1-w_q)^{-2}$ at $1/2$ is bounded above by 12 on this interval of slopes. Hence
+$$
+ -\kappa/2\ \ge\ a_E^*(U)(U^2-\dot U)
+ \ \ge\ \mu_E^2[4+16(w_q-1/2)]-\frac{d}{d\ell}A_E^*(U).
+$$
+The two boundary terms from $q/H$ and $A_E^*$ are bounded. Averaging gives an upper mean $-8\mu_E^2$, proving (11) with $\mu_E=b_E$. Reflection preserves positive integration measure. The product $H=4b_E q$ on $(0,\infty)$ has $m=b_E$, $U=2b_E$, $F=N=0$, $\kappa=-8b_E^2$ identically. Here $L^2=2|\beta|$, **not** the mixed tuning of §3.3.
+
+**First contact on a proper interval.** Restore $|\beta u|,|\beta v|\le c$. On the positive tail, if $m\ge\mu_E$ and $c\le8|\beta|\mu_E$, then
+$$
+ u=8m+4\dot w_q\le8\mu_E,\qquad \dot w_q\le2(\mu_E-m)\le0 .
+ \tag{13}
+$$
+The mean of $w_q$ forces $w_q\downarrow1/2$ (allowing equality). Thus both $H/q$ and $w_q(1-w_q)$ are nondecreasing: $(H/q)'=H(2w_q-1)/q^2$. So $m$ is nondecreasing, and any $m>\mu_E$ would force a strictly negative upper bound for $\dot w_q$ forever. Thus $m=\mu_E$, $w_q=1/2$, $H=4\mu_E q$.
+
+For $c\le1$ use $\mu_E=b_E$. At any zero of $F$ the upper bound on $u$ gives $X\le-b_E$, so $q\ne0$ and at positive $q$ we have $p''<0$. This excludes adjacent $F>0$ there. The nonpositive branch therefore fills the positive part of the image, and (13) applies starting anywhere in it. A finite positive lower endpoint contradicts divergence of $\int dq/(4b_E q)$ there; crossing zero contradicts positivity. The entire oriented image is $(0,\infty)$. Thus below 1 only constants are possible, and at 1 every nonconstant solution is the displayed product up to affine origin. It has $(u,v)=(8b_E,0)$, exactly cost 1. The equality is for the **profile on the sampled interval**, not for a unique spacetime domain.
+
+### 3.6. Full argument: cost 3/2 and a smooth dominant-energy example
+
+**Necessity.** If $Q$ is onto and $c<3/2$, at $q=0$ we have $X=0$ and $12m=u<12b_E$, so $F>0$. The barrier excludes any earlier $F\le0$. At a first zero to the right, $u<12b_E$ gives $X<0$, contrary to $p''\ge0$ from the positive-coupling side. Convexity now gives constancy. This argument uses the passage through zero that the cost-one product avoids.
+
+**Pressure dictionary.** From here through §3.7 measure lengths in $\sqrt{8|\beta|}$, so $b_E=1$, $f=1$, and in oriented variables $\beta=1/8$. Mixed curvature and stress entries are in units $b_E$, contractions (10) in units $b_E^2$. For $q\ne0$ the radial Ricci eigenvalue is $v$, the triple tangential one $u$. By (8) the radial entries of $G,H^{(3)}$ are $-12m,(v-3u)^2/12=48m^2$ respectively. Subtracting tangential from radial entries in $E$ gives $(v-u)F$, so the positive-sign mixed residual entries are
+$$
+ d_r=6m(m-2),\qquad d_t=d_r-8X(1-m).
+ \tag{14}
+$$
+For **physical $\beta<0$** put $q_{\rm phys}=-q$ and $p_{\rm phys}(q_{\rm phys})=p(-q_{\rm phys})$. The Ricci entries reverse, the quadratic entries do not, and the coefficient changes sign. Thus physical residual entries are $-d_r,-d_t$ and the radial direction switches causal type. This transports the null sign, **not** the WEC. At $q=0$ use (9) and the full tensor, not a diagonalization assumption.
+
+**Attainment on all Minkowski coordinates.** Here is a family realizing the [full-axis threshold](../../logs/20261230T060002Z.md#a-sharp-full-argument-threshold-and-a-smooth-dec-chart). Set $p(0)=1$. For $q=-t_E<0$ prescribe
+$$
+ p'(-t_E)=(1+z_E)^{-2},\qquad z_E=2t_E\exp[-1/(8t_E)] .
+$$
+Since $1+z_E\ge3/4+2t_E$, the integral of the slope is at most $2/3$, hence $1/3\le p\le1$. The jets match $1+q$ to every order at zero. Moreover
+$$
+ 0<t_E p''/p'=\frac{2z_E(1+1/(8t_E))}{1+z_E}<2
+$$
+because $z_E/(8t_E)<1$. Thus $m'>0$, $0<m<1$ and $-2m<X<0$ (use $m=U+t_E(p')^2$). Consequently $N\ge0$, $|u|,|v|\le12$ and $0<R\le48$.
+
+For $q\ge0$ use any smooth probability density supported in $[5/4,4/3]$ and positive inside, for example normalize $\exp[-1/((a_E-5/4)(4/3-a_E))]$ there and set zero elsewhere. With expectation over $a_E$, set
+$$
+ H=(1+q)^2-\mathbb E[(q-a_E)_+^2],\qquad
+ U=1+q-\mathbb E[(q-a_E)_+],\qquad p=\sqrt H .
+$$
+This is a smoothing integral, not a state average. Twice differentiating $H$ gives $2(1-P_a)$ with $P_a=\Pr(a_E<q)$ smooth, so all joins are smooth. Through $5/4$ we have $p=1+q$, $m=1$, $F=X=0$, $u=v=12$, $R=48$.
+
+* On $[5/4,4/3]$ write $I_a=\mathbb E[(q-a_E)_+]$ and $J_a=-pp''=U^2/H-1+P_a$. We have $I_a\le P_a/12$, $\mathbb E[(q-a_E)_+^2]\le I_a/12$, hence $U^2\le H\le(1+q)^2$ by expansion. Thus $25P_a/27\le J_a\le P_a$, using $2I_a/(1+q)\le2P_a/27$. Since $9/4\le U\le7/3$ and $(9/4)^2\le H\le(7/3)^2$, $1/2<w_q<1$. Then $0\le m'=(2w_q-1)J_a\le P_a$, $1\le m\le1+P_a/12$ and $F\le0$, $N\ge0$. Substitution of $X=-qJ_a$ gives $u=12m-4qJ_a\le12$, $-4\le v\le u$ and $0<R=48m-24qJ_a\le48$.
+* For $q\ge4/3$ put $C_a=1+\mathbb E a_E$, $D_a=\mathbb E a_E^2-1>0$. Then $U=C_a$, $H=2C_a q-D_a$, $m=C_a-qC_a^2/H\uparrow C_a/2\le7/6$ and $X=m-C_a<0$. Thus $N\ge0$, $u=16m-4C_a\le4C_a$, $-4\le v=12(2m-C_a)\le u$, $0<R=24(3m-C_a)\le28$.
+
+The proved maxima are **$c=3/2$ and $R=48$**, and $\inf F=1-C_a/2<0$ is not attained. No uniqueness at this full-axis cost is asserted. For physical positive sign on $q>0$ the radial direction is spacelike and $d_t\le d_r<0$: density $-d_t$ dominates all pressures $d_r,d_t,d_t$. On $q<0$ the radial direction is timelike and
+$$
+ 0\le d_t-d_r\le16m(1-m)\le12m(2-m)=-2d_r .
+$$
+Again DEC holds. At zero the matched jets give $E=-6g$, as on the plateau, where SEC fails. In the reflected example $E=+6g$ there, excluding WEC and DEC. It passes SEC: NEC holds, and the density plus the sum of pressures is $d_r-3d_t>0$ on oriented $q>0$, $-d_r-d_t\ge0$ on oriented $q<0$. Extend by continuity. For either sign a negative $\kappa$ on the linear tail defeats all four tests for $G$ and $T^Q$ by (10).
+
+**Geometry and rates.** The full chart is globally hyperbolic with achronal null lines by conformality. Constant-argument lines are complete; the others cover $\mathbb R$ in argument, with both affine integrals divergent by bounded $H$ on the negative side and linear $H$ on the positive tail. Thus §3.3 excludes a connected proper $C^2$ extension. In fact every geodesic is complete: for affine velocity $V$ and $s_g=g(V,V)$ the connection in §3.3 gives conserved bivector $x\wedge V/H$, with signed square $[q\eta(V,V)-\eta(x,V)^2]/H^2$. Therefore $(dq/d\tau)^2=4(s_g qH-\text{signed square}\,\cdot H^2)$ grows at most quadratically in $q$. On a finite affine interval $q$ stays bounded, so the system for $x,V/H$ in §3.3 has bounded linear coefficients and continues. The reflected case is identical. A cut at finite $q$ of a variable chord gives a finite affine end; the full chart, not that cut, supplies the example.
+
+Here $\kappa=-2C_a^2$ on the linear tail; $p''=O(|q|^{-3})$ at $-\infty$ makes the other tail integral finite. These are not examples with finite total average. Already at $q=4/3$, $R'=72C_a^2D_a/H^2$. At time zero the relative scalar gradient in the Cartesian frame is
+$$
+ \sqrt{|\beta|}\,2\sqrt{qH}\,R'/R>0.4
+$$
+by $C_a\ge9/4$, $D_a\ge9/16$, the transition bounds for $H$ and $R\le28$. Hence even the first derivative fails the $10^{-2}$ test; on the full orbits §3.4 also excludes uniform Cartesian component control. On all Euler equality products $H=4m q$, curvature is parallel but the adapted component cost is $\sqrt{12}\,m/2$ in these units. Neither construction meets simultaneous small amplitude and slow variation.
+
+**Source limits.** For positive sign, $n_s$ scalars alone give $\beta=n_s\ell_P^2/(360\pi)$; cancel their box coefficient with $\zeta=n_s/(34560\pi^2)$ in §3.4. The plateau has $R=6/\beta$, so even $|R|\ell_P^2<1$ requires $n_s\ge6786$; increasing the count does not lower $c$. In the corresponding [Track B split](non-frw-anec-counterexamples.md#L45-L51) the assigned field term is $Q_q=-\beta H^{(1)}/6-\beta H^{(3)}$, $Q_{\rm grav}=\beta H^{(1)}/6$, $\mathcal T=E+Q_q=G-Q_{\rm grav}$. Thus
+$$
+ \mathcal T_{kk}=f_{\rm shift}\kappa-\beta\ddot R/3,\qquad f_{\rm shift}=1+\beta R/3 .
+$$
+On the linear tail $R=12C_a+O(q^{-1})$ with rational remainder; applying $H D$ twice still gives $O(q^{-1})$ for its second affine derivative. The respective limiting contractions of $E,\mathcal T,Q_q$ are $-2C_a^2$ times $1-C_a/2,1+C_a/2,C_a$. The latter two fail all four tests and integrate to $-\infty$ there. The separate $Q_{\rm grav}$ also fails all four: $Q_{{\rm grav},kk}=\beta(\ddot R-R\kappa)/3$ is negative somewhere on $q<0$. Indeed $0<R<48$ and $\kappa>0$ there, while $R=48$ and $\dot R=0$ at zero. Applying the mean value theorem first to $R$ and then to $\dot R$ yields a point with $\ddot R<0$. This comparison does not construct a state.
+
+Nor does the local scalar reconstruction of §3.4 extend to this plateau and transition with a finite canonical multiplet, positive kinetic metric and regular locally Lipschitz field equations. Vanishing null contractions on the open plateau force every scalar gradient to vanish, since they give sums of squares and null vectors span. On the adjacent positive-$q$ slices the tangential null directions span each Lorentzian slice and still saturate. The fields must therefore be radial there. The radial equations have nonzero principal coefficient $|dq|_g^2=4qH$ at $5/4$, so uniqueness continues the same constant critical data, contradicting $N>0$ just inside the transition. Other residual realizations are not excluded.
+
+### 3.7. Negative Euler coefficient: adding WEC or DEC
+
+**Proposition (analytical).** Assume the single-profile geometry (8)–(10) with physical $\alpha=0,\ \beta<0$, one unbroken variable-argument chord complete in both affine directions in the chart and residual WEC at its events. The [signed pressure test](../../logs/20261230T060002Z.md#negative-euler-sign-with-a-stronger-residual-condition) gives rigidity on the full argument axis with **no** spectral hypothesis. For proper images, the first nonconstant costs under WEC and DEC are respectively **2 and 4**, with unique profiles at first contact in the §3.5 sense.
+
+Use the oriented variables and units of §3.6. WEC implies the null sign. If $F=0$ then $m=1$ and (14) gives physical entries $+6,+6$. Even on the cone the tensor is exactly $6g$: $N=2Fpp''=0$ removes the dyad in §3.4. This violates WEC. By continuity and §3.5 a nonconstant solution must therefore have $F<0$ **everywhere**. Then $p'>0$ and $p''\le0$. A positive concave function lies below its positive-slope tangent, so cannot extend to $q=-\infty$. This proves the full-axis assertion.
+
+On the positive part of the oriented image the physical radial direction is timelike. With density $\rho_E$ and common pressure $P_E$, (14) gives
+$$
+ \rho_E=d_r=6m(m-2),\qquad P_E=-d_t=-\rho_E+8X(1-m).
+ \tag{15}
+$$
+Since $m>1$, WEC forces $m\ge2$. Thus (11)'s argument gives upper mean $-32$ in these units. If $c\le2$, (13) applies with $\mu_E=2$ throughout the positive part, forcing $H=8q$.
+
+DEC additionally requires $P_E\le\rho_E$, or $12m(m-2)\ge-8X(m-1)$. Hence
+$$
+ \dot w_q=m+X\ge\frac{m(4-m)}{2(m-1)},\qquad
+ 8c\ge u=8m+4\dot w_q\ge\frac{6m^2}{m-1}.
+$$
+The last function increases strictly for $m>2$. If $c\le4$ then $m\le4$, so $w_q$ is nondecreasing and its affine mean forces $w_q\le1/2$. Now $m'=(1-2w_q)pp''\le0$. Any value below 4 keeps $\dot w_q$ bounded below by a positive constant thereafter, impossible. Thus $m=4$ and $\dot w_q=0$ by the upper and lower bounds. The mean gives $w_q=1/2$, so $H=16q$.
+
+For either equality, positivity and past divergence again force oriented image $(0,\infty)$. In physical variables take either timelike cone with $H=-4m q_{\rm phys}$, the complete time-times-hyperbolic product of §3.3. All these products have $u_{\rm phys}=-8m$, $v_{\rm phys}=0$, $F=1-m$ and $\kappa=-8m^2$. At $m=1,2,4$ respectively the pairs $(\rho_E,P_E)$ are $(-6,6),(0,16),(48,48)$, so SEC holds throughout this list but only the last passes DEC. The positive-sign cost-one product has instead $E=-6g$. The product domain and integral checks of §3.3 apply to each; the negative sign is not supplied by the field list in §3.4.
+
 ## 4. Comparisons and limits
 
-**Shared proof, different reduction.** [A08a v6.1](flat-frw-rigidity.md) (1), (7)–(9) uses the same tensor signs but a cubic in the Hubble parameter and one coefficient in both quadratic terms. Its recorded $9/11$ test and strict positive-coupling test for $\beta\ge0$, and its analytical extension of the latter to all signs, concern the full flat Friedmann chart with global residual NEC and a two-sided complete null geodesic. Its null Ricci coefficient uses the Hubble square, not our $8m$ correction. Here (5) depends explicitly on $Q$, with $h-e=-8\beta X/f$ generally nonzero. The specific step is cancellation with simultaneous bounds on $A,B$, not a new focusing principle. The [plane proof](../proofs/anec-small-plane/src/Main.lean) already contains `riccati_weight` and `comp_kernel` (lines 11 and 89; [receipts 88/95](../proofs/anec-small-plane/receipts.json)). Its lines 11–181 recur in the Lorentz proof at 22–192, not via an import. The formal specialization has weight one and kernel parameter $4m$, not the analytical reweightings (7a) or (7d).
+**Shared proof, different reduction.** [A08a v7](flat-frw-rigidity.md) (1), (7)–(9) uses the same tensor signs but a cubic in the Hubble parameter and one coefficient in both quadratic terms. Its recorded $9/11$ test and strict positive-coupling test for $\beta\ge0$, and its analytical extension of the latter to all signs, concern the full flat Friedmann chart with global residual NEC and a two-sided complete null geodesic. Its §4 also gives staticity at $\alpha=0$ for either Euler sign without a ceiling. That conclusion **does not transfer**: the full argument in §3.6 is not a full flat Friedmann slicing. The flat null Ricci coefficient uses the Hubble square, not our $8m$ correction. Here (5) depends explicitly on $Q$, with $h-e=-8\beta X/f$ generally nonzero. The specific step is cancellation with simultaneous bounds on $A,B$, not a new focusing principle. The [plane proof](../proofs/anec-small-plane/src/Main.lean) already contains `riccati_weight` and `comp_kernel` (lines 11 and 89; [receipts 88/95](../proofs/anec-small-plane/receipts.json)). Its lines 11–181 recur in the Lorentz proof at 22–192, not via an import. The formal specialization has weight one and kernel parameter $4m$, not the analytical reweightings (7a) or (7d).
 
-**Focusing.** The same ansatz appears with opposite signature, argument $-q$ and a minimally coupled scalar in [4]. In [5] Lemma 1 the premise is a **two-sided complete background null geodesic** in a spacetime with zero null curvature. If the rescaling preserves null convergence, its Weyl factor is constant along that geodesic or decays at least as fast as the reciprocal affine parameter at one end. Lemma 2 uses bounds on the factor or its reciprocal to transfer completeness. Here only the rescaled chord has to be complete; $\alpha=0$ recovers convergence since $T=F\kappa$ and $F>0$ in our rigidity range. At $\beta=0$, $Z=2\theta+(\log f)^{\displaystyle\cdot}$ matches the horizon expansion plus entropy derivative of [6], with area expansion $2\theta$ and entropy factor $f$, not their horizon assumptions.
+**Focusing.** The same ansatz appears with opposite signature, argument $-q$ and a minimally coupled scalar in [4]. In [5] Lemma 1 the premise is a **two-sided complete background null geodesic** in a spacetime with zero null curvature. If the rescaling preserves null convergence, its Weyl factor is constant along that geodesic or decays at least as fast as the reciprocal affine parameter at one end. Lemma 2 uses bounds on the factor or its reciprocal to transfer completeness. Here only the rescaled chord has to be complete. For $\alpha=0$ the sign $T=F\kappa\ge0$ gives null convergence where $F>0$ (in particular throughout the range of §2), not on the nonpositive branch of §3.5. At $\beta=0$, $Z=2\theta+(\log f)^{\displaystyle\cdot}$ matches the horizon expansion plus entropy derivative of [6], with area expansion $2\theta$ and entropy factor $f$, not their horizon assumptions.
 
 For the Bakry–Émery potential $\varphi=-\log f$ and synthetic dimension five in four dimensions, [7] (1.1) gives
 
@@ -461,6 +599,59 @@ By (3) and $R=3u+v$ this supplies $\delta_*=6-c\min(8,6+8|\alpha/\beta|)>0$ for 
 
 This reduction is analytical, not part of either root. In [the later summary](../../logs/025-corner-and-smallness-refinements.md) the gradient square $4qP_r^2$ is not our $N$. Neither §1 nor (7a) assumes a bounded profile, full $Q$ range or a flux inequality. The products have a proper $Q$ range and unbounded profile.
 
+### What a condition on one end adds (analytical)
+
+**Conditional proposition.** Assume (2)–(3), now with $c\le94/125$. For $\beta\ne0$ select the end as in (11). If that argument end is infinite, require $H/|q|\to0$ there; at a finite argument end impose nothing extra. Then $p$ is constant. In particular it suffices that the integral of $\kappa$ on the selected half-line, truncated with **positive** measure, does not tend to $-\infty$. At $\beta=0$ no extra condition is needed by (7) with $e=h=0$ and $f\ge281/375$. This [one-ended test](../../logs/20261230T050002Z.md#a-one-sided-test-for-the-total-integral) still requires **both affine ends**. It does not assert an unconditional improvement across the $3/4$ product obstruction.
+
+**From integral to rate.** For nonzero $\beta$, (7c) bounds $U$ and $H'=2U$. On finite affine intervals (4) gives
+$$
+ \int_{\ell_1}^{\ell_2}\kappa\,d\ell=2[U(\ell_2)-U(\ell_1)]-2\int_{\ell_1}^{\ell_2}U^2\,d\ell .
+$$
+Thus nondivergence to $-\infty$ forces $U\in L^2$ on the end. At an infinite argument end $H/|q|$ is bounded by bounded slope. At a finite one $H$ has a limit, necessarily zero by affine divergence, and bounded slope again bounds $H/|q|$ even at an endpoint zero. Therefore $\dot U=U^2+(H/q)X$ is bounded on the tail. A Lipschitz square-integrable function tends to zero, else disjoint intervals of fixed width give infinite square integral. The boundary term thus converges: the half-integral is finite exactly for $U\in L^2$ there, not necessarily absolutely. If both qualify the integral is $-2\int_{\mathbb R}U^2\,d\ell$. At infinite argument averaging $H'=2U$ gives the required rate.
+
+**A strictly increasing flux wherever $U\ne0$.** We can suppose $c>0$, since (7c) handles zero. The unmodified flux $\Phi=-HW$ agrees with the expression above on the argument image. It has
+$$
+ D\Phi=HN+[6-2\alpha R-\beta(4u-2v)]U^2 .
+$$
+The elementary lower bound $6-8c$ for the bracket loses strictness at $3/4$. For the [larger conditional range](../../logs/20261230T050002Z.md#passing-the-product-cost-with-a-finite-integral) take a $C^1$ function $g_s$ of slope $w_q$ equal to $1/20$ for $w_q\le0$, then $1/20+4w_q^4$ through $3/5$. Continue from that value with derivative $16(3/5)^3(13-20w_q)$ through $13/20$, then constantly. The derivatives match at all three joins; $0<g_s\le1637/2500<4/5$ and $0\le w_q g_s'\le3$, with $g_s'$ differentiating in slope only. Put
+$$
+ (y_0,z_0,V_0)=\beta(u,v,U)/c,\qquad
+ \Psi_s=\Phi-\beta q g_s(w_q)U^3 .
+$$
+By (7c) $|V_0|\le371/1000$. Also $24(1-w_q)V_0=3y_0-z_0$, $H Dw_q=v/12$ and $qDU=U+X-m$. Thus
+$$
+ D(qg_s U^3)=U^2\{g_s[4U+3(X-m)]+w_qg_s'v/12\}
+$$
+even at zero slope. In $D\Psi_s=HN+[6-8c+c\,\Delta_s]U^2$ this gives
+$$
+\begin{aligned}
+ \Delta_s={}&2(1-\alpha R/c)+4(1-y_0)+2(1+z_0)\\
+ &+g_s[(3y_0-2z_0)/4-4V_0]-w_qg_s'z_0/12\\
+ \ge{}&g_s(5/4-4V_0)+w_qg_s'/12+3(1-y_0)+(1+z_0).
+\end{aligned}
+$$
+Indeed at fixed $V_0,w_q$ the coefficients of $1-y_0,1+z_0$ are $4-3g_s/4$, $2-g_s/2-w_qg_s'/12$. The following bounds prove $\Delta_s\ge11/500$.
+
+* At $w_q\le0$, $V_0\le1/6$, giving $7/240$.
+* On $[0,11/20]$ use $V_0\le1/[6(1-w_q)]$. After subtracting $11/500$ and multiplying by $1-w_q$, a lower polynomial is $43/6000-81w_q/2000+11w_q^4/3-19w_q^5/3$. Its degree-five Bernstein coefficients on the three intervals cut by $0,1/5,2/5,551/1000$ have respective minima $93/50000,109/37500,3497664183731/3000000000000000$. To reproduce, for each $[l,r_b]$ expand at $w_q=l+(r_b-l)x$ in powers of $x$ with coefficients $a_i$, then take $\min_{0\le j\le5}\sum_{i=0}^j a_i\binom ji/\binom5i$. The basis is nonnegative and sums to one.
+* On $[11/20,3/5]$ substitute $V_0\le371/1000$. The first two terms in the lower bound then give an increasing affine function of $w_q^4$ starting at $1479509/60000000$.
+* Through $[3/5,1]$ the last two terms sum to $4-24(1-w_q)V_0\ge4-24(2/5)(371/1000)$, more than $11/500$ plus the possible loss $(4\cdot371/1000-5/4)4/5$. Above one, either $V_0\le0$ and the first term suffices, or the last two terms exceed four.
+
+Consequently $D\Psi_s\ge HN+(17/31250)U^2$. If $\Psi_s$ is not identically zero, orient by the reflection of §3.5 if needed: it preserves $w_q$, negates $\Psi_s$ and carries the selected end to the one for the new sign of $\beta$. Monotonicity gives $\Psi_s\ge a_0>0$ on a future tail in this orientation. At a finite upper argument end $qU^3=HU(U-m)\to0$, so $\Phi\ge a_0/2$ eventually. Then $\dot f=(2f-8\beta m)U-\Phi/H$ contradicts bounded $f$ on the infinite affine tail.
+
+**Either sign at positive infinity.** Take $d=8/3$ in (7d) and $M_d=\beta m/f,\ V_d=\beta U/f$. Then $e_d=8(2M_d+V_d)/3$, $h_d=16(M_d+V_d)/3$, $B_c\le282/281$.
+
+* For $\beta<0$, this need not be the selected end. But $m=U-qU^2/H\le U$, so $V_d\le M_d$. With the coarse outer estimate of §2 the rectangle $[-1/6,1/6]\times[-5/12,1/6]$ scaled by $282/281$ encloses $(M_d,V_d)$. At $\nu=3/2$ the four determinants $\nu(2-h_d)-[\nu(2-e_d)-2]^2/4$ in increasing coordinate order, second varying first, are $(1156587,727571,1440843,22195)/315844$. Hence uniform positive definiteness by matrix affinity.
+* For $\beta>0$ the rate at this selected end gives $U\to0$ by $U^2=(H/q)(U-m)$. Both coefficient magnitudes have limsup at most $(8/9)(282/281)<1$. Use $\nu=1$ for uniform positivity.
+
+As $f$ is bounded above and away from zero, (7d) now gives $\dot Y_d\le-\delta Y_d^2$ on the tail with $\delta>0$. Future affine divergence excludes $Y_d<0$ there. Thus
+$$
+ 0\le HW_d=-\Psi_s+(d-g_s)\beta qU^3,\qquad 0<d-g_s\le8/3.
+$$
+So $U$ has the sign of $\beta$ and $|U|\ge(3a_0/(8|\beta|q))^{1/3}$. For negative sign, integration of $H'=2U$ makes $H$ negative. For positive sign it makes $H\to\infty$, but $Y_d\ge0$ gives $\sigma\ge(2-e_d)U\ge U/2=(\log H)^{\displaystyle\cdot}/4$, contradicting bounded $\log f$. Therefore $\Psi_s\equiv0$, forcing $U=0$ and both vanishing jets. Only derivatives of the flux were compared; no continuity of $p_4$ was used.
+
+This argument uses $f$, not a positive floor for $F$ (the elementary bound here is $F\ge-19/75$). The end hypothesis excludes the mixed products because $H/|q|$ is constant on their infinite argument end, which is the selected one. For $\alpha=0$, §3.5 removes the cost restriction on the finite-integral implication altogether. The [signed-ratio estimates and shifted throat tests](lorentz-jet-rigidity.review11.md#4-separate-earlier-analytical-evidence) instead restrict coefficients or change the model and boundary data. They are not inputs to these uniform fixed-prescription statements; in particular an optimal local coefficient pair need not specify a unique traceless addition or any admissible state.
+
 ## 5. Formal record and reproducibility
 
 **A08e.** [Challenge](../proofs/anec-small-lorentz/Challenge.lean) → [Main](../proofs/anec-small-lorentz/src/Main.lean) → [receipts](../proofs/anec-small-lorentz/receipts.json). The exported definitions `mL, XL, NL` (lines 9–18) are (1); Challenge 36–56 equals Main 215–235, root `LorentzClass.lorentz_class_rigid`. Five `HasDerivAt` assumptions, positivity, the upper cutoff, three absolute bounds and the residual sign give simultaneous pointwise vanishing. The second conjunct checks only the three fixed-function claims in §1, despite the source comment. Main 238–285 supplies the derivatives, `f1` instantiated by $p^2\,\mathrm{dfL}=\dot f$; 286–334 bounds and specializes the plane kernel, taking the onto primitive of **one**, not of $p^2$. The witness follows at 335–340. The `sorry` at Challenge 57 belongs to the specification; Main imports Mathlib, not Challenge.
@@ -477,9 +668,9 @@ The listed records say `accepted`, exit 0, with matching pairs. The [public snap
 
 **Ancillary evidence, not proof inputs.** [Small6 §0, item 1](https://github.com/benbromhead/alcubierre_metric/blob/ac594619384a5e967345031d24b2ecf6b5ba4809/research/anec/round2/small6.md) matches the original SHA-256 `b34b73fd3065d27cf5d53da46f3dc64ade4180bca4dea185cc966f24d1534ef3`. Its domain is the entire inverse image of an interval of $q$ containing zero; only with that additional domain specification does surjectivity in §3.2 force the chart to be all Minkowski space. The [audit including H9](https://github.com/benbromhead/alcubierre_metric/blob/ac594619384a5e967345031d24b2ecf6b5ba4809/research/anec/round2/audit-G.md#L98-L101) now hashes to `9f51da970cefcf42961b1112da032a72004162112956707b87765a274bd0eb39`; its first 101 lines including final LF recover the earlier `88931b2a4d599abbb0bdf9bdaee18fef4962892ad3a6abd84a12cf7852d85443`. H9 separates the one-dimensional proof from computer algebra and the hand bridge.
 
-**Boundaries of the later revisions.** [Reports 6 and 7](../../logs/20261228T180002Z.md#lorentz-jet-review) concerned v4, `657291567e29d47b7829cff92c1ff33650be17177cdbd850d6c8102848d52acd`, whose analytical proposition stopped at $1/2$. The correlated proof (7c)–(7e) entered in v5, `edeae436141633df3598f01e40338912fa01cc23107e17478563d94019f65803`, the target of [correctness report 8](lorentz-jet-rigidity.review8.md) and [physics report 9](lorentz-jet-rigidity.review9.md). The [v5 record](../../logs/20261229T090002Z.md#the-v5-changes) distinguishes later estimates from the reviewed text. This v6 retains the same two analytical ranges and the same formal targets. Neither the separate end-rate and coefficient-ratio arguments nor the finite-argument throat calculations are premises here. No independent pair is attributed to v2, and the v5 reports do not review v6.
+**Boundaries of the later revisions.** [Reports 6 and 7](../../logs/20261228T180002Z.md#lorentz-jet-review) concerned v4, `657291567e29d47b7829cff92c1ff33650be17177cdbd850d6c8102848d52acd`, whose analytical proposition stopped at $1/2$. The correlated proof (7c)–(7e) entered in v5, `edeae436141633df3598f01e40338912fa01cc23107e17478563d94019f65803`, the target of [correctness report 8](lorentz-jet-rigidity.review8.md) and [physics report 9](lorentz-jet-rigidity.review9.md). The [v5 record](../../logs/20261229T090002Z.md#the-v5-changes) distinguishes later estimates from the reviewed text. [V6](../../logs/20261230T050002Z.md#lorentz-jet-review), `4dbeffcb87f9b21326572783b770375a5d5ab5b0f80dd27e9d27003810fa9e98`, retained $15/26$; [correctness 10](lorentz-jet-rigidity.review10.md) and [physics 11](lorentz-jet-rigidity.review11.md) treated the exponent and one-end tests as separate evidence. V7 incorporates those analytical arguments and the later [Euler results and additional checks](../../logs/20261230T060002Z.md#additional-analytical-checks). The two earlier journal checks of the barrier and full-axis construction did **not** include the negative-sign pressure thresholds. No independent pair is attributed to v2, and no earlier reports cover this revision. No change to any proof target.
 
-**Comparison versions (SHA-256; relative links follow live files).** [Track B v5](non-frw-anec-counterexamples.md) `814701f2c5a48426be6af79a8c413390e8261d3a4dccafd3c6e27202364ed87b` supersedes the v4 comparison in reports 8–9. Its abstract, §1.3, §6.1 and Appendix A distinguish the $3/11$ jet target, the reproduced $1/2$ proof and the $15/26$ comparison to **R17 v5**. Under the opening dictionary $U=-\theta_L$ there, so the second estimate in (7c) uses $-\theta_L+m_L/2$, giving the **difference** in (7e). Their model and residual $Q,D$ are our $T^Q,E$, not the argument and derivation here. Their §6.2 tests scalar derivative components with $10^{-2}$ at both orders, not §3.4's scalar and Riemann norms with $\epsilon^j$ and an extra Riemann ceiling. The [flat comparison](flat-frw-rigidity.md) in §4 is v6.1, `c80606bb9f8176992830262afff824da7b6dbb8d4b9e0412a5fac424d91c0814`. These bindings identify comparisons only; neither manuscript inherits review of the other.
+**Comparison versions (SHA-256; relative links follow live files).** [Track B v6](non-frw-anec-counterexamples.md) `27b568b424d14708008a7add9dfd10c979bb311f8de6525554726021dec29160` supersedes the v5 comparison in reports 10–11. Its abstract, §1.3, §6.1 and Appendix A distinguish the $3/11$ jet target, the reproduced $1/2$ proof, the $15/26$ comparison to **R17 v6** and a separate $3/4$ result assuming $\kappa\in L^1$ on the whole line. That premise suffices for the selected-end test above, not conversely as a general integrability condition. Under the opening dictionary $U=-\theta_L$ there, so the second estimate in (7c) uses $-\theta_L+m_L/2$, giving the **difference** in (7e). Their model and residual $Q,D$ are our $T^Q,E$, not the argument and derivation here. Their §6.2 tests scalar derivative components with $10^{-2}$ at both orders, not §3.4's scalar and Riemann norms with $\epsilon^j$ and an extra Riemann ceiling. Its more general pure Euler discussion does not assume a transported profile and is not decided by §§3.5–3.7. The [flat comparison](flat-frw-rigidity.md) in §4 is v7, `a16904c0e7394bc586535147a11c545895bda8b1d0515f5e4a49453465a5dba8`. These bindings identify comparisons only; neither manuscript inherits review of the other.
 
 ### Reproducing the tensor reduction
 
