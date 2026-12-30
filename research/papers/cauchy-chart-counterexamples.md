@@ -1,6 +1,6 @@
 # Negative achronal null averages in three non-Friedmann Cauchy charts
 
-A07i · A07h.1 · A07l · R20 · Version 7
+A07i · A07h.1 · A07l · R20 · Version 8
 
 ## Abstract
 
@@ -8,9 +8,9 @@ For the four-dimensional local law $Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$, we cons
 
 Two waves use the same restricted conformal domain. At $\alpha=0$, $\beta<0$ the AdS wave gives residual NEC but not WEC; $|\beta\lambda_{\rm Ric}|=3/2$ on the pulse despite unbounded frame components. The natural full continuation loses residual NEC. For $\alpha\ge0$, $\beta>0$, $15\alpha^2\le\beta^2+\alpha\beta$, a shifted cosh wave gives residual WEC even on the full conformal Minkowski domain. Its simple Ricci amplitude is $3\beta/(4\alpha+2\beta)>9/11$ everywhere and $R\to-\infty$ at both transverse ends. Each wave has a sheet of complete achronal lines. All three original charts extend, and each also has incomplete null geodesics. Restoring the full de Sitter slices instead gives a geodesically complete throat on $\mathbb R^2\times S^2$.
 
-Each example fails both the $9/11$ amplitude ceiling and a $10^{-2}$ relative scalar-Hessian test. Both failures persist on **every globally hyperbolic open cut of either fixed wave** retaining a complete null line with changing pulse coordinate. Such a cut must sample the entire static transition in the AdS case and arbitrarily large curvature in both transverse directions in the shifted case. In the AdS case, if residual NEC holds, the union of all such lines is achronal and has empty interior.
+Each example fails both the $9/11$ amplitude ceiling and a $10^{-2}$ relative scalar-Hessian test. Both failures persist on **every globally hyperbolic open cut of either fixed wave** retaining a complete null line with changing pulse coordinate. Such a cut must sample the entire static transition in the AdS case and arbitrarily large curvature in both transverse directions in the shifted case. With residual NEC on the AdS wave the union of such lines is achronal and locally contained in a null plane. The sharp central coordinate width about the reference axis is $3^{1/4}\log^2 2$. A separate restricted product, not a recut of this wave, gives residual WEC at the same coefficients.
 
-In a specified conformal-scalar prescription the throat crossing has **negative** vacuum average but **positive** average after adding the residual. On the shifted wave's sheet this sum changes from positive at every offset to both signs as $\alpha/(\beta-\alpha)$ crosses a threshold in $(1/160,7/200)$, with one zero offset at threshold. At $\beta=4\alpha>0$ both signs occur on lines with positive finite-action curvature coefficient, yet dividing the integrand by that coefficient gives a negative integral on both. These are analytic results for a subtracted tensor, interpreted as a matter sum only under the state and source assumptions below. We do not establish a controlled violation of semiclassical achronal ANEC.
+In a specified conformal-scalar prescription the throat crossing has **negative** vacuum average but **positive** average after adding the residual. On the shifted wave the total, vacuum and sum satisfy NEC at exactly the same events. Along every complete line with changing pulse coordinate their tangent contractions are all positive at one point and all negative at another. Yet the sum's **average** on the sheet changes from positive at every offset to both signs as $\alpha/(\beta-\alpha)$ crosses a threshold in $(1/160,7/200)$, with one zero offset at threshold. At $\beta=4\alpha>0$ both signs occur on lines with positive finite-action curvature coefficient, yet dividing the integrand by that coefficient gives a negative integral on both. These are analytic results for a subtracted tensor, interpreted as a matter sum only under the state and source assumptions below. We do not establish a controlled violation of semiclassical achronal ANEC.
 
 ## 1. Statement and conventions
 
@@ -45,6 +45,8 @@ Use signature $(-+++)$, $8\pi G_{\rm N}=1$, $R^a{}_{bcd}=\partial_c\Gamma^a_{bd}
 | $t,z,\xi,y$ | Cartesian wave time, longitudinal and two transverse coordinates |
 | $s,v,\sigma,u_0$ | wave null pair, lens time and unrestricted transverse chart coordinate |
 | $m_y,U_{\rm in},\mathcal E_{\rm in}$ | wave slope $dy/ds$, incident value of $U$ and incident observer energy for the clock of (9) |
+| $l_w,\hat\lambda,\mathcal E$ | changing-$s$ flat line tangent with $ds(l_w)=1$, unit-incident-energy affine clock and energy in the $U\partial_t$ observer field |
+| $\xi_c,s_c,K_w$ | $\log2$, $3^{-1/4}$ and the closed source of the excluded causal sets in §3.5 |
 | $\mathcal O_w,\xi_0,\varepsilon_w,a_w$ | open wave subdomain, offset of a retained line, short null step and half-span in $s$ in §3.5 |
 | $\tilde v,V_w$ | translated parameters along the AdS and wall null generators, respectively; not necessarily null level functions |
 | $h,T_0,U$ | common pulse, smooth transverse step and inverse wave conformal factor |
@@ -52,11 +54,14 @@ Use signature $(-+++)$, $8\pi G_{\rm N}=1$, $R^a{}_{bcd}=\partial_c\Gamma^a_{bd}
 | $\kappa,\delta$ | inverse length of the shifted cosh profile and $\beta-3\alpha$ |
 | $\chi,\ell,Z_D,b_D,t_D$ | shifted argument, its differential, $U^2,\kappa^2,\tanh\chi$ in (12) |
 | $N_D,\rho_D$ | coefficient of $\ell^2$ and residual density in (14) |
+| $a_D,d_D,y_D,z_h,J_D$ | $\alpha/\beta,\ 1-3a_D,\ Z_D/b_D,\ \sinh^2\chi,\ t_Dh''$ on (12) |
+| $e_D,\rho_\circ,A_\circ,W_\circ,P_n$ | unit covector along $\ell$, three stress coefficients in (17a) and squared transverse null slope in (17b) |
 | $\vartheta,\vartheta_c,m_j$ | $\alpha/(\beta-\alpha)$, its transition value and weighted moments of $\sinh^2\chi$ for (18) |
 | $\psi,\mathcal V;\ \Phi,V_{\rm phys}$ | reconstructed minimally coupled classical scalar and potential in curvature units and physical units, respectively |
 | $\ell_P,\alpha_0,n_0,n_D,n_1$ | Planck length, finite gravitational coupling, real scalar, Dirac and vector counts in (16) |
 | $\tau_F,a,H,K_F$ | Friedmann proper time, scale factor, expansion rate and spatial curvature parameter in the comparisons |
 | $\Omega_{\rm fl}$ | A09b's flat scalar `Om`, not the conformal multiplier |
+| $m_P,v_P,u_P,C_P,E_P$ | restricted product's flat metric, axis parameter, inverse conformal factor, axis constant and shifted mixed Schouten tensor in §5 |
 
 Define
 
@@ -288,6 +293,8 @@ This proves WEC, including equality in the coefficient bound, on **all** of $\ma
 
 Each lens is null incomplete: a ray varying $v$ at fixed $s,\xi,y$ hits a cap at finite affine distance since $U$ is constant on it. Both metrics continue smoothly there. Full conformal Minkowski space has no caps, but this does not imply null completeness.
 
+In fact **no timelike observer in either lens** has infinite proper time both ways. On a future timelike path both $s,v$ increase strictly. If $s$ ranged from $-\infty$ to $+\infty$, the cap limits would require the past limit of $v$ to be nonnegative and the future limit nonpositive. Thus on at least one tail $s$ has finite variation. So does $v$, and the proper time there is at most $\sqrt{2\Delta s\Delta v}/\inf U$ by Cauchy–Schwarz. This applies to accelerated paths too; it is not an obstruction on the full domains.
+
 * In (10) the negative transverse end has $U\sim-\xi/L$, and the positive end has $U=1+h(s)$. The flat null line $\xi=s,\ v=s/2,\ y=0$ costs finite affine length $\int U^{-2}ds$ toward $-\infty$. In its past tail $h=0$, so $Y_0=LB_0=\mathrm{const}-\xi$ gives the exact Poincaré AdS metric. The finite affine length here is not a scalar-curvature singularity. For example, in the AdS hyperboloid coordinates $W=L^2/Y_0$, $Z^\mu=L(t,z,y)/Y_0$, $W'=(Y_0^2-t^2+z^2+y^2)/Y_0$, one has $-WW'+\eta_{\mu\nu}Z^\mu Z^\nu=-L^2$ with induced metric from $-dW\,dW'+\eta_{\mu\nu}dZ^\mu dZ^\nu$. The ray limits to $W=0$, $Z^0=-L$, $Z^1=Z^2=0$ and finite $W'$. A small hyperboloid neighborhood on the $W>0$ side has $s=L(Z^0+Z^1)/W<-1$ and $\xi<\log2$, so one can continue locally across that horizon. This does not restore the lost global sign of (11).
 * In (12) both ends have exponentially growing $U$. The same flat null line is incomplete at **both** ends, with $R\to-\infty$. In fact every finite-affine escape of a null geodesic in the full domain has this divergence. Its image is a straight Minkowski null line, extendible at any finite Minkowski parameter. With constant $\xi$, bounded $h$ makes its physical affine length infinite in each direction. Otherwise $|\xi|\to\infty$ and (13) applies. The formal name of the wave therefore does not imply regular de Sitter ends.
 
@@ -300,6 +307,15 @@ $$
  =\tfrac12 U_{\rm in}(1+m_y^2)
 $$
 since $t=s/2+v$. Replacing $k$ by $k/\mathcal E_{\rm in}$ multiplies $d\lambda$ by $\mathcal E_{\rm in}$. Thus the unit-energy integral is the raw integral **divided once** by $\mathcal E_{\rm in}$. Its ratio to the untilted value, when nonzero, is $1/(1+m_y^2)$: there is no uniform nonzero magnitude even at fixed offset. This holds also with a fixed scalar weight along the image depending only on $s,\xi$. The extra slopes cannot stay inside the bounded-$v$ lens.
+
+In either wave put $l_w=\partial_s+m_y\partial_y+(m_y^2/2)\partial_v$. With $d\hat\lambda=\mathcal E_{\rm in}U^{-2}ds$ the observer **field** $U\partial_t$ measures
+$$
+ \mathcal E=-g(U^2l_w/\mathcal E_{\rm in},U\partial_t)=U/U_{\rm in},
+ \qquad
+ \mathcal I_{\hat\lambda}[G]
+ =-2\int_{\mathbb R}\left(\frac{d\log\mathcal E}{d\hat\lambda}\right)^2d\hat\lambda .
+$$
+Indeed the derivative is $UU_s/\mathcal E_{\rm in}$, giving (9) divided by $\mathcal E_{\rm in}$. The frequency returns to its incident value even though the integral is negative. These are local comparisons at successive events, not measurements by one freely falling observer or a point-dependent rescaling of an affine tangent.
 
 **Regularity of possible extensions (analytic argument).** An isometric embedding **onto a proper open subset** of a connected $C^2$ Lorentzian spacetime of the same dimension would allow a null geodesic segment to leave the subset at finite affine parameter. No properness of the map is assumed. Indeed, reachability by finite broken null geodesics is an equivalence relation with open classes: near each point choose four independent null directions in a local orthonormal frame, then compose the four short geodesic steps with signed affine times. The connection is $C^1$, so the map of step times to endpoints is $C^1$. Its derivative at zero has those directions as columns, and the inverse function theorem gives a neighborhood. Connectedness gives one class. On a finite chain from inside to outside take the first exit; the last interior segment is the required null geodesic.
 
@@ -334,7 +350,25 @@ $$
 $$
 for large $a_w$. Choosing $dv/ds$ to be half the sum of the squared transverse speeds plus the remaining increment spread uniformly gives a flat causal route with the **extended** endpoints. The diamond argument puts its forbidden central point inside, a contradiction. Since every open ball contains timelike related points, not even a family with varying slopes can fill an open set. This is compatible with the sheet in §3.1. The assertion does not concern $\partial_v$ lines, whose total contraction is zero.
 
-For one retained line alone the first argument forces no forbidden pulse overlap: the original AdS lens is a counterexample to that inference. Any **proper** open cut still has finite affine exits by §3.4 applied in its smooth ambient space, while both full spaces are themselves null incomplete. These are not obstructions to changing the metric or gluing in a different region. No state on an arbitrary cut is inferred from this argument.
+In fact the union lies **locally in one null plane**. Rotate a reference line as above. Around any point on it choose two nearby events in the cut timelike before and after that point, and take a small neighborhood between them in the intrinsic chronological sense. Any event there with $v>0$ is timelike from a sufficiently early reference-line point in flat space. The latter has an internal route along the line and on to the upper neighbor. Its diamond therefore puts the two timelike legs through the event inside the cut. By achronality the event cannot lie on another retained line. Use the lower neighbor for $v<0$. A retained line meeting this neighborhood thus has $v=0$ on a segment and hence everywhere, with zero rotated slope. The offsets need not agree. Second countability gives a countable cover by such neighborhoods, not a proof of one global supporting plane.
+
+**Sharp aperture for (10).** Put $\xi_c=\log2$, $s_c=3^{-1/4}$. In (11) the coefficient of $h''(n^s)^2$ is strictly positive for $\xi>\xi_c$, zero otherwise, and the transverse term is nonnegative. Since $h''=2(3s^4-1)h/(1-s^2)^4$ inside the pulse, NEC fails exactly at $|s|<s_c,\ \xi>\xi_c$ (test $\partial_s$). An open NEC cut must avoid the closure of this region, though the boundary itself passes the pointwise test.
+
+In the rotated coordinates of a retained line $\gamma$ at $\xi_0<\xi_c$, any $(s,v,\xi,y)\in I^+_{\mathcal O_w}(\gamma)$ has $v>0$ and, for $s\ge-s_c$, must satisfy
+$$
+ \xi<\xi_c,\qquad 2v(s+s_c)<(\xi_c-\xi)^2 .
+$$
+At $s=-s_c$ this follows from the closure restriction. For $s>-s_c$, if $2v(s+s_c)>(\xi_c-\xi)_+^2$, a forbidden point with the same $y$, $s$ coordinate just above $-s_c$, $\xi$ coordinate just inside the nearest forbidden transverse range and small positive $v$ lies strictly before the event. It lies strictly after a sufficiently early point of $\gamma$ since the available $s$ span is unbounded. The extended endpoints already have an internal route by the chronological hypothesis, contradicting the diamond argument. Equality is excluded by slightly increasing $v$ in the open chronological future. Reflect $(s,v)$ for the past.
+
+Both envelopes are sharp on a **single** cut. In the ambient flat coordinates remove the causal future and past of
+$$
+ K_w=\{(s,0,\xi,y): |s|\le s_c,\ \xi\ge\xi_c\}
+$$
+and take the component containing $\gamma$. The two causal sets are closed: for converging endpoints the source $s,v$ are bounded and causality bounds the transverse displacement, giving a converging source subsequence in $K_w$. The complement is causally convex by transitivity; ambient compact diamonds and strong causality give global hyperbolicity on each component. Equal $v$ forces equal transverse position on a causal path, so $\gamma$ survives. Vertical null segments remove the entire forbidden region. For $v>0$ only the future of $K_w$ matters: the maximum available $s$ span is $s+s_c$ and the minimum squared transverse cost is $(\xi_c-\xi)_+^2$ if $s\ge-s_c$; there is no source for $s<-s_c$. Every surviving positive-$v$ event is timelike from a sufficiently early point of $\gamma$, hence in the same component by causal convexity. The past is symmetric.
+
+In particular at $s=y=0,\ \xi=\xi_0$ the **connected** $v$ interval containing zero has width at most $(\xi_c-\xi_0)^2/s_c$, attained by this cut. Each nonzero height in that interval is chronologically related to the line: follow two nonparallel null legs and round the corner inside the open set. The axis width $3^{1/4}\log^2 2$ is a coordinate width, not proper length or the width of (6). These bounds concern the chronological regions, not disconnected pieces of an arbitrary fibre.
+
+Any **proper** open cut still has finite affine exits by §3.4 applied in its smooth ambient space, while both full spaces are themselves null incomplete. These are not obstructions to changing the metric or gluing in a different region. No state on an arbitrary cut is inferred from this argument.
 
 ## 4. Energy conditions and scales
 
@@ -514,6 +548,67 @@ amounts to smearing $W_\eta$ with $\Omega^3$ times each physical test function, 
 
 **Stress prescription.** With zero flat vacuum stress, use the mixed transformation of Urban and Olum [4, p. 7, (28)–(32)] **before** dropping derivatives, projecting or expanding. Their $\bar H=-H^{(3)}$, $\bar I=H^{(1)}$ and $\gamma_{\rm UO}=-2\beta_{\rm UO}=1/(2880\pi^2)$ give $8\pi G_{\rm N}\langle\mathsf T\rangle_g=Q_{\rm vac}$ in (17). We use this as a local prescription: near any point a compactly supported cutoff times $\log\Omega$ extends smoothly by zero to Minkowski space, and exponentiation gives a positive full-space factor agreeing locally. The transported two-point functions agree on that neighborhood, as do the metric jets, hence so does a local point-split stress with the same finite terms. No global bound or compact-support condition on the actual multiplier follows. In particular we are **not** applying the excited-state construction with [4, (5)–(7)] or inferring stress from the trace. The throat does not force the independent state constant of [1, (3.3)] to vanish; the chosen flat input supplies no such extra term.
 
+**Shifted wave: pointwise regions for six tensors.** On (12) put
+$$
+ a_D=\alpha/\beta,\quad d_D=1-3a_D>0,\quad
+ y_D=Z_D/b_D=1+z_h,\quad z_h=\sinh^2\chi,\quad J_D=t_Dh'',\quad
+ e_D=\ell/\sqrt{Z_D}.
+$$
+The spacelike unit covector $e_D$ is orthogonal to the null covector $ds$. Write
+$$
+ \mathcal T=\beta b_D^2(-\rho_\circ g+A_\circ e_D^2)+W_\circ ds^2 .
+ \tag{17a}
+$$
+Here $\rho_\circ$ describes the part without null dust, not necessarily a rest-frame density of $\mathcal T$. The coefficients are:
+
+| $\mathcal T$ | $\rho_\circ$ | $A_\circ$ | $W_\circ$ |
+|---|---|---|---|
+| $G$ | $(2+4a_D)(3-y_D)$ | $(4+8a_D)y_D$ | $2J_D$ |
+| $D$ | $d_Dy_D^2-6a_Dy_D+3+12a_D$ | $4y_D(d_Dy_D+3a_D)$ | $0$ |
+| $Q=G-D$ | $5a_D-(4-8a_D)z_h-d_Dz_h^2$ | $4y_D(2a_D-d_Dz_h)$ | $2J_D$ |
+| $Q_{\rm vac}$ | $3+2y_D^2$ | $8y_D^2$ | $12\beta b_DJ_D$ |
+| $\mathcal M$ | $6+12a_D-6a_Dy_D+3(1-a_D)y_D^2$ | $12y_D[a_D+(1-a_D)y_D]$ | $12\beta b_DJ_D$ |
+| $Q_{\rm grav}=G-\mathcal M$ | $\rho_\circ[G]-\rho_\circ[\mathcal M]$ | $-4(1-a_D)y_D(3y_D-1)$ | $(2-12\beta b_D)J_D$ |
+
+For reproduction, (13)–(14) give the first two rows using $1/(\beta b_D)=2+4a_D$. In the basis $(g,e_D^2,ds^2)$ the Hessian of §3.3 has coefficients
+$$
+ (12Z_D(Z_D-b_D),\ (36b_D-48Z_D)Z_D,\ -12Z_DJ_D).
+$$
+Using $\Box R=-12b_D Z_D$ in (1) gives the coefficients of $H^{(1)}$ as
+$$
+ (18Z_D^2+12b_D Z_D,\ (24b_D-72Z_D)Z_D,\ -48b_DJ_D).
+$$
+Multiply by $(\beta-\alpha)/6$ for the last row and subtract in (17) to get the others. In particular the null coefficient of $\mathcal M$ uses $2+8(\beta-\alpha)b_D=12\beta b_D$, not a cancellation of its null block.
+
+The pointwise tests are **NEC iff $A_\circ,W_\circ\ge0$**; given NEC, **WEC iff $\rho_\circ\ge0$, DEC iff $2\rho_\circ\ge A_\circ$, SEC iff $2\rho_\circ\le A_\circ$**. Indeed normalize a nonvertical null vector by $ds(n)=1$: $d\xi(n),dy(n)$ are free, so $e_D(n)$ can be zero or arbitrarily large. Vertical null contractions vanish. Positive null dust preserves all four conditions. Conversely in a frame with $e_D$ spatial, boosts in the orthogonal Lorentzian three-plane can scale $ds$ arbitrarily close to zero while fixing $e_D$ and $g$. Each condition is closed and invariant under such boosts, hence must hold for the dust-free limit with pressures $A_\circ-\rho_\circ,-\rho_\circ,-\rho_\circ$ in the indicated units. This proves necessity without assuming a timelike eigenvector for the full tensor.
+
+* For $G,Q_{\rm vac},\mathcal M$ the common NEC region is $J_D\ge0$. Within it the last two pass WEC; $G$ requires $y_D\le3$. DEC for these three, respectively, requires and suffices that
+  $$
+   y_D\le3/2,\qquad y_D^2\le3/2,\qquad
+   (1-a_D)y_D^2+4a_Dy_D\le2+4a_D .
+  $$
+  Reverse each inequality for SEC, still requiring NEC.
+* $D$ has WEC everywhere by (15); DEC is $d_Dy_D^2+12a_Dy_D\le3+12a_D$, reversed for SEC, with no condition on $J_D$.
+* $Q$ requires **both** $J_D\ge0$ and $z_h\le2a_D/d_D$ for NEC. There test WEC by its displayed density, DEC by $a_D-(2+2a_D)z_h+d_Dz_h^2\ge0$ (half the difference $2\rho_\circ-A_\circ$), SEC by the reverse. For $a_D>0$ both density and DEC polynomial decrease strictly up to the NEC endpoint, where the density is $-3a_D(1+a_D)/d_D$. Both start positive and the DEC zero comes first since $A_\circ>0$ before that endpoint. For $a_D=0$ only $\chi=0$ passes NEC and $Q$ then vanishes.
+* $Q_{\rm grav}$ fails **all four at every event** since $A_\circ<0$. Its null contractions are nonpositive for $J_D\ge0$ and have both signs for $J_D<0$.
+
+**Direction versus tangent.** Put $P_n=\ell(n)^2=(d\xi(n)+h')^2$ at $ds(n)=1$. The table gives
+$$
+ \frac{G(n,n)}2=P_n+J_D,\qquad
+ \frac{\mathcal M(n,n)}{12\beta b_D}=[1+(1-a_D)z_h]P_n+J_D,\qquad
+ \frac{Q_{\rm vac}(n,n)}{12\beta b_D}=\tfrac23 y_D P_n+J_D .
+ \tag{17b}
+$$
+For $J_D<0$ all three are negative exactly when $P_n<-J_D/[1+(1-a_D)z_h]$: the sum has the largest slope coefficient, tied with the total at $z_h=0$; the vacuum and total exchange order at $z_h=1/2$. The test $n=\partial_s-h'\partial_\xi+(h'^2/2)\partial_v$ sets $P_n=0$ but need not be the line tangent.
+
+On **every** complete changing-$s$ line use instead $n=l_w$, so $P_n=h'^2$; the physical tangent $k=Z_Dl_w$ multiplies all three contractions by $Z_D^2$. They are simultaneously positive at $s=s_c$, where $h''=0$ but $h'\ne0$. They are simultaneously negative at zero for $\xi>-1/e$. For $\xi\le-1/e$ take $s\to1^-$: $t_D\to\tanh\xi<0$, $h''>0$, the slope coefficients stay bounded for that offset and $h'^2/h''=2s^2h/(3s^4-1)\to0$. Thus even a cut retaining just one such line retains both tests. These are local tensor statements, not state assignments on every cut.
+
+The **original model term** is different:
+$$
+ Q(l_w,l_w)=[8\alpha b_D-4\delta(Z_D-b_D)]h'^2+2J_D .
+$$
+It is negative at each negative total test since $D$ satisfies NEC. It also takes a positive value except precisely at $\alpha=0,\ \xi=-h(s_c)$. For $\xi>0$ use the inner edge and for $\xi<-1/e$ the center. At $\xi=0$ near the edge, $t_D\sim h$, $h'^2/h''\sim h$, and the possibly negative part of the bracket is $O(h^2)$. At $\xi=-1/e$ near zero, $\chi\sim-s^2/e$ gives a positive term of order $s^2$ against a possible negative contribution of order $s^6$. At intermediate offsets take the unique $0<s<1$ with $\chi=0$. For $\alpha>0$ the bracket is then positive; otherwise the derivative of the contraction is $2h'h''$, giving a sign change unless $s=s_c$. In that exceptional case $\chi$ and $h''$ have opposite weak signs throughout the pulse and the bracket is nonpositive. None of these pointwise distinctions changes $\mathcal I[Q]\le\mathcal I[G]<0$.
+
 **Shifted wave: three averages.** Write $\mathcal I[\mathcal T]=\int\mathcal T(k,k)\,d\lambda$. On every fixed-offset line in (9), $dR/d\lambda$ vanishes outside the pulse, and $H^{(1)}(k,k)=2\,d^2R/d\lambda^2-2RG(k,k)$. Using (13), integration by parts and $(4\alpha+2\beta)b_D=1$ gives
 $$
 \begin{aligned}
@@ -534,15 +629,7 @@ These contractions have compact support in $s$. The effective total (9) is alway
   Here $U_s^2=b_D z_h h'^2$ and $Z_D=b_D(1+z_h)$; all explicit $\alpha$ terms cancel. This integral is negative at $\xi=0$, where $0\le z_h<1/2$, and positive at $\xi=-2$, where $|\chi|>3/2$ gives $z_h>9/4$.
 * At $\beta=4\alpha>0$, within the theorem's sector, the **matter-sum** bracket in (18) is $\alpha b_D(3\sinh^2\chi-1)$. Its sign switches at $|\chi|=\operatorname{arsinh}(1/\sqrt3)=\tfrac12\log3$. Since $1/e<\tfrac12\log3<1-1/e$, the integral is negative at $\xi=0$ and positive at $\xi=-1$. Both signs occur at **one fixed tuning**. Changing the tuning from $\alpha=0$ also changes the metric scale; it is not a reassignment of the same observable at fixed geometry.
 
-All these offsets occur in the lens. The pointwise failure of NEC for the two terms $\mathcal M,Q_{\rm vac}$ does not even require retaining a particular offset. At any point take
-$$
- n=\partial_s-h'\partial_\xi+\tfrac12 h'^2\partial_v .
-$$
-It is null with $\ell(n)=0$, so $D(n,n)=0$. The Hessian in §3.3 gives $H^{(1)}(n,n)=-48 b_D t_Dh''$, whence
-$$
- \mathcal M(n,n)=Q_{\rm vac}(n,n)=[2+8(\beta-\alpha)b_D]t_D h'' .
-$$
-On any complete changing-$s$ line this is negative somewhere: at $s=0$ if $\xi+1/e>0$, otherwise near the inside of a pulse edge where $\chi<0$ and $h''=2(3s^4-1)h/(1-s^2)^4>0$. This is a test **at** a point of the line, not necessarily **along** its tangent. Together with the negative finite-term integral this extends the pointwise failures in the shifted row below to the cuts of §3.5, as local tensor statements only.
+In fact at $\beta=4\alpha>0$ a whole band has **negative vacuum average and positive sum average**: take $15/16\le-\xi\le19/20$. Then $9/16<|\chi|\le19/20$, so $1/3<z_h<1.21$. For the lower bound use $\sinh x\ge x+x^3/6$ at $9/16$; for the upper use $x+x^3/6+x^5/[120(1-x^2/42)]<1.10$ at $19/20$, bounding the remaining series geometrically. Thus $2z_h^2-2z_h-1<0$ but $z_h(3z_h-1)>0$. Also $f_{\rm shift}=(3-z_h)/2>0.895$ throughout. All these offsets occur in the lens, not necessarily in every cut.
 
 **Which complete lines see each sign?** For the $s$-changing lines of §§3.1, 3.4, average with probability weight $h'^2ds/\int h'^2ds$ and put $z_h=\sinh^2(\xi+h)$, $m_j(\xi)=\langle z_h^j\rangle$. Since $U_s^2=b_D z_h h'^2$, (18) gives
 $$
@@ -624,9 +711,9 @@ $$
  \int_{\mathbb R}\frac{\mathcal M(k,k)}{f_{\rm shift}}\,d\lambda
  =\mathcal I[G]-\int_{\mathbb R}\big[(\log f_{\rm shift})'\big]^2\,d\lambda<0 .
 $$
-In particular the positive unweighted example at $\xi=-1,\ \beta=4\alpha$ becomes negative **with the weight**, not by changing the affine normalization. There is no division through a zero and no inference of pointwise positivity. In every cut of §3.5 for (12), $f_{\rm shift}$ is positive at $\chi=0$ but tends to $-\infty$ on the forced static ends, so even the favorable linewise tests cannot give a global positive floor. This calculation is not a splitting theorem.
+In particular the positive unweighted example at $\xi=-1,\ \beta=4\alpha$ and the entire band $15/16\le-\xi\le19/20$ at that tuning become negative **with the weight**, not by changing the affine normalization. There is no division through a zero and no inference of pointwise positivity. In every cut of §3.5 for (12), $f_{\rm shift}$ is positive at $\chi=0$ but tends to $-\infty$ on the forced static ends, so even the favorable linewise tests cannot give a global positive floor. This calculation is not a splitting theorem.
 
-The [non-Friedmann synthesis, §§4.2–4.3, 7.1](non-frw-anec-counterexamples.md) also gives the two scalar tunings of (18), the polynomial (19) and conditional scalar transport. Its algebraic throat sum allows a general nonnegative field coefficient of the box term; here that coefficient is $\beta$. In contrast, unshifted pure vectors with weight $+12$ in (16) give $\beta/\alpha=31/6$ in the shifted-wave sector. There the finite term is zero (passes all four tests), the assigned field is $Q$ and the sum is $G$ (both fail all four). This numerical match does not identify a Maxwell state.
+The [non-Friedmann synthesis, §§4.2–4.3, 7.1](non-frw-anec-counterexamples.md) also gives the fixed-offset clock conversion, the opposite-sign band, the polynomial (19) and conditional scalar transport. Its algebraic throat sum allows a general nonnegative field coefficient of the box term; here that coefficient is $\beta$. In contrast, unshifted pure vectors with weight $+12$ in (16) give $\beta/\alpha=31/6$ in the shifted-wave sector. There the finite term is zero (passes all four tests), the assigned field is $Q$ and the sum is $G$ (both fail all four globally). This numerical match does not identify a Maxwell state.
 
 ## 5. Relation to other results
 
@@ -657,9 +744,9 @@ Urban and Olum [4, pp. 7–8, (28)–(35), (37)–(38); p. 10, §V] obtain anoma
 | G3, [open FRW root](../proofs/anec-m2gh-wec-gap/Challenge.lean#L272) | For $\alpha<0,\ 0\le\beta<-\alpha$, a horospheric open bounce $a(\tau_F)=a_0\cosh(\omega_0\tau_F)$, $\omega_0^2=1/(\beta-\alpha)$, $a_0^{-2}=5/[2(-\alpha-\beta)]$, gives residual WEC, hence global NEC, and a negative total average. The first null endpoint coefficient in [Main, lines 2088–2093](../proofs/anec-m2gh-wec-gap/src/Main.lean#L2088) vanishes at $\beta=0$; the denominator excludes $\beta=-\alpha$, covered by A07i. This is not a fourth non-Friedmann chart. |
 | [A03 positive coupling](positive-coupling.md), [A04 open bounce](open-vacuum-bounce.md) | The closed examples keep both effective factors $f,F$ positive on $10\le\beta/\lvert\alpha\rvert\le28$ with $\alpha<0$. The open negative pair admits a tuned cosmological-constant residual $-\Lambda g$, $\Lambda=-3\beta/\alpha^2$. |
 
-**Different pulse, different cuts.** [A02 v5, §§3.1, 7.3–7.5](small-curvature.md#75-exact-split-on-the-complete-sheet) uses an exponential pulse variable proportional to $e^\xi h(s)$ in our coordinates. Its exterior is flat. At $\beta/|\alpha|=31/6-10^{-4}$, pulse amplitude $0.0008$ and ceiling $0.01$, the $-18$ vector assignment gives both signs of the sum on one sheet; switching to $+12$ with a compensating finite term at fixed net law gives a negative sum throughout that sheet. The assigned field alone averages negatively in both. Neither assignment is (17) or a vector state construction. Its single zero offset for the first assignment is not the minimum defining $\vartheta_c$. Small amplitude there still leaves the relative transverse second derivative in $|\alpha|$ units tending to one on the left.
+**Different pulse, different cuts.** [A02 v6, §§3.1, 7.3–7.5](small-curvature.md#75-exact-split-on-the-complete-sheet) uses an exponential pulse variable proportional to $e^\xi h(s)$ in our coordinates. Its exterior is flat. At $\beta/|\alpha|=31/6-10^{-4}$, pulse amplitude $0.0008$ and ceiling $0.01$, the $-18$ vector assignment gives both signs of the sum on one sheet; switching to $+12$ with a compensating finite term at fixed net law gives a negative sum throughout that sheet. The assigned field alone averages negatively in both. Neither assignment is (17) or a vector state construction. Its single zero offset for the first assignment is not the minimum defining $\vartheta_c$. Small amplitude there still leaves the relative transverse second derivative in $|\alpha|$ units tending to one on the left.
 
-The [separate A02 cut calculation](../../logs/20261229T210002Z.md#a-tilted-family-fills-a-different-cut), not a clause of v5 or its root, uses the straight lines
+At the two optimized amplitudes of [A02 §§7.1, 7.3](small-curvature.md#73-domain-achronality-and-the-natural-extension) the amplitude ceiling instead forces $\xi<\log2+s^2/(1-s^2)$ for $|s|<1$ on the axis component. The sharp connected central width there is about $1.951676$ (rounded), not the NEC width of §3.5. A02's alternative tilted cut, now analytical in §7.3 but not in its root, uses the straight lines
 $$
  \xi=\tfrac12-r_{\rm cut}+s\,m_{\rm cut},\qquad
  v=-r_{\rm cut}m_{\rm cut}+s\,m_{\rm cut}^2/2,
@@ -684,7 +771,20 @@ $$
  G:\ -M_{\rm cap},\qquad Q_q:\ (a_q/A)B_{\rm cap}-rC_{\rm cap},\qquad
  D+Q_q:\ (1+a_q/A)B_{\rm cap}-M_{\rm cap}.
 $$
-Thus for $0\le a_q\le\beta$ the signs are negative, negative, positive; on constant-invariant lines all three vanish. This agreement of crossing signs with the scalar prescription here ($a_q=\beta$) does not identify the sources or transfer the estimates. Its [all-null-data root](../proofs/anec-wedge-bag/Challenge.lean#L267) uses `A_complete`, not the `A_gh` predicate of our theorem. Neither the cap nor the negative-$\beta$ corner calculations in §6 settle the general WEC chart question at that corner or physical realization with either energy condition.
+Thus for $0\le a_q\le\beta$ the signs are negative, negative, positive; on constant-invariant lines all three vanish. This agreement of crossing signs with the scalar prescription here ($a_q=\beta$) does not identify the sources or transfer the estimates. Its [all-null-data root](../proofs/anec-wedge-bag/Challenge.lean#L267) uses `A_complete`, not the `A_gh` predicate of our theorem. Even at $r=8.5$, above our sharp DEC threshold, [R22 §5.3](null-complete-bag.md#53-pointwise-conditions-and-the-residual) finds residual DEC for dimensionless cap curvature $10^{-6}$ but not $1/50000$; the intermediate regime $8.43<r<8.6$ is only partly classified there. The extension of (2) in §2 restores its **own** full slices.
+
+**The negative Euler ray: a different WEC chart.** The [Friedmann synthesis, Table 2](frw-anec-classification.md#L115-L123) now distinguishes (10) from the [restricted product, §3.3](frw-anec-classification.md#L364-L390) (A07k.7–8). For $\alpha=0,\beta<0$ the latter gives an **analytical Cauchy WEC counterexample**, not a WEC upgrade of the AdS wave. In fact no open recut of (10) retaining a complete changing-$s$ line can have WEC: NEC forces its constant offset below $\xi_c$ at $s=0$, where the density is negative. The product instead has an inverse conformal factor depending on **both** null coordinates and the transverse pair. Its complete line need not extend to infinite flat affine parameter.
+
+Here are the key comparisons, using the product's normalization $\beta=-1$ (scale the metric by $|\beta|$ for the general case). On its straight axis, with flat parameter $0<v_P<1$, the inverse factor is $u_P=C_Pv_P(1-v_P)$, $C_P=1/2+3\sqrt2/4$. The affine measure $dv_P/u_P^2$ diverges separately at both ends, the axis is achronal by flat null separation and $2\int_0^1 u_P u_P''\,dv_P=-2C_P^2/3$ is absolutely convergent. The uniform floor on $U$ used in §3.5 is absent.
+
+For the residual test let $m_P$ be the product's background Minkowski metric and $E_P=g^{-1}\mathcal P+I/4=u_Pm_P^{-1}\partial^2u_P+(1/4-|du_P|_{m_P}^2/2)I$. Substitution in (1) gives
+$$
+ g^{-1}D=4[(\operatorname{tr}E_P)E_P-E_P^2-e_2(E_P)I]+3I/4,\qquad
+ 2e_2(E_P)=(\operatorname{tr}E_P)^2-\operatorname{tr}(E_P^2).
+$$
+The [uniform estimate](../../logs/20261229T120003Z.md#a-null-block-check-of-the-restricted-product) matters: strict axis signs alone do not justify a fixed neighborhood of the noncompact line. On a normalized vertex section the boost times the radial scale is bounded by a constant times distance to the vertex. Near the degenerate null direction the reflected factor gives a positive first-order correction to the vanishing null entry; the loss from eliminating transverse entries is quadratic. With **sufficiently narrow** chronological diamonds at both ends this gives WEC. The trace $3-8e_2(E_P)>0$ then gives SEC, but the transverse pressure exceeds the density near an axis end, excluding DEC. Both $G,Q$ fail all four tests by the negative average and residual NEC. The transverse Ricci amplitude at the midpoint is $C_P(2+15\sqrt2/4)>11$, ruling out our joint test without a derivative estimate.
+
+The diamonds form a causally convex open region with compact ambient diamonds. In the chart argument of §3.3 the star-shaped spatial projection is diffeomorphic to $\mathbb R^3$; each inextendible vertical interval meets a spacelike Cauchy surface once. The smooth temporal splitting [11, p. 2, Theorem 1.1] applies by global hyperbolicity; the projection argument, **not** that theorem alone, gives the spatial topology. A transverse null exit reaches a regular cut in finite affine time. Neither all-null completeness, inextendibility, a physical field split for negative $\beta$ nor a general classification follows.
 
 The result concerns a specified local law, not the physical conjecture of Graham and Olum [6, pp. 2–3, Condition 1 and discussion], which requires ordinary and induced stresses in a self-consistent semiclassical regime well below Planck curvature. We do not reduce order as in Parker and Simon [7, §2, pp. 9–11 following (2.9), (2.10)–(2.13)]: scaling the coefficients to zero at fixed ratios makes characteristic curvatures diverge rather than giving a regular perturbation of a fixed background. There is no inference about propulsion or causal shortcuts from conformal flatness.
 
@@ -709,6 +809,8 @@ The [v5 correctness calculation, §§7–8](cauchy-chart-counterexamples.review9
 
 **Scope of additional evidence.** The separate [plane](../proofs/anec-corner-plane/Challenge.lean#L22) and [symmetric](../proofs/anec-corner-sym/Challenge.lean#L17) corner statements concern inequalities and one-variable endpoint or trapping tests. The [interface statement](../proofs/anec-corner-interface/Challenge.lean#L58) includes algebra, a cubic sign test with bounded fourth-order remainder and conditional umbilicity identities. A finite-order leading term cannot be assumed at the flat joins of (10). None states a spacetime WEC classification or is needed here.
 
+For the separate product, [`CornerCert.corner_cert`](../proofs/anec-corner-cert/Challenge.lean#L31-L57) ([proof](../proofs/anec-corner-cert/src/Main.lean#L134), [receipts 352/355](../proofs/anec-corner-cert/receipts.json)) gives scalar axis, horizon and model inequalities, an integral and reciprocal-square nonintegrability on the **whole** interval. The two end tests, identification of the tensor, uniform estimates, SEC/DEC and Cauchy chart in §5 are analytical, not a four-dimensional WEC receipt.
+
 **Public inputs and order.** At [immutable revision 7e939fc](https://github.com/benbromhead/alcubierre_metric/tree/7e939fc1c0a97abd020d0c0bbece6894904bed15/research/proofs) the public tree entries match the exported bytes of all 36 files: per project `Challenge.lean`, `src/Main.lean`, `src/Statements.lean`, `comparator.json`, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `SHA256SUMS` and `receipts.json`. Compare each Git blob ID by hashing `blob `, the decimal byte count, a NUL and the exact bytes with SHA-1; the SHA-256 pairs in the table instead hash the raw bytes.
 
 At [revision ac59461](https://github.com/benbromhead/alcubierre_metric/tree/ac594619384a5e967345031d24b2ecf6b5ba4809/research/proofs) the four directory tree IDs are unchanged and all nine files for **each** of the three ancillary projects also match their exports. The additional plain/paranoid pairs [234/248](../proofs/anec-corner-plane/receipts.json), [250/257](../proofs/anec-corner-sym/receipts.json) and [266/267](../proofs/anec-corner-interface/receipts.json) report acceptance with exit 0 for their own statement and solution hashes. Their availability does not verify the geometric reductions motivating those tests.
@@ -717,9 +819,11 @@ For the four chart projects each project's seven input hashes agree with the rec
 
 The [recorded internal order](cauchy-chart-counterexamples.review8.md#formal-scope-and-provenance) is wedge, corner, G3, shifted wave for creation, proved submission and plain acceptance; paranoid finishes were G3, wedge, corner, shifted wave. Public directory histories start with a [joint backfill](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs), followed by a [receipt update](https://github.com/benbromhead/alcubierre_metric/tree/7fb3248f41302c46b0f9eca8e2d8ab02288767e6/research/proofs) for the three non-Friedmann projects. This does not authenticate pre-backfill statement revisions, proof drafts, individual attempts or attribution. The [earlier revision comparison](cauchy-chart-counterexamples.review7.md#1-requests-and-revision-disposition) distinguishes recovery of the first manuscript from the public [second](https://github.com/benbromhead/alcubierre_metric/blob/73387c733b9058afaade6408544d7c2d2ec32cac/research/papers/cauchy-chart-counterexamples.md), [third](https://github.com/benbromhead/alcubierre_metric/blob/a1d557c745da75adde325e13337354989fd598c7/research/papers/cauchy-chart-counterexamples.md) and subsequent [fourth](https://github.com/benbromhead/alcubierre_metric/blob/c1b15f5dd0b1aaac657c7525dc271480b9021e8b/research/papers/cauchy-chart-counterexamples.md) versions. Agent reports apply only to their original digests.
 
-The public manuscript history continues with [v5](https://github.com/benbromhead/alcubierre_metric/blob/e0714ad1301925b98e731e61104ae0c256fc931a/research/papers/cauchy-chart-counterexamples.md) and [v6](https://github.com/benbromhead/alcubierre_metric/blob/fd14648b72d3605e8a319e1df41c29136680832e/research/papers/cauchy-chart-counterexamples.md). The [v5 record](../../logs/20261228T110002Z.md#cauchy-chart-review) binds reports 9–10 to `1593bded85dfae38154cf9ed55372237f258020cb141b57c61a96b68eed631b5`; the [v6 record](../../logs/20261229T020002Z.md#cauchy-chart-review) binds reports 11–12 to `5044d0a0b4faa1649364d36fe0686f665c91264d5c031c29cadc7c17293618b3`. Neither reviews this revision. Pre-backfill proof drafts and attempts remain internal-only where recorded, otherwise unavailable; that sequence is not publicly replayable.
+The public manuscript history continues with [v5](https://github.com/benbromhead/alcubierre_metric/blob/e0714ad1301925b98e731e61104ae0c256fc931a/research/papers/cauchy-chart-counterexamples.md), [v6](https://github.com/benbromhead/alcubierre_metric/blob/fd14648b72d3605e8a319e1df41c29136680832e/research/papers/cauchy-chart-counterexamples.md) and [v7](https://github.com/benbromhead/alcubierre_metric/blob/e640c8110542f4a87ad062d74f95a08e31eb96a5/research/papers/cauchy-chart-counterexamples.md). The [v5 record](../../logs/20261228T110002Z.md#cauchy-chart-review) binds reports 9–10 to `1593bded85dfae38154cf9ed55372237f258020cb141b57c61a96b68eed631b5`; the [v6 record](../../logs/20261229T020002Z.md#cauchy-chart-review) binds reports 11–12 to `5044d0a0b4faa1649364d36fe0686f665c91264d5c031c29cadc7c17293618b3`; the [v7 record](../../logs/20261229T220002Z.md#cauchy-chart-review) binds reports 13–14 to `e5a502844497a2cbeb02e4409139382be2be88827f7e2b1396e2f3d81600b5f2`. None reviews this revision. Pre-backfill proof drafts and attempts remain internal-only where recorded, otherwise unavailable; that sequence is not publicly replayable.
 
 **Analytic provenance.** Compare the [full-fiber argument](../anec/round2/m2gh.md#L328), [planar-line test](../../logs/20261229T020002Z.md#the-throat-beyond-one-crossing), [diamond and weighted tests](cauchy-chart-counterexamples.review12.md#4-cuts-extensions-and-an-obstruction-to-trimming-the-bad-ends), [independent cut discussion](../../logs/20261229T030002Z.md#cauchy-chart-checks) and [observer conversion](../../logs/20261229T100002Z.md#what-a-new-cut-cannot-retain). The interval and two-line arguments in §3.5 and the arbitrary-offset null test in §4.4 are analytic, not new proof submissions. The stronger moment counts and linewise estimates discussed separately in the [offset analysis](../../logs/20261229T020002Z.md#how-many-matter-sign-changes) are not needed or asserted here.
+
+For the additional analytic arguments see the [sharp aperture and tangent signs](../../logs/20261229T220002Z.md#the-sharp-ads-cut), [local plane, proper time and exceptional model term](cauchy-chart-counterexamples.review13.md#2-domains-completeness-and-the-new-proposition), [observer and band comparisons](cauchy-chart-counterexamples.review14.md#1-what-the-cut-and-the-clock-change) and [six-tensor regions](../../logs/20261229T230002Z.md#pointwise-regions-for-the-six-stresses). The observer field in §3.4 is not a boundary-value problem for complete timelike geodesics; no numerical transition for such geodesics is asserted.
 
 **Source limits.** The original equations in [Fischetti–Hartle–Hu](https://doi.org/10.1103/PhysRevD.20.1757), [Anderson I](https://doi.org/10.1103/PhysRevD.28.271), [Anderson II](https://doi.org/10.1103/PhysRevD.29.615) and [Starobinsky](https://doi.org/10.1016/0370-2693(80)90670-X) remain unchecked. Metadata or an erratum cannot settle their conventions or historical overlap. No conclusion here relies on them.
 
@@ -737,3 +841,4 @@ The public manuscript history continues with [v5](https://github.com/benbromhead
 8. A. Bachelot, [Waves in the Witten Bubble of Nothing and the Hawking Wormhole](https://arxiv.org/pdf/1601.03682v3#page=30).
 9. N. Pinamonti, [Conformal generally covariant quantum field theory: The scalar field and its Wick products](https://arxiv.org/pdf/0806.0803v2#page=8).
 10. A. Chamblin and G. W. Gibbons, [Supergravity on the Brane](https://arxiv.org/pdf/hep-th/9909130v3#page=2).
+11. A. N. Bernal and M. Sánchez, [Smoothness of time functions and the metric splitting of globally hyperbolic spacetimes](https://arxiv.org/pdf/gr-qc/0401112#page=2).
