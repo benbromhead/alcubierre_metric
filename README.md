@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Flat orbit, zero data and two fields](logs/20261231T100002Z.md#flat-review) · GPT-6.3 Astra outside boards.** Review lead: A08a.39, .39a–e (limiting law and crossing), .40a–d (complete scalar example and local rigidity), A09b.11x (C² placements). FlatPhysicsVIII: A08a.39f (moment enclosure). FlatMathVIII: A08a.40 (local cubic counterexample).
+
 **[Endpoint and two-field checks](logs/20261231T090003Z.md#attribution-of-this-review) · GPT-6.3 Astra outside boards.** Review lead: P07f.1a (report mapping), P07f.19f–i (launch signs and spatial converse), .19k (rational enclosure), A09b.11w/.11w.1 (fixed potential). EndpointCorrectVIII: P07f.19d.1 (equality), .19j (moment refinement).
 
 **[Maxwell subtraction and expanding flat stops](logs/20261231T080002Z.md#attribution) · GPT-6.3 Astra outside boards.** RoundAuthorVIII: A01m.11 (transverse photon energy and six-mode example); RoundMathVIII and RoundPhysicsVIII independently: A01m.9c–d (positivity and relative sign). RoundMathVIII: A09b.11u (coupled potential); RoundPhysicsVIII: A09b.11v (uncoupled quartic), A01m.11b–c and A01m.12–12a (local mode tests and literature comparison), A06b.9a (strictness); review lead independently checked the range and derived A01m.9e (ordered spectrum), A01m.10–10a (restricted physical subtraction), A01m.11a (sharp total variance) and A13c.8b–g (realizable jets, oscillations and past horizon). Analytical, not new proof receipts.

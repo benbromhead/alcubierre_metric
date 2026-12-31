@@ -2,9 +2,9 @@
 
 **Abstract.** On $\mathbb R\times\mathbb R^3$ with smooth positive scale factor assume one two-sided complete affine null geodesic **in the flat chart** and global null energy condition (NEC) on the residual $G-T^Q$, with $T^Q=-(\alpha/6)H^{(1)}-\beta H^{(3)}$ unreduced and no extra radiation. The recorded chart theorems force Minkowski space for joint amplitude $c_*=\sup_{t,i}\max(|\alpha R|,|\beta\lambda_i|)\le9/11$ (mixed Ricci eigenvalues), or for $\beta\ge0$ and $F=1-\alpha R/3-2\beta H^2>0$. The first test gives $F\ge2/11$; expanding de Sitter can pass both but loses the past affine end.
 
-Analytically, **without either test**, every such chart is static exactly for $\alpha=0$ or $\beta+9\alpha\le0$. With residual weak or dominant energy the corresponding region is $\alpha\le0$ or $\beta+9\alpha\le0$; for every positive pair an expanding orbit with **zero residual** escapes rigidity. No expansion bound or total-integral premise is needed. Strict $F>0$ suffices for all signs. Varying both real coefficients and all admissible nonstatic profiles gives $117819/59273<c_{\rm flat}:=\inf c_*<2.47975$. A complete scalar-residual example below this ceiling has finite negative total null average, $\inf F=-.76230742$ and second variation ratio $>1.14$ even on the shorter coefficient length, not the $0.1$ regime. A fixed negative radiation addition can allow small, slowly varying bounces but changes the law. Neither a quantum origin of that addition nor stability is inferred.
+Analytically, **without either test**, every such chart is static exactly for $\alpha=0$ or $\beta+9\alpha\le0$. With residual weak or dominant energy the corresponding region is $\alpha\le0$ or $\beta+9\alpha\le0$; for every positive pair an expanding orbit with **zero residual** escapes rigidity. No expansion bound or total-integral premise is needed. Strict $F>0$ suffices for all signs. Varying both real coefficients and all admissible nonstatic profiles gives $117819/59273<c_{\rm flat}:=\inf c_*<2.47975$. A complete scalar-residual example below this ceiling has finite negative total null average, $\inf F=-.76230742$ and second variation ratio $>1.14$ even on the shorter coefficient length, not the $0.1$ regime. On the expanding orbit matching one unshifted conformal scalar in the prescription of [23], $c_*=12$, $\inf F=-5$, and the first and second variation ratios exceed $.337$ and $.164$ on the common coefficient length. A fixed negative radiation addition can allow small, slowly varying bounces but changes the law. Neither a quantum origin of that addition nor stability is inferred.
 
-**Scope · v7.** Flat argument for the [FRW comparison §§3.1–3.3](frw-classification.md#31-flat-chart-and-the-missing-endpoint-step) and [Track A §4.1](frw-anec-classification.md#L398-L407), not a separate classification. Sections 1–3 give the common reduction and chart arguments. The weak-sign result, §§4–6 including the end proof and all improved bounds are analytical; §7 identifies the evidence. The total null average vanishes in the rigidity cases because the metric is Minkowski. The expanding example at $\beta/\alpha=9/4$ is the earlier solution [22]; we separate its geometry from any state or branch prescription.
+**Scope · v8.** Flat argument for the [FRW comparison §§3.1–3.3](frw-classification.md#31-flat-chart-and-the-missing-endpoint-step) and [Track A §4.1](frw-anec-classification.md#L418-L427), not a separate classification. Sections 1–3 give the common reduction and chart arguments. The weak-sign result, §§4–6 including the end proof and all improved bounds are analytical; §7 identifies the evidence. The total null average vanishes in the rigidity cases because the metric is Minkowski. The expanding example at $\beta/\alpha=9/4$ is the earlier solution [22]; the flat scalar equation and state construction of [23] are also prior work. Neither selects the global orbit by a perturbative criterion.
 
 | Symbols | Meaning |
 |---|---|
@@ -24,6 +24,12 @@ Analytically, **without either test**, every such chart is static exactly for $\
 | $b_L,c_L,z_L$ | Positive additive constant, exponent rate and exponential in the earlier solution [22] |
 | $M_+,r_A,s_A,z_A$ | Supremum of signed speed, $\beta\rho/3$, small starting rate and target rate for the fixed-ratio comparison |
 | $p_A,m_A,M_A,C_A$ | $dy_A/d\tau_A$, its absolute ceiling, its supremum norm and a derivative ceiling |
+| $K_A,\tau_\circ,\partial_\circ,b_\circ$ | $\sqrt{\chi_b},t/\sqrt\alpha,d/d\tau_\circ,\partial_\circ y_A=p_A/K_A$ on A |
+| $h_\circ,g_\circ,v_\circ,m_\circ$ | $\sqrt\alpha H,\alpha\dot H,g_\circ/h_\circ,\lVert g_\circ\rVert_\infty$ on A |
+| $V_\circ,d_\circ,\mathcal L_\circ,T_\circ,Y_A$ | Comparison speed, slope parameter, speed defect, coupling sign test and first peak height (§5.2) |
+| $k_1,k_2,k_3,k_4,c_3,c_4$ | Scalar equation coefficients and finite renormalization constants in [23], not species counts |
+| $X,X_+$ | $y_A^2$ and maximizing squared height for the limiting second derivative in §5.3 |
+| $\psi,\ell_P,E_4$ | Splitting weight $-\log f$, Planck length, Euler density |
 | $b,T,M,K$ | §4.2 floor for $f$, $c/(3-c)$, $4T/3$, capped coefficient ratio |
 | $r,s_m,V,\Delta,\xi,\zeta,y$ | Cubic fraction, exponent, multiplier, determinant, normalized $H^2,\dot H$ and $b/f$ in §4.2 |
 | $D_K,z_m,v_m,Z_K,p_K,J_K$ | Envelope denominator, $rM$, $s_m(2-z_m\xi)$, $Kz_m$, junction values of $Kv_m,K^2\Delta$ |
@@ -145,7 +151,7 @@ Any two representations in (3) must have the same $\mu$: otherwise their differe
 For null $v$, $g_{ij}v^iv^j=(v^t)^2$. Hence $R_{vv}=(B-A)(v^t)^2=-2\dot H(v^t)^2$ and
 
 $$
- H^{(3)}_{vv}=\big[B^2-A^2-\tfrac23 R(B-A)\big](v^t)^2
+ H^{(3)}_{vv}=\big[B^2-A^2-\tfrac23 R(B-A)\big]\,(v^t)^2
              =-2H^2 R_{vv} .
 $$
 
@@ -229,7 +235,7 @@ Neither $F>0$ nor a sign choice for $\beta$ was used. The mixed term obeys $|m\s
 
 $$
  Q\ge\tfrac12(\sigma^2+\theta^2),\qquad
- Z^2\le[1+(2-m)^2](\sigma^2+\theta^2)\le10(\sigma^2+\theta^2).
+ Z^2\le[1+(2-m)^2]\,(\sigma^2+\theta^2)\le10(\sigma^2+\theta^2).
 $$
 
 Equation (9) yields $Z'\le-Z^2/20$, including at $c=9/11$.
@@ -599,7 +605,7 @@ $$
 $$
 In particular these powers supply the DEC converse for $-9<\chi_b<0$. At $\chi_b=0$ the half power with $\widehat\alpha=1$ already has a positive vacuum residual.
 
-**Expanding family A: zero residual.** For **every** $\chi_b>0$ there is a stronger existence example, though not a bounce. This is family A in [the earlier FRW calculation §§1, 3–4](../anec/round1/frw.md) and [its audit §§0, 3](../anec/round1/verify-frw.md), distinguished from the thermal family A′ in [A06a](../../logs/007-first-hourly-reconciliation-2026-12-12-utc.md#L28). Their $\delta=\alpha/\beta=1/\chi_b$ assumes $\beta>0$. Zero residual means $G=T^Q$, unlike a nonzero **vacuum residual** $-\rho g$. Neither specifies a quantum state.
+**Expanding family A: zero residual.** For **every** $\chi_b>0$ there is a stronger existence example, though not a bounce. This is family A in [the earlier FRW calculation §§1, 3–4](../anec/round1/frw.md) and [its audit §§0, 3](../anec/round1/verify-frw.md), distinguished from the thermal family A′ in [A06a](../../logs/007-first-hourly-reconciliation-2026-12-12-utc.md#L28). Their $\delta=\alpha/\beta=1/\chi_b$ assumes $\beta>0$. Zero residual means $G=T^Q$, unlike a nonzero **vacuum residual** $-\rho g$. Neither specifies a quantum state. There is, however, a direct precedent for this equation **and** a state theorem at matched scalar coefficients: Gottschalk–Rothe–Siemssen [23, (19)–(23), Theorem 1]. Section 5.5 gives the translation. The global existence and affine ends here follow from the orbit, not from their local initial-value result.
 
 Let $\tau_A=t/\sqrt\beta$, $y_A=\sqrt\beta H=u_A^2$, and use $\partial_A=d/d\tau_A$, $p_A=\partial_A y_A$. Equation (6) gives
 $$
@@ -640,17 +646,55 @@ $$
  C_A=\sqrt3(3\chi_b/2+3m_A),\qquad
  (\sqrt{\chi_b}+3\sqrt3)C_A+9\chi_b m_A/2+3m_A^2 .
 $$
-For §5.3 divide each by $M_A$ and multiply by $(|\gamma|/\beta)^{j/2}$ for order $j$. Every positive pair fails the joint test already by amplitude. With (16) the limiting $H^2\ell_P^2$ is $360\pi/(n_s+11n_M/2+62n_v)$; the limiting scalar curvature in Planck units is twelve times this, not an asserted global maximum. For $\chi_b>9/4$ the linearization at the sink has characteristic polynomial $\lambda^2+3\lambda+\chi_b$. In real rotation-dilation coordinates the angular speed tends to a nonzero constant. Thus the orbit crosses both sides of the limiting $F$ level infinitely often (its linear part is $-(4+8/\chi_b)\delta y_A-2\delta p_A/\chi_b$), and $\inf F<-1-4/\chi_b$.
+For §5.3 divide each by $M_A$ and multiply by $(|\gamma|/\beta)^{j/2}$ for order $j$. Every positive pair fails the joint test already by amplitude. With (16) the limiting $H^2\ell_P^2$ is $360\pi/(n_s+11n_M/2+62n_v)$; the limiting scalar curvature in Planck units is twelve times this, not an asserted global maximum.
+
+**Which extremum does the limiting rate give?** Use $K_A=\sqrt{\chi_b}$ and $\tau_\circ=t/\sqrt\alpha=K_A\tau_A$, so $b_\circ=\partial_\circ y_A=p_A/K_A$. At a fixed height $y_A$, the energy orders visits by decreasing absolute speed. Below one a first stop is impossible since $\partial_\circ b_\circ=y_A(1-y_A^2)/2>0$ at zero speed. Above one the potential increases, so after a first peak the orbit cannot regain that height. Thus first visits on the initial rise control the absolute speed and minimize
+$$
+ F=1-(2+4/K_A^2)y_A^2-2b_\circ/K_A
+$$
+at each height. On this rise view speeds as functions of $y_A$; the constraint and its integral from the past give
+$$
+\begin{aligned}
+ \mathcal L_\circ[V_\circ]&=2y_AV_\circ\,dV_\circ/dy_A+6y_A^2V_\circ/K_A-V_\circ^2-y_A^2(1-y_A^2),\\
+ \mathcal L_\circ[b_\circ]&=0,\qquad
+ b_\circ^2=y_A^2(1-y_A^2/3)-(6y_A/K_A)\int_0^{y_A} b_\circ(z)\,dz .
+\end{aligned}
+$$
+Indeed $b_\circ/y_A\to1$ at zero. For $V_\circ=y_A(1-d_\circ y_A/K_A)>0$,
+$$
+ \frac{\mathcal L_\circ[V_\circ]}{y_A^2}
+ =(1-d_\circ^2/K_A^2)y_A^2+(6-4d_\circ)V_\circ/K_A .
+$$
+For this or any smooth comparison speed with $V_\circ/y_A\to1$, the difference $(b_\circ^2-V_\circ^2)/y_A$ starts at zero in the limit and satisfies a first-order linear equation with damping $6y_A/[K_A(b_\circ+V_\circ)]$ and forcing $-\mathcal L_\circ[V_\circ]/y_A^2$. The integrating factor has finite positive limit at zero. Taking $d_\circ=\max(3/2,K_A)$ gives a **lower** barrier, excluding even asymptotic stalling strictly below $K_A/d_\circ$.
+
+For $K_A\le3/2$, taking $d_\circ=K_A$ gives the **upper** barrier $b_\circ\le y_A(1-y_A)$, precluding arrival at one in finite time. Hence the entire orbit is increasing. The upper bounds $K_A y_A+(j-K_A)y_A^2$ for $p_A+j y_A^2$ increase on $[0,1]$ for $j=1,2,3$. The limiting scalar, time and spatial products $12/\chi_b,3,3$ thus give [the exact cost on A](flat-frw-rigidity.review12.md#L109-L117):
+$$
+ c_*=12/\chi_b,\qquad \inf F=-1-4/\chi_b \qquad (0<\chi_b\le9/4).
+$$
+Both are unattained. Above $9/4$ the sink has characteristic polynomial $\lambda^2+3\lambda+\chi_b$ in $\tau_A$. The angular speed in rotation-dilation coordinates tends to a nonzero constant. Each signed product and $F$ has nonzero linear part there, so each crosses its limiting value infinitely often. In particular $c_*>\max(3,12/\chi_b)$ and a first peak $Y_A>1$ exists.
+
+In this last case the [global minimum of the multiplier](../../logs/20261230T190002Z.md#family-a-beyond-its-first-rise) is attained **once, before the peak**. On the rise,
+$$
+ T_\circ=-\frac{K_A}{2y_A}\partial_\circ F
+ =\frac{b_\circ^2}{2y_A^2}+(2K_A+1/K_A)b_\circ+(1-y_A^2)/2 .
+$$
+This is positive through one and negative at $Y_A$. At any zero, $\partial_\circ b_\circ=-(2K_A+4/K_A)y_A b_\circ<0$, and the partial derivatives of the right side in speed and height are respectively positive and negative. Thus all zeros cross downwards; there is just one. The [sampled offsets](../../logs/20261230T190002Z.md#refinements-from-this-pair) are not bounds or event-resolved values. We use no grid estimate of the separation.
 
 **The earlier logistic solution.** Mukherjee, Paul, Maharaj and Beesham [22, (7)–(9)] already give the member $\chi_b=9/4$. Multiply their (7) by $K_3$ in $8\pi G_N=1$ units:
 $$
  H^2(1-K_3H^2)=-6K_1(2H\ddot H+6H^2\dot H-\dot H^2).
 $$
-By (6) this is precisely $\rho=0$ for $\beta=K_3,\ \alpha=-6K_1$; they set $K_1=-2K_3/27$. Their (8) reads $a\propto(b_L+z_L)^{2/3}$, $z_L=e^{c_Lt}$, $c_L=3/(2\sqrt{K_3})$. Differentiate (8) directly: apart from $2c_L^2/3,2c_L^3/3$ the numerators over $(b_L+z_L)^2,(b_L+z_L)^3$ for $\dot H,\ddot H$ are $b_Lz_L,b_Lz_L(b_L-z_L)$, not the printed (9) unless $b_L=1$. A time shift and spatial rescaling give
+This uses **[22, (7)]**, not a substitution into the printed (6) there. Expanding the parenthesis requires
+$$
+ 2\dot a\,a^{(3)}/a^2-\ddot a^2/a^2+2\dot a^2\ddot a/a^3-3\dot a^4/a^4 .
+$$
+The first coefficient in their (6) reads $2\dot a/(2a^2)$, the last term $-3\dot a^2/a^2$. This discrepancy is separate from the differentiation of (8).
+
+By our (6) this is precisely $\rho=0$ for $\beta=K_3,\ \alpha=-6K_1$; they set $K_1=-2K_3/27$. Their (8) reads $a\propto(b_L+z_L)^{2/3}$, $z_L=e^{c_Lt}$, $c_L=3/(2\sqrt{K_3})$. Differentiate (8) directly: apart from $2c_L^2/3,2c_L^3/3$ the numerators over $(b_L+z_L)^2,(b_L+z_L)^3$ for $\dot H,\ddot H$ are $b_Lz_L,b_Lz_L(b_L-z_L)$, not the printed (9) unless $b_L=1$. A time shift and spatial rescaling give
 $$
  a=(1+e^{3\tau_A/2})^{2/3},\qquad y_A=(1+e^{-3\tau_A/2})^{-1}.
 $$
-Indeed $p_A=3y_A(1-y_A)/2$ solves our density equation. The total integral is $-2\beta^{-1/2}\int_0^1(1-y_A)^{2/3}dy_A=-6/(5\sqrt\beta)$. The three products increase to their limits, $c_*=16/3$, $\inf F=-25/9$, and $D_1=1/\sqrt3,\ D_2=9/8$ since $p_A=(3/8)\operatorname{sech}^2(3\tau_A/4)$. This is an equation and geometry match only: [22, (4)] has twice the first Ricci-square contraction of (1). We do not import its tensor, field counts or stability conclusions.
+Indeed $p_A=3y_A(1-y_A)/2$ solves our density equation. The total integral is $-2\beta^{-1/2}\int_0^1(1-y_A)^{2/3}dy_A=-6/(5\sqrt\beta)$. The three products increase to their limits, $c_*=16/3$, $\inf F=-25/9$, and $(D_1^{(\alpha)},D_2^{(\alpha)})=(2/(3\sqrt3),1/2)$, $(D_1^{(\beta)},D_2^{(\beta)})=(1/\sqrt3,9/8)$ since $p_A=(3/8)\operatorname{sech}^2(3\tau_A/4)$. This is an equation and geometry match only: [22, (4)] has twice the first Ricci-square contraction of (1). We do not import its tensor, field counts or stability conclusions.
 
 **Fixed ratio is a different optimization.** For any nonstatic profile of §4 at a positive pair, use the same $y_A,p_A$ but allow either sign. The [rising-interval estimate](../../logs/20261230T040002Z.md#what-governs-the-amplitude-at-large-positive-ratios) gives
 $$
@@ -717,6 +761,59 @@ $$
 $$
 Assign zero to the identically zero profile. Otherwise require a finite nonzero denominator; a zero coefficient supplies no variation length. This distinguishes the [single-length comparison](frw-classification.md#51-a-joint-diagnostic-and-reproducible-bounds) from the simultaneous test on both active lengths. For powers the ratios are $4\sqrt{|\gamma|h^2}/(3\sqrt3),2|\gamma|h^2$ since $\max|u(1-u^2)|=2/(3\sqrt3)$ and $\max|(1-u^2)(1-3u^2)|=1$.
 
+**A on both lengths.** On the expanding orbit of §5.2,
+$$
+ D_j^{(\alpha)}=\frac{\|\partial_\circ^j b_\circ\|_\infty}{\|b_\circ\|_\infty},\qquad
+ D_j^{(\beta)}=K_A^j D_j^{(\alpha)},\qquad
+ D_j=\max(1,K_A^j)D_j^{(\alpha)}.
+$$
+Thus $\sqrt\alpha$ is the **shorter** length only above ratio one. The following tests are analytical and specific to A, not lower bounds for competitors in §5.2.
+
+*Unshifted scalar.* For $\chi_b=1$ the lengths coincide. Here $c_*=12$ and $\inf F=-5$. To check the two variation cuts independently, [use the sharper barrier](flat-frw-rigidity.review13.md#1-material-findings-and-scope-of-application) $V_\circ=y_A(1-y_A)(1-y_A/2)$. Direct substitution gives $\mathcal L_\circ[V_\circ]=y_A^4(1-y_A)(7-5y_A)/4>0$ on the rise. Hence $0<b_\circ<V_\circ\le1/(3\sqrt3)$, maximizing the cubic in $1-y_A$. At $y_A=1/6$ insert $\int_0^{y_A}V_\circ=y_A^2/2-y_A^3/2+y_A^4/8$ in the speed identity and use the upper barrier in the negative term below:
+$$
+ b_\circ^2>493/31104,\qquad
+ \partial_\circ b_\circ=\frac{b_\circ^2}{2y_A}+\frac{y_A(1-y_A^2)}2-3y_A b_\circ>673/10368 .
+$$
+At this ratio $M_A=\|b_\circ\|_\infty$ and $\partial_\circ b_\circ>0$ at the probe, so $M_A>b_\circ$ there. The forward Taylor lower parabola with second derivative $-\|\partial_\circ^2 b_\circ\|_\infty$ lies below the speed, hence its maximum cannot exceed $M_A$. At this probe we obtain
+$$
+ D_1\ge\frac{\partial_\circ b_\circ}{M_A}>.33728,\qquad
+ D_2\ge\frac{(\partial_\circ b_\circ/M_A)^2}{2(1-b_\circ/M_A)}>.16448 .
+$$
+These are strict lower tests, not trajectory samples or claims of optimality.
+
+*Every positive pair.* To see the [uniform obstruction](../../logs/20261231T060002Z.md#a-derivative-obstruction-at-every-positive-ratio), set $h_\circ=y_A/K_A$, $g_\circ=\partial_\circ h_\circ=\alpha\dot H$, $v_\circ=g_\circ/h_\circ$ and $m_\circ=\|g_\circ\|_\infty$. The same constraint and its derivative read
+$$
+ \partial_\circ g_\circ=\tfrac12 h_\circ(v_\circ^2+1-K_A^2 h_\circ^2)-3h_\circ g_\circ,\qquad
+ \partial_\circ^2 g_\circ+3h_\circ\partial_\circ g_\circ=(1-2K_A^2 h_\circ^2-6g_\circ)g_\circ .
+$$
+Energy gives $|v_\circ|\le1$, $K_A m_\circ\le\sqrt3/2$. The absolute speed maximum is attained on the first rise since both limiting speeds vanish and return visits are slower. There $6m_\circ=v_\circ^2+1-K_A^2h_\circ^2\le2$. With $d_\circ=\max(3/2,K_A)$ the lower barrier gives $v_\circ\ge1-d_\circ h_\circ$ up to $h_\circ=1/(2d_\circ)$. At $h_\circ=1/(4d_\circ)$ the first right-hand side divided by $h_\circ$ increases in $v_\circ\ge3/4$ and $K_A h_\circ\le1/4$. Hence [retaining the drag](../../logs/20261231T060002Z.md#L281),
+$$
+ D_1^{(\alpha)}\ge\frac{3/4-9/(16d_\circ)}{4d_\circ m_\circ}
+ \ge\sqrt3/8-1/16>.154 .
+$$
+Indeed use $m_\circ\le1/3$ through $d_\circ=3\sqrt3/2$, then $d_\circ m_\circ\le\sqrt3/2$; the two bounds decrease and increase respectively to either side of the join.
+
+For $K_A\ge3/2$, the second probe $h_\circ=1/(2K_A)$ gives $K_A m_\circ\ge1/4$. At the speed maximum,
+$$
+ -\partial_\circ^2 g_\circ/m_\circ=v_\circ^2+K_A^2 h_\circ^2\ge2K_A m_\circ\ge1/2 .
+$$
+For $K_A\le3/2$ take $h_\circ=1/3$, so $v_\circ\ge1/2$ and $m_\circ\ge1/6$. Substitution gives
+$$
+ -3\partial_\circ^2 g_\circ=5v_\circ^2/2-2v_\circ+1/2+(2v_\circ-1/2)K_A^2/9\ge1/8 .
+$$
+Since $3m_\circ\le1$, $D_2^{(\alpha)}\ge1/8$ in all cases. Both $.1$ cuts fail separately on $\sqrt\alpha$.
+
+In contrast, for $K_A\le3/2$ the expansion rate is monotone and $0<K_A h_\circ<1$. Up to $h_\circ=1$ both terms in the difference defining $\partial_\circ g_\circ$ are between zero and one. Beyond one the second equation has forcing of magnitude at most one since $0\le g_\circ\le1/3$. There $(\partial_\circ+3h_\circ)(1/h_\circ)=3-g_\circ/h_\circ^2>1$ bounds $|\partial_\circ g_\circ|$ by $1/h_\circ$ by comparison. Thus globally $|\partial_\circ g_\circ|\le1$, $|\partial_\circ^2g_\circ|\le4$. The $\sqrt\beta$ tests alone are at most $6K_A,24K_A^2$, both $\le.1$ if $K_A\le1/60$. This does not reduce the amplitude or pass the simultaneous test.
+
+*Large ratios.* The [stronger first-order probe](frw-classification.md#L651-L662) at $y_A=1/\sqrt2$ uses the bound $3y_A^3/K_A$ on the integral loss in §5.2, since $b_\circ\le y_A$. For $K_A\ge10$ the remaining squared speed is positive up through that height; substituting it and the speed ceiling gives $D_1^{(\alpha)}\ge(2/\sqrt3)(\sqrt2/3-9/40)>.2845$. More precisely, [the two limiting ratios](../../logs/20261230T190002Z.md#L36-L44) on $\sqrt\alpha$ are
+$$
+ D_1^{(\alpha)}\to2,\qquad D_2^{(\alpha)}\to
+ 2(2X_+-1)\sqrt{X_+(1-X_+/3)/3}=3.04885\ldots,\qquad X_+=(5+\sqrt{19})/4 .
+$$
+Indeed the same loss estimate ensures first visits to each fixed interior height below $\sqrt3$ for large $K_A$, with speeds tending to the energy envelope $y_A\sqrt{1-y_A^2/3}$. Thus $Y_A\to\sqrt3$, $\min F\to-5$ by §5.2 and the value at the peak, and $\|b_\circ\|_\infty\to\sqrt3/2$. On **all** visits, adding $3y_A b_\circ/K_A$ to $\partial_\circ b_\circ$ gives a value between $y_A(1-y_A^2)/2$ and $y_A(1-2y_A^2/3)$ by the speed equation. Both have magnitude at most $\sqrt3$, approached at the first turn. The second equation for $g_\circ$ gives $\partial_\circ^2 b_\circ=(1-2y_A^2)b_\circ+O(K_A^{-1})$ uniformly. The squared envelope $(1-2X)^2X(1-X/3)$ for $X=y_A^2$ has interior stationary points $1/2,(5\pm\sqrt{19})/4$; the larger root gives the maximum and its first visit attains the limit. The larger-length $D_j$ instead grow as $K_A^j$ times these ratios.
+
+**Polynomial flows.**
+
 For each flow $\|\dot H\|_\infty=h^2g_0$. For the three rows below the derivative certificates of §5.2 bound $(D_1^{(\alpha)})^2<4L\lambda_b$ and $D_2^{(\alpha)}<8L\lambda_b$. The table gives lower tests from $4Lxg_b^2g_{b,x}^2/g_0^2$ at $x=1/4$ and $2Lg_0|g_{b,x}(0)|$ at zero. The first number is rounded down, the second is exact there. They are not asserted extrema.
 
 | Flow | $c_*/\lambda_b$ | $(1-\inf F)/\lambda_b$ | $(D_1^{(\alpha)})^2/\lambda_b$ | $D_2^{(\alpha)}/\lambda_b$ |
@@ -745,7 +842,8 @@ Entries are global **NEC/WEC/DEC/SEC** in order, 1 holds, 0 fails somewhere, ? u
 | Strict §4.1 powers, $\alpha>0,\ \beta h_\infty^2\le1$ | endpoint rule | power formula | 0000 | 1110 | 0000 |
 | Strict §4.1 powers, $\alpha>0,\ \beta h_\infty^2>1$ | endpoint rule | power formula | 0000 | 1000 | 0000 |
 | Strict §4.1 powers, $\alpha<0$ | endpoint rule | power formula | 0000 | 1001 | 0000 |
-| Expanding family A, $\alpha,\beta>0$ | §5.2 bounds | §5.2 bounds | 0000 | 1111 | 0000 |
+| Expanding A, $\chi_b=1$ | $12;-5$ | $D_1>.33728$, $D_2>.16448$ | 0000 | 1111 | 0000 |
+| Expanding A, all positive pairs | §5.2, first visits | $D_1^{(\alpha)}>.154$, $D_2^{(\alpha)}\ge1/8$ | 0000 | 1111 | 0000 |
 | $\nu=1$; $(1/2,1)$ | $6;-3$ | $(4/(3\sqrt6),1)$ | 0000 | 1111 | 0000 |
 | $\nu=1$; $(0,0)$, NEC premise dropped | $0;1$ | no scale | 0000 | 0000 | 1111 |
 | Residual NEC alone, before rigidity | unspecified | unspecified | ???? | 1??? | ???? |
@@ -829,6 +927,8 @@ Count real conformal scalars, Majorana fermions (two per Dirac) and vectors. The
 
 A nonempty spectrum in (16) gives $\beta>0$ even after this shift, excluding the $(1,0)$ power. With no shift, negative $\alpha$ requires the $-18$ convention and $\beta/|\alpha|\ge62/18=31/9$; a lone such vector has $\beta+9\alpha<0$. For $n_s$ scalars alone the equal-coefficient exponential requires $h^2\ell_P^2=18\pi/n_s$ with no shift, so $R\ell_P^2=216\pi/n_s$. For the power minimizer with vacuum residual and the radiation power respectively one needs $h^2\ell_P^2=(405,360)\pi/n_s$ and $\Delta\alpha\,h^2=(-5/8,-1/2)$; the corresponding $\sup R\ell_P^2$ are $(2160,4320)\pi/n_s$. For the original flow the scalar-only values are $h^2\ell_P^2=(2673/16)\lambda_b\pi/n_s$ and $\Delta\alpha\,h^2=-33\lambda_b/128$.
 
+On A, **if** $n_s$ identical unshifted conformal scalar contributions add with no further terms, then $\alpha=\beta=n_s\ell_P^2/(360\pi)$, $\chi_b=1$. Thus $\sup R\ell_P^2=4320\pi/n_s$, below one from $n_s=13572$ onward. Replacing the coefficient length by $\ell_P$ multiplies each variation ratio by $(360\pi/n_s)^{j/2}$. Even the upper bounds $6,24$ from §5.3 then give both Planck-length ratios below $.1$ at $n_s=4071505$ (sufficient, not minimal). Replication does **not** change $c_*=12$, the sign crossing and infimum $-5$ of $F$, the coefficient-length failures or the growing mode in its own time units. This scaling is not a many-field state theorem, a fluctuation estimate or validation of this branch as a controlled semiclassical approximation [11].
+
 More generally with scalars only, $h^2\ell_P^2=360\pi\widehat\beta/n_s$, $h^2\Delta\alpha=\widehat\alpha-\widehat\beta$. Thus the preceding flow values refer to the **original**; multiply both by $999/1000$ for .12. For .15 they are $170.8344\lambda_b\pi/n_s,-.26822\lambda_b$. Use $\sup R\,\ell_P^2=h^2\ell_P^2\max_{[0,1]}6(g_b+2x)$, **not** $c_*/|\alpha|$ in Planck units when the time product dominates. This maximum is at least 12 and at most $c_*/(\lambda_b L)$, strictly below that upper bound on the modified flows. The scalar field and potential in physical units are $\phi/\sqrt{8\pi G_N}$ and $\mathcal V/(8\pi G_N)$; their mass squared in Planck units is the quoted multiple of $h^2\ell_P^2$.
 
 Unshifted trace examples, in the order $\chi_{\rm vec}=-18,+12$:
@@ -844,6 +944,28 @@ Even **without** a shift, strict III admits the following exact trace matches, n
 
 Trace matching by itself leaves the radiation constant free. For **one massless conformally coupled real scalar**, take the Minkowski vacuum distribution restricted to the conformal slab of (2), multiplied by $a(\eta)^{-1}a(\eta')^{-1}$ at the two arguments. The open slab is causally convex and globally hyperbolic, not a cavity with reflecting ends. Conformal transport of the field equation and commutator and the wavefront condition [15] give a homogeneous isotropic Hadamard state; positivity follows by rescaling the test functions. This does not assert anomaly-free transformation of the stress.
 
+**Direct predecessor: a constrained scalar equation and a state.** Gottschalk–Rothe–Siemssen [23] use the same signature and $R$ but the opposite wave operator. In their spatially flat $I\times\mathbb R^3$ problem take one free neutral scalar of unit field strength (their gravitational coupling is $8\pi G_N$, not our action coefficient $\kappa$), zero mass, curvature coupling $1/6$ and a vanishing moment tower. The moments are subtracted equal-time data for the rescaled field, not the stress: [23, (5)–(14), (18)] subtract an auxiliary parametrix for the tower and retain geometric terms in the stress. The massless Minkowski vacuum has zero tower, propagated by the homogeneous system. In [23, (20)]
+$$
+ k_1=12(3c_3+c_4)+1/(480\pi^2),\quad k_2=0,\quad
+ k_3=1/(240\pi^2),\quad k_4=6/(8\pi G_N).
+$$
+Their $c_3,c_4$ are finite choices, not particle numbers. The logarithmic term drops out. The derivative bracket multiplying $k_1$ in (21), divided by $a^2$, is $H\ddot H+3H^2\dot H-\dot H^2/2$, using $a^{(3)}/a=\ddot H+3H\dot H+H^3$. Multiply (21) by $-2/(k_4a^2)$ to obtain **exactly** $\rho/3=0$ in our (6), with
+$$
+ \alpha=k_1/k_4=\ell_P^2/(360\pi)+16\pi G_N(3c_3+c_4),\qquad
+ \beta=k_3/(2k_4)=\ell_P^2/(360\pi).
+$$
+For a component check, the conformal-time $J_{00}$ after [23, (10)] gives $J_{00}/a^2=6(2H\dot U-U\dot H)$ in cosmic time. This yields the same shift, corresponding in §5.4 to $\kappa=-(3c_3+c_4)/6$. The unshifted scalar has $3c_3+c_4=0$; varying this combination does not vary $\beta$.
+
+The fourth-derivative bracket in [23, (19)] is $\ddot U+3H\dot U$. Dividing by $k_4$ gives
+$$
+ U-\alpha(\ddot U+3H\dot U)-2\beta H^2(\dot H+H^2)=0,
+$$
+i.e. $\operatorname{tr}S_{\rm cl}=0$. The conservation identity (22), applied to the difference in cosmic components, is $\partial_t(a^2\rho)+2a\dot a\rho=-a\dot a\operatorname{tr}S_{\rm cl}$. Thus trace alone preserves $a^4\rho$, while the initial constraint sets it to **zero**. The converse inference from density alone by division requires $\dot a\ne0$, valid on A, not at a bounce. The constant rates in (23) have $H^2=0$ or $1/\beta$, consistent with the two limiting rates of A.
+
+For $a(0)>0$ and three prescribed derivatives, [23, Theorem 1(i)–(iii)] assumes $k_2\log(\lambda_0a(0))-k_1\ne0$ at their fixed logarithmic scale $\lambda_0$, here simply $k_1\ne0$. It supplies a unique solution of (19) on an interval $(t_i,t_f)$ about zero, propagation of (21) **if imposed initially**, and a Hadamard state of the massless field with zero moments on the solution interval. At matched positive coefficients A provides constrained data at any translated finite slice. The nondegeneracy persists; the whole-axis solution comes from §5.2, not a global existence estimate in [23]. This application fixes the field and finite terms; it is not a state theorem for arbitrary pairs, nonzero residuals or radiation transfers.
+
+The proof in [23, pp. 9–10] uses an auxiliary scale equal to one in a flat past, then a smooth interpolation to the given solution. Put vacuum data **before** the switch (the vacuum sentence on p. 10 uses $t_f$ rather than the earlier $t_i$). For $t_i=-\infty$ take two finite switch times $t_i<t_1<t_2<0$, not fractions of infinity. Propagate forward on the auxiliary metric; from a common Cauchy slice after $t_2$ propagate back on the actual metric. The switch itself need not solve the semiclassical equation. In the conformal case the rescaled field has zero potential in [23, (6)], so Minkowski propagation also explains the kernel above. The separate germ comparison below requires agreement of the **two-point functions and subtraction**, not just vanishing moments or Hadamard singularities. No novelty is claimed for the flat-past construction or this scalar equation.
+
 **Normalization is essential.** We do **not** use the literal subtraction printed in [16] v2. Its symmetric input is the real part, $s_g$ the full signed squared distance, positive at spacelike separation. For $D=4$ and unit leading coefficient, (55), (57), (59), (62) there give $-1/(2\pi^2s_g)$. At equal times and separation $r_g>0$ the flat mode integral instead gives
 $$
  \frac1{4\pi^2r_g}\int_0^\infty e^{-\epsilon k_p}\sin(k_p r_g)\,dk_p
@@ -854,7 +976,7 @@ The difference has a $3/(4\pi^2s_g)$ pole, not a finite counterterm. The improve
 
 With $\sigma_g=s_g/2$, [19, Definition 2] and [17, (65)] use leading coefficient $1/(8\pi^2\sigma_g)$ at spacelike separation in the coincidence limit. Matching that pole does not identify the entire subtraction or finite terms.
 
-**Comparison of expanded operators.** In the [normalized prescription compared in the coefficient map](anomaly-classification.md#L902-L936), take [20, (60)–(64), (68), (70)–(71), (101), (107a)]. At one fixed logarithmic scale remove the geometric pole and logarithm from $-iG^{\rm F}$, not twice its spacelike value. Write the regular part as $\mathcal W/(8\pi^2)$. With $\mathcal D_{ab}$ the expanded (61), brackets denoting coincidence, zero mass, coupling $1/6$ and no extra conserved tensor, (70) reads
+**Comparison of expanded operators.** In the [normalized prescription compared in the coefficient map](anomaly-classification.md#L918-L958), take [20, (60)–(64), (68), (70)–(71), (101), (107a)]. At one fixed logarithmic scale remove the geometric pole and logarithm from $-iG^{\rm F}$, not twice its spacelike value. Write the regular part as $\mathcal W/(8\pi^2)$. With $\mathcal D_{ab}$ the expanded (61), brackets denoting coincidence, zero mass, coupling $1/6$ and no extra conserved tensor, (70) reads
 $$
  \langle T^{\rm phys}_{ab}\rangle
  =\frac{[\mathcal D_{ab}\mathcal W]+2g_{ab}v_1}{8\pi^2}.
@@ -877,13 +999,19 @@ More precisely [the closed comparison §3.2](closed-frw-rigidity.md#32-sufficien
 
 The [five closed families §§4–5](frw-classification.md#41-two-sets-of-witnesses) drop flatness. A finite affine escape to the equator is possible in the hemisphere, but on the full sphere every finite line segment is shorter than the antipodal cut. The same homogeneous signs persist, and conserved spatial momentum norm and a lower bound on $a$ give all-geodesic completeness, hence smooth inextendibility as in §5.2. In $G,S_{\rm cl},T^Q$ order the signs are 0000, 1110, 0000. For $\alpha<0$ and ratios $7$–$10$, $10$–$28$, respectively, their enclosures are $0.01\le\inf F<0.09$, $0.0065\le\inf F<0.04$, with amplitudes above 2 and 1.8. The $\alpha$-length derivative pairs on $Y_c$ exceed $(.30,.37),(.24,.15)$ respectively. Neither regime passes the joint test or a half-unit floor. These are not bounds for a varying family outside those five recipes.
 
-[A02 §7.4](small-curvature.md#74-joint-amplitude-and-variation-test) drops homogeneity: $\alpha<0,\beta>3|\alpha|/4$ permits arbitrarily small amplitudes in an extendible Cauchy chart, with complete lines only on a sheet. Its relative scalar-curvature gradient, wave and transverse frame ratios tend to one, **not** a statement about FRW $D_j$. In the [natural continuation](small-curvature.md#73-domain-achronality-and-the-natural-extension) the transverse cubic $2x_p^3-12x_p^2+15x_p-6$ in the pulse parameter decreases from $-1$ on $[1,2]$; a small null tilt preserves the negative sign. The opposite wedge $\alpha>0,\beta<-3\alpha/2$ has a [public A02c chart root](../proofs/anec-wgh-mirror/Challenge.lean) for arbitrarily small amplitudes and Cauchy time. For the [mirror recipe](non-frw-anec-counterexamples.md#L368-L401) see the [actual stress, extension and derivative tests](non-frw-anec-counterexamples.md#L414-L430): the normalized wave and transverse Hessian ratios approach $-1$, and the transverse pressure excess becomes negative at the first cosine zero of the ambient continuation. Both cuts have proper open images, not proper maps. Their complete lines stay achronal in the full conformal continuations, which are null complete by the conformal lower bound. The small-profile assignments 0000, 1110, 0000 include **analytical** residual DEC and SEC failure, not additional clauses of the mirror root. The corresponding natural extensions fail all four tests for each tensor; failure of these extensions says nothing about all possible completions.
+[A02 §7.4](small-curvature.md#74-joint-amplitude-and-variation-test) drops homogeneity: $\alpha<0,\beta>3|\alpha|/4$ permits arbitrarily small amplitudes in an extendible Cauchy chart, with complete lines only on a sheet. Its relative scalar-curvature gradient, wave and transverse frame ratios tend to one, **not** a statement about FRW $D_j$. In the [natural continuation](small-curvature.md#73-domain-achronality-and-the-natural-extension) the transverse cubic $2x_p^3-12x_p^2+15x_p-6$ in the pulse parameter decreases from $-1$ on $[1,2]$; a small null tilt preserves the negative sign. The opposite wedge $\alpha>0,\beta<-3\alpha/2$ has a [public A02c chart root](../proofs/anec-wgh-mirror/Challenge.lean) for arbitrarily small amplitudes and Cauchy time. For the [mirror recipe](non-frw-anec-counterexamples.md#L382-L425) see the [actual stress, extension and derivative tests](non-frw-anec-counterexamples.md#L426-L443): the normalized wave and transverse Hessian ratios approach $-1$, and the transverse pressure excess becomes negative at the first cosine zero of the ambient continuation. Both cuts have proper open images, not proper maps. Their complete lines stay achronal in the full conformal continuations, which are null complete by the conformal lower bound. The small-profile assignments 0000, 1110, 0000 include **analytically established** residual DEC and failure of SEC, not additional clauses of the mirror root. The corresponding natural extensions fail all four tests for each tensor; failure of these extensions says nothing about all possible completions.
 
 The separate [A08x.9 scalar lemma](../proofs/anec-small-u-line/Challenge.lean) requires a whole coordinate line, positive lower comparison, coercive second derivative and divergent affine weights at both ends. Neither these nor additional decay/growth controls in [non-FRW arguments](non-frw-anec-counterexamples.md) follow just from amplitude.
 
-**Flat entries of the synthesis.** The [FRW comparison v7](frw-classification.md#33-comparison-map) and [Track A, Table 2a](frw-anec-classification.md#13-coefficient-map-change-one-hypothesis-at-a-time) now agree with §4. On the full Euclidean chart global hyperbolicity is automatic (finite conformal time bounds spatial travel). Given both affine ends, universal staticity holds exactly for $\alpha=0$ or $\beta+9\alpha\le0$ under residual NEC, and $\alpha\le0$ or $\beta+9\alpha\le0$ under residual WEC **or DEC**. Outside each region there are negative-total-average examples, not a classification of all profiles. In particular A has zero residual at every positive pair; [22] gives the special geometry, not this whole argument. Neither $6.17$ in §5.2 nor $6.57$ in the [different polynomial comparison](flat-frw-rigidity.review10.md#3-separate-journal-tests--analytical-only-not-part-of-d-or-its-receipts) is a general existence boundary. Requiring nonzero matter, a particular fluid or a monotone rate changes the question. Strict $F>0$ or the joint cut of §5.3 gives staticity for every sign; the sharp free-coefficient amplitude remains open. None of these flat entries settles the unrestricted chart problem.
+**Flat entries of the synthesis.** The [FRW comparison v8](frw-classification.md#33-comparison-map) and [Track A v7, Table 2a](frw-anec-classification.md#13-coefficient-map-change-one-hypothesis-at-a-time) now agree with §4. On the full Euclidean chart global hyperbolicity is automatic (finite conformal time bounds spatial travel). Given both affine ends, universal staticity holds exactly for $\alpha=0$ or $\beta+9\alpha\le0$ under residual NEC, and $\alpha\le0$ or $\beta+9\alpha\le0$ under residual WEC **or DEC**. Outside each region there are negative-total-average examples, not a classification of all profiles. In particular A has zero residual at every positive pair; [22] gives the special geometry, not this whole argument. Neither $6.17$ in §5.2 nor $6.57$ in the [different polynomial comparison](flat-frw-rigidity.review10.md#3-separate-journal-tests--analytical-only-not-part-of-d-or-its-receipts) is a general existence boundary. Requiring nonzero matter, a particular fluid or a monotone rate changes the question. Strict $F>0$ or the joint cut of §5.3 gives staticity for every sign; the sharp free-coefficient amplitude remains open. None of these flat entries settles the unrestricted chart problem.
 
-**Weighted splitting.** For $\beta=0$, $f>0$, the horizon expansion in [3] becomes $Z=2\theta+(\log f)'$ for transverse area proportional to $a^2$. With weight $\psi=-\log f$, dimension four and synthetic dimension five, [4] gives $\mathrm{Ric}^5_\psi(k,k)=R_{kk}-f''/f=N/(a^2 f)$. Global signs, all null geodesics complete and a null line are available by §5. Theorem 1.6(i) as printed does not add weighted completeness at five, but the following paragraph discusses removing it and the conformal proof invokes it. That step uses divergence of $\int f\,d\ell$ at **both** ends, immediate under a positive floor, not a consequence of pointwise positivity alone as a weight condition. With this extra control constancy along a generator reduces the problem to ordinary focusing. Without it (9) gives $Z'\le-Z^2/3$ directly. For $\beta\ne0$ the weighted expression has the extra $2\beta H^2 R_{kk}/f$ of uncontrolled sign wherever $f>0$.
+**Weighted splitting.** Assume (2) on the whole cosmic axis with full Euclidean slices, $\beta=0$, **global** $f>0$ and residual NEC, and one nonzero affine null geodesic complete in both directions in this chart. By §§3, 5 the common end integrals diverge, so **all** null geodesics are complete; a straight minimizing spatial projection gives a null line. With transverse area proportional to $a^2$ the expansion in [3] becomes $Z=2\theta+(\log f)'$. For weight $\psi=-\log f$ in dimension four and synthetic dimension five, the gradient squares cancel:
+$$
+ \mathrm{Ric}^5_\psi(k,k)=R_{kk}-f''/f=N/(a^2 f)\ge0 .
+$$
+Theorem 1.6(i) of [4] as printed does not add weighted completeness at five, but the following paragraph discusses removing it and the conformal proof invokes it. That step uses divergence of $\int f\,d\ell$ at **both** ends, immediate under a positive floor, not a consequence of positivity alone as a weight condition.
+
+In contrast [24, Theorem 3.1(i)] uses ordinary null completeness at finite positive **excess** (here one), weighted null convergence and a null line. In its proof use the ordinary weighted expansion $\theta_f$ of that paper, not the rescaled $x_f$, in (3.8)–(3.10), as directed before (3.8): reversing the affine clock changes the sign in the reciprocal inequality from (2.8). The conclusion gives constancy of the weight along the generator. It samples every time, so $f$ is constant, $\dot H\le0$ by (7), and either nonzero sign of $H$ loses an affine end. Our independent (9) gives $Z'\le-Z^2/3$ directly. For $\beta\ne0$ the weighted expression has the extra $2\beta H^2 R_{kk}/f$ of uncontrolled sign wherever $f>0$.
 
 **An equation-specific comparison, not a tensor dictionary.** For the printed homogeneous equation [8, 1992 (9)] with no particles, dividing our density equation with residual $-\Lambda g$ by three gives the same flat derivative bracket $2H\dot U-\dot H U$ and last square $H^4$ for $\alpha=6(\alpha_S+\beta_S),\ \beta=-\gamma_S$. This identification cannot simply be read back into the displayed tensors. On a unit static cylinder, $R=6$, $R_{ab}R^{ab}=12$, and curvature derivatives and time curvature vanish. The three printed $tt$ components [8, (3)–(5)] are $-18,-6,+3$. Thus (6)–(7) divided by three give $1-\Lambda/3-6\alpha_S-2\beta_S+\gamma_S$, whereas (9) gives $-6\beta_S$ in place of $-2\beta_S$. This is an off-shell comparison with unchanged coefficient symbols, not a solution assumption.
 
@@ -914,7 +1042,9 @@ Indeed on Weyl-flat metrics the single-contraction tensor minus $H^{(1)}/3$ is $
 19. [Hack–Moretti v1](https://arxiv.org/pdf/1202.5107v1#page=7), PDF p. 7, Definition 2, (5) and following normalization; compare [17, pp. 14–15 (64)–(67)] for the leading singularity, not equality of finite terms.
 20. [Décanini–Folacci v2](https://arxiv.org/pdf/gr-qc/0512118v2), pp. 3–4 (3), (6)–(9); pp. 8–12 (60)–(64), (68), (70)–(71), (101), (107a), (109)–(111); pp. 17–18 (136)–(144). Expanded operators, trace and finite ambiguity as in §5.5.
 21. [J. Wen, preprint](https://zenodo.org/records/25726430/files/Preprint.pdf), pp. 2–3 (5), (8)–(11), Appendix A (A1), (A3); [supplement](https://zenodo.org/records/25726430/files/Supplement.pdf), pp. 2–4 (S1), (S5)–(S6), (S9)–(S14). SHA-256 prefixes `6101c055a3b7`, `37ad1888b6c7`. Geometry and stress split only.
-22. [S. Mukherjee, B. C. Paul, S. D. Maharaj and A. Beesham, *Emergent Universe in Starobinsky Model* (2005), v1](https://arxiv.org/pdf/gr-qc/0505103v1#page=4), pp. 3–4 (2)–(9) and parameter choice following (9). Prior logistic orbit, with the equation-level translation and derivative qualification of §5.2.
+22. [S. Mukherjee, B. C. Paul, S. D. Maharaj and A. Beesham, *Emergent Universe in Starobinsky Model* (2005), v1](https://arxiv.org/pdf/gr-qc/0505103v1#page=4), pp. 3–4 (2)–(9) and parameter choice following (9). Prior logistic orbit, with the equation-level translation and distinct (6) and (9) qualifications of §5.2.
+23. [H. Gottschalk, N. Rothe and D. Siemssen, *Special Cosmological Models Derived from the Semiclassical Einstein Equation on Flat FLRW Space-Times*, v2](https://arxiv.org/pdf/2112.15050v2#page=9), pp. 3–7 (1)–(15), pp. 8–10 (18)–(23), Theorem 1 and proof. Massless scalar with zero moments; §5.5 specializes the coupling, translates the finite terms and separates interval existence from continuation.
+24. [E. Ling, A. Ohanyan and E. Woolgar, v1](https://arxiv.org/pdf/2510.26675v1#page=9), pp. 2, 7 (1.1), (2.8); pp. 9–12 Theorem 3.1(i), Lemma 3.4(i), reversed clock before (3.4), (3.8)–(3.11). Finite positive excess, not the conformal completeness argument of [4].
 
 **Unchecked originals.** Full equations were unavailable for [Fischetti–Hartle–Hu](https://doi.org/10.1103/PhysRevD.20.1757), Anderson [I](https://doi.org/10.1103/PhysRevD.28.271) and [II](https://doi.org/10.1103/PhysRevD.29.615) (publisher PDFs denied), [Starobinsky 1980](https://doi.org/10.1016/0370-2693(80)90670-X) (metadata only). No inference from abstracts.
 
@@ -931,7 +1061,7 @@ The two chart roots use the curvature and stress signs of (1), the conformal pul
 
 The five chart records report accepted, exit 0, run-file configuration and matching build sidecar. The submission numbers and failed attempts are internal chronology, not authenticated by the accepted-only exports. The [coupling kernel](../proofs/anec-effective-coupling/src/Main.lean#L871) and [small kernel](../proofs/anec-small-curvature/src/Main.lean#L894) use cosmic-time weights $11a/36,a/20$ respectively; the latter's auxiliary cubic factor $H^2/3$ is not the Ricci eigenvalue $B$. Compare the [Schouten predicate](../proofs/anec-effective-coupling/Challenge.lean#L230), [spectral predicate](../proofs/anec-small-curvature/Challenge.lean#L230) and [guarded tail clause](../proofs/anec-effective-coupling/Challenge.lean#L293).
 
-In particular [effective clause 5](../proofs/anec-effective-coupling/Challenge.lean#L286) is **`MC` at $\alpha=0$ on admissible metrics**, not all-metric Minkowski rigidity. At $\alpha=\beta=0$ the exponential is admissible with unit multiplier, Schouten proportional to the metric and vacuum residual $-3h^2g$, yet it has nonzero curvature and no two-sided complete null geodesic. Its total, residual and model are 1110, 1110, 1111; $c_*=0$, $F=1$, no active length. Clause 8 separately assumes $\beta\le0$, positive $f$ and both eventual signs. The [historical all-metric wording](https://github.com/benbromhead/alcubierre_metric/blob/ac594619384a5e967345031d24b2ecf6b5ba4809/research/papers/frw-anec-classification.md#L733) was [corrected in Track A v4](https://github.com/benbromhead/alcubierre_metric/blob/59691974d2637d05f1df7f778c56107c9203f075/research/papers/frw-anec-classification.md#L785) and [remains corrected](frw-anec-classification.md#L989). The [v5 table and its separate v3 attribution](https://github.com/benbromhead/alcubierre_metric/blob/f7a2b1ba27d3e9d1136106d3d0ab544a8175c853/research/papers/frw-anec-classification.md#L895-L922) are historical.
+In particular [effective clause 5](../proofs/anec-effective-coupling/Challenge.lean#L286) is **`MC` at $\alpha=0$ on admissible metrics**, not all-metric Minkowski rigidity. At $\alpha=\beta=0$ the exponential is admissible with unit multiplier, Schouten proportional to the metric and vacuum residual $-3h^2g$, yet it has nonzero curvature and no two-sided complete null geodesic. Its total, residual and model are 1110, 1110, 1111; $c_*=0$, $F=1$, no active length. Clause 8 separately assumes $\beta\le0$, positive $f$ and both eventual signs. The [historical all-metric wording](https://github.com/benbromhead/alcubierre_metric/blob/ac594619384a5e967345031d24b2ecf6b5ba4809/research/papers/frw-anec-classification.md#L733) was [corrected in Track A v4](https://github.com/benbromhead/alcubierre_metric/blob/59691974d2637d05f1df7f778c56107c9203f075/research/papers/frw-anec-classification.md#L785) and [remains corrected](frw-anec-classification.md#L1063). The [v5 table and its separate v3 attribution](https://github.com/benbromhead/alcubierre_metric/blob/f7a2b1ba27d3e9d1136106d3d0ab544a8175c853/research/papers/frw-anec-classification.md#L895-L922) are historical.
 
 Companion records (Challenge → Main SHA-256 prefixes; plain / paranoid, accepted exit zero):
 
@@ -949,6 +1079,8 @@ The other resolved revision prefixes in those manifests are plausible `dfa4f3819
 
 FRW comparison v5 (`ea87cbb8423f`) used $(2349/1183,2.48416)$. On 29 December at 08:38 [flat v5 and reports 8–9](https://github.com/benbromhead/alcubierre_metric/tree/a081c487c417259da5182a04f747357ebfd15e64/research/papers) concern `4b1eb3f2e1b7e12a2bb99ed30db3937895e37bff3bedd2096f7f3316ea5e9d4e` and $(117819/59273,8280723/3333461)$. The [FRW comparison v6](https://github.com/benbromhead/alcubierre_metric/blob/f7a2b1ba27d3e9d1136106d3d0ab544a8175c853/research/papers/frw-classification.md#33-comparison-map) (`5953222a30ed`) includes the end proof and strict III comparison. The [v5 reports](flat-frw-rigidity.review8.md) ([physics](flat-frw-rigidity.review9.md)) are agent assessments of the earlier bytes.
 
-The [interrupted v6](../../logs/20261230T040002Z.md#flat-review) (`dde03a6e99ac`) was superseded before the reports. On 30 December at 04:43 [flat v6.1](https://github.com/benbromhead/alcubierre_metric/tree/f7a2b1ba27d3e9d1136106d3d0ab544a8175c853/research/papers) `c80606bb9f8176992830262afff824da7b6dbb8d4b9e0412a5fac424d91c0814` appeared with [correctness 10](flat-frw-rigidity.review10.md) (`4408bbd03964`) and [physics 11](flat-frw-rigidity.review11.md) (`e3cae34a2588`). They concern v6.1 only. The current comparisons in §6 use [FRW v7](https://github.com/benbromhead/alcubierre_metric/blob/b6f0ba6f18d0a13c35e8f0441239e3ecf74a2e51/research/papers/frw-classification.md#33-comparison-map) and [Track A](https://github.com/benbromhead/alcubierre_metric/blob/4f955b79a05c375d45af38e0fcd5820891c1b4d8/research/papers/frw-anec-classification.md#L109-L123), not the versions assessed in those reports.
+The [interrupted v6](../../logs/20261230T040002Z.md#flat-review) (`dde03a6e99ac`) was superseded before the reports. On 30 December at 04:43 [flat v6.1](https://github.com/benbromhead/alcubierre_metric/tree/f7a2b1ba27d3e9d1136106d3d0ab544a8175c853/research/papers) `c80606bb9f8176992830262afff824da7b6dbb8d4b9e0412a5fac424d91c0814` appeared with [correctness 10](flat-frw-rigidity.review10.md) (`4408bbd03964`) and [physics 11](flat-frw-rigidity.review11.md) (`e3cae34a2588`). They concern v6.1 only. The v7 comparisons in §6 used [FRW v7](https://github.com/benbromhead/alcubierre_metric/blob/b6f0ba6f18d0a13c35e8f0441239e3ecf74a2e51/research/papers/frw-classification.md#33-comparison-map) and [Track A](https://github.com/benbromhead/alcubierre_metric/blob/4f955b79a05c375d45af38e0fcd5820891c1b4d8/research/papers/frw-anec-classification.md#L109-L123), not the versions assessed in those reports.
 
-The [earlier correctness report](flat-frw-rigidity.review2.md#3-r1-and-s12--formal-boundary) records failed attempts 67–69 before 70 and 101, 104, 109, 112, 116, 119 before 122. Pre-backfill order and raw runs remain internal-only, not publicly replayable as historical executions. See [fresh replay procedure and limits](../proofs.md). No independent replay, certification of the new analytical results by these roots, transfer of earlier agent reviews to v7 or human approval is claimed. Human QFT-on-curved-spacetime review remains required.
+Flat v7 `a16904c0e7394bc586535147a11c545895bda8b1d0515f5e4a49453465a5dba8` is the subject of [correctness 12](flat-frw-rigidity.review12.md) (`eaf0539bf72f`) and [physics 13](flat-frw-rigidity.review13.md) (`f6a5d4a2fd32`). Their separate analysis of [first-visit estimates](../../logs/20261230T190002Z.md#family-a-beyond-its-first-rise) is not a review of v8 or of the later uniform bounds. The v8 comparison inputs are [FRW v8](frw-classification.md#33-comparison-map) `e5e22e0da114`, [Track A v7](frw-anec-classification.md#L115-L129) `e394562d5e7a` and [closed v8](closed-frw-rigidity.md#32-sufficient-tests-on-the-whole-axis-analytical) `2a686e0c53ab` (SHA-256 prefixes).
+
+The [earlier correctness report](flat-frw-rigidity.review2.md#3-r1-and-s12--formal-boundary) records failed attempts 67–69 before 70 and 101, 104, 109, 112, 116, 119 before 122. Pre-backfill order and raw runs remain internal-only, not publicly replayable as historical executions. See [fresh replay procedure and limits](../proofs.md). No independent replay, certification of the new analytical results by these roots, public release of this revision, transfer of earlier agent reviews to v8 or human approval is claimed. Independent clean pinned replay and human QFT-on-curved-spacetime review of the scalar state, finite terms, branch choice and physical regime remain required before submission.
