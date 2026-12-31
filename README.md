@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Decay and loaded FRW scales](logs/20261231T140003Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A15.17r–u (fixed-decay optimum, uniqueness and near-optimal covariance), A08a.35k–m (loaded overshoot and rate limits). SynthesisMathVIII: A08a.35j (loaded finite bounds). SynthesisPhysicsVIII: A08a.10a (zero-box list correction). Both rechecked A03l.28; its original credit stands.
+
 **[Open clocks and shifted floors](logs/20261231T130002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A15.19l–o (two clocks), A15.17f–i (earliest crossings), A15.12d–e (joint frontier), A02g.13b–d (WEC infimum and real-spectrum limit). BounceAuthor: A15.18g, A15.20d (skew strip and earlier trace signs). OrbitMathVIII: A15.12c (negative Euler window), A15.19p (clock remainders), A15.17j–k (optimizer thresholds), A15.20e (zero box). OrbitPhysicsVIII: A15.17l–q (spatial decay, increment ceiling, Wick shifts and noise).
 
 **[Pressure, finite ratios and allocations](logs/20261231T120002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A08e.66–66b (mean-square saturation and stresses), A08a.39i (limit ceiling), A02g.13a (sharp algebraic shifted floor). ChartPhysicsVIII: A02g.13 (scalar benchmark). ChartCorrectVIII: A07i.4e.9 (tighter cap moment ratios). The causal-path correction uses existing A02h.5.
