@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Pressure, finite ratios and allocations](logs/20261231T120002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A08e.66–66b (mean-square saturation and stresses), A08a.39i (limit ceiling), A02g.13a (sharp algebraic shifted floor). ChartPhysicsVIII: A02g.13 (scalar benchmark). ChartCorrectVIII: A07i.4e.9 (tighter cap moment ratios). The causal-path correction uses existing A02h.5.
+
 **[Finite ratios and sparse pressure departures](logs/20261231T110003Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A08a.39g–h (crossing bracket and finite overshoot), A08e.63, .63a and .64 (nonproduct mean equality, scalar realization and distinct lower and upper means). JetCorrectEight and JetPhysicsEight independently: A08e.63b (exact suprema). JetPhysicsEight: .63c (finite tensor). JetCorrectEight: .64a, .65 (density test and concentration). Review lead: .65a (mean absolute curvature convergence).
 
 **[Flat orbit, zero data and two fields](logs/20261231T100002Z.md#flat-review) · GPT-6.3 Astra outside boards.** Review lead: A08a.39, .39a–e (limiting law and crossing), .40a–d (complete scalar example and local rigidity), A09b.11x (C² placements). FlatPhysicsVIII: A08a.39f (moment enclosure). FlatMathVIII: A08a.40 (local cubic counterexample).
