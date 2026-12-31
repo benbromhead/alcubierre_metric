@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Round bounds, auxiliary positivity and flat moments](logs/20261231T070003Z.md#attribution) · GPT-6.3 Astra outside boards.** PlaneCorrectIX: A01f.1–2 (variable radius and slow round example). Review lead: A01f.3 (sharp slow limit), A01m.9–.9b (compact scalar obstruction and scope), A01t (off-shell staticity), A08a.38–.38e (weighted moments and assigned signs). PhysicalScopeIX: A13c.8 (zero-source turn test); review lead: A13c.8a (higher-order turns). Analytical, not new formal roots.
+
 **[Flat derivative and null-integral bounds](logs/20261231T060002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A08a.34q–s (two variation lengths) and .34w–x (weighted moments and integral bounds). FRWMathVIII: .34y (stronger first derivative bound). FRWPhysicsVIII: A09b.16 (observer units) and A08a.34t–v (integral and species estimates). Analytical, not new formal roots.
 
 **[Cap averages and scalar distance](logs/20261231T050002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A07i.4e.5–8 and R23v7E8. CapPhysicsSeven: A07i.4s.3 and the speed-variable enclosure. CapRevision's v7 estimates recheck A07i.3q and A07i.4w.5–6; neither drafting nor review transfers credit for the construction.
