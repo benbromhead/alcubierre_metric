@@ -4,7 +4,9 @@
 
 One positive six-scalar kinetic law admits two shift settings and both signs of a probe on $(-1,121)\times\mathbb R^3$. Four material fields equal the coordinates. A selector and a probe start at zero with disjoint velocity supports; only the probe's **launch velocity** is required to be radial. The proof constructs the waves and encodes both curvature profiles and both unsigned probe gradients in a single material matrix, positive on the whole target. For conformal slope $-10^{-3}$, drift $\mu>0$, packet radius $\rho=\mu/10^4$ and one existential positive pair $h,\epsilon$ fixed before either sign, the on reading at $120-\mu$ has magnitude at least $\epsilon e^{-4/3}\rho^2/1920$. The off reading vanishes from launch through $120-\mu/2$.
 
-Analytically, every joint tuple requires $\mu<7.2\times10^{-8}$ and on-point magnitude below $5.05\times10^{-29}$ in these field units. The entrywise curvature budget requires $\mu<2.25\times10^{-9}$. With the specified selector extension and final trim, the common-bound recipe (12) limits the magnitude to below $4.72\times10^{-36}$ because of a derivative **outside** the slab. For specified linear wave extensions, separate bounds permit $h=10^{-22}$ and $\epsilon=10^{-5}$ for $0<\mu\le1.9\times10^{-12}$. The supremum of the on magnitude over admissible laws at each drift has order $\mu^2$, also for nonnegative normalized averages in a shrinking aperture of radius $\rho/4$. In contrast, for a fixed smooth operational-time average in $119.5<T<120.5$ within radius $0.1$ of the receiver, the on-minus-off difference is $O(\epsilon\mu^4)$. This order is sharp, yet a nonnegative window can erase the setting difference exactly while preserving probe polarity. These are analytical refinements, not formal theorem outputs.
+Analytically, every joint tuple requires $\mu<7.2\times10^{-8}$ and on-point magnitude below $5.05\times10^{-29}$ in these field units. The entrywise curvature budget requires $\mu<2.25\times10^{-9}$. With the specified selector extension and final trim, the common-bound recipe (12) limits the magnitude to below $4.72\times10^{-36}$ because of a derivative **outside** the slab. For specified linear wave extensions, separate bounds permit $h=10^{-22}$ and $\epsilon=10^{-5}$ for $0<\mu\le1.9\times10^{-12}$. The supremum of the on magnitude over admissible laws at each drift has order $\mu^2$, also for nonnegative normalized averages in a shrinking aperture of radius $\rho/4$.
+
+For a fixed smooth operational-time average in $119.5<T<120.5$ within radius $0.1$ of the receiver, the on-minus-off difference is $O(\epsilon\mu^4)$. This order is sharp, but averaging can erase the setting difference without erasing polarity. For a window equal to $T+\sin(20\pi T)$ over both packets, cancellation along drifts tending to zero requires a fixed spatial probability measure of outer radius at least $0.05$. Equality requires exactly a boundary-sphere law with uniform longitudinal projection, not necessarily spherical symmetry. At just one drift a smooth density within radius $0.026$ suffices. These refinements are analytical, not formal theorem outputs.
 
 At $\mu=5\times10^{-13}$ the separate bounds give a point magnitude between $3.43\times10^{-42}$ and $1.92\times10^{-41}$. At an operational mark a pulse duration of $3\times10^{17}$ Planck times gives a packet radius of 15 Planck lengths. The listed amplitude and central derivative tests pass at 1%, but uniform relative tests fail at the edges. The specified selector already shows the setting at the receiver by time 11, before the shift begins at 100. The Einstein-frame exterior has infinite integrated energy and the specified causally complete metric continuation loses null convergence. The earlier probe value is neither a detector output nor a passenger arrival.
 
@@ -31,6 +33,9 @@ Use $(-+++)$, $R^k{}_{ij\iota}=\partial_j\Gamma^k_{i\iota}-\partial_\iota\Gamma^
 | $l,\varpi,\nu$ | integer Sobolev grade, radial integration variable and averaging variable in (8) |
 | $T,\mathbf X,t_+,\delta_{\rm obs}$ | sample time and position, on point time $120-\mu$ and aperture radius |
 | $\Pi,\mathfrak c_n,\mathfrak w,Z_{\mathfrak w},\mathfrak J_\rho,\Delta_{\mathfrak w}$ | packet kernel and moments, fixed time weight and its integral, scaled time reading and polarity-corrected setting difference (§5.8) |
+| $\mathbf y,\mathfrak p,\mathsf k,\mathfrak A_\rho$ | displacement from $B$, its probability law, angular frequency and packet cosine moment (§5.9) |
+| $R_{\rm sh},R_\star,\mathsf u$ | averaging sphere radius, first zero radius and longitudinal direction cosine |
+| $\mathfrak G,\mathfrak H$ | entire sinc series in the squared argument and its spatial average along the axis |
 | $\delta,C,t_c$ | sufficient drift tolerance, whole-target first-derivative bound and selector taper time |
 | $A_v,M_v,\mathcal I_v$ | odd radial integrand in (8), maximum of its absolute derivative and dimensionless point integral in §5.4 |
 | $y_b,t_b,c_b$ | ordinate, time and seed-cap midpoint for the final-trim test |
@@ -619,6 +624,16 @@ All retain the polarity, with magnitudes of order $\epsilon\rho^3$. But $\Delta_
 $0.99\mu< d_{-,\mathbf X} - d_{+,\mathbf X}=\mu[2(X_1+100)-\mu]/(d_{-,\mathbf X}+d_{+,\mathbf X})\le\mu$.
 This survives any common spatial probability average. Cancellation already occurs at each mark: the $T$ moment of the flat velocity solution integrates the launch velocity over space divided by $4\pi$, by polar coordinates about the translated mark. Compare [23, §2.2 (5)–(7)]: displacement data with zero velocity give the **time derivative** of time times spherical mean, unlike (8). The transfer, not the classical mean identity, needs the cutoff argument.
 
+**The clock matters [24, §3; 25].** Keep the chart weight equal to $T$ on the plateau but average with Einstein proper time $L(1-aT)\,dT$. This changes the measure, not the argument of the weight. The effective plateau weight is $T-aT^2$. With $d_\pm=d_{\pm,\mathbf X}$, the polarity-corrected contrast is now
+
+$$
+\frac{a\epsilon\rho^3(d_- - d_+)}
+     {\int \mathfrak w(T)(1-aT)\,dT}
+\left(\mathfrak c_0-\frac{\rho^2\mathfrak c_2}{d_+d_-}\right)>0 .
+$$
+
+The common normalization is positive. Thus the linear cancellation is specific to the operational measure used in (23) and below.
+
 **Sharp order.** Uniformly on this distance range,
 $$
 |\mathfrak J_\rho'|\le\mathfrak c_0\big(\|\mathfrak w'\|_\infty/119+\|\mathfrak w\|_\infty/119^2\big).
@@ -633,7 +648,80 @@ $$
 =\frac{a_n\mu^n}{D}\int_{-1}^1\Pi(\xi)
 \left[(-1+\xi/10^4)^n-(\xi/10^4)^n\right]d\xi+O(\mu^{n+1}).
 $$
-The first base is negative and strictly larger in modulus. The integral thus has sign $(-1)^n$. Adding either sign of a sufficiently small multiple of $(T-D)^n$ to $T$ before applying the cutoff realizes either sign at order $\epsilon\mu^{n+3}$. A flat remainder gives decay beyond every power after scaling, **not necessarily equality**. Add instead $E((T-D)^2)$ only for $T>D$, zero otherwise. The on packet misses this smooth addition; the off packet overlaps it on a half interval. Hence $0<-\Delta_{\mathfrak w}\le\epsilon\rho^3\mathfrak c_0 e^{-1/\rho^2}/(DZ_{\mathfrak w})$. None of these linear averages models a detector, a noise threshold, a stress reading or an Einstein-clock weighting.
+The first base is negative and strictly larger in modulus. The integral thus has sign $(-1)^n$. Adding either sign of a sufficiently small multiple of $(T-D)^n$ to $T$ before applying the cutoff realizes either sign at order $\epsilon\mu^{n+3}$. A flat remainder gives decay beyond every power after scaling, **not necessarily equality**. Add instead $E((T-D)^2)$ only for $T>D$, zero otherwise. The on packet misses this smooth addition; the off packet overlaps it on a half interval. Hence $0<-\Delta_{\mathfrak w}\le\epsilon\rho^3\mathfrak c_0 e^{-1/\rho^2}/(DZ_{\mathfrak w})$.
+
+### 5.9. How large must a cancelling spatial aperture be?
+
+Use the same operational window at all marks and drifts: multiply the cutoff in §5.8 by $T+\sin(\mathsf k T)$, $\mathsf k=20\pi$. It is nonnegative and strictly positive over both packets. Average $\Delta_{\mathfrak w}(B+\mathbf y)$ against a Borel probability $\mathfrak p$ on displacements $\|\mathbf y\|\le0.1$, common to the two settings. The outer radius is the maximum of $\|\mathbf y\|$ on its support. We use only (22)–(23) for $0<\mu\le0.01$, not existence of joint laws throughout that interval.
+
+**Sharp support statement [25, 26].** If one fixed $\mathfrak p$ gives zero average contrast for a sequence of positive drifts tending to zero, its outer radius is at least $R_\star=\pi/\mathsf k=0.05$. At that radius the cancelling laws are exactly those concentrated on the sphere with $\mathsf u=y_1/R_\star$ uniform on $[-1,1]$. They cancel at every drift in the stated range. For smooth volume densities the same radius is an unattained infimum. In contrast, cancellation at one prescribed drift is possible strictly inside this radius.
+
+**The spatial factor.** By evenness in (23),
+
+$$
+\mathfrak J_\rho(D)=\mathfrak c_0+\mathfrak A_\rho\frac{\sin(\mathsf k D)}{D},
+\qquad
+\mathfrak A_\rho=\int_{-1}^1\Pi(\xi)\cos(\mathsf k\rho\xi)\,d\xi>0 .
+\tag{24}
+$$
+
+Indeed $\mathsf k\rho\le20\pi\,10^{-6}$. At $B$ the scaled contrast is $-\mathfrak A_\rho\sin(\mathsf k\mu)/(120-\mu)<0$ since $\mathsf k\,120$ is a multiple of $2\pi$. Both signed readings retain the chosen polarity, even after any of the spatial averages below.
+
+Write $\operatorname{sinc}(x)=\sin(x)/x$ with value one at zero. For a uniform probability on a sphere of radius $R_{\rm sh}>0$ whose center is at distance $D>0$ from the translated source, the squared distance on the sphere is $D^2+R_{\rm sh}^2+2DR_{\rm sh}\mathsf u$ with $\mathsf u$ uniform on $[-1,1]$. Substitution of the distance $\varpi$ gives the mean of the oscillatory factor:
+
+$$
+\frac{1}{2DR_{\rm sh}}\int_{|D-R_{\rm sh}|}^{D+R_{\rm sh}}\sin(\mathsf k\varpi)\,d\varpi
+=\frac{\sin(\mathsf kD)}D\operatorname{sinc}(\mathsf k R_{\rm sh}).
+\tag{25}
+$$
+
+Use continuity at zero. Only the oscillatory term solves the spatial Helmholtz equation $(\Delta+\mathsf k^2)u=0$, smoothly even at the source. This is the classical three-dimensional spherical multiplier [27, §1 (1), (4)–(5)], not the division in (2) there, which fails at a zero. We vary the source along one axis with a weighted aperture, not a domain over all congruent copies as in [28, Example 2.3].
+
+**Smooth examples.** Convolve the uniform sphere about zero with a smooth radial probability density supported on the closed ball of radius $0.005$, positive in its interior. The resulting density is smooth and nonnegative. For $R_{\rm sh}=0.04,0.05,0.06$ it is positive exactly on the open annulus $|\|\mathbf y\|-R_{\rm sh}|<0.005$: precisely there a cap of positive area meets the open bump. Its closed support fits within radius $0.065$. Applying (25) twice by spherical decomposition and Fubini multiplies the center contrast by $\operatorname{sinc}(\mathsf k R_{\rm sh})$ times the bump average of $\operatorname{sinc}(\mathsf k\|\mathbf y\|)$, the latter strictly positive. The three contrasts are therefore **negative, zero, positive**, respectively, with no quadrature needed.
+
+More generally, for any permitted outer bound above $R_\star$, place smooth radial unit densities in two thin open annuli within the bound, just below and just above $R_\star$. Their sinc averages have opposite signs. Mix in inverse proportion to the absolute averages: by (25) this single density cancels for every drift. Radial symmetry was used for these constructions, not for the lower bound.
+
+**Necessity without symmetry.** Define
+
+$$
+\mathfrak G(\mathsf z)=\sum_{n=0}^\infty\frac{(-\mathsf z)^n}{(2n+1)!},
+\qquad
+\mathfrak H(D)=\int\mathfrak G\!\left(\mathsf k^2(D^2+2D y_1+\|\mathbf y\|^2)\right)d\mathfrak p(\mathbf y).
+\tag{26}
+$$
+
+For real $D$ the integrand is $\operatorname{sinc}(\mathsf k\|D e_1+\mathbf y\|)$. By (23)–(24) the averaged contrast equals
+
+$$
+\frac{\epsilon\rho^3\mathsf k\mathfrak A_\rho}{Z_{\mathfrak w}}
+\left[\mathfrak H(120-\mu)-\mathfrak H(120)\right].
+$$
+
+All prefactors are positive. The series converges uniformly for bounded complex $D$ and all allowed $\mathbf y$, so $\mathfrak H$ is entire. Exact cancellations accumulating at zero drift force $\mathfrak H$ constant by the identity theorem. This continues a function of distance, **not** the physical transfer region. For real $D>0.1$ its magnitude is at most $1/[\mathsf k(D-0.1)]$, so it vanishes identically. In particular
+
+$$
+0=\mathfrak H(0)=\int\operatorname{sinc}(\mathsf k\|\mathbf y\|)\,d\mathfrak p(\mathbf y).
+$$
+
+The integrand is positive inside $R_\star$ and zero on its sphere. If the radius is at most $R_\star$, all mass must therefore lie on that sphere. This rules out every volume density at equality.
+
+**Which boundary measures work?** On the sphere (26) sees only $\mathsf u=y_1/R_\star$. The uniform law of $\mathsf u$ suffices by (25). To prove necessity, expand at $D=0$ about the argument $\mathsf k^2R_\star^2=\pi^2$. The coefficient of $D^n$ in the integrand is a polynomial of degree at most $n$ in $\mathsf u$. Only taking the linear increment $2\mathsf k^2 R_\star D\mathsf u$ in all $n$ factors can produce $\mathsf u^n$, with coefficient
+
+$$
+(2\mathsf k^2R_\star)^n\,\mathfrak G^{(n)}(\pi^2)/n! .
+$$
+
+This coefficient is nonzero for every $n\ge1$. The series gives $4\mathsf z\mathfrak G''+6\mathfrak G'+\mathfrak G=0$. Differentiating $n$ times and putting $\mathfrak g_n=(-1)^n\mathfrak G^{(n)}$ yields, on the positive real axis,
+
+$$
+\left(\mathsf z^{n+3/2}\mathfrak g_{n+1}\right)'
+=\tfrac14\mathsf z^{n+1/2}\mathfrak g_n .
+\tag{27}
+$$
+
+The weighted term vanishes at zero. Since $\mathfrak g_0>0$ on $[0,\pi^2)$, integration gives $\mathfrak g_n>0$ on $(0,\pi^2]$ for every $n\ge1$. Now compare the zero function $\mathfrak H$ with the one from uniform $\mathsf u$. Mass fixes the zeroth moment and each successive coefficient fixes the next moment. Polynomials are dense in the continuous functions on $[-1,1]$, so the projected laws agree. Azimuth is unrestricted: even a fixed azimuth with uniform $\mathsf u$ works.
+
+**One prescribed drift.** A different construction cancels within radius $0.026$ if the mixture can be chosen for that drift. The derivative of $\sin(\mathsf kD)/D$ has numerator $\mathsf kD\cos(\mathsf kD)-\sin(\mathsf kD)$ over $D^2$. It is positive on $[120-\mu,120]$ and negative on $[119.9745-\mu,119.9745]$. Relative to $120\mathsf k$ the phases lie in $[-0.2\pi,0]$ and $[-0.71\pi,-0.51\pi]$, respectively; in the second interval $\mathsf kD|\cos(\mathsf kD)|\ge119\mathsf k\sin(0.01\pi)>200$. Thus (24) gives strictly opposite contrasts at displacements $0$ and $-0.0255e_1$. By continuity, small smooth probability bumps about these points, each of radius less than $0.0005$, retain the signs. Mixing inversely to their absolute contrasts gives zero. No such fixed mixture works along drifts tending to zero, and $0.026$ is not asserted optimal. These are linear averages, not a detector, noise threshold or stress measurement.
 
 ## 6. Formal scope and reproducibility
 
@@ -648,7 +736,7 @@ The locator map uses the numbered lines of [6]. The root is `Mission.positive_re
 | Loading, signs, common matrix positivity | 181–185, 213–216, 219–226 | `local_common` 1021, `ld_split` 1417, `loaded_all` 1494, `compact_inputs` 6520, `small_shift` 6913, `coercive` 6951, `entry_bound` 7026, `adaptive` 7097, `PulsePositive.realized` 7125 |
 | Clock, arrival, transfer and lower estimate | 217–218, 227–240 | `uniform_pull` 1164, `tr_no_source` 1611, `transfer` 1626, `co_channel` 1666, `one` 1840, `signal` 6068, `clock` 6096, final assembly 7170–7238 |
 
-The earlier [8, Challenge 266–310, Main 1842–1960] proves comparison independently but assumes `Inputs` and positive magnitudes for its mission part. The definitions from `Pulse` through `Loaded` agree modulo comments and whitespace. Its example of changing an arbitrary extension without changing the slab is not nonuniqueness on the slab. Its illustrative parameters are not the positivity witness. In [6] `PulseRoot.wave` constructs the cutoff wave, `complete` supplies the inputs, and `realized` chooses one small drift, trims the fields and fixes the pair before `positive_realized` invokes the conditional lemma. `PulseJoint.μ` (Main 4242–72) is a cap, not the final drift. `compact_inputs` (6520ff.) preserves slab germs, not a specified exterior profile in its conclusion. The general mixed bound is not re-exported by this root. Neither receipt certifies (10a), the early selector formula, (15)–(23) including either numerical loading or the fixed-window analysis, the sharp-order or upper bounds, the rider, metric extensions or a detector.
+The earlier [8, Challenge 266–310, Main 1842–1960] proves comparison independently but assumes `Inputs` and positive magnitudes for its mission part. The definitions from `Pulse` through `Loaded` agree modulo comments and whitespace. Its example of changing an arbitrary extension without changing the slab is not nonuniqueness on the slab. Its illustrative parameters are not the positivity witness. In [6] `PulseRoot.wave` constructs the cutoff wave, `complete` supplies the inputs, and `realized` chooses one small drift, trims the fields and fixes the pair before `positive_realized` invokes the conditional lemma. `PulseJoint.μ` (Main 4242–72) is a cap, not the final drift. `compact_inputs` (6520ff.) preserves slab germs, not a specified exterior profile in its conclusion. The general mixed bound is not re-exported by this root. Neither receipt certifies (10a), the early selector formula, (15)–(27) including numerical loadings, clock reweighting and spatial cancellation, the sharp-order or upper bounds, the rider, metric extensions or a detector.
 
 | Project / root | Ordered evidence: attempt → plain receipt | SHA-256: frozen challenge, then submitted Main |
 |---|---|---|
@@ -671,12 +759,17 @@ The earlier [8, Challenge 266–310, Main 1842–1960] proves comparison indepen
 | Correctness [16] | `7d6ddb1f59f602b68e87a2f50fa90548e84ae8c596cf9f24b9b969c86096097f` |
 | Physical relevance [17] | `8bf861782b58353f140aba56893b4c0fba718f4057c99c42df3d3aa4cf0fe2df` |
 | [R21 v4](https://github.com/benbromhead/alcubierre_metric/blob/e86e4b11cb4846e64c6e32d6ac19fa8003974573/research/papers/positive-pulse-realization.md) | `0929bb01ef70c825f8803fffd84ba81369fe2097b597ad4c29962864f3d47cdf` |
+| [R21 v5](https://github.com/benbromhead/alcubierre_metric/blob/87deb2858f9a479ec35da9af662084abfcc28e51/research/papers/positive-pulse-realization.md) | `8b9dbe44f9723e4ccfc7d168f10221327b5e434bfcfd81ac746ac318b76306c8` |
+| Correctness [29] | `bfb4c2020ab12f178a215c3aba6ed01600447edce2e26f4a7e40aadbb10acb86` |
+| Physical relevance [24] | `2cbd4bac8b7bf86491d96749436701c59039812a59a06314d5d0797b632aa00e` |
 
 Both v1 reports requested revision. V2 separated launch, response and rider, added the axial and sufficient curvature bounds, and distinguished slab matter from continued metrics. Its reports [13, 14] accepted the scoped claims but retained the release hold. V3 incorporated the aperture and common loading estimates, including the selector taper not assessed by the v2 physics report [15]. On v3, [16] requested a projection qualifier and [17] a substantive prior-art revision. Both separately examined the weighted estimate and independent loadings in [18], not then in the manuscript. Their checks do not cover the full later sharpenings [19, 20] or constitute peer review of this revision.
 
-V4 qualified the projection, added the unconstrained precedent [21], early selector test, sharper loading limits and independent budgets. The [v4 proof snapshot](https://github.com/benbromhead/alcubierre_metric/tree/e86e4b11cb4846e64c6e32d6ac19fa8003974573/research/proofs) matches both local seven-input sets, checksum lists and receipts. The interrupted v4 assignments supplied no report pair [22]. Section 5.8 is subsequent analytical work, not a change to either root.
+V4 qualified the projection, added the unconstrained precedent [21], early selector test, sharper loading limits and independent budgets. The [v4 proof snapshot](https://github.com/benbromhead/alcubierre_metric/tree/e86e4b11cb4846e64c6e32d6ac19fa8003974573/research/proofs) matches both local seven-input sets, checksum lists and receipts. The interrupted v4 assignments supplied no report pair [22].
 
-Public static inputs through v4 are not independent replay. Failed submissions, full historical build and checker logs and dependency checkouts are internal-only or unavailable, not replayable from these exports. No new proof job or publication of this candidate is claimed. Require public byte and history checks through the release candidate, separate correctness and physical-relevance assessments with independent calculations on the same revised digest, and a separately authorized clean replay of both exact roots recording dependency checkouts, checker versions, configurations, logs, exit records and warning reconciliation. **Human QFT-on-curved-spacetime specialist review of the exact candidate before submission**, a dated decision and disposition of objections remain required.
+The [v5 commit](https://github.com/benbromhead/alcubierre_metric/commit/87deb2858f9a479ec35da9af662084abfcc28e51) added §5.8 and both reports [29, 24] together; its [immediate parent](https://github.com/benbromhead/alcubierre_metric/blob/47f542b5936472302697d843e210745c5939722a/research/papers/positive-pulse-realization.md) still has v4. All eight reports and both [v5 proof exports](https://github.com/benbromhead/alcubierre_metric/tree/87deb2858f9a479ec35da9af662084abfcc28e51/research/proofs) match the local files by SHA-256, including both seven-input sets against their checksum and receipt maps. The v5 reports supported the scoped result but held release. They examined the shell examples separately, not the sharp support and equality proof. V6 incorporates the clock comparison and §5.9 analytically [25, 26]; neither root changes.
+
+Public static inputs through v5 are not independent replay. Failed submissions, full historical build and checker logs and dependency checkouts are internal-only or unavailable, not replayable from these exports. No new proof job or publication of this candidate is claimed. Require public byte and history checks through the release candidate, separate correctness and physical-relevance assessments with independent calculations on the same revised digest, and a separately authorized clean replay of both exact roots recording dependency checkouts, checker versions, configurations, logs, exit records and warning reconciliation. **Human QFT-on-curved-spacetime specialist review of the exact candidate before submission**, a dated decision and disposition of objections remain required.
 
 ## References
 
@@ -703,3 +796,9 @@ Public static inputs through v4 are not independent replay. Failed submissions, 
 21. M. Vasilić, [Geometric sigma model of the Universe](https://arxiv.org/pdf/1507.03093v6#page=3), v6, pp. 3–5, end of §I and §II (1)–(6); [pp. 5–6, (7)–(14) and Ricci components following (10)](https://arxiv.org/pdf/1507.03093v6#page=5).
 22. [Fixed windows and the v4 review record](../../logs/20261229T140002Z.md#reading-a-pulse-without-shrinking-the-receiver), P12t.20–21b and “Pulse disposition”; [rigidity and central jets](../../logs/20261229T190002Z.md#L54-L74), P12t.22–23a.
 23. P. Kuchment and L. Kunyansky, [Mathematics of Photoacoustic and Thermoacoustic Tomography](https://arxiv.org/html/0912.2022v1#S2.SS2), v1 §2.2 (5)–(7), homogeneous three-dimensional displacement problem.
+24. [Physical relevance report on v5](positive-pulse-realization.review8.md), §§2–3, 5, 7: probe energy, clock, shell support, public record and [coordinate calculation](positive-pulse-realization.review8.md#7-independent-runnable-calculation).
+25. [Spatial averages](../../logs/20261230T100002Z.md#a-spatial-average-can-erase-a-nonlinear-time-test), P12t.24–24c; [clock choice](../../logs/20261230T100002Z.md#probe-energy-and-clock-choice), P12t.26; [v5 disposition](../../logs/20261230T100002Z.md#pulse-review).
+26. [Receiver support without symmetry](../../logs/20261230T110002Z.md#receiver-support-without-symmetry), P12t.24d–24f; [public order through v5](../../logs/20261230T110002Z.md#intake-and-pulse-history).
+27. N. Kuznetsov, [Metaharmonic functions: mean flux theorem, its converse and related properties](https://arxiv.org/html/2004.03433v1#S1.E4), v1 §1 (1)–(5).
+28. P.-Z. Kow, S. Larson, M. Salo and H. Shahgholian, [Quadrature domains for the Helmholtz equation with applications to non-scattering phenomena](https://arxiv.org/html/2204.13934v2#S2.Thmthm3), v2 §2, Example 2.3.
+29. [Correctness report on v5](positive-pulse-realization.review7.md), §§3–5: windows, shell support, public record and [polynomial calculation](positive-pulse-realization.review7.md#5-independent-runnable-calculation).
