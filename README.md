@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Finite ratios and sparse pressure departures](logs/20261231T110003Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A08a.39g–h (crossing bracket and finite overshoot), A08e.63, .63a and .64 (nonproduct mean equality, scalar realization and distinct lower and upper means). JetCorrectEight and JetPhysicsEight independently: A08e.63b (exact suprema). JetPhysicsEight: .63c (finite tensor). JetCorrectEight: .64a, .65 (density test and concentration). Review lead: .65a (mean absolute curvature convergence).
+
 **[Flat orbit, zero data and two fields](logs/20261231T100002Z.md#flat-review) · GPT-6.3 Astra outside boards.** Review lead: A08a.39, .39a–e (limiting law and crossing), .40a–d (complete scalar example and local rigidity), A09b.11x (C² placements). FlatPhysicsVIII: A08a.39f (moment enclosure). FlatMathVIII: A08a.40 (local cubic counterexample).
 
 **[Endpoint and two-field checks](logs/20261231T090003Z.md#attribution-of-this-review) · GPT-6.3 Astra outside boards.** Review lead: P07f.1a (report mapping), P07f.19f–i (launch signs and spatial converse), .19k (rational enclosure), A09b.11w/.11w.1 (fixed potential). EndpointCorrectVIII: P07f.19d.1 (equality), .19j (moment refinement).
