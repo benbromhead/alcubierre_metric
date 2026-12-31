@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Flat derivative and null-integral bounds](logs/20261231T060002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A08a.34q–s (two variation lengths) and .34w–x (weighted moments and integral bounds). FRWMathVIII: .34y (stronger first derivative bound). FRWPhysicsVIII: A09b.16 (observer units) and A08a.34t–v (integral and species estimates). Analytical, not new formal roots.
+
 **[Cap averages and scalar distance](logs/20261231T050002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A07i.4e.5–8 and R23v7E8. CapPhysicsSeven: A07i.4s.3 and the speed-variable enclosure. CapRevision's v7 estimates recheck A07i.3q and A07i.4w.5–6; neither drafting nor review transfers credit for the construction.
 
 **[Throat allocations and causal ends](logs/20261231T040002Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A07i.3m–q, .3t, A02i.15–16 and A07l.15j–k. ChartPhysicsNine: A07i.3r–s. ChartMathNine independently tested static escape, already in A07l.15. No new formal roots.
