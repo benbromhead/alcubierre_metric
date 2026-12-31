@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Consider a four-dimensional, constant-velocity Alcubierre metric with unit lapse, flat slices and a stationary comoving radial shift along one axis. The shift starts at zero and tends to a nonzero constant, with its first three squared-radius derivatives tending to zero. For the prescribed trace residual $R+cC^2+eE_4+h\Box R$ plus arbitrary terms affine in $\cos^2\theta$, the quadratic coefficient in $\cos^2\theta$ has the strict sign of $c$ on **some** sphere for every constant $c\ne0$ and arbitrary constants $e,h$. A three-angle difference isolates a square and a derivative with zero endpoint flux. This excludes an exact conformal trace equation even at weak curvature: for one real conformal scalar, $c/\ell_P^2=1/(240\pi)$, chosen net $h=0$, a rational wall of scale $10^6\ell_P$ has difference $5.53\times10^{-29}\ell_P^{-2}$ at one sphere while its global Planck-normalized curvature and first two relative derivative measures are all below $0.002$. A literal $\gamma R^2$ addition can destroy the sign, but not the exclusion. We give uniform error bounds for compact $C^4$ transitions. Neither general sources nor effective-theory truncation errors are ruled out. The archived Lean result concerns reduced formulas without $\gamma R^2$; the tensor derivation, extensions and physical application are separate.
+Consider a four-dimensional constant-velocity Alcubierre metric with unit lapse, flat slices and a stationary comoving radial shift $b$ along one axis. The shift starts at zero and tends to a nonzero constant, with its first three squared-radius derivatives tending to zero. For $R+cC^2+eE_4+h\Box R$ plus arbitrary terms affine in $\cos^2\theta$, a three-angle difference isolates a square and a derivative with zero endpoint flux. The quadratic coefficient in $\cos^2\theta$ has the strict sign of $c$ on **some** sphere for every constant $c\ne0$ and arbitrary constants $e,h$. This excludes the prescribed exact conformal trace equation even at weak curvature: for one real conformal scalar, $c/\ell_P^2=1/(240\pi)$ and net $h=0$, a rational wall of scale $10^6\ell_P$ gives a difference of $5.53\times10^{-29}\ell_P^{-2}$ while the global Planck-normalized curvature and first two relative derivative measures are all below $0.002$. A literal $\gamma R^2$ addition can destroy the sign but not the exclusion. We bound the error on compact $C^4$ transitions. Separately, on the full $\mathbb R^4$ spacetime all geodesics are complete exactly when $|b|<1$ at every finite radius. Neither general sources nor effective-theory truncation errors are ruled out. The archived Lean result concerns reduced formulas without $\gamma R^2$; the tensor derivation, extensions and physical application are separate.
 
 ## 1. Statement
 
@@ -30,10 +30,13 @@ Here **stationary** means independent of comoving time; we do not require $\part
 | $W,\xi,Y,\mathcal E$ | Squared-radius width, unit transition coordinate, normalized shift and three-sample error supremum (§4.3) |
 | $N_s,N_D,N_v,\alpha$ | Real scalar, Dirac and Maxwell counts and finite matter-action coefficient of $R^2$ |
 | $\phi_*,\mathcal V,\xi_*$ | Additional classical radial scalar, potential and curvature coupling, distinct from the quantized fields (§5.1) |
+| $s_b,Z_b,w_\phi,M_\phi$ | Last squared-radius zero of $b$, shift power, angular weight and equatorial integrating factor (§§4.2, 5.1) |
 | $H_i^{\rm sp},\mathcal R_i,d$ | Unit-profile spatial derivative bounds (including shift bound at order zero), global frame curvature derivative suprema and comparison length (§5.2) |
 | $\Gamma,\lambda,E_{\rm geo},\varepsilon_{\rm geo}$ | Geodesic, affine parameter, conserved Killing energy and squared tangent norm; dots mean $d/d\lambda$ (§5.3) |
 | $l,R_{ll},a_\lambda$ | Left-going axial null tangent, its Ricci contraction and positive affine half-length (§5.3) |
-| $\Pi_x,F_*,H_*,A_*,X_*,\beta$ | Longitudinal momentum; inverse shift gap, its increment from the center, integrated derivative, dimensionless axial cutoff and power exponent (§5.3) |
+| $\Pi_x,\mathbf y_\perp,\mathbf V_\perp,\Pi_*$ | Longitudinal momentum, transverse position, cutoff vector and corrected momentum (§5.3) |
+| $a_c,Q_*,f_*,\epsilon_*$ | First contact radius, shift fraction, transverse ramp and detour amplitude (§5.3) |
+| $F_*,H_*,A_*,X_*,\beta$ | Inverse left shift gap, increment from center, integrated derivative, dimensionless axial cutoff and power exponent (§5.3) |
 
 A wall consists of five real functions on $\mathbb R$ with pointwise derivatives
 
@@ -267,9 +270,11 @@ K_{\rm base}(s_0)=-2735573760/214358881<0.
 $$
 
 Fix this wall. By continuity $K_{\rm base}<0$ on an open neighborhood $\mathcal U$ of $s_0$ inside $(0,1)$. **On the tail** $s\ge2$ the unperturbed expressions $T=-2s/(1+s)^4$ and $\mathcal F'=(-192s^3+344s^2-80s)/(1+s)^8$ give
+
 $$
 (1+s)^8K_{\rm base}=-768s^3+(1376+64/3)s^2-320s<0.
 $$
+
 Thus every negative $r_\gamma$ works there and on $\mathcal U$, even though $A^2\to0$ at infinity. **Only on the compact remainder** $\mathcal C=[0,2]\setminus\mathcal U$ do we use $\min_{\mathcal C}A^2>0$. Taking
 $r_\gamma=-1-\max_{\mathcal C}\max(0,K_{\rm base})/\min_{\mathcal C}A^2$
 gives $K<0$ there too. This disproves the positive-sign extension, not noncancellation.
@@ -332,65 +337,108 @@ Assume a **smooth** wall spacetime and an admissible renormalized state (e.g. Ha
 
 $$
 \operatorname{tr}T^Q=\frac{\hbar}{(4\pi)^2}(w_C C^2-a_E E_4+d_B\Box R),\qquad
-(c,e,h)=\frac{\ell_P^2}{2\pi}(w_C,-a_E,d_B).
+(c,e,h_{\rm matter})=\frac{\ell_P^2}{2\pi}(w_C,-a_E,d_B).
 $$
 
 For free massless real conformal scalars (coupling $1/6$), four-component Dirac fields and Maxwell fields, respectively,
 $120w_C=N_s+6N_D+12N_v$ and $360a_E=N_s+11N_D+62N_v$.
-In [3]'s notation, restoring $\hbar$ in their coefficients, $h=\kappa(b''_{\rm MV}-2b'_{\rm MV}/3)$; extra background gauge terms are not assumed. The least nonempty ordinary field content gives $c=\ell_P^2/(240\pi)$ and $e=-\ell_P^2/(720\pi)$, one scalar. The theorem needs no positive lower threshold on $|c|$ or speed and postulates no variable effective Newton coupling.
+In [3]'s notation, restoring $\hbar$ in their coefficients, $h_{\rm matter}=\kappa(b''_{\rm MV}-2b'_{\rm MV}/3)$; extra background gauge terms are excluded here. The least nonempty ordinary field content gives $c=\ell_P^2/(240\pi)$ and $e=-\ell_P^2/(720\pi)$, one scalar. The theorem needs no positive lower threshold on $|c|$ or speed and postulates no variable effective Newton coupling.
 
 **Subtraction convention.** Define $T_{ab}=-2(\delta S/\delta g^{ab})/\sqrt{-g}$. Adding $+\alpha\int\sqrt{-g}R^2\,d^4x$ to the **matter** action gives $\Delta h=-12\kappa\alpha$. Indeed under $\delta g_{ab}=2\psi g_{ab}$, $\delta R=-2\psi R-6\Box\psi$; thus $\delta S_{\rm ct}=-12\alpha\int\sqrt{-g}\,R\Box\psi\,d^4x=\int\sqrt{-g}\,\psi\,\Delta\operatorname{tr}T\,d^4x$ for compactly supported $\psi$. Integrating by parts twice gives the stated sign. Asorey, Gorbar and Shapiro [4, (6), (9)–(10), (12)–(15)] instead use a **minus** variation against the **covariant** metric and report $+12\alpha$ in their trace. Neither convention adds a literal $\gamma R^2$ to the trace.
 
-**Which coefficient is compared?** In Duff's displayed combination [2, (21)], the Weyl term comes with $+2\Box R/3$, hence $h=2c/3$ before any additional local term in this convention. For one scalar, taking
+**Which coefficient is compared?** In Duff's displayed combination [2, (21)], the Weyl term comes with $+2\Box R/3$, hence $h_{\rm matter}=2c/3$ before any additional local term in this convention. For one scalar, taking
+
 $$
 \alpha=\frac{\hbar}{2160(4\pi)^2},\qquad
 12\kappa\alpha=\frac{\ell_P^2}{360\pi}=\frac{2c}{3}
 $$
+
 sets the matter contribution to zero **in the box channel**. With no separate gravitational box contribution this gives the benchmark $h=0$, not a unique scalar prediction. Here $h$ in $D$ is the **net** coefficient after bringing all terms to the same side. At fixed renormalized theory, moving a local term between matter and gravity requires a compensating change on the other side and leaves this net coefficient unchanged. Comparing different net values below compares different prescribed equations, not an observable changed by relabeling.
 
 **Corollary.** If $-4\Lambda+\kappa\operatorname{tr}T^{\rm add}=m(s)+n(s)u$, the trace equation is $D=0$. By (1) it cannot hold on every sphere for nonzero net $c$, whatever the constant Euler and box coefficients. A freely chosen quadratic angular coefficient can cancel the projection; a prescribed non-affine source need not do so. This is not a classification of nonconformal matter, a quantum state construction, or an exclusion of approximate or reduced-order solutions.
 
-**A source test.** Take an additional stationary radial classical scalar $\phi_*(s)$ with Lagrangian $-(\nabla\phi_*)^2/2-\mathcal V(\phi_*)-\xi_*R\phi_*^2/2$. The curvature term contributes $\xi_*[\phi_*^2G_{ab}+(g_{ab}\Box-\nabla_a\nabla_b)\phi_*^2]$ by metric variation [17, (3)–(6), with the mass potential generalized]. Since $g^{xx}=1-b^2$, its full scalar-field trace is
-$$
-\operatorname{tr}T^{\phi_*}=-4(s-b^2u)(\phi_*')^2-4\mathcal V(\phi_*)+\xi_*[3\Box(\phi_*^2)-R\phi_*^2].
-$$
-For any stationary radial function $W_*(s)$, the divergence formula of §2 gives
-$$
-\Box W_*=4sW_*''+(6-2b^2)W_*'-4u(b^2W_*')'.
-$$
-Thus even **off shell** the trace is affine by (2). Neither this field nor a finite sum repairs the discrepancy. We have not divided by $1-\kappa\xi_*\phi_*^2$ or assumed a positive lower bound on it.
+**A source test.** Take an additional real stationary radial classical scalar $\phi_*(s)$ with Lagrangian $-(\nabla\phi_*)^2/2-\mathcal V(\phi_*)-\xi_*R\phi_*^2/2$. The curvature term contributes $\xi_*[\phi_*^2G_{ab}+(g_{ab}\Box-\nabla_a\nabla_b)\phi_*^2]$ by inverse-metric variation [17, (3)–(6), with the mass potential generalized]. Using $g^{xx}=1-b^2$ and the divergence formula of §2, for any radial $W_*(s)$ we obtain
 
-For minimal coupling $\xi_*=0$, a $C^2$ solution in $s$ through the center with $C^2$ potential is necessarily constant. In $\Box\phi_*=\mathcal V'(\phi_*)$ the angular coefficient gives $(b^2\phi_*')'=0$; the center sets the constant to zero. The nonzero tail then gives constant field data at a critical point of $\mathcal V$. The equatorial equation $4s\phi_*''+(6-2b^2)\phi_*'=\mathcal V'(\phi_*)$ has a locally Lipschitz first-order system on $s>0$. Uniqueness against the same constant solution propagates through all zero plateaus of $b$; continuity covers zero. This rigidity does not follow for the improved equation with its own $R\phi_*$ term. Neither argument covers general nonradial fields or quantum expectation values.
+$$
+\begin{aligned}
+\operatorname{tr}T^{\phi_*}
+ &=-4(s-b^2u)(\phi_*')^2-4\mathcal V(\phi_*)+\xi_*[3\Box(\phi_*^2)-R\phi_*^2],\\
+\Box W_*&=4sW_*''+(6-2b^2)W_*'-4u(b^2W_*')'.
+\end{aligned}
+$$
+
+By (2) the trace is affine even **off shell**, also for a finite sum of these stresses. No division by $1-\kappa\xi_*\phi_*^2$ is needed. For $\xi_*>0$ this factor has no universal positive floor off shell: a constant amplitude $1/\sqrt{\kappa\xi_*}$ already makes it zero.
+
+**On shell.** For a §1 wall, suppose the field is $C^2$ in $s$ through the center, the potential is $C^2$ and $\xi_*$ is constant. The field equation $\Box\phi_*=\mathcal V'(\phi_*)+\xi_*R\phi_*$ separates into
+
+$$
+\begin{aligned}
+4s\phi_*''+(6-2b^2)\phi_*'&=\mathcal V'(\phi_*)+\xi_* U\phi_*,\\
+4(b^2\phi_*')'+\xi_* A\phi_*&=0.
+\end{aligned} \tag{8}
+$$
+
+The first equation extends to zero by continuity; its first-order system is locally Lipschitz in field and slope on $s>0$. For $\xi_*=0$, the second gives $b^2\phi_*'=0$ by central regularity. Thus the field is constant on the nonzero tail, at a critical point of $\mathcal V$. Uniqueness for the first equation propagates this constant through every zero plateau; continuity covers the center.
+
+For **$\xi_*>0$ the only possible solution is $\phi_*\equiv0$**, which solves (8) iff $\mathcal V'(0)=0$. Indeed take the last shift zero $s_b$ of §4.2. On its right $Z_b=|b|^{7/4}>0$ starts with $Z_b=Z_b'=0$ since $p$ is bounded locally. Multiplying the second equation by $7|b|^{-1/4}/32$ gives $\xi_*\phi_* Z_b''+\phi_*'Z_b'+(7/8)\phi_*''Z_b=0$. Where $\phi_*\ne0$, this gives
+
+$$
+(w_\phi Z_b')'=-\frac{7}{8\xi_*}w_\phi\frac{\phi_*''}{\phi_*}Z_b,
+\qquad w_\phi=|\phi_*|^{1/\xi_*}.
+$$
+
+If $\phi_*(s_b)\ne0$, the regular linear system for $Z_b,w_\phi Z_b'$ with zero initial data forces local vanishing, impossible. At a simple field zero put $t_b=s-s_b$. Then $w_\phi\asymp t_b^{1/\xi_*}$ and $|\phi_*''/\phi_*|=O(1/t_b)$. Integrating from the zero flux limit and dividing by the weight gives $|Z_b'(s)|\le C_1\sup_{[s_b,s]} Z_b$ because $1/\xi_*>0$. A second integration forces that supremum to vanish for $C_1t_b<1$. At a double zero with $\phi_*''(s_b)\ne0$, Taylor expansion gives $\phi_*''/\phi_*>0$ immediately to the right. The flux decreases from zero, again contradicting positivity of $Z_b$.
+
+Thus the field and its first two derivatives vanish at $s_b$, so (8) requires $\mathcal V'(0)=0$. If $s_b>0$, equatorial uniqueness gives the zero field throughout. If $s_b=0$, set
+
+$$
+M_\phi=s^{3/2}\exp\left(-\int_0^s\frac{b(v)^2}{2v}\,dv\right),\qquad
+(M_\phi\phi_*')'=\frac{M_\phi}{4s}[\mathcal V'(\phi_*)+\xi_*U\phi_*].
+$$
+
+Since $b=O(s)$, $M_\phi\asymp s^{3/2}$ near zero. The bracket is bounded by a constant times $|\phi_*|$. Integrating from zero gives $|\phi_*'(s)|\le C_2\sup_{[0,s]}|\phi_*|$, forcing local zero as before, then global zero by uniqueness away from the center. The effective factor is therefore identically one for both on-shell cases. This argument does not classify negative coupling, nonradial fields or quantum states.
 
 ### 5.2 Amplitude, derivatives and error scale
 
-Define $\mathcal R_i$ as the global supremum of absolute frame components of $\nabla^i\mathrm{Riem}$ for $i=0,1,2$ in §2's frame. Test simultaneously
+Define $\mathcal R_i$ as the global supremum of absolute frame components of $\nabla^i\mathrm{Riem}$ for $i=0,1,2$ in §2's frame. With $d=\max(\ell_P,\sqrt{|c|},\sqrt{|e|},\sqrt{|h|},\sqrt{|\gamma|})$, test simultaneously
+
 $$
-d^2\mathcal R_0,\qquad d\mathcal R_1/\mathcal R_0,\qquad d^2\mathcal R_2/\mathcal R_0,\qquad
-d=\max(\ell_P,\sqrt{|c|},\sqrt{|e|},\sqrt{|h|},\sqrt{|\gamma|}).
+d^2\mathcal R_0,\qquad d\mathcal R_1/\mathcal R_0,\qquad d^2\mathcal R_2/\mathcal R_0.
 $$
+
 These are relative to **global** amplitude, not pointwise ratios at zeros or bounds over arbitrary boosts. Dilation $b(s)=b_{\rm unit}(s/\ell^2)$ scales $\mathcal R_i$ by $\ell^{-2-i}$ and $K$ by $\ell^{-8}$. For fixed coefficient ratios the three-angle signal at fixed $\sigma$ therefore scales as $|c|/\ell^4$.
 
 Here are conservative component bounds. At unit length let $H_i^{\rm sp}$ bound all order-$i$ ordinary spatial derivatives of $b$ for $1\le i\le4$, and $H_0^{\rm sp}=\max(1,\sup|b|)$. By §2 each curvature component has at most one Hessian in absolute coefficient sum (possibly multiplied by $b$) and at most four gradient products: in $R_{0ijk}$ the common Hessian terms cancel. Thus bounds for curvature and its first two ordinary derivatives are
-$$
-U_0=H_0^{\rm sp}H_2^{\rm sp}+4(H_1^{\rm sp})^2,\qquad
-U_1=H_0^{\rm sp}H_3^{\rm sp}+9H_1^{\rm sp}H_2^{\rm sp},
-$$
 
 $$
-U_2=H_0^{\rm sp}H_4^{\rm sp}+10H_1^{\rm sp}H_3^{\rm sp}+9(H_2^{\rm sp})^2.
+\begin{aligned}
+U_0&=H_0^{\rm sp}H_2^{\rm sp}+4(H_1^{\rm sp})^2,\\
+U_1&=H_0^{\rm sp}H_3^{\rm sp}+9H_1^{\rm sp}H_2^{\rm sp},\\
+U_2&=H_0^{\rm sp}H_4^{\rm sp}+10H_1^{\rm sp}H_3^{\rm sp}+9(H_2^{\rm sp})^2.
+\end{aligned}
 $$
+
 The connection and its spatial derivative are bounded by $H_1^{\rm sp},H_2^{\rm sp}$. The frame derivative costs at most $H_0^{\rm sp}$ times a spatial derivative by stationarity. Counting four connection slots, then five, each summed over four indices, yields
+
 $$
-\mathcal R_0\le U_0,\quad \mathcal R_1\le V_1=H_0^{\rm sp}U_1+16H_1^{\rm sp}U_0,\quad
-\mathcal R_2\le H_0^{\rm sp}[H_1^{\rm sp}U_1+H_0^{\rm sp}U_2+16(H_2^{\rm sp}U_0+H_1^{\rm sp}U_1)]+20H_1^{\rm sp}V_1 .
+\begin{aligned}
+\mathcal R_0&\le U_0,\\
+\mathcal R_1&\le V_1=H_0^{\rm sp}U_1+16H_1^{\rm sp}U_0,\\
+\mathcal R_2&\le H_0^{\rm sp}\big[H_1^{\rm sp}U_1+H_0^{\rm sp}U_2\\
+&\qquad +16(H_2^{\rm sp}U_0+H_1^{\rm sp}U_1)\big]+20H_1^{\rm sp}V_1.
+\end{aligned}
 $$
 
-* **Rational wall.** Differentiating $b=1-(1+\sigma)^{-1}$ with each dimensionless coordinate bounded by $\sqrt{1+\sigma}$ gives $(H_0^{\rm sp},\ldots,H_4^{\rm sp})=(1,2,10,72,696)$ as upper bounds. Hence $1\le\ell^2\mathcal R_0\le26$ (use $R_{0313}$ at zero), $\ell^3\mathcal R_1\le1084$, $\ell^4\mathcal R_2\le60000$. For one scalar with $\gamma=0$ and either $h=0$ or $h=2c/3$, $d=\ell_P$. At $\ell=10^6\ell_P$ the three tests are at most $2.6\times10^{-11},0.001084,6\times10^{-8}$. At $\sigma=1$ the shift is $1/2$ and $p=1/(4\ell^2)$. Project **before** numerical evaluation: subtracting unprojected terms of order $\ell^{-2}$ can lose the much smaller signal to roundoff. By §3, at this sphere
+**Rational wall.** Differentiating $b=1-(1+\sigma)^{-1}$ with each dimensionless coordinate bounded by $\sqrt{1+\sigma}$ gives $(H_0^{\rm sp},\ldots,H_4^{\rm sp})=(1,2,10,72,696)$ as upper bounds. Hence $1\le\ell^2\mathcal R_0\le26$ (use $R_{0313}$ at zero), $\ell^3\mathcal R_1\le1084$, $\ell^4\mathcal R_2\le60000$. For one scalar with $\gamma=0$ and either $h=0$ or $h=2c/3$, $d=\ell_P$. At $\ell=10^6\ell_P$ the three tests are at most $2.6\times10^{-11},0.001084,6\times10^{-8}$. At $\sigma=1$ the shift is $1/2$ and $p=1/(4\ell^2)$. Project **before** numerical evaluation: subtracting unprojected terms of order $\ell^{-2}$ can lose the much smaller signal to roundoff. By §3, at this sphere
 
-  $\delta_sD=(2c-27h)/(48\ell^4)$. For $h=0$ this is $c/(24\ell^4)\simeq5.53\times10^{-29}\ell_P^{-2}$; for $h=2c/3$ it is $-c/(3\ell^4)\simeq-4.42\times10^{-28}\ell_P^{-2}$.
+$$
+\delta_sD=\frac{2c-27h}{48\ell^4}.
+$$
 
-  At least one of the three magnitudes is at least $|\delta_sD|/4$. These samples do not locate extrema of $|D|$. For $h=0$, however, (5) gives $\ell^4\delta_sD/c=32\sigma^4/[3(1+\sigma)^8]$, so $(1+\sigma)^2\ge4\sigma$ proves that $\sigma=1$ maximizes the **absolute difference**. For $h=2c/3$, the rational flux derivative in §4.2 gives a positive witness at $\sigma=2$: $\ell^4\delta_s D/c=512/19683+(2/3)(2560/6561)=5632/19683$.
+For $h=0$ this is $c/(24\ell^4)\simeq5.53\times10^{-29}\ell_P^{-2}$; for $h=2c/3$ it is $-c/(3\ell^4)\simeq-4.42\times10^{-28}\ell_P^{-2}$. At least one of the three magnitudes is at least $|\delta_sD|/4$. These samples do not locate extrema of $|D|$. For $h=0$, however, (5) gives $\ell^4\delta_sD/c=32\sigma^4/[3(1+\sigma)^8]$, so $(1+\sigma)^2\ge4\sigma$ proves that $\sigma=1$ maximizes the **absolute difference**. For $h=2c/3$, the rational flux derivative in §4.2 gives a positive witness at $\sigma=2$: $\ell^4\delta_s D/c=512/19683+(2/3)(2560/6561)=5632/19683$.
+
+#### Further scale tests
+
 * **Compact walls.** For §1's $L=-2$ transition at $\sigma=3/2$, $b=-1$, $p=-4/\ell^2$, $q=0$, giving axial $R=208/\ell^2$, $R_{0101}=-104/\ell^2$ and equatorial $G_{00}=-24/\ell^2$. For §4.3's polynomial with the same plateaus $p=-315/(64\ell^2)$ at the midpoint and $q=0$. The midpoint difference therefore vanishes for both when $h=\gamma=0$. At $\sigma=5/4$ instead, substituting the two profiles into $\ell^4\delta_s D/c=(8/3)\sigma^2(b\ell^4q)^2$ gives approximately $23.9053$ and $11.0093$, respectively (samples only). Both have $\ell^2\mathcal R_0\ge104$. For explicit upper bounds put $H_0^{\rm sp}=2$, $H_i^{\rm sp}=8192^i$ for $1\le i\le4$. To see sufficiency, Cauchy's derivative estimate on $|\zeta-\xi|=\xi/2$ gives $|H^{(i)}(\xi)|\le i!(2/\xi)^i e^{-1/(2\xi)}\le(i!)^2 4^i$ for $\xi>0$. The denominator $H(\xi)+H(1-\xi)\ge e^{-2}$ on $[0,1]$. Differentiating its product with the quotient $Y$ gives $|Y^{(i)}|\le(i!)^2 128^i$ by induction: after dividing by $(i!)^2 4^i$ the bound is $e^2(1+2\sum_{a=0}^{i-1}32^a)\le32^i$ for $i\ge1$. The polynomial satisfies the same bounds by expansion (for $i=1$ use $630/256$). Thus $|d^i b_{\rm unit}/d\sigma^i|\le2(1024)^i$ up to order four. For $\sigma\le2$ the spatial chain rule gives coefficient sums at most $4^i$ (at fourth order $64+96+12$), proving the stated $H_i^{\rm sp}$. Consequently $\ell^2\mathcal R_0\le6(8192)^2$, $\ell^3\mathcal R_1\le118(8192)^3$, $\ell^4\mathcal R_2\le3010(8192)^4$. Even these loose bounds put all three tests below $10^{-5}$ at $\ell=10^{18}d$. For each fixed $0<|L|<1$ rescaling, the same dilation powers apply but not the common lower bound $104$; a nonzero $p$ gives a positive profile-dependent floor by $R_{0313}$. The polynomial is only a $C^4$ test, not a smooth field background.
 * **Other tails.** For each fixed small bump of §4.2, derivatives through order four are bounded on the changed compact interval and the rational tail is unchanged, so the same dilation powers give simultaneous smallness for fixed coefficients. In contrast neither oscillatory control admits these global bounds. At unit scale the axial scalar in §1 has $s$-derivative $8\cos s+O(1/s)$; in §4.1 its leading derivative is $64\pi^3\sqrt{s}\sin(\pi s^2)+O(s^{-1/2})$ by (2). Multiplying by $2\sqrt{s}$ gives an unbounded axial frame derivative in both cases, hence unbounded $\mathcal R_1$ at every fixed scale.
 
@@ -409,47 +457,91 @@ At an axial point with $p\ne0$, $G(e_0\pm e_1,e_0\pm e_1)=\pm4p$. One sign viola
 | Classical radial scalar, minimal, off shell | holds | potential dependent | potential dependent | potential dependent |
 | Same, on shell: $-\mathcal V g$ | saturated | iff $\mathcal V\ge0$ | iff $\mathcal V\ge0$ | iff $\mathcal V\le0$ |
 | Classical radial scalar with curvature improvement, unspecified data | unknown | unknown | unknown | unknown |
+| Positive improvement on shell under (8): $-\mathcal V(0)g$ | saturated | iff $\mathcal V(0)\ge0$ | iff $\mathcal V(0)\ge0$ | iff $\mathcal V(0)\le0$ |
 
 The minimal scalar has $T^{\phi_*}(N,N)=(N\phi_*)^2$ for null $N$; constant fields of either potential sign illustrate the other tests. The rows concern separate tensors when defined, not a simultaneous solution or a state on a rough wall. At $\Lambda=0$, $G-\kappa T^Q$ is a geometrized **residual tensor**, not realized matter. Even if $T^Q$ were conserved, conservation of the residual by Bianchi would not realize it. Residual NEC in a violating direction requires $\kappa T^Q(N,N)\le G(N,N)<0$, not a tensor norm bound.
 
 **Domain.** On the full $\mathbb R^4$ chart $g^{tt}=-1$ and every future causal curve has $|d\mathbf x/dt-b\hat x|\le1$. The bounded shift gives a spatial limit at any finite endpoint in $t$, allowing continuation. Thus the slices are Cauchy. A finite time cut extends in this chart. On a flat plateau $G=0$ satisfies all four non-strict tests and $D=0$ for $m=n=0$, but in the full wall (1) forces a nonzero sample in the transition. Even two distinct angular values of $u$ per sphere can be fitted by $m,n$; they do not test the three-angle relation. Global hyperbolicity alone does not decide affine completeness.
 
-**All-geodesic continuation.** Suppose $|b|<1$. Along an affine geodesic $\Gamma$ the constants $E_{\rm geo}=-g(\partial_t,\dot\Gamma)=(1-b^2)\dot t+b\dot x$ and $\varepsilon_{\rm geo}=g(\dot\Gamma,\dot\Gamma)$ give
-$$
-\dot x^2+(1-b^2)(\dot y^2+\dot z^2)=E_{\rm geo}^2+(1-b^2)\varepsilon_{\rm geo}.
-$$
-If $(1-b^2)^{-1}=O(1+\sigma)$, spatial speed grows at most linearly in radius. On finite affine intervals positions and then all velocities stay bounded, so the geodesic ODE continues. This covers the rational wall, the sufficiently small bump of §4.2 and the chirp of §4.1. For the chirp, $0\le b\le\sigma/(1+\sigma)$: on $0<\sigma\le1$ use $1-\cos(\pi\sigma^2)\le\pi^2\sigma^4/2$ and $\sigma^3/(1+\sigma)^{5/2}\le2^{-5/2}$; above 1 use $1-\cos(\pi\sigma^2)\le2$.
+#### Completeness and finite contact
 
-A second sufficient test is bounded $|p|/(1-b^2)$, without the growth bound. Indeed $\dot x$ is bounded by the norm identity, hence $x$ stays bounded on finite affine intervals. The geodesic Lagrangian $g(\dot\Gamma,\dot\Gamma)/2$ gives
-$$
-\Pi_x=\dot x-b\dot t,\qquad \dot\Pi_x=-2xp\dot t\,\Pi_x,\qquad
-\dot t=E_{\rm geo}-b\Pi_x=\frac{E_{\rm geo}-b\dot x}{1-b^2}.
-$$
-The quotient bounds the coefficient of $\Pi_x$ in its linear equation. Integration bounds $\Pi_x$, hence $\dot t$; now $\dot y^2+\dot z^2=\varepsilon_{\rm geo}+\dot t^2-\Pi_x^2$ is bounded too. Both tests give completeness in both directions. A proper connected same-dimensional $C^2$ isometric extension would admit a short geodesic exiting the open image in a convex normal neighborhood of a boundary point, impossible by uniqueness and completeness.
+**Theorem (analytical).** For the metric of §1 on all of $\mathbb R^4$, it suffices here to assume $b\in C^2([0,\infty))$ and $b(0)=0$. All geodesics are affine complete in both directions **iff** $|b(s)|<1$ at every finite $s\ge0$. Neither a uniform gap nor any tail or monotonicity condition is needed. Without the center condition, even a constant unit shift is flat and complete.
 
-**Direction matters.** For nondecreasing $0\le b<1$, the axial null curve $dx/dt=b(x^2)-1$ is achronal: $t+\int_0^x[1-b(\zeta^2)]^{-1}d\zeta$ is constant there but increases strictly along future timelike curves since $dx/dt>b(s)-1\ge b(x^2)-1$. This includes the small bump: on its fixed compact interval the original slope has positive minimum and the change is $O(\epsilon^3)$ in unit lengths. The axis is totally geodesic by rotational symmetry and uniqueness. On either axial null branch $\dot x=\pm E_{\rm geo}$ and $\dot t=E_{\rm geo}/(1\pm b)$ for $E_{\rm geo}>0$, so both are complete: every finite $x$ is regular.
+**Transverse escape.** Assume strict subunit shift. Write $\mathbf y_\perp=(y,z)$ and $\Pi_x=\dot x-b\dot t$. The conserved quantities $E_{\rm geo}=-g(\partial_t,\dot\Gamma)=\dot t+b\Pi_x$ and $\varepsilon_{\rm geo}=g(\dot\Gamma,\dot\Gamma)$ give
 
-The **right-going** full geodesic is not achronal. In fact take any nonconstant $0\le b<1$, even the chirp. For $y=\epsilon_* f_*(x)$, $z=0$, with smooth dimensionless compactly supported $f_*$, the positive null slope $t_x=dt/dx$ solves $(1-b^2)t_x^2+2bt_x=1+\epsilon_*^2(\partial_x f_*)^2$. At the axis $t_x=1/(1+b)$ and the derivative with respect to the right side is $1/2$. Expanding also in $s=x^2+\epsilon_*^2 f_*^2$ gives the travel-time change between the support endpoints:
 $$
-\epsilon_*^2\int\left[\tfrac12(\partial_x f_*)^2-\frac{p(x^2)f_*^2}{(1+b(x^2))^2}\right]dx+O(\epsilon_*^4).
+\begin{aligned}
+\dot x^2+(1-b^2)|\dot{\mathbf y}_\perp|^2
+ &=E_{\rm geo}^2+(1-b^2)\varepsilon_{\rm geo},\\
+|\dot{\mathbf y}_\perp|^2
+ &=\varepsilon_{\rm geo}+E_{\rm geo}^2-2bE_{\rm geo}\Pi_x-(1-b^2)\Pi_x^2.
+\end{aligned} \tag{9}
 $$
-Take an even cutoff, one on $[-N_*,N_*]$, decreasing to zero on $[N_*,2N_*]$ by scaling a fixed ramp. The derivative cost is $O(1/N_*)$. For monotone walls the gain is bounded below on a fixed positive-slope interval. More generally, writing $Q_*(x)=b(x^2)/(1+b(x^2))$, the integrated gain is
-$$
-\int \frac{\partial_x Q_*}{2x} f_*^2\,dx
-=\int Q_*\left(\frac{f_*^2}{2x^2}-\frac{f_*\partial_x f_*}{x}\right)dx.
-$$
-There is no boundary term at zero since $Q_*=O(x^2)$. Both terms on the right are nonnegative and the first has a fixed positive contribution away from zero. Fix large $N_*$ first, then small nonzero $\epsilon_*$ so the compact-interval expansion gives an earlier arrival. Increasing $t_x$ slightly makes the detour timelike with time left to wait at the endpoint, where $\partial_t$ is timelike. This does not classify short segments or the chirp's left-going line.
 
-**Integral versus mean.** Return to nondecreasing $0\le b<1$. On the left line choose affine length units, $x=-E_{\rm geo}\lambda$ and $l=E_{\rm geo}(e_0-e_1)/(1-b)$. Put $F_*(\sigma)=[1-b(\ell^2\sigma)]^{-1}$, $H_*=F_*-F_*(0)$, $X_*=E_{\rm geo}a_\lambda/\ell$, and $A_*(X_*)=\int_0^{X_*} F_*'(v_*^2)\,dv_*$, with $F_*'$ in $\sigma$. Then $R_{ll}=-4E_{\rm geo}^2p/(1-b)^2=-4E_{\rm geo}^2F_*'(\sigma)/\ell^2$. Thus
+On approach to a putative finite affine endpoint, $\dot x$ and hence $x$ are bounded, and $|\dot{\mathbf y}_\perp|^2\le C_3(1+|\Pi_x|)$. On $|\mathbf y_\perp|\le1$ in fixed length units, the bounded spatial region has a uniform positive gap by compactness. There (9) and $(1-b^2)\dot t=E_{\rm geo}-b\dot x$ bound all velocities, hence accelerations by stationarity.
+
+The Lagrangian $g(\dot\Gamma,\dot\Gamma)/2$ gives $\dot\Pi_x=-2xp\dot t\Pi_x$ and $\ddot{\mathbf y}_\perp=-2\mathbf y_\perp p\dot t\Pi_x$. Choose a smooth vector $\mathbf V_\perp(\mathbf y_\perp)$ zero near zero and equal to $\mathbf y_\perp/|\mathbf y_\perp|^2$ for $|\mathbf y_\perp|\ge1$. Outside the core $\mathbf V_\perp\cdot\mathbf y_\perp=1$ cancels the entire force in the derivative:
+
+$$
+\begin{aligned}
+\Pi_*&=\Pi_x-x\mathbf V_\perp\cdot\dot{\mathbf y}_\perp,\\
+\dot\Pi_*&=-\dot x\mathbf V_\perp\cdot\dot{\mathbf y}_\perp
+ -x(D\mathbf V_\perp\,\dot{\mathbf y}_\perp)\cdot\dot{\mathbf y}_\perp.
+\end{aligned}
+$$
+
+The vector and its Jacobian are bounded; inside the core all terms are bounded separately. Thus everywhere $|\dot\Pi_*|\le C_4(1+|\Pi_x|)$ and $|\Pi_x-\Pi_*|\le C_5\sqrt{1+|\Pi_x|}$. Absorbing half of $|\Pi_x|$ gives $|\Pi_x|\le2|\Pi_*|+C_6$. Grönwall in either direction bounds $\Pi_*$, hence all velocities by (9) and $\dot t=E_{\rm geo}-b\Pi_x$. Positions stay bounded too, so the geodesic ODE continues in a compact region of phase space. This includes spacelike and zero-energy data. A proper connected same-dimensional $C^2$ isometric extension would admit a short geodesic from the open image to a boundary point in a convex normal neighborhood, contradicting completeness and uniqueness.
+
+**First contact.** Otherwise let $a_c>0$ be the first radius with $|b(a_c^2)|=1$, reflecting $x,b$ together to make $b(a_c^2)=1$. The rotation-fixed axis is totally geodesic by uniqueness. Where $|b|<1$ its future null branches have $\dot x=\pm E_{\rm geo}$ and $\dot t=E_{\rm geo}/(1\pm b)$ for $E_{\rm geo}>0$, by the null and Killing equations. From the center take $x=-E_{\rm geo}\lambda$. As $\lambda\uparrow a_c/E_{\rm geo}$, $0<1-b(x^2)\le C_7(x+a_c)$ by local Lipschitz continuity, so $t\to+\infty$ in finite affine length. Moreover
+
+$$
+l=\frac{E_{\rm geo}}{1-b}(e_0-e_1),\qquad
+R_{ll}=-4E_{\rm geo}^2\frac{d}{ds}\frac1{1-b(s)}.
+$$
+
+The reciprocal diverges on a finite squared-radius interval, so its derivative is unbounded along a sequence approaching contact. This precludes regular continuation of **this geodesic** in a $C^2$ extension even for tangency or infinite-order contact. It does not establish a signed limit, blowup in the frame of §2, achronality, or global inextendibility on the incomplete branch. $\square$
+
+**Comparison.** In Natário [18, §3] the null speed relative to the flow is one and Eulerian energy times $1+\mathbf X\cdot\mathbf n$ is conserved. Here $\mathbf X=b\hat x$, so for $\mathbf n=-\hat x$ that energy is $E_{\rm geo}/(1-b)$. His stationarity criterion requires a timelike Killing field, unlike §1. Müller and Weiskopf [19, (5)–(7)] distinguish the everywhere regular comoving frame (our §2 after translation, light speed one) from a **laboratory** static frame requiring $|vf|<1$, not $|v(f-1)|<1$. In the reflection-symmetric $2+1$ metric of Barceló et al. [20, (4)–(9)], their $v=-b$, their conserved energy is $-E_{\rm geo}$ and their affine parameter is not our $\sigma$. They already obtain logarithmic time at finite affine approach to a simple axial crossing. Here radiality controls transverse escape and the reciprocal derivative tests even degenerate contact. In [21, Theorems 2.1, 3.2] bounded lapse and shift and complete uniformly controlled slices give global hyperbolicity; the sufficient future causal completeness test additionally uses time-integrable bounds on the lapse gradient and extrinsic curvature. Our §1 walls have unit lapse but nonzero time-independent extrinsic curvature somewhere, precluding the latter uniform integrable bound.
+
+#### Direction and detours
+
+For nondecreasing $0\le b<1$, the left axial null line is achronal: $t+\int_0^x[1-b(\zeta^2)]^{-1}d\zeta$ is constant there but increases strictly along future timelike curves since $dx/dt>b(s)-1\ge b(x^2)-1$. This includes the small bump: on its fixed compact interval the original slope has positive minimum and the change is $O(\epsilon^3)$ in unit lengths.
+
+The **right-going** full geodesic is not achronal for any nonconstant $0\le b<1$ with $b(0)=0$. Take $y=\epsilon_* f_*(x)$, $z=0$ with an even, compactly supported $C^1$ ramp $f_*$, one through $|x|=N_*$ and decreasing to zero by $2N_*$. Set $Q_*(s)=b(s)/(1+b(s))$. The positive null slope $t_x=dt/dx$ solves $(1-b^2)t_x^2+2bt_x=h_\perp$, where $h_\perp=1+\epsilon_*^2(\partial_x f_*)^2$. At fixed $s$ its value at $h_\perp=1$ is $1-Q_*(s)$ and its derivative in $h_\perp$ is $1/(2\sqrt{b^2+(1-b^2)h_\perp})\le1/2$. Taylor expansion in $s=x^2+\epsilon_*^2 f_*^2$ therefore bounds the travel-time change between the support endpoints by
+
+$$
+\Delta t\le\epsilon_*^2\left[\frac12\int(\partial_x f_*)^2dx
+ -\int Q_*'(x^2) f_*^2dx+2N_*\epsilon_*^2\sup |Q_*''|\right],
+$$
+
+where the supremum is over $[0,4N_*^2+\epsilon_*^2]$. Integration by parts separately on both half-axes gives
+
+$$
+\int Q_*'(x^2) f_*^2\,dx
+=\int Q_*(x^2)\left(\frac{f_*^2}{2x^2}-\frac{f_*\partial_x f_*}{x}\right)dx.
+$$
+
+The boundary term vanishes since $Q_*(x^2)=O(x^2)$. Both summands are nonnegative and the first has a fixed positive contribution away from zero for large $N_*$. Scaling a fixed ramp costs $O(1/N_*)$ in the first integral of the time bound. Fix large $N_*$ first, then small nonzero $\epsilon_*$. The earlier null arrival permits a slight increase of $t_x$ to make the detour timelike, with time left to wait at the endpoint since $\partial_t$ is timelike.
+
+**Finite chirp shortcut.** For §4.1 in unit lengths, the loss relative to $s/(1+s)$ is at most $\pi^2s^3/[2(1+s)^{5/2}]\le\pi^2/2^{7/2}<1$ through one and $2/[s(1+s)^{5/2}]$ thereafter. Thus $0\le b<1$, with $b\ge1/2-2/2^{7/2}>1/4$ for $s\ge1$. It is nonmonotone: $p(0)=1$ but at $s=1/\sqrt2$, $(1+s)^{9/2}p=(1+s)^{5/2}-\pi(1+\sqrt2)+7/2<0$. Direct differentiation gives $|p|\le8+2\pi<15$, $|q|\le2+16\pi+4\pi^2+63/2<125$, hence $|Q_*''|\le|q|+2p^2<600$.
+
+Take $N_*=8$, $\epsilon_*=10^{-3}$ and use $1-3v_r^2+2v_r^3$ on each ramp, $v_r=|x|/N_*-1$. The cost is $6/(5N_*)=3/20$ by integrating the squared derivative. Since $Q_*>1/5$ for $s\ge1$, the two plateaus $1\le|x|\le8$ give gain at least $\int_1^8 dx/(5x^2)=7/40$. Thus $\Delta t\le10^{-6}(3/20-7/40+9600\cdot10^{-6})=-1.54\times10^{-8}$. Increasing the null slope by $10^{-10}$ over 32 units leaves at least $1.22\times10^{-8}$ to wait. This proves a shortcut on one right segment, not optimality or a result on the chirp's left line.
+
+#### Integral versus mean
+
+Return to nondecreasing $0\le b<1$. On the left line choose affine length units, $x=-E_{\rm geo}\lambda$ and $l=E_{\rm geo}(e_0-e_1)/(1-b)$. Put $F_*(\sigma)=[1-b(\ell^2\sigma)]^{-1}$, $H_*=F_*-F_*(0)$, $X_*=E_{\rm geo}a_\lambda/\ell$, and $A_*(X_*)=\int_0^{X_*} F_*'(v_*^2)\,dv_*$, with $F_*'$ in $\sigma$. Then $R_{ll}=-4E_{\rm geo}^2p/(1-b)^2=-4E_{\rm geo}^2F_*'(\sigma)/\ell^2$. Thus
+
 $$
 \mathcal I_\lambda:=\int_{-a_\lambda}^{a_\lambda}R_{ll}\,d\lambda
 =-\frac{8E_{\rm geo}}{\ell}A_*(X_*),\qquad
 \frac{\mathcal I_\lambda}{2a_\lambda}
 =-\frac{4E_{\rm geo}^2}{\ell^2}\frac{A_*(X_*)}{X_*}.
 $$
+
 Under positive rescaling of $\lambda$ by a factor, the energy and fixed-segment integral scale by its inverse, the mean by its inverse square. Divide by $\kappa$ for total stress only; neither quantum nor residual averages follow.
 
 Integrating $dH_*(v_*^2)/(2v_*)$ and $2v_*\,dA_*(v_*)$ by parts gives
+
 $$
 A_*(X_*)=\frac{H_*(X_*^2)}{2X_*}+\frac14\int_0^{X_*^2}\frac{H_*(\sigma)}{\sigma^{3/2}}\,d\sigma,
 $$
@@ -457,14 +549,17 @@ $$
 $$
 H_*(X_*^2)=2X_*A_*(X_*)-2\int_0^{X_*}A_*(v_*)\,dv_*.
 $$
+
 Here $H_*(v_*^2)=O(v_*^2)$ at zero. Subtracting 1 instead of $F_*(0)$ works there **only** because $b(0)=0$; a tail test from 1 is insensitive to this constant.
 
 * The unnormalized geometric ANEC integral is finite (and strictly negative) **iff** $\int_1^\infty H_*(\sigma)\sigma^{-3/2}d\sigma<\infty$; otherwise it diverges to $-\infty$. Necessity follows by nonnegativity. For sufficiency, the integral from $S$ to $4S$ dominates $H_*(S)/\sqrt S$ by monotonicity, so the boundary term vanishes.
 * The mean has finite limit $-4E_{\rm geo}^2a_*/\ell^2$ **iff** $F_*(\sigma)/\sigma\to a_*$ finite. Indeed if $A_*(X_*)=a_*X_*+o(X_*)$, the second identity gives $H_*(X_*^2)=a_*X_*^2+o(X_*^2)$. Conversely $H_*(\sigma)=a_*\sigma+o(\sigma)$ gives $a_*X_*/2+o(X_*)$ from each term of the first identity by bounding the error beyond a fixed cutoff. This equivalence needs no monotonicity.
 
-**Sharp examples.** For $F_*=(1+\sigma)^\beta$, $\beta>0$, the second continuation test applies since $p/(1-b^2)=\beta/[\ell^2(1+\sigma)(1+b)]$, even for $\beta>1$. The integrand of $A_*$ is $\beta(1+v_*^2)^{\beta-1}$, integrable exactly for $\beta<1/2$. At equality $A_*=\tfrac12\operatorname{arsinh}X_*$; above it $A_*\sim\beta X_*^{2\beta-1}/(2\beta-1)$ by power comparison. The mean is therefore zero in the limit for $\beta<1$, **even with divergent integral** for $1/2\le\beta<1$, and diverges negatively for $\beta>1$. At $\beta=1$ (rational wall), $A_*=X_*$, so the integral is $-8a_\lambda E_{\rm geo}^2/\ell^2$ and the mean is $-4E_{\rm geo}^2/\ell^2$ at every length. The compact bump changes the integral by a bounded amount and the mean by $O(1/a_\lambda)$ since $1-b$ stays positive on its support.
+**Sharp examples.** For $F_*=(1+\sigma)^\beta$, $\beta>0$, the integrand of $A_*$ is $\beta(1+v_*^2)^{\beta-1}$, integrable exactly for $\beta<1/2$. At equality $A_*=\tfrac12\operatorname{arsinh}X_*$; above it $A_*\sim\beta X_*^{2\beta-1}/(2\beta-1)$ by power comparison. The mean is therefore zero in the limit for $\beta<1$, **even with divergent integral** for $1/2\le\beta<1$, and diverges negatively for $\beta>1$. At $\beta=1$ (rational wall), $A_*=X_*$, so the integral is $-8a_\lambda E_{\rm geo}^2/\ell^2$ and the mean is $-4E_{\rm geo}^2/\ell^2$ at every length. The compact bump changes the integral by a bounded amount and the mean by $O(1/a_\lambda)$ since $1-b$ stays positive on its support.
 
-Even a bounded contraction need not have a limiting mean: $F_*=1+\sigma[2+\sin\log(1+\sigma)]$ has $2-\sqrt2\le F_*'\le2+\sqrt2$, but $F_*/\sigma$ oscillates. The first continuation test applies. Both this example and every fixed power pass §5.2's three tests together at sufficient dilation: derivatives of order $i=1,\ldots,4$ of $1/F_*$ in $\sigma$ are $O(\sigma^{-1-i})$ here (differentiate $F_*(1/F_*)=1$ using $F_*^{(i)}=O(\sigma^{1-i})$), and $O(\sigma^{-\beta-i})$ for powers. Thus spatial derivatives through four are bounded and $\ell^2\mathcal R_0\ge\ell^2p(0)>0$. Global frame control does not bound the boost $E_{\rm geo}F_*$.
+Even a bounded contraction need not have a limiting mean: $F_*=1+\sigma[2+\sin\log(1+\sigma)]$ has $2-\sqrt2\le F_*'\le2+\sqrt2$, but $F_*/\sigma$ oscillates. Both this example and every fixed power pass §5.2's three tests together at sufficient dilation: derivatives of order $i=1,\ldots,4$ of $1/F_*$ in $\sigma$ are $O(\sigma^{-1-i})$ here (differentiate $F_*(1/F_*)=1$ using $F_*^{(i)}=O(\sigma^{1-i})$), and $O(\sigma^{-\beta-i})$ for powers. Thus spatial derivatives through four are bounded and $\ell^2\mathcal R_0\ge\ell^2p(0)>0$.
+
+For $b=1-\exp(-\sigma^2)$ even $(1-b^2)^{-1}=\exp(\sigma^2)/(1+b)$ and $p/(1-b^2)=2\sigma/[\ell^2(1+b)]$ grow faster than linear in $\sigma$ and faster than a constant, respectively. Yet all these subunit examples are complete, with achronal left lines. Here $F_*=\exp(\sigma^2)$ and $A_*(X_*)=\int_0^{X_*}2v_*^2\exp(v_*^4)\,dv_*\sim\exp(X_*^4)/(2X_*)$ by derivative comparison. Both integral and mean diverge negatively. Positive-order spatial derivatives through four are polynomials times a decaying exponential in unit lengths. Though $p(0)=0$, $R_{0313}$ at $\sigma=1$ gives $\ell^2\mathcal R_0\ge2/\exp(1)$. Sufficient dilation thus passes all three tests simultaneously. Global frame control does not bound the boost $E_{\rm geo}F_*$.
 
 **Incomplete examples.** For either monotone $-2$ compact transition, at $x=\ell\sqrt{3/2},\,y=z=0$ the null Killing orbit of $\mathcal T=\partial_t=e_0+e_1$ satisfies $\nabla_{\mathcal T}\mathcal T=b_x\mathcal T$ by $\nabla_{\mathcal T}\mathcal T=-\nabla(g_{tt})/2$. Here $b_x=2xp<0$, so the affine increment is proportional to $e^{b_xt}dt$, integrable at future infinity. On that entire fixed-$x$ plane $b\le-1$, so future timelike crossings require $dx/dt<0$: the orbit is achronal. Its Ricci contraction $4p$ becomes proportional to $4p e^{-2b_xt}$ on the affine tangent and diverges at the finite end. This excludes a regular $C^2$ continuation of that geodesic, not every extension of the spacetime. By contrast replacing $-2$ by $0<|L|<1$ on either transition makes $(1-b^2)^{-1}$ uniformly bounded and gives completeness by the preceding argument, excluding a proper connected same-dimensional isometric extension of the corresponding regularity. For increasing shifts the same left-going achronality test works; for decreasing ones reflect $x$ and use the right-going ray.
 
@@ -472,7 +567,7 @@ For the §1 sine tail at $x=\ell\sqrt\pi$, $y=z=0$, $b=1$, $p=1/(\pi\ell^2)$, so
 
 ### 5.4 Prior work and scope
 
-Rodal [5] gives the closest invariant calculation. In the published (3), (9)–(12), his $G,r_1,I$ are $-R,J-R^2/4,C^2$, with **no** extra $1/4$ in $r_1$. Specialize (16) and Appendix A (A1)–(A5) to constant velocity: $f_{ti}=-vf_{Xi}$ in laboratory coordinates, so $vf_i=b_i$ and $v(vff_{Xi}+f_{ti})=b\,b_{xi}$. For example, the last two negative Hessian groups of (A5), including the prefactor, give $-(b_{zz}-b_{yy})^2-4b_{yz}^2-b_{xz}^2-b_{xy}^2=-16s(s-u)q^2$ on the meridian, affine in $u$. These substitutions apply beyond the illustrated $\tanh$ profile (18), which lacks the exact flat ends required by §4.3. The $h=0$ projection follows readily from such expressions and nontriviality; the step here is the vanishing-endpoint flux for arbitrary constant $h$ and the compact error estimates. Mattingly et al. [6] also compute constant-speed invariants; Varieschi and Burstein [7] instead vary a Weyl action and obtain a Bach tensor equation.
+Rodal [5] gives the closest invariant calculation. In the preprint (3), (9)–(12), his $G,r_1,I$ are $-R,J-R^2/4,C^2$, with **no** extra $1/4$ in $r_1$. Specialize (16) and the published Appendix A (A1)–(A5) to constant velocity: $f_{ti}=-vf_{Xi}$ in laboratory coordinates, so $vf_i=b_i$ and $v(vff_{Xi}+f_{ti})=b\,b_{xi}$. For example, the last two negative Hessian groups of (A5), including the prefactor, give $-(b_{zz}-b_{yy})^2-4b_{yz}^2-b_{xz}^2-b_{xy}^2=-16s(s-u)q^2$ on the meridian, affine in $u$. These substitutions apply beyond the illustrated $\tanh$ profile (18), which lacks the exact flat ends required by §4.3. The $h=0$ projection follows readily from such expressions and nontriviality; the step here is the vanishing-endpoint flux for arbitrary constant $h$ and the compact error estimates. Mattingly et al. [6] also compute constant-speed invariants; Varieschi and Burstein [7] instead vary a Weyl action and obtain a Bach tensor equation.
 
 Lobo and Visser [8] give the Eulerian density and Einstein components: relabeling their travel axis $z$ and using $vf'(\sqrt s)/\sqrt s=2p$ reproduces the off-diagonal covariant frame entry $G_{01}=2p$ on the axis; raising the time index gives $G^0{}_1=-2p$. Santiago, Schuster and Visser [9] discuss Alcubierre NEC violation and a broader localized warp-drive argument; the present axial test needs no spatial falloff of curvature. Rodal [10] reports a type-IV axial cut for his profile, not a theorem on flat plateaus. Appendix A addresses circularity [11,12].
 
@@ -493,17 +588,17 @@ Pfenning and Ford [13] use a locally flat quantum inequality and a wall approxim
 
 **Chronology (UTC).** The [historical report](radial-trace-obstruction.review3.md) records partial attempts 144–145, refuted strategy 146 and submitted proof 147 on 11 December 2026, followed by plain receipt 114 (23:42:25–23:43:40). The [public backfill](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/alcubierre-mode-trace) on 12 December exposed Challenge and Main together, not a separately timestamped prior commitment to the statement. Both match the later pinned export. The export does not authenticate the internal attempt sequence.
 
-[Manuscript order](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?path=research/papers/radial-trace-obstruction.md) (SHA-256 prefixes): [8156af88](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/09bb91e90f4167d3df0c4f1a0dae35d97789fbaa/research/papers/radial-trace-obstruction.md) → [a7debb75](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/fdf8f323260ff7f56a8db2a3943a09c16c9a701b/research/papers/radial-trace-obstruction.md) → [176cf824](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/916d338af871b5fbca4c10f6d86eb62cfdfdc0dd/research/papers/radial-trace-obstruction.md) with companion script (all 12 December) → [8ef1579d](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/a7c6805a4599e13e2076851c7cbc0c1b7e5ecae9/research/papers/radial-trace-obstruction.md) (28 December) → [25c607d4](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/b9f894f97f498e77a79000a5f2fc3dac81610b85/research/papers/radial-trace-obstruction.md) → [4f92fd7a](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/b3d5cd406d70d2a112d0d920fd48eb7ab558eba8/research/papers/radial-trace-obstruction.md) (both 29 December) → this revision (v7).
+[Manuscript order](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?path=research/papers/radial-trace-obstruction.md) (SHA-256 prefixes): [8156af88](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/09bb91e90f4167d3df0c4f1a0dae35d97789fbaa/research/papers/radial-trace-obstruction.md) → [a7debb75](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/fdf8f323260ff7f56a8db2a3943a09c16c9a701b/research/papers/radial-trace-obstruction.md) → [176cf824](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/916d338af871b5fbca4c10f6d86eb62cfdfdc0dd/research/papers/radial-trace-obstruction.md) with companion script (all 12 December) → [8ef1579d](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/a7c6805a4599e13e2076851c7cbc0c1b7e5ecae9/research/papers/radial-trace-obstruction.md) (28 December) → [25c607d4](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/b9f894f97f498e77a79000a5f2fc3dac81610b85/research/papers/radial-trace-obstruction.md) → [4f92fd7a](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/b3d5cd406d70d2a112d0d920fd48eb7ab558eba8/research/papers/radial-trace-obstruction.md) (both 29 December) → [076731c3](https://raw.githubusercontent.com/benbromhead/alcubierre_metric/a9265d9a8f5768940142d065d687b75aa542bb05/research/papers/radial-trace-obstruction.md) (30 December) → this revision (v8).
 
-The [initial](radial-trace-obstruction.review.md), [correctness](radial-trace-obstruction.review2.md) and [physics](radial-trace-obstruction.review3.md) reports concern v1. Both roles held submission on v4 ([4](radial-trace-obstruction.review4.md), [5](radial-trace-obstruction.review5.md)), v5 ([6](radial-trace-obstruction.review6.md), [7](radial-trace-obstruction.review7.md)) and v6. The v6 [correctness report, §7](radial-trace-obstruction.review8.md#7-original-self-contained-calculation-and-observed-output) supplies a self-contained polynomial frame check; the [physics report, §7](radial-trace-obstruction.review9.md#7-independent-runnable-calculation) supplies a separate numerical coordinate check. Both include runnable source and reported output independent of the companion, not certification of this revision. These are agent assessments, not peer review; no verdict transfers. The [six-draft register](../../logs/002-six-draft-review.md) does not authenticate the original external assessment. Separate same-byte correctness and physics checks, clean comparator replay on unchanged inputs recording package and checker revisions and warnings, and human QFT-on-curved-spacetime specialist review of states, subtraction, scales and omitted terms remain necessary before submission.
+The [initial](radial-trace-obstruction.review.md), [correctness](radial-trace-obstruction.review2.md) and [physics](radial-trace-obstruction.review3.md) reports concern v1. Both roles held submission on v4 ([4](radial-trace-obstruction.review4.md), [5](radial-trace-obstruction.review5.md)), v5 ([6](radial-trace-obstruction.review6.md), [7](radial-trace-obstruction.review7.md)), v6 ([8](radial-trace-obstruction.review8.md), [9](radial-trace-obstruction.review9.md)) and v7 ([10, §8](radial-trace-obstruction.review10.md#8-independent-runnable-calculation), [11, §7](radial-trace-obstruction.review11.md#7-independent-runnable-calculation)). The latter pair includes a frame calculation and a numerical coordinate check with runnable source and reported output. These are agent assessments, not peer review; no verdict transfers. The [six-draft register](../../logs/002-six-draft-review.md) does not authenticate the original external assessment. Separate same-byte correctness and physics checks, clean comparator replay on unchanged inputs recording package and checker revisions and warnings, and human QFT-on-curved-spacetime specialist review of states, subtraction, scales and omitted terms remain necessary before submission.
 
-**Companion calculation.** From the repository root, `python3 research/alcubierre/verify_p05_invariants.py` uses the standard library and needs the two exported Lean files. [Script](../alcubierre/verify_p05_invariants.py) SHA-256: `ddf014203d5d2d5cca7963863b9e0f7775b48d91db1989a11f5d6592daec0a6f`. **Discard output with assertions disabled** (e.g. `-O` or a nonzero `PYTHONOPTIMIZE`): Python removes `assert` comparisons, including the digest tests, but leaves the success messages. Even with assertions enabled, the unchanged header and final “EXACT” label overstate coverage. The following distinctions are from source inspection, not a new execution:
+**Companion calculation.** From the repository root, `python3 -I research/alcubierre/verify_p05_invariants.py` uses the standard library and needs the two exported Lean files. Isolated mode ignores `PYTHONOPTIMIZE`; do **not** add `-O` or `-OO`. [Script](../alcubierre/verify_p05_invariants.py) SHA-256: `ddf014203d5d2d5cca7963863b9e0f7775b48d91db1989a11f5d6592daec0a6f`. **Discard output with assertions disabled:** Python removes `assert` comparisons, including digest tests, but leaves success messages. The script itself lacks a guard. Even with assertions enabled, neither its header nor its final “EXACT” label accurately describes all checks. This is a scope correction from source inspection, not a code change or new execution:
 
 * `verify_metric_and_obstruction` differentiates the full coordinate metric using $\partial_i b=2x_ip$ and successive jets, forms Christoffels and curvature, transforms all four slots and contracts with signature signs. It compares the independent meridian entries, scalar contractions, divergence-form box, density, axial block, null contractions, quadratic coefficients, (5), rational samples and Frobenius coefficient using exact polynomial or rational arithmetic. The $10^6\ell_P$ benchmark (a microscopic length) and mode substitution are **floating-point samples**, not symbolic integration or a normalization check.
 * `verify_p05f_extensions` checks polynomial identities including (6) after clearing $b$, the matrix algebra, selected coefficient cases, the jet **at** $s_0$ and the shifted square. It does not establish endpoint limits, matrix uniqueness, bump support, the tail or the compact remainder.
 * `verify_p05g_and_p05b1` checks alternation at three points, the polynomial integrals and selected constants exactly. It samples oscillatory derivatives at $100,10000$ in floating point. It does not prove minimax optimality, the general inequalities, first-hit existence or asymptotics. `verify_lean_hashes_match_paper` compares two source digests, not proof validity.
 
-Neither the metric bridge nor §§4–5, the circularity argument, or a quantum interpretation of the mode is certified by receipt 114.
+The script does not check (8), (9), continuation, achronality or the finite travel-time bound. Neither the metric bridge nor §§4–5, the circularity argument, or a quantum interpretation of the mode is certified by receipt 114.
 
 ## Appendix A. Additional bundled conjuncts in receipt 114
 
@@ -546,7 +641,7 @@ Compare only the interference signs in Kuo and Ford [16]. For their flat vacuum-
 2. M. J. Duff, [*Twenty years of the Weyl anomaly*](https://arxiv.org/pdf/hep-th/9308075), (21)–(25), (30)–(31) and the field counts following (31).
 3. E. Mottola and R. Vaulin, [*Macroscopic Effects of the Quantum Trace Anomaly*](https://arxiv.org/pdf/gr-qc/0604051), (3.4)–(3.6b).
 4. M. Asorey, E. V. Gorbar and I. L. Shapiro, [*Universality and Ambiguities of the Conformal Anomaly*](https://arxiv.org/pdf/hep-th/0307187), (6), (9)–(10), (12)–(15).
-5. J. Rodal, [*Gen. Relativ. Gravit.* **55**, 134 (2023)](https://doi.org/10.1007/s10714-023-03182-9), published online 18 November 2023 ([metadata](https://api.crossref.org/works/10.1007/s10714-023-03182-9)). [Journal text](https://link.springer.com/article/10.1007/s10714-023-03182-9), (3), (9)–(12), (16), (18), Appendix A (A1)–(A5). The appendix formulas appear as §6 (19)–(23) in [arXiv:2512.20738v1 HTML](https://arxiv.org/html/2512.20738v1#S6), (A1)–(A5) in the [preprint PDF](https://arxiv.org/pdf/2512.20738v1). The comparison in §5.4 concerns these conventions and terms, not a verification of every published invariant.
+5. J. Rodal, [*Gen. Relativ. Gravit.* **55**, 134 (2023)](https://doi.org/10.1007/s10714-023-03182-9), published online 18 November 2023 ([metadata](https://api.crossref.org/works/10.1007/s10714-023-03182-9)). [Journal Appendix A](https://link.springer.com/article/10.1007/s10714-023-03182-9), (A1)–(A5); [preprint PDF](https://arxiv.org/pdf/2512.20738v1), (3), (9)–(12), (16), (18). The journal body was unavailable for this recheck; its corresponding equations remain unchecked here.
 6. B. Mattingly et al., [arXiv:2010.13693](https://arxiv.org/pdf/2010.13693), §4, (15) and discussion of invariant plots.
 7. G. U. Varieschi and Z. Burstein, [arXiv:1208.3706](https://arxiv.org/pdf/1208.3706), (3)–(9).
 8. F. S. N. Lobo and M. Visser, [gr-qc/0406083](https://arxiv.org/pdf/gr-qc/0406083), (11)–(12), (A11)–(A14).
@@ -559,3 +654,7 @@ Compare only the interference signs in Kuo and Ford [16]. For their flat vacuum-
 15. S. Finazzi, S. Liberati and C. Barceló, [arXiv:0904.0141](https://arxiv.org/pdf/0904.0141), §IV B, (82)–(83) and following discussion.
 16. C.-I. Kuo and L. H. Ford, [gr-qc/9304008](https://arxiv.org/pdf/gr-qc/9304008), (2.11)–(2.16).
 17. K. Sanders, [arXiv:2007.14311](https://arxiv.org/pdf/2007.14311#page=2), (3)–(6), classical scalar action and stress only, not the Einstein-static-universe state construction.
+18. J. Natário, [gr-qc/0110086v3](https://arxiv.org/pdf/gr-qc/0110086v3#page=6), §3, p. 6 null speed and stationarity, p. 8 energy equation below Fig. 2.
+19. T. Müller and D. Weiskopf, [arXiv:1107.5650v1](https://arxiv.org/pdf/1107.5650v1#page=3), §2, (1)–(7) and text after (7).
+20. C. Barceló et al., [*Warp Drive Aerodynamics*](https://arxiv.org/pdf/2207.06458#page=3), §III, (4)–(9), reflection symmetry and simple axial crossing.
+21. Y. Choquet-Bruhat and S. Cotsakis, [*Global Hyperbolicity and Completeness*](https://arxiv.org/pdf/gr-qc/0201057), (2.1)–(2.3), Theorem 2.1 and Theorem 3.2, pp. 2, 6.
