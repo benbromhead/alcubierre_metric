@@ -1,6 +1,6 @@
 # Negative achronal null average with a de Sitter cap and an exactly flat exterior
 
-A07i.4 · R22 · Version 6
+A07i.4 · R22 · Version 7
 
 ## Abstract
 
@@ -8,7 +8,7 @@ For every $\alpha<0$ and $r=\beta/|\alpha|\ge1$, we give a smooth conformally fl
 
 For the allocation $0\le a_q\le\beta$ of §5, the assigned **field term** $Q_q$ alone also has **negative** crossing integral. Moving the finite gravitational term back to the left leaves the **conditional matter sum** $D+Q_q$ with **positive** crossing integral. This sum obeys the null energy condition everywhere, but no real allocation restores its weak or dominant condition even at the neck. All three integrals vanish on constant-$\sigma$ lines. One smooth canonical scalar can reproduce $D$ with a designed potential in every $C^{1,\gamma}$, $0<\gamma<1$; a locally Lipschitz force cannot do so even for a finite canonical multiplet. This is not a controlled semiclassical solution.
 
-The de Sitter slice radius at the neck is $3\sqrt{|\alpha|/8}/2$. There $|\alpha R|$ and the largest absolute $\beta$-scaled mixed Ricci eigenvalue attain their global maxima $803/75$ and $801r/50$. The algebraic null factor reaches $-578/225-64r/9$ and the coefficient-scaled relative normal Hessian exceeds $10.7r$. Neither small amplitude nor slow variation holds. Across tuned scalar theories with $r=j^2$ and $j^3$ species, both curvature maxima **in Planck units** tend to zero while the maximum absolute residual normal pressure in Planck units grows as $5120j/3$.
+The de Sitter slice radius at the neck is $3\sqrt{|\alpha|/8}/2$. There $|\alpha R|$ and the largest absolute $\beta$-scaled mixed Ricci eigenvalue attain their global maxima $803/75$ and $801r/50$. The algebraic null factor reaches $-578/225-64r/9$ and the coefficient-scaled relative normal Hessian exceeds $10.7r$. Neither small amplitude nor slow variation holds. The neck also maximizes the residual principal density and absolute normal pressure for **every** $r\ge1$. At $r=5$ with tuned conformal scalars, 90,591 species suffice for both Planck curvature tests below one, but 93,010 are needed to put all residual principal stresses below one as well. The reconstructed residual scalar traverses more than $\sqrt r/2$ Planck field units regardless of that count.
 
 Analytically, every dimensionless cap curvature $0<\epsilon\le\min(1/50000,1/(8r))$ works for residual WEC. The residual fails the dominant condition through $r=8.43$, satisfies it from $8.6$, and at $8.5$ the answer depends on the cap. The formal result uses an existential cap and tests null completeness; the split, sources, quantitative bounds, Cauchy time, completeness of all geodesics and inextendibility are separate analytical conclusions.
 
@@ -53,7 +53,7 @@ $$
 | $P,h,C_*$ | rescaled velocity, squared affine speed in $g/L^2$, radial first integral (§4) |
 | $f,F,f_g,\nu$ | residual scalar factor, residual null Ricci multiplier, shifted gravitational action derivative, isotropic Schouten coefficient (§5) |
 | $\ell_P,\alpha_0,a_q,Q_q$ | Planck length, dimensionless finite action coupling, field box coefficient in length squared, local field term in curvature units |
-| $n_0,n_D,n_1,E_4$ | real conformal scalar, Dirac and vector counts, Euler density |
+| $n_0,n_D,n_1,E_4,\mathcal W$ | real conformal scalar, Dirac and vector counts, Euler density, Euler weight $n_0+11n_D+62n_1$ |
 | $\kappa,\mathcal T,\mathcal T_0,\mathcal N_0$ | $a_q/A$, shifted sum $D+Q_q$, its value at $\kappa=0$ on the same metric, scaled normal null contraction of $\mathcal T_0$ |
 | $v,\mu,M,U_M,B,C$ | absolute radial speed, branch measure, mass, mass bound, scalar and field-comparison moments (§5.1) |
 | $d_S,\xi$ | $-l$ before the cutoff; arbitrary tangent vector, null when projecting the field equation |
@@ -61,14 +61,15 @@ $$
 | $\phi,U,\gamma$ | normalized canonical field (or field vector), its dimensionless potential and the Hölder exponent of its gradient |
 | $v_c,p_c,U_c,d_\phi,H_\phi$ | limiting absolute speed, pressure and potential at either join, remaining field path length and $\log(1/d_\phi)$ |
 | $\lambda_{\rm Ric},K_P$ | physical mixed Ricci eigenvalue, larger of the two global Planck curvature tests |
-| $E_\infty,E_{[0]},j$ | large-$r$ limit of $E/r$ on the active branches, density at polynomial parameter zero, positive integer indexing retuned theories |
-| $\rho_{D,\rm phys},p_{D,\rm phys}$ | physical residual principal density and normal pressure (§5.4) |
+| $E_{[1]},\Psi_E,A_E,B_E,\mathscr D,t_E$ | fixed-profile density at polynomial parameter one, $z^4E_{[1]}$, two jet combinations in §5.4, $z\,d/dz$, reduced exponent $y/16$ |
+| $\rho_{D,\rm phys},p_{D,\rm phys},j$ | physical residual principal density and normal pressure, positive integer indexing retuned theories |
+| $w_T,Z_T,S_T,y_T,g_T,n_T$ | R20 throat comparison only: log cosh, scaled radius, profile, half-line coordinate, Einstein null magnitude and zero-parameter null entry (§6) |
 
 Primes denote $d/dz$ (including on $\theta(z-2)$); $W_\sigma,W_{\sigma\sigma}$ refer to the Minkowski invariant. Except for the physical scales and affine normalizations, the coordinates and profile quantities are dimensionless.
 
 **Theorem.** For the coefficients in the abstract there exist a smooth time-oriented Lorentzian chart with one smooth conformal pullback, smooth symmetric conserved $G,D$ satisfying (1) and $D(\xi,\xi)\ge0$ for every causal vector $\xi$, and a complete achronal null geodesic with $G(k,k)\in L^1(d\lambda)$ and $\int G(k,k)\,d\lambda<0$. The chart is null geodesically complete.
 
-The [A07i chart in R20 v8, §2, (2)](cauchy-chart-counterexamples.md#2-a-spacelike-normal-and-de-sitter-slices-a07i) already gives this coefficient range and certified residual WEC with Cauchy time. A fixed-normal null geodesic of its planar de Sitter slice has finite past affine length proportional to $\int_{-\infty}^0\exp(\tau_{\rm planar})\,d\tau_{\rm planar}$. Restoring the full slices gives [its complete extension](cauchy-chart-counterexamples.md#L151-L155) with topology $\mathbb R^2\times S^2$. Our filled cap and exactly flat exterior belong to a different metric, **not** another extension of that chart.
+The [A07i chart in R20 v9, §2, (2)](cauchy-chart-counterexamples.md#2-a-spacelike-normal-and-de-sitter-slices-a07i) already gives this coefficient range and certified residual WEC with Cauchy time. A fixed-normal null geodesic of its planar de Sitter slice has finite past affine length proportional to $\int_{-\infty}^0\exp(\tau_{\rm planar})\,d\tau_{\rm planar}$. Restoring the full slices gives [its geodesically complete, $C^0$-inextendible extension](cauchy-chart-counterexamples.md#L154-L164) with topology $\mathbb R^2\times S^2$. These are analytical properties of the full-slice spacetime, not of the planar chart. Our filled cap and exactly flat exterior belong to a different metric, **not** another extension of that chart.
 
 **Not even a local identification at the neck.** In our length units R20 has slice radius $\rho_s=L(3/2+\log\cosh x)$ with dimensionless normal distance $x$. Its neck has $u=1$, $u'=-2$ in §3's reduction, since $1-(d(\rho_s/L)/dx)^2=\exp[-2(\rho_s/L-3/2)]$. The mixed Ricci eigenvalue difference is $-2Y/\rho_s^2\ne0$. Thus a local isometry must preserve the simple spacelike eigendirection up to sign and carry its orthogonal leaves to one another. Their intrinsic sectional curvature $1/\rho_s^2$ fixes the radius, so vanishing of its normal derivative is invariant. Neither the constant-curvature cap nor the flat exterior has a simple direction. In the nondegenerate layers (4) allows a stationary radius only at our neck. But there $\rho_s^2R=6u+3zu'=-2409/800$, whereas R20 gives $-3$. This dimensionless obstruction persists under a change of length scale. Neither the extension nor the DEC threshold of R20 transfers.
 
@@ -286,7 +287,13 @@ $$
 <\frac{(11/4)^2}{2(39/20)^3(3/5)\cdot24}<0.036 .
 $$
 
-Hence $C-B>8(0.081-0.036)=0.36$ and $C>B>M>0$ on **each active branch**. Sum the following entries over the two branches and multiply by $2|a_*|/L$ for a crossing. On constant-$\sigma$ lines every contraction in the table vanishes.
+Keeping the exact bounds, and using $-AR/3\le803/225$ from §5.4 independently of the moments, gives on **each active branch**
+$$
+C-B>8\left(\frac{5200}{63423}-\frac{75625}{2135484}\right)>0.372605,\qquad
+0<B\le\frac{803}{225}U_M,\qquad
+\frac CB>1+\frac{4799906927500}{33870831794943}>1.14171 .
+$$
+The ratio uses an **upper** bound on $B$ in $(C-B)/B$. Thus $C>B>M>0$. Sum the following entries over the two branches and multiply by $2|a_*|/L$ for a crossing. On constant-$\sigma$ lines every contraction in the table vanishes.
 
 | Tensor | Branch contribution | Sign for $0\le\kappa\le r$ |
 |---|---|---|
@@ -297,7 +304,7 @@ Hence $C-B>8(0.081-0.036)=0.36$ and $C>B>M>0$ on **each active branch**. Sum the
 | $Q-Q_q$, finite gravitational term on the right | $-(1+\kappa)B$ | negative |
 | $\mathcal T=D+Q_q$, conditional matter sum | $(1+\kappa)B-M$ | positive |
 
-At fixed metric and residual the zero for the sum is $\kappa=\sum M/\sum B-1\in(-1,0)$; the field alone changes sign at $\kappa=r\sum C/\sum B>r$. Thus the sum is positive for all $\kappa\ge0$, and the field integral is negative even for all $\kappa\le r$. These are algebraic reallocations, not a family of physical states. Interpreting $\mathcal T$ as realized matter requires both a source for $D$ and a state and prescription giving $Q_q$.
+At fixed metric and residual the zero for the sum is $\kappa=\sum M/\sum B-1\in(-1,-31/200)$ since $(169/200)(1.18450)>1$. The field alone changes sign at $\kappa=r\sum C/\sum B>1.14171r$. Even $\kappa=1.14r$ therefore gives a negative field integral and positive sum, but lies **outside** the species lists in (7). These are algebraic reallocations, not a family of physical states. Interpreting $\mathcal T$ as realized matter requires both a source for $D$ and a state and prescription giving $Q_q$.
 
 ### 5.2. Scheme and state assumptions
 
@@ -520,6 +527,15 @@ Indeed $U_\phi$ is, up to sign, $\partial_b U/\partial_b d_\phi$, a smooth facto
 
 Even for multiple fields the path length is $d_\phi$ and the gradient's tangent component has magnitude $|\partial_x U|/\sqrt{N_\star}\sim4v_c^2d_\phi H_\phi^4$. The straight distance $\delta$ to equilibrium is at most $d_\phi$. Since $\delta\log^4(1/\delta)$ increases near zero, a force of order $o(\delta\log^4(1/\delta))$ cannot suffice; return to the equilibrium itself would give zero force. No limiting tangent direction is needed.
 
+**Field excursion for the residual.** On $0<w\le1/9$ on **each active arm**, $u=S$, $Y\ge5S/2$ and $\mathcal N_0\ge0$, so $N\ge80rS^2/z^4$. By §5.1, $S\ge T_3(-2.01/9)$, $v<(29/20)\sqrt w$ and $z\le29/18$. The single field cannot change direction at the turn because $N>0$ there. Using $|dx|=|dz|/v$ and $\ell_P^2=G_{\rm N}$,
+$$
+\ell_P|\Delta\phi_{\rm phys}|
+=\frac1{\sqrt{8\pi}}\sum_{\rm in,out}\int_{z_0}^{z_c}\frac{\sqrt N}{v}\,dz
+>\sqrt{\frac{10r}{\pi}}\,\frac43\,T_3(-2.01/9)\frac{20}{29}
+\left(\frac{18}{29}\right)^2>\frac{\sqrt r}{2}.
+$$
+Here $4/3=2\int_0^{1/9}dw/\sqrt w$; the squared lower estimate divided by $r$ exceeds $0.2554$ even replacing $\pi$ by $22/7$. No ascending pure-cap visit contributes. For a multiplet this bounds **path length**, not endpoint separation. It imposes no field cutoff and gives no instability criterion.
+
 For comparison, Bazeia et al. [12, pp. 1–2, (3), (7), (9)–(11a)] paste a static scalar to constant data in flat $1+1$ dimensions using a power potential. Here the curved normal equation and stress fix the endpoint behavior. The potential is designed for each chosen geometry and tensor. With the scalar prescription of §5.2 and the tuning below, the **residual** reconstruction gives a conditional mean-stress balance and classical field equation on this background. Modeling the **sum** instead gives no such decomposition; adding $Q_q$ to that model would count it twice. Neither construction establishes stability, fluctuation control or well-posed semiclassical evolution.
 
 ### 5.4. Coupling and simultaneous scale test
@@ -558,14 +574,14 @@ where the second maximum includes all mixed eigenvalues. These are attained boun
 
 With scalars alone, $\alpha_0=0$ gives $\alpha=\beta>0$, outside the wedge. Instead choose $\alpha_0=n_0(1+1/r)/(17280\pi^2)$, giving $L^2/\ell_P^2=n_0/(2880\pi r)$. Globally $|R|\ell_P^2<1$ is equivalent to $n_0>19272\pi r/5$; adding $|\lambda_{\rm Ric}|\ell_P^2<1$ for every eigenvalue requires and suffices to have $n_0>28836\pi r/5$ (at $r=31/9$, at least $62408$ scalars).
 
-**Residual stress is a separate scale.** Continue with the tuned scalars. In Planck units
+**Residual stress is a separate scale.** More generally let $\mathcal W=n_0+11n_D+62n_1>0$ in either vector prescription. This is an Euler weight, not a head count. Set $A=\beta/r$, $\alpha_0=(A+a_q)/(48\pi\ell_P^2)$ in the half-action convention of (7). Then $L^2/\ell_P^2=\mathcal W/(2880\pi r)$ and
 $$
 K_P:=\ell_P^2\max\{|R|,|\lambda_{\rm Ric}|\}
-=\frac{28836\pi r}{5n_0},\qquad
+=\frac{28836\pi r}{5\mathcal W},\qquad
 \ell_P^4(\rho_{D,\rm phys},p_{D,\rm phys})
-=\frac{\ell_P^2}{8\pi L^2}(E,p)=\frac{360r}{n_0}(E,p),
+=\frac{\ell_P^2}{8\pi L^2}(E,p)=\frac{360r}{\mathcal W}(E,p),
 $$
-where the maximum is over spacetime and the entire mixed spectrum. These stress entries are the slice-observer density and normal principal pressure, using the isotropic value where no normal is preferred. They do not bound arbitrary boosts.
+where the maximum is over spacetime and the entire mixed spectrum. The stress entries are the slice-observer density and normal principal pressure; the two tangential pressures are minus the density. Use the isotropic stress where no normal is preferred. These scales do not bound arbitrary boosts.
 
 On **each active branch** the identity $p'=-3N/z$ from §3 and strict $N>0$ make $p$ decrease with increasing $z$, independently of the direction of traversal. Its outer values are $-3\epsilon(1-8r\epsilon)$ on entry and zero on exit. The former has magnitude at most $3/50000$. At the common turn $u=1$, $\chi_1=-2403/800$ and
 $$
@@ -574,33 +590,72 @@ $$
 Thus $p>9$ there even at $r=1$. The pure regions have the respective outer values. This proves the exact global bound
 $$
 \ell_P^4\max |p_{D,\rm phys}|=
-\frac{360r}{n_0z_0^4}\left(24r+\frac{7483227}{320000}\right). \tag{16}
+\frac{360r}{\mathcal W z_0^4}\left(24r+\frac{7483227}{320000}\right). \tag{16}
 $$
 The term linear in $r$ inside the parentheses cancels against the prescribed correction in $G=D+Q$; it is not an Einstein pressure.
 
-**Density at large ratio.** Uniformly over admissible caps, the active turn also maximizes the residual principal density for all sufficiently large $r$. This is an asymptotic statement; we give **no numerical onset**. To prove it, on each closed active branch write
+**Density maximum for all $r\ge1$.** At fixed profile, write $E_{[1]}$ for the density at polynomial parameter one. By (5),
 $$
-\frac Er=\frac{E_{[0]}[u]}r+\frac{8u(u-2zu')}{z^4}
-=E_\infty(z)+O_{C^1}(r^{-1}),\qquad
-E_\infty(z)=\frac{8S^2(1+2zd_S)}{z^4}.
+E=E_{[1]}+(r-1)\frac{8u(u-2\chi_1)}{z^4}.
 $$
-Here $E_{[0]}$ uses the polynomial parameter zero of (5) on the actual profile. The compact interval $[z_0,z_c]$ stays away from zero. The difference $u-S=e z^2\theta(z-2)$ has $C^4$ norm bounded by $\|z^2\theta(z-2)\|_{C^4}/(8r)$. Thus (5), polynomial in the jet through order three with smooth radius coefficients, makes $E_{[0]}[u]$ uniformly bounded in $C^1$; the second term changes by $O(1/r)$ in $C^1$ on replacing $u$ by $S$. At $z_c$ the limit extends smoothly by zero since $S$ is flat.
+Every cap allowed at $r$ is also allowed at one. We show separately that the slope and $E_{[1]}$ are strictly largest on the active neck slice. This does **not** require the density to decrease throughout the layer.
 
-For $z<z_c$ the logarithmic derivative of $E_\infty$ is
+Below 2 the slope is $8S^2(1+2zd_S)/z^4$. Its logarithmic derivative is
 $$
--2d_S-\frac4z+\frac{2d_S+2zd_S'}{1+2zd_S}<0
+-2d_S-4/z+2(d_S+zd_S')/(1+2zd_S)<0
 $$
-since $d_S'=2/b^3<d_S^2$. On a fixed short interval starting at $z_0$, $E_\infty'$ is bounded above by a strictly negative constant. On the compact remainder its values lie strictly below $E_\infty(z_0)$. The respective derivative and value gaps persist by the uniform estimate. The cap density $3\epsilon(1-8r\epsilon)$ and exterior zero cannot compete. At the turn $z_0^4E=8r(1-2\chi_1)-2395148947/128000000$, so
+since $d_S'=2/b^3<d_S^2$. The neck slope is $22424/2025>11$. On $[2,3]$ use $u\le0.4$, $|\chi_1|\le2$ from §5.3, giving a slope below one. For $3\le z<z_c$, $S(3)<1/20$ and $zd_SS$ decreases since $d_S^2-d_S'-d_S/z>0$ by the same two $b$ ranges used for $f$. Adding $ez^2$ to $S$ and $2ez^2$ to its scaled first jet gives $u<0.06$, $|\chi_1|<0.5$, again sufficient.
+
+For the value at one, $3z^4E=\Pi-z\Pi'$ by §3. Define
+$$
+\begin{aligned}
+A_E&=-4u+4\chi_1-2\chi_2-\chi_3,\qquad B_E=4\chi_2+6\chi_1-32u,\\
+\Psi_E&=z^4E_{[1]}=z^2(u+\chi_1)+8(1-u)A_E+\chi_1B_E .
+\end{aligned}
+$$
+With $\mathscr D=z\,d/dz$, $\mathscr D\chi_i=i\chi_i+\chi_{i+1}$. Thus $\mathscr DA_E=-5\chi_3-\chi_4$ and
+$$
+\mathscr D\Psi_E=z^2(2u+4\chi_1+\chi_2)
+-8[(1-u)(5\chi_3+\chi_4)+\chi_1 A_E]
++(\chi_1+\chi_2)B_E+\chi_1(14\chi_2+4\chi_3-26\chi_1).
+$$
+At the turn $E_{[1]}=531170117/72000000>7$. The following rational interval bounds isolate it; each panel is **closed**, not a midpoint sample.
+
+| Radius range | Equal panels | Expression enclosed | Strict upper bound |
+|---|---:|---|---:|
+| $[1.50,1.55]$ | 5 | $z^5E_{[1]}'=\mathscr D\Psi_E-4\Psi_E$ | $-419$ |
+| $[1.55,2]$ | 45 | $\Psi_E/z^4$ | $4.45$ |
+| $[2,3]$ | 50 | $\Psi_E/z^4$ | $1.86$ |
+| $[3,8]$ | 50 | $\Psi_E/z^4$ | $0.72$ |
+
+To reproduce, use exact rational interval operations (all four products; reciprocal by reversed endpoints for positive intervals). Use the displayed groupings, without canceling shared variables across terms.
+
+1. On each panel use the range of the increasing $y=2w+1/b-1/20$. At either endpoint put $t_E=y/16$ and bound $\exp(t_E)$ between $T_{12}(t_E)$ and $T_{12}(t_E)+t_E^{13}/[13!(1-t_E/14)]$ by the geometric tail. Take inverse sixteenth powers, using the upper exponential bound at the right for the lower $S$ and conversely at the left. Round just this $S$ enclosure outward to multiples of $10^{-12}$.
+2. Evaluate the §3 baseline jet with this $S$, multiplying derivative $i$ by $z^i$. Only the first row needs $\chi_4=z^4 S(l^4-12l^2/b^3-24l/b^4+12/b^6-24/b^5)$. For the third row add the product-rule jet in §5.3, step 2, with independent intervals $[0,1],[0,4],[-32,32],[-850,850]$ for $\theta$ through $\theta'''$ and $e\in[0,1/50000]$. In the fourth row add $[0,1/50000]z^2(1,2,2,0)$. In the first two rows add nothing.
+3. Substitute into $A_E,B_E,\Psi_E$, then the indicated expression; take the greatest upper endpoint in each row. For an independent grouping one can instead differentiate $\Pi$ twice: $3z^5E'=(-4+5\mathscr D-\mathscr D^2)\Pi$.
+
+From 8 to cutoff, $\exp(1/20-2w)<1/400000$ since $T_{31}(259/20)>420834$. Expand the §3 jet and use $b^{-i}\exp(-1/b)\le i!$ termwise. The four absolute baseline entries through order three are bounded by $(1,4z,48z^2,1832z^3)/400000$. Adding the quadratic jet and using $z\le43/2$ gives absolute bounds $(0.01,0.02,0.08,50)$. Hence $\Psi_E/z^4<0.102$ using $0\le1-u\le1$ and $z^4\ge8^4$. On the pure cap $E=3\epsilon(1-8r\epsilon)\le3/50000$ and the exterior has zero density, including the respective joins. In particular the earlier pure-cap visit to $z_0$ does not maximize. This proves the claim.
+
+At the active turn $z_0^4E=8r(1-2\chi_1)-2395148947/128000000$. Thus exactly
 $$
 \ell_P^4\max\rho_{D,\rm phys}
-=\frac{179392}{45}\frac{r^2}{n_0}+O(r/n_0)\qquad(r\to\infty). \tag{17}
+=\frac{360r}{\mathcal W}\left(\frac{22424}{2025}r-\frac{2395148947}{648000000}\right). \tag{17}
 $$
 
-Consequently the two Planck curvature maxima vanish as $r\to\infty$ iff $n_0/r\to\infty$, whereas both residual principal stress scales vanish iff $n_0/r^2\to\infty$. For integers $j\to\infty$ take $r=j^2$, $n_0=j^3$, retune $\alpha_0$ as above and take any allowed cap. Then $K_P=28836\pi/(5j)\to0$ but (16) is $(5120/3)j+O(j^{-1})$, even though residual DEC holds for $j\ge3$. These are different theories, not an instability at fixed couplings or a species cutoff.
+**Joint Planck threshold.** Both curvature maxima and every absolute residual principal stress are strictly below one in Planck units if and only if
+$$
+\mathcal W>360r\max\left\{8\pi\,\frac{801}{400},\quad
+\frac{22424}{2025}r-\frac{2395148947}{648000000}\right\}. \tag{18}
+$$
+Indeed (16) exceeds (17) only below $r=5388439747/4103680000$ by subtraction. Up to that ratio the dimensionless peak pressure increases to less than 11, versus $8\pi(801/400)>50$. Thus no third entry is needed. Comparing maxima does not establish DEC, which compares stress and density **at the same event**.
+
+Equating the two entries in (18) puts the crossover in $(4.87868697,4.87868700)$ using $3.14159265<\pi<3.14159266$. Equality of the entries is harmless, equality of $\mathcal W$ with the threshold is not. At $r=5$ the scalar-only cutoffs are between 90,590 and 90,591 for curvature and between 93,009 and 93,010 for the joint test. Counts 90,591 through 93,009 pass the former but not the latter. At $r=8.5$ the joint minimum is 276,714 scalars, with the opposed DEC outcomes of §5.3 still possible. At $31/9$ curvature controls, giving 62,408 scalars or 1,007 vectors.
+
+Consequently the Planck curvature maxima vanish as $r\to\infty$ iff $\mathcal W/r\to\infty$, whereas both residual principal stress scales vanish iff $\mathcal W/r^2\to\infty$. For integers $j\to\infty$ take $r=j^2$, $n_0=j^3$ scalars alone, retune $\alpha_0$ as above and take any allowed cap. Then $K_P=28836\pi/(5j)\to0$ but (16) and (17) grow as $(5120/3)j$ and $(179392/45)j$, respectively, even though residual DEC holds for $j\ge3$. These are different theories, not an instability at fixed couplings or a species cutoff.
 
 For comparison, **pure vectors only** in the $-18$ prescription of [2] at $\alpha_0=0$ give $a_q=\alpha=-n_1\ell_P^2/(20\pi)$, $r=31/9$, $L^2/\ell_P^2=n_1/(160\pi)$. The stronger global test is $1602\pi/(5n_1)<1$, or $n_1\ge1007$. Here $\kappa=-1$, so $\mathcal T=G$ and $Q_q=Q$: both fail all four pointwise tests and have negative crossing integrals. The finite term vanishes and passes all four tests trivially. This is not the nonnegative prescription in the table and is not a vector state construction. With $+12$ and the same zero counterterm one has $\alpha>0$ instead.
 
-**Same vector count and geometry, compensated prescription.** Switch instead from $-18$ to $+12$ and simultaneously set $\alpha_0=n_1/(576\pi^2)$. Then $a_q=n_1\ell_P^2/(30\pi)$ and (7) still gives $\alpha=-n_1\ell_P^2/(20\pi)$. Thus $r=31/9$, $L$, the metric and $D$ are unchanged, but $\kappa$ moves from $-1$ to $2/3$. The sum's branch moment changes from $-M$ to $5B/3-M>0$, while the field's changes from $-B-rC$ to $2B/3-rC<0$. The effective total stays at $-M$. The new split follows the pointwise table in §5.3. This is a change in the assignment of a local term, not a dynamical change of state.
+**Same vector count and geometry, compensated prescription.** Switch instead from $-18$ to $+12$ and simultaneously set $\alpha_0=n_1/(576\pi^2)$. Then $a_q=n_1\ell_P^2/(30\pi)$ and (7) still gives $\alpha=-n_1\ell_P^2/(20\pi)$. Thus $r=31/9$, $L$, the metric and $D$ are unchanged, but $\kappa$ moves from $-1$ to $2/3$. The sum's branch moment changes from $-M$ to $5B/3-M>0$, while the field's changes from $-B-rC$ to $2B/3-rC<0$. The effective total stays at $-M$. The finite term changes from zero to $-5B/3$, and $\min f_g$ from one to $-668/135$. The new split follows the pointwise table in §5.3. This is a change in the assignment of a local term, not a dynamical change of state or a prescription-independent matter violation.
 
 Only the scalar and mixed Ricci spectrum were tested for Planck curvature. Neither large field counts nor a cap radius $L/\sqrt\epsilon\ge\sqrt{50000}L$ soften the coefficient-scale failures. At fixed $r$ the neck curvature diverges as $A\to0$. We solve the exact fourth-order law, not the perturbatively expandable branch selected by Parker–Simon [9, pp. 9–11, discussion after (2.9) and example (2.10)–(2.13)]. We do not use their later radiation correction. No controlled self-consistent semiclassical system with curvature well below the Planck scale is established. This is not a disproof of Graham–Olum's Condition 1 [3, pp. 2–3].
 
@@ -612,7 +667,26 @@ Grisa–Pujolàs [2, pp. 5, 7, (2.2)–(2.4), (2.11)–(2.12)] already use a max
 
 Bachelot [4, §I p. 2; §VII, (VII.2)–(VII.7)] gives the Lorentzian Hawking wormhole with de Sitter throat, conformal flatness, crossing light rays and a negative null contraction. Reversing the line-element sign and taking the neck radius to be $L$ gives $Z=\sqrt{1+x^2}$, hence $u=z^{-2}$, $\mathcal R=0$. With our Ricci convention (rather than importing his $\bar R\bar g/2-\overline{\mathrm{Ric}}$), $m_x-m_\parallel=-4/z^4$; the residual null factor $1-16r/z^4$ is positive far out. Residual NEC therefore fails there. His two asymptotically flat ends do not supply the filled chart. Mehdizadeh, Ziaie and Lobo [5, pp. 3–4, (1)–(10)] use a static Morris–Thorne ansatz and set the classical term to zero after (8). Their trace $\tilde\lambda C^2-\tilde\alpha E_4$ has Euler coefficient $8\pi G_{\rm N}\tilde\alpha=\beta/2$ in our units, not our $\alpha$; it does not prescribe our box term or full residual test. No equivalent result was identified in these comparisons; this is not a priority claim.
 
-**Scope within the series.** [A02 §§7–8](small-curvature.md) already covers this wedge analytically with residual WEC and DEC on a restricted lens (formal NEC only). [R20 v8 §2](cauchy-chart-counterexamples.md#2-a-spacelike-normal-and-de-sitter-slices-a07i) adds a certified WEC throat with Cauchy time; R22 adds the single-chart all-null-data result. This is a technical companion to [Track B, R24 v6 §5.2](non-frw-anec-counterexamples.md#L618-L680). That synthesis includes the partial DEC bounds, field-only comparison and global shifted NEC for nonnegative $q_{\rm sh}$ (our $\kappa$), including the actual switch. It distinguishes smooth profiles from locally Lipschitz forces; its (25) uses the same branch moments as (9). Here §5.1 strengthens their bounds. The v3 uncertainty on shifted NEC is historical. The quantitative tests (14)–(17), crossing bounds and source arguments here are analytical, not changes to a formal receipt. No simultaneous small-and-slow counterexample, Friedmann classification, warp application or proof-method result follows. The [unavailable historical equation texts and published radiation-sign comparison](../../logs/20261229T230002Z.md#new-objections-and-release-gates) remain unchecked and are not used.
+**Scope within the series.** [R11 v7, §§7.2–7.3](small-curvature.md#72-residual-fields-and-energy-conditions) already covers this wedge with analytical residual WEC and DEC on a restricted lens ([formal NEC only](small-curvature.md#8-formal-certificate-and-verification-boundaries)). Its original complete lines fill a sheet; a different cut gives one complete direction per event, not all null data. [R20 v9 §2](cauchy-chart-counterexamples.md#2-a-spacelike-normal-and-de-sitter-slices-a07i) gives a certified WEC throat with Cauchy time; R22 adds the single-chart all-null-data result.
+
+This is a technical companion to [Track B, R24 v7 §5.2, items 1–5](https://github.com/benbromhead/alcubierre_metric/blob/c608b37020a47f4b010d6860a273367b4362dccb/research/papers/non-frw-anec-counterexamples.md#L657-L742). Item 3 gives the partial DEC bounds and distinguishes smooth profiles from locally Lipschitz forces. Item 4, (25), uses the same moments as (9), including the strict incoming endpoint inequality and the field comparison; item 5 treats the actual switch and the signed NEC threshold with $q_{\rm sh}=\kappa$. Equations (14)–(18), the crossing estimates and the source arguments here are analytical, not changes to a formal receipt. No simultaneous small-and-slow counterexample, Friedmann classification, warp application or proof-method result follows. The [missing historical equation texts and published radiation-sign comparison](../../logs/20261229T230002Z.md#new-objections-and-release-gates), including the [Brown–Cassidy original](https://doi.org/10.1103/PhysRevD.16.1712), remain unchecked here and are not used.
+
+**A common field list need not give common pointwise signs.** Take 35 scalars and two vectors in the $-18$ prescription, with $r=76/5$. In units $\ell_P^2/(360\pi)$, $(a_q,\beta,A)=(-1,159,795/76)$, so $\alpha_0=(795/76-1)/(17280\pi^2)$ and $\kappa=-76/795$. On the cap construction (15) gives NEC of $\mathcal T$, since $(1+\kappa)0.106+\kappa=107/397500>0$. It still fails WEC, DEC and SEC. On the **different** R20 throat, [v9 (19)–(20)](cauchy-chart-counterexamples.md#L671-L724) give the following direct countertest. Write $w_T=\log\cosh x$, $Z_T=3/2+w_T$, $S_T=\exp(-2w_T)$ in our dimensionless normal coordinate. Multiply the mixed normal-minus-slice difference by $32(LZ_T)^4/(AS_T)$. For $G$ and $G-AH^{(1)}/6$ respectively this gives $-g_T,n_T$ with
+$$
+\begin{aligned}
+g_T&=8(Z_T+1)Z_T^2,\\
+n_T&=-77+1586w_T+1236w_T^2+248w_T^3\\
+&\quad+S_T(96-1824w_T-1664w_T^2-384w_T^3).
+\end{aligned}
+$$
+At $w_T=13/200$ substitute $T_9(-2w_T)\le S_T\le T_{10}(-2w_T)$: the sum's test $(1+\kappa)n_T+\kappa g_T$ lies in $(-0.00723,-0.00722)$. Thus it fails all four conditions there. On both geometries $D$ passes NEC, WEC and DEC but not SEC by §5.3 and [R20 v9 §4.1](cauchy-chart-counterexamples.md#L383-L428). Both $G$ and $Q$ fail all four. So do $Q_q$ and $Q-Q_q$: the cap neck tests in §5.3 are negative also for this $\kappa$, and on the throat $n_T+g_T=64$ at its neck, giving tests $64\kappa-320r$ and $-64(1+\kappa)$.
+
+Yet on **both** geometries crossing averages of $G,Q_q,\mathcal T$ have signs $-,-,+$. For the cap use (9)–(10). To check the throat without a numerical integration, set $y_T=\tanh x$ on $x\ge0$, so $S_T=1-y_T^2$. By [R20 (5)](cauchy-chart-counterexamples.md#L139-L144) the positive measure from $-G_{kk}$ is proportional to $(Z_T+1)dy_T/Z_T^3$ on a half crossing. The Hessian boundary term vanishes by symmetry at zero and exponential decay at infinity. Here $-AR/3=16(Z_T-1)S_T/Z_T^2>0$ and $H^{(3)}_{kk}=-2S_TG_{kk}/(LZ_T)^2$, so the assigned field average is negative since $\kappa<0$. For the sum, the integral of the displayed measure without its common factor is at most $20/27$. Its integral weighted by $-AR/3$ is at least
+$$
+16\,\frac{(5/3)^2-1}{(5/3)^5}\int_0^{1/2}(1-y_T^2)\,dy_T
+=16\,\frac{(5/3)^2-1}{(5/3)^5}\frac{11}{24}
+$$
+since $Z_T\le5/3$ there and $(Z_T^2-1)/Z_T^5$ decreases for $Z_T\ge3/2$. Multiplying this lower bound by $1+\kappa$ gives more than $20/27$, as required by (8). Reflection supplies the other half. This is a comparison at fixed coefficients, not a continuation, state construction or small-scale example.
 
 **Specification.** [Challenge](../proofs/anec-wedge-bag/Challenge.lean#L278) lines 278–280 state `MasterConjecture.wedge_bag_acomplete`: for all real $\alpha<0$, $-\alpha\le\beta$, `¬ MC (T_anomW α β) A_complete`. The specification's placeholder is not the proof. Lines 19–64 define (1); 103–134 require an all-real affine line, nonzero null tangent and exclusion of absolutely continuous future timelike curves, timelike almost everywhere. Lines 158–191 impose smooth Lorentz signature, timelike time differential, conservation, all sixteen components of the field equation and integrability of the **effective total** contraction. Lines 209–214 and 225–237 use one positive conformal pullback (no bijectivity requirement) and causal-vector WEC for a conserved residual, not a source equation. Lines 270–272 demand a global affine solution with each specified nonzero null initial velocity, not an extra `IsNull` clause for each solution; metric compatibility and uniqueness propagate nullness and nonvanishing. Lines 243–265 define the unused Cauchy test.
 
@@ -646,11 +720,15 @@ The [manuscript history](https://api.github.com/repos/benbromhead/alcubierre_met
 
 The next [public draft, v5](https://github.com/benbromhead/alcubierre_metric/blob/1a7dcbea716f042e5ad0b18e99ca4cd7452267bf/research/papers/null-complete-bag.md) has SHA-256 `6cd05d0e1a10e12cc5a879770834724f127d6220abf26c28b02c169ee12c8378`. Its [correctness](null-complete-bag.review9.md) and [physics](null-complete-bag.review10.md) reports and [decision](../../logs/20261229T230002Z.md#cap-disposition) apply only to v5, not this revision.
 
+The [v6 draft](https://github.com/benbromhead/alcubierre_metric/blob/23efed11a5ea8885d7d9d79652f0952de8f84739/research/papers/null-complete-bag.md) has SHA-256 `c41d074e0bb6e149e3688ea8e80e8a673627fbb6f7c1af1b06f1cf2f71b7486c`. Its [correctness](null-complete-bag.review11.md) and [physics](null-complete-bag.review12.md) reports and [disposition](../../logs/20261230T140002Z.md#cap-disposition) apply only to v6. Their separate checks of the all-ratio density argument did not make it a claim of that draft or its formal result.
+
 **Analytical contributions and limits.** The [pressure reduction](../../logs/20261228T080002Z.md#L115), [split and cap estimates](../../logs/20261228T120002Z.md#testing-the-whole-cap-range), [neck optimization](../../logs/20261228T130002Z.md#unique-neck-minimum) and [geometric distinction](../../logs/20261229T020002Z.md#L224) are subsequent GPT-6.3 Astra analyses, including BagMath and BagPhysics on the original DEC and split questions, CapCorrectness on the cap-dependent bounds, CapEvidence on uniqueness and ChartPhysical on the neck invariant. The [scalar regularity argument](../../logs/20261229T030002Z.md#a-scalar-at-the-two-joins) is due to the review lead; the [global amplitude and signed-density comparisons](../../logs/20261229T030002Z.md#L128-L130) to CapPhysicalCheck.
 
 For v6, [CapVerifier identified the extra radius visit, both reviewers the local WEC obstruction and CapPhysicist the stress separation](../../logs/20261229T230002Z.md#what-the-two-cap-reports-add). The review leads supplied the vanishing-curvature sequence and [uniform stress argument](../../logs/20261230T000002Z.md#stress-on-the-complete-cap); WaveEvidence supplied the compensated vector comparison. The improved moment estimates use [BarrierCorrect's core and tail split](non-frw-anec-counterexamples.review9.md#4-independent-bag-estimate-and-energy-ledger) and the [lead's signed corollary](../../logs/20261230T060002Z.md#L325); §5.1 also uses that core for the field comparison. These are analytical contributions by GPT-6.3 Astra agents, not part of the formal construction.
 
-Historical development sources are internal-only or missing. Submission remains on hold pending provenance recovery, independent clean replay, separate correctness and physical-relevance reports with independent calculations on the same revision, and review by a **human specialist in quantum field theory on curved spacetime**. No human approval is recorded.
+For v7 the review leads supplied the [all-ratio maximum](../../logs/20261230T140002Z.md#where-the-cap-stress-is-largest), [joint threshold and relative allocation bound](../../logs/20261230T140002Z.md#a-count-threshold-and-two-independent-split-tests) and [two-geometry comparison](../../logs/20261231T040002Z.md#two-off-neck-contacts). NeckMath and NeckPhysics checked the maximum separately; [NeckPhysics §5](null-complete-bag.review12.md#5-realization-and-both-joins) supplied the excursion estimate. The regrouped interval calculation, single rational throat witness and half-crossing estimate above are independent checks by CapRevision. These GPT-6.3 Astra analyses do not extend the source construction to the signed equality case of (15).
+
+Historical development sources are internal-only or missing. Submission remains on hold pending provenance recovery, resolution of the outstanding source and manifest checks, independent clean replay, separate correctness and physical-relevance reports with independent calculations on the same revision and comparison of their findings, and review by a **human specialist in quantum field theory on curved spacetime**. No human approval is recorded.
 
 ## References
 
