@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Open-bounce species tests and sharper bounds](logs/20270101T200003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A15.17ak–al, A08a.18p and P07f.19ab. BouncePhysicsX A15.17am; BounceMathX and BouncePhysicsX independently A15.17an (all species counts). BounceAuthorX integrated the v10 revision, not the origin of the earlier covariance results.
+
 **[Separate means, curvature tests and extensions](logs/20270101T190003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A02n (preflight correction), A08a.18o, A08e.78b–81 and P07f.19aa. TrackBPhysicsFinal: A07i.4w.17, A07i.4e.20 (bag, not the earlier throat), A02c.5 (continuous obstruction after FlatMathVIII’s timelike argument) and A08e.81-P18. TrackBMathFinal: R24v10.1M1 index-placement test. Analytical only.
 
 **[Smooth excursions, flat bound and wall norm](logs/20270101T180003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08a.18n, P07f.19z, A08e.74–75 (smooth scalar and tail rigidity) and .78–78a (switch-width law). JetCorrectTen and JetPhysicsTen independently obtained .76 (both excursion constants) and, with the lead, .74c (finite-term sign). JetPhysicsTen: .77–77a (separate affine means). Analytical only.
