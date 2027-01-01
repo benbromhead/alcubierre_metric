@@ -4,11 +4,15 @@
 
 One positive six-scalar kinetic law admits two shift settings and both signs of a probe on $(-1,121)\times\mathbb R^3$. Four material fields equal the coordinates. A selector and a probe start at zero with disjoint velocity supports; only the probe's **launch velocity** is required to be radial. The proof constructs the waves and encodes both curvature profiles and both unsigned probe gradients in a single material matrix, positive on the whole target. For conformal slope $-10^{-3}$, drift $\mu>0$, packet radius $\rho=\mu/10^4$ and one existential positive pair $h,\epsilon$ fixed before either sign, the on reading at $120-\mu$ has magnitude at least $\epsilon e^{-4/3}\rho^2/1920$. The off reading vanishes from launch through $120-\mu/2$.
 
-Analytically, every joint tuple requires $\mu<7.2\times10^{-8}$ and on-point magnitude below $5.05\times10^{-29}$ in these field units. The entrywise curvature budget requires $\mu<2.25\times10^{-9}$. With the specified selector extension and final trim, the common-bound recipe (12) limits the magnitude to below $4.72\times10^{-36}$ because of a derivative **outside** the slab. For specified linear wave extensions, separate bounds permit $h=10^{-22}$ and $\epsilon=10^{-5}$ for $0<\mu\le1.9\times10^{-12}$. The supremum of the on magnitude over admissible laws at each drift has order $\mu^2$, also for nonnegative normalized averages in a shrinking aperture of radius $\rho/4$.
+Analytically, every joint tuple requires $\mu<7.2\times10^{-8}$ and on-point magnitude below $5.05\times10^{-29}$ in these field units. The entrywise curvature budget requires $\mu<2.25\times10^{-9}$. With the specified selector extension and final trim, the common-bound recipe (12) limits the magnitude to below $4.72\times10^{-36}$ because of a derivative **outside** the slab. Separate bounds permit $h=10^{-22}$ and $\epsilon=10^{-5}$ for $0<\mu\le1.9\times10^{-12}$. At $\mu=5\times10^{-13}$ this gives a point magnitude between $3.43\times10^{-42}$ and $1.92\times10^{-41}$.
+
+For this drift, a pulse of $3\times10^{17}$ operational Planck times gives launch radius 15 Planck lengths. Both example laws pass the listed amplitude and central derivative tests at 1%, but fail an additional field-space curvature test at inverse launch radius. The exact maximum over target planes at each launch point is the larger of the absolute time–radial curvature and a tilted-plane magnitude. At $8\times10^{17}$ and $6\times10^{34}$ Planck times respectively the common and separate examples pass two sampled planes yet fail on another shell (about 3.65% and 2.37%). At $1.7\times10^{18}$ and $10^{35}$ respectively they pass on **every** target plane throughout the launch ball. This is not a whole-slab or quantum validity test. Uniform relative derivative tests still fail near the edges.
+
+Without a physical radius or target-curvature constraint the on-point supremum over joint laws at each drift has order $\mu^2$. Fixing the physical radius and imposing the 1% amplitude, central derivative and all-plane curvature tests instead gives sharp order $\mu^3$ for each fixed radius strictly above $\sqrt{800\pi/3}$ Planck lengths; at or below this floor no positive loading works. Both orders hold also for nonnegative normalized averages in a shrinking chart aperture of radius $\rho/4$. Tilted planes can further reduce the optimum if the radius approaches the floor.
 
 For a fixed smooth operational-time average in $119.5<T<120.5$ within radius $0.1$ of the receiver, the on-minus-off difference is $O(\epsilon\mu^4)$. This order is sharp, but averaging can erase the setting difference without erasing polarity. For a window equal to $T+\sin(20\pi T)$ over both packets, one spatial probability measure cancelling along drifts tending to zero needs outer radius at least $0.05$. Equality requires exactly a boundary-sphere law with uniform longitudinal projection, not necessarily spherical symmetry. For one prescribed $0<\mu<7.2\times10^{-8}$ the minimum instead lies in $(0.0249978,0.024998)$. Only a forward point mass attains it; smooth densities approach it. A new reading at that point at the on packet center cannot return to the receiver by time 120. These refinements are analytical, not formal theorem outputs.
 
-At $\mu=5\times10^{-13}$ the separate bounds give a point magnitude between $3.43\times10^{-42}$ and $1.92\times10^{-41}$. At an operational mark a pulse duration of $3\times10^{17}$ Planck times gives a packet radius of 15 Planck lengths. The listed amplitude and central derivative tests pass at 1%, but a separate test of intrinsic field-space curvature at the inverse packet radius fails. A spatial plane alone requires more than 28.94 Planck lengths. For the separate loadings, $6\times10^{34}$ Planck times suffice for both sampled planes and the original tests together. Uniform relative tests still fail at the edges. The specified selector already shows the setting at the receiver by time 11, before the shift begins at 100. The Einstein-frame exterior has infinite integrated energy and the specified causally complete metric continuation loses null convergence. The earlier probe value is neither a detector output nor a passenger arrival.
+The specified selector already shows the setting at the receiver by time 11, before the shift begins at 100. The Einstein-frame exterior has infinite integrated energy and the specified causally complete metric continuation loses null convergence. The earlier probe value is neither a detector output nor a passenger arrival.
 
 ## 1. Statement and conventions
 
@@ -47,7 +51,12 @@ Use $(-+++)$, $R^k{}_{ij\iota}=\partial_j\Gamma^k_{i\iota}-\partial_\iota\Gamma^
 | $\mathcal H,\mathcal P,T_E,\mathcal B_E$ | full target matrix, kinetic pullback, Einstein-frame kinetic stress and specified Einstein residual |
 | $L,\ell_P,M_*,\mathscr L,\zeta,E_\psi$ | chart length unit, Planck length, reduced Planck mass, $L/\ell_P$, dimensionless tolerance and launch probe energy |
 | $v_{\rm h},v_{\rm h,x},D_{\rm h}$ | unsigned launch speed at the forward half-radius point, its axial derivative and the material time entry there |
-| $\mathcal K_{ij},\Xi_{ij}$ | sectional curvature of the material coordinate plane in the full dimensionless target and its absolute canonical test at inverse launch radius (§5.5) |
+| $\mathcal K,\mathcal K_{ij},\Xi_{ij},\mathcal K_{\max}$ | dimensionless target sectional curvature, its material coordinate samples, their canonical tests at inverse radius and maximum absolute curvature over the launch ball and all planes |
+| $P_{\rm L},\mathscr B,\delta_{\rm K},k_{\rm L}$ | physical launch radius in Planck lengths, 1% curvature budget, excess over $1/3$ and loading ratio $\epsilon/\rho$ |
+| $w_{\rm g},T_{\rm g},E_0,E_r,E_\perp$ | auxiliary graph coordinate, rescaled material time and unit target vectors along material time, radius and a transverse or probe direction |
+| $D_{\rm L},b_{\rm L},c_{\rm L},d_{\rm L}$ | launch material time entry, spatial curvature magnitude, common normal curvature magnitude and mixed second fundamental form magnitude in (21c) |
+| $z_v,W_v,z_{\rm pk},W_{\rm pk},Z_v$ | reciprocal packet argument (§5.4), scaled launch gradient, its maximizing argument and maximum, and maximum of $vW_v$ |
+| $k_0,\lambda_{\rm K},\lambda_0,C_{\rm tilt},\nu_{\rm K},\vartheta_{\rm K}$ | limiting mixed-plane ratio at the floor, limiting scaled excess, crossover value, tilted correction, second-order budget coefficient and trial relative slope in (21g–h) |
 
 A `Pulse` is a smooth nondecreasing $I$ equal to 0 for $t\le100$ and 1 for $t\ge101$, and a smooth $f$ on the real line valued in $[0,1]$ on nonnegative radii, equal to 1 for $0\le r\le17$ and 0 from 18. No monotonicity of $f$ is required. Put
 
@@ -536,9 +545,9 @@ At $\mu=5\times10^{-13}$, $\rho=5\times10^{-17}$, (10) and (10a) give these **an
 
 For outward bounds use $1.7677<10^{22}\epsilon<1.7678$ in (20a), $e>2.718$, $e^{4/3}<3.794$ (sum through degree ten and bound the tail by $9/8$ times term eleven). For identical unsigned data and drift, point magnitude scales exactly with $\epsilon$. Relative to **recipe (12)** the origin test alone gives a gain above 34 for (20b); the specified final trim gives a gain above 82 since $10^{-5}/(1.216\times10^{-7})>82$. These comparisons do **not** follow from the bare equality $h=\epsilon^2$ and positivity: at the origin the time entry alone would only require $\epsilon<\sqrt3 a/615$.
 
-**Sharp order for a supremum [16, §6; 17, §5; 18].** Fix (3). At each $0<\mu\le1.9\times10^{-12}$ take the supremum of the absolute on-point value over joint tuples at that drift. It is $\Theta(\mu^2)$ as $\mu\downarrow0$. The same order holds for the supremum of $|\int\psi_{\rm on}\,d\mathfrak m|$, uniformly for any nonnegative unit mass $\mathfrak m$ supported in the closed $\rho/4$ aperture. The measure may vary with drift. Indeed (20b) and (10a) give the lower constant $10^{-5}e^{-4/3}/2560$ times $\rho^2$, including for a point mass at $(t_+,B)$. For every tuple, $\epsilon/e<\sqrt3 a$ at launch and $d_{+,\mathbf X}\ge120-\mu-\rho/4>119$ throughout this aperture, so (9) there bounds the magnitude by $\sqrt3 a\,\rho^2/(4\cdot119)$. Use $\rho=\mu/10^4$. This is not a sharp constant, a claim of attainment, a lower bound for every tuple, a fixed-law limit or a result for a nonshrinking detector.
+**Unconstrained sharp order [16, §6; 17, §5; 18].** Fix (3). At each $0<\mu\le1.9\times10^{-12}$ take the supremum of the absolute on-point value over joint tuples at that drift, without a physical radius or target-curvature constraint. It is $\Theta(\mu^2)$ as $\mu\downarrow0$. The same order holds for the supremum of $|\int\psi_{\rm on}\,d\mathfrak m|$, uniformly for any nonnegative unit mass $\mathfrak m$ supported in the closed $\rho/4$ aperture. The measure may vary with drift. Indeed (20b) and (10a) give the lower constant $10^{-5}e^{-4/3}/2560$ times $\rho^2$, including for a point mass at $(t_+,B)$. For every tuple, $\epsilon/e<\sqrt3 a$ at launch and $d_{+,\mathbf X}\ge120-\mu-\rho/4>119$ throughout this aperture, so (9) there bounds the magnitude by $\sqrt3 a\,\rho^2/(4\cdot119)$. Use $\rho=\mu/10^4$. This is not a sharp constant, a claim of attainment, a lower bound for every tuple, a fixed-law limit or a result for a nonshrinking detector.
 
-### 5.5. Joint amplitude and derivative test
+### 5.5. Joint amplitude, derivative and target-curvature tests
 
 Use the $j$-normal frame at launch, where $\Omega=1$, and physical coordinates $t_{\rm phys}=Lt$, $x_{\rm phys}=Lx$. At $A$ the physical time derivative of the dimensionless probe has magnitude $\epsilon/(eL)$, and the second spatial derivative of that velocity has magnitude $2\epsilon/(e\rho^2L^3)$ by the Taylor expansion of (3). The local canonical field increment is $M_*\sqrt F$ times a probe increment. For the nonzero central velocity the relative test is
 $$
@@ -607,16 +616,127 @@ $$
 $$
 Even tuning the positive term in $\mathcal K_{tx}$ cannot remove the spatial obstruction: $|\mathcal K_{yz}|>1/3$ for every nonzero loading here. Testing both planes at 1% necessarily requires $\rho\mathscr L>\sqrt{800\pi/3}\simeq28.94405$, irrespective of $h$. This is not a sufficient radius for the mixed plane.
 
-For $\rho=5\times10^{-17}$ the first four columns of values below are rounded samples at $\mathscr L=3\times10^{17}$. The last column gives a sufficient replacement scale for (21) **and both** tests (21b) at 1%.
+For $\rho=5\times10^{-17}$ the first four columns of values below are rounded samples at $\mathscr L=3\times10^{17}$. The last column suffices for (21) and (21b) at 1% **on the two sampled planes only**. Both replacements fail elsewhere in the launch ball.
 
-| Law | $\mathcal K_{tx}$ | $\mathcal K_{yz}$ | $\Xi_{tx}$ | $\Xi_{yz}$ | Sufficient $\mathscr L$ |
+| Law | $\mathcal K_{tx}$ | $\mathcal K_{yz}$ | $\Xi_{tx}$ | $\Xi_{yz}$ | Two-sample $\mathscr L$ |
 |---|---:|---:|---:|---:|---:|
 | (20a) | $0.581675$ | $-0.333333$ | $0.064974$ | $0.037234$ | $8\times10^{17}$ |
 | (20b) | $2.92804\times10^{33}$ | $-0.333334$ | $3.27065\times10^{32}$ | $0.037234$ | $6\times10^{34}$ |
 
 Indeed $0.26359<v_{\rm h}<0.26360$ by the exponential series through degree ten with the tail bound in §5.4. Substituting in (21a) gives $|\mathcal K_{yz}|<0.334$ for both and $|\mathcal K_{tx}|<0.583,\,2.94\times10^{33}$ respectively. The replacement radii are $40$ and $3\times10^{18}$ Planck lengths, so the larger test is below $0.0092$ and $0.0083$ respectively. Every ratio in (21) decreases with $\mathscr L$; $6\times10^{34}$ works for either law. The launch energy instead grows linearly with $\mathscr L$ at fixed tuple. For (20b) its ceiling at this larger scale is below $8.46\times10^{-27}$ Planck energies.
 
-At fixed $a,\epsilon$ in either sufficient family, $D_{\rm h}$ is constant and the first term of (21a) grows as $\rho^{-2}$. Thus as $\mu\downarrow0$, keeping (21b) on these planes requires $\mathscr L$ of order at least $\rho^{-2}$, not merely the $\rho^{-1}$ central resolution scale. These are two invariant plane samples at one target point, not an all-plane or whole-target bound, a scattering calculation, a derived cutoff or a test of quantum consistency.
+At fixed $a,\epsilon$ in either sufficient family, $D_{\rm h}$ is constant and the first term of (21a) grows as $\rho^{-2}$. Thus as $\mu\downarrow0$, keeping (21b) even on these planes requires $\mathscr L$ of order at least $\rho^{-2}$, not merely the $\rho^{-1}$ central resolution scale.
+
+**All target planes over the launch ball [40, §3; 41, §3; 42].** Consider $t=0$, $d_A\le\rho$, including the edge. Here and below the planes are in the full six-dimensional target at the common launch values, not in spacetime or in the tangent space to a loaded graph. The same local form of $H$ holds for **any** joint tuple: $\Omega q$ has zero flat data on the open strip $|y|<10$, and the two unsigned probes have identical flat data. Local flat uniqueness in both time directions gives the required germs around this ball. Thus the selector is a flat product line with metric $h\,d\chi^2$. The other five directions, **including the probe**, have metric
+$$
+F\big[3a^2dt^2+a^2d\mathbf x^2+d\psi^2-\epsilon^2dU^2\big].
+$$
+Use the spacelike graph $w_{\rm g}=\epsilon U(t,\mathbf x)$ in the auxiliary metric obtained by replacing $-\epsilon^2dU^2$ by $-dw_{\rm g}^2$. This adds no physical field. At launch write $v=v(d_A)$ and set
+$$
+D_{\rm L}=3a^2-\epsilon^2v^2>0,\qquad
+b_{\rm L}=\frac{a^2}{D_{\rm L}}=\frac13+c_{\rm L}^2,\qquad
+c_{\rm L}=\frac{\epsilon v}{\sqrt{3D_{\rm L}}},\qquad
+d_{\rm L}=\frac{\sqrt3\,\epsilon|\nabla v|}{D_{\rm L}} .
+\tag{21c}
+$$
+
+For a direct reduction let $T_{\rm g}=\sqrt3(1-at)$ and rescale the three spatial coordinates by $a$. The auxiliary metric becomes $3/T_{\rm g}^2$ times a flat metric with **spacelike** $T_{\rm g}$ and one negative direction $w_{\rm g}$. In these coordinates its connection is
+$$
+\Gamma^{\mathsf I}_{\mathsf J\mathsf K}=-\big(\delta^{\mathsf I}_{\mathsf J}\delta^0_{\mathsf K}+\delta^{\mathsf I}_{\mathsf K}\delta^0_{\mathsf J}-
+ \delta^{\mathsf I}_0\,\eta^{\rm g}_{\mathsf J\mathsf K}\big)/T_{\rm g},
+$$
+where the capital indices run over the six auxiliary coordinates, $0$ denotes $T_{\rm g}$ and $\eta^{\rm g}$ is the flat diagonal metric. Substitution in §1 gives curvature $-1/3$ on every spacelike plane (the lowered curvature is $-1/3$ times the antisymmetrized metric product).
+
+In the original coordinates the graph's timelike unit normal at launch has only $(t,w_{\rm g})$ components $(\epsilon v/(\sqrt3 a\sqrt{D_{\rm L}}),\sqrt3 a/\sqrt{D_{\rm L}})$. Pair the ambient covariant derivative of the graph tangents with that normal. The flat part gives $-\sqrt3 a\epsilon\,\partial_i\partial_j U/\sqrt{D_{\rm L}}$, extending $U$ independently of the probe. The conformal correction is minus the induced metric times the normal derivative of $-\log\Omega$, namely $-c_{\rm L}$ times that metric. Only the time–radial pair of second partials survives: $U_{tt}=\Delta U=0$, $U_{t\alpha}=\partial_\alpha v$. In unit directions $E_0,E_r$ divide the mixed entry by $a\sqrt{D_{\rm L}}$ to obtain magnitude $d_{\rm L}$.
+
+The principal coefficients are therefore $-c_{\rm L}\pm d_{\rm L}$ on $(E_0\pm E_r)/\sqrt2$ (outward radius), and $-c_{\rm L}$ on the two transverse directions and the probe. The Gauss equation **subtracts** the product of two principal coefficients because the normal is timelike. In the principal wedge basis the curvature operator is diagonal:
+
+| Plane | Sectional curvature $\mathcal K$ |
+|---|---:|
+| Contains the selector direction | $0$ |
+| Two of the three transverse or probe directions | $-b_{\rm L}$ |
+| $(E_0\pm E_r)/\sqrt2$ with any one of those directions $E_\perp$ | $-b_{\rm L}\pm c_{\rm L}d_{\rm L}$ |
+| $E_0,E_r$ | $d_{\rm L}^2-b_{\rm L}$ |
+
+At zero gradient the radial choice does not matter. Each eigenvalue occurs on a simple unit wedge, and any unit plane gives a convex combination with squared wedge components. Since $d_{\rm L}^2\ge0$, the exact all-plane test at 1% is
+$$
+\begin{aligned}
+P_{\rm L}&=\rho\mathscr L,\qquad \mathscr B=P_{\rm L}^2/(800\pi),\\
+\mathcal K_{\max}
+&=\max_{0\le d_A\le\rho}\max\{b_{\rm L}+c_{\rm L}d_{\rm L},\,d_{\rm L}^2-b_{\rm L}\}
+\ \le\ \mathscr B .
+\end{aligned}
+\tag{21d}
+$$
+The tilted wedges matter: the two coordinate sections in (21a) see neither the off-diagonal coupling nor its most negative eigenvalue. For reproducible coordinate checks see [40, §7; 41, §6]. Both order the probe before the selector and compare all $15^2$ bivector entries on each of three example jets. Those examples are not the general proof above.
+
+**Counterexamples to the sampled scales and sufficient replacements [40–43].** Write $z_v=(1-d_A^2/\rho^2)^{-1}$ inside the ball. The scaled gradient
+$$
+W_v(z_v)=\rho|\nabla v|=2z_v^{3/2}\sqrt{z_v-1}\,e^{-z_v}
+$$
+vanishes at the center and extends by zero at the edge. Its unique maximum $W_{\rm pk}\simeq0.79842975$ is at $z_{\rm pk}=(3+\sqrt3)/2$, by $3/z_v+1/(z_v-1)=2$. This need not maximize (21d), since $D_{\rm L}$ varies. For the example drift use **only a lower bound** from the time–radial plane there. For an upper bound take $D_{\min}=3a^2-\epsilon^2/e^2$ and $d_{\rm up}=\sqrt3\,\epsilon W_{\rm pk}/(\rho D_{\min})$. Then
+$$
+\left.(d_{\rm L}^2-b_{\rm L})\right|_{z_{\rm pk}}
+\ \le\ \mathcal K_{\max}\ \le\
+\max\left\{\frac{a^2}{D_{\min}}+\frac{\epsilon\,d_{\rm up}}{e\sqrt{3D_{\min}}},
+ d_{\rm up}^2-\frac13\right\}.
+$$
+
+| Law at $\rho=5\times10^{-17}$ | Mixed test at $z_{\rm pk}$ using two-sample $\mathscr L$ | Outward bounds for $\mathcal K_{\max}$ | Sufficient $\mathscr L$ for (21) and (21d) |
+|---|---:|---:|---:|
+| (20a) | $>0.0364$ | $(2.32287,2.32288)$ | $1.7\times10^{18}$ |
+| (20b) | $>0.0237$ | $(8.49987,8.49995)\times10^{33}$ | $10^{35}$ |
+
+To reproduce the bounds, use the exact $\epsilon^2$ from (20a–b), $1.73205080756887<\sqrt3<1.73205080756888$ and $3.14159<\pi<3.14160$. For $e^{z_v}$ at $1,z_{\rm pk}$ sum through degree 26, adding twice term 27 for an upper bound (the remaining ratios are below $2.37/28$), then reciprocate. For the mixed test multiply the lower curvature bound by $8\pi/P_{\rm L}^2$ at $P_{\rm L}=40,3\times10^{18}$ respectively. The final column instead gives $P_{\rm L}=85,5\times10^{18}$: the upper bounds give tests below $0.0081,0.0086$ respectively. These are sufficient, not least, scales; the exact least scale for (21d) is $\sqrt{800\pi\mathcal K_{\max}}/\rho$. The original (21) already holds at the smaller scales. With fixed positive loading in either family the upper bound also gives sufficiency of order $\rho^{-2}$ for $\mathscr L$ as the drift shrinks.
+
+**Fixed physical radius: a different supremum [40, §3; 41, §3; 42, 43].** Now prescribe a finite $P_{\rm L}>0$ and take $\mathscr L=P_{\rm L}/\rho$. At each drift use the joint tuples of §5.4 subject also to (21) at 1% and (21d), **not** the uniform relative edge tests below. These constraints on the varying laws are analytical, not clauses of [6]. Write $k_{\rm L}=\epsilon/\rho$ and $\delta_{\rm K}=\mathscr B-1/3$. Since $b_{\rm L}-1/3=\epsilon^2v^2/(3D_{\rm L})$, (21d) is exactly the pair of inequalities throughout the ball
+$$
+\begin{aligned}
+3k_{\rm L}^2 W_v^2&\le\mathscr B D_{\rm L}^2+a^2D_{\rm L},\\
+\frac{k_{\rm L}^2\rho\,v W_v}{D_{\rm L}^{3/2}}+
+\frac{k_{\rm L}^2\rho^2 v^2}{3D_{\rm L}}&\le\delta_{\rm K}.
+\end{aligned}
+\tag{21e}
+$$
+For $\delta_{\rm K}\le0$ even the center excludes positive loading. For **fixed** $\mathscr B>1/3$,
+$$
+\lim_{\mu\downarrow0}\sup k_{\rm L}=\frac{a^2\sqrt{3\mathscr B+1}}{W_{\rm pk}},
+\qquad
+\lim_{\mu\downarrow0}\frac{\sup|\psi_{\rm on}(t_+,B)|}{\mu^3}
+=\frac{\mathcal I_v}{480\cdot10^{12}}\,
+\frac{a^2\sqrt{3\mathscr B+1}}{W_{\rm pk}} .
+\tag{21f}
+$$
+Indeed the first inequality at $z_{\rm pk}$ and $D_{\rm L}\le3a^2$ give the upper ratio directly. For any fixed positive ratio strictly below that bound, $D_{\rm L}=3a^2+O(\rho^2)$ uniformly, so the first inequality has strict slack eventually and the left side of the second tends uniformly to zero. Keep $h=10^{-22}$ and the unsigned fields of (20b), reduce $\epsilon$ to $k_{\rm L}\rho$, and rebuild (11) **before** choosing either sign. The probe subtraction only shrinks; (13), the slab minimum $h$ and exact cancellation persist. In (21) the relative term is $2/P_{\rm L}^2<0.01$ and the other tests tend to zero. This proves the lower limit without assuming attainment. The point integral in §5.4 gives the second limit since $\rho^3=\mu^3/10^{12}$. By (10a) and the pointwise upper estimate $\epsilon\rho^2/(4e\cdot119)$ in the same aperture, the supremum for every nonnegative unit average there is uniformly $\Theta(\mu^3)$ as well. No single fixed material law along the limit is asserted.
+
+For example, at $P_{\rm L}=40$ and $\rho=5\times10^{-17}$, (20a) fails (21d) but the rebuilt law with $h=10^{-22}$ and $k_{\rm L}=10^{-6}$ works: $\epsilon=5\times10^{-23}$, $D_{\rm L}>2.99\times10^{-6}$ and $W_v<0.8$ give $d_{\rm L}^2<0.22$ and $b_{\rm L}+c_{\rm L}d_{\rm L}<0.335<\mathscr B$. Equation (21) holds by the smaller loading and larger scale than (20b) at radius 15. The point magnitude lies between $1.71\times10^{-59}$ and $9.6\times10^{-59}$ by (10).
+
+**Approaching the floor [42–44].** The fixed-budget limit is not uniform down to $\mathscr B=1/3$. Allow $P_{\rm L}$ to vary with drift, with $0<\delta_{\rm K}\le1$. Uniformly for sufficiently small $\rho$,
+$$
+\sup\epsilon=\Theta\!\left(\min\{\rho,\sqrt{\rho\delta_{\rm K}}\}\right).
+$$
+The mixed inequality bounds $k_{\rm L}$ uniformly; the tilted one at any fixed shell with $vW_v>0$ gives $k_{\rm L}^2=O(\delta_{\rm K}/\rho)$. Conversely a sufficiently small constant times $\min(1,\sqrt{\delta_{\rm K}/\rho})$ for $k_{\rm L}$ makes $D_{\rm L}\ge2a^2$, keeps the first cost strictly below budget and fits both terms of the second simultaneously. The preceding construction and (21) work uniformly. Thus the point supremum has this loading order times $\rho^2$.
+
+More precisely, if $\delta_{\rm K}/\rho\to\lambda_{\rm K}\in(0,\infty)$, then
+$$
+\lim_{\mu\downarrow0}\sup k_{\rm L}
+=\min\left\{k_0,\sqrt{\frac{3\sqrt3 a^3\lambda_{\rm K}}{Z_v}}\right\},
+\qquad k_0=\frac{\sqrt2\,a^2}{W_{\rm pk}},\qquad
+Z_v=\max(vW_v)=\frac{3\sqrt3}{2}e^{-3}.
+\tag{21g}
+$$
+Indeed the logarithmic derivative for $vW_v$ gives $3/z_v+1/(z_v-1)=4$, with unique interior solution $3/2$. Divide the tilted inequality by $\rho$ and take the two shell maxima in the uniform limit $D_{\rm L}\to3a^2$. Every strictly smaller positive ratio again works eventually.
+
+There is a finer comparison **only** at the crossing. Set $\lambda_0=k_0^2Z_v/(3\sqrt3 a^3)$ and $C_{\rm tilt}=k_0^2e^{-3}/(9a^2)$. For fixed real $\nu_{\rm K}$ assume $\delta_{\rm K}=\lambda_0\rho+\nu_{\rm K}\rho^2+o(\rho^2)$. Then
+$$
+\frac{\sup k_{\rm L}}{k_0}
+=1+\rho\min\left\{\frac{3\lambda_0}{4},
+\frac{\nu_{\rm K}-C_{\rm tilt}}{2\lambda_0}\right\}+o(\rho).
+\tag{21h}
+$$
+To see this, try $k_{\rm L}/k_0=1+\vartheta_{\rm K}\rho$ with fixed real slope. The maximum of $d_{\rm L}^2-b_{\rm L}$ is $1/3+(4\vartheta_{\rm K}/3)\rho+O(\rho^2)$ since the denominator changes only at second order and the leading positive term peaks at $2/3$. The maximum of the second left side of (21e), **divided by $\rho$**, is $\lambda_0+(2\vartheta_{\rm K}\lambda_0+C_{\rm tilt})\rho+o(\rho)$. In fact the leading term peaks uniquely at $z_v=3/2$, where $v^2=e^{-3}$. On the compact radius-fraction interval both expansions are uniform before taking maxima. Maximizers converge to the unique leading maximizer in each case; comparing the perturbed values there and at their own maximizers gives the stated first-order corrections. Every slope below the smaller threshold is feasible eventually; every slope above it fails. Larger ratios cannot restore feasibility, since both left sides of (21e) increase weakly and the first right side decreases as $k_{\rm L}$ increases while $D_{\rm L}>0$. This squeezes the supremum. At $\nu_{\rm K}=0$ the tilted slope is $-a/9$, not the positive mixed slope. Equality of slopes does not decide higher-order contact.
+
+These bounds apply only on the **launch ball at time zero**. The scale $1/(\rho L)$ and the tolerance are choices, not a derived cutoff or a bound on every wave number of a smooth compact packet. For comparison, [45, (1), (22)–(23)] uses a plus scalar kinetic term and the same curvature derivative order; the four-scalar amplitude pairs curvature components with momentum invariants for massless external particles. It does not give a 1% criterion on this time-dependent gravitational background. We compute no scattering amplitude or quantum consistency bound.
 
 **Two edge failures [14, §2; 15].** For a uniform pointwise relative test assign no ratio at zeros. Even approaching the packet edge from inside, with $u=1-d_A^2/\rho^2\downarrow0$ along a diameter, $v''/v=(u')^2/u^4-2(u')^2/u^3+u''/u^2$ diverges (primes here differentiate in $d_A$). Thus neither setting survives this stronger requirement at any finite $L$.
 
@@ -897,6 +1017,9 @@ The earlier [8, Challenge 266–310, Main 1842–1960] proves comparison indepen
 | [R21 v7](https://github.com/benbromhead/alcubierre_metric/blob/bb2b9a669f047d98537fd69a1c664a0b3a091d0c/research/papers/positive-pulse-realization.md) | `f0b4004bce5d8b263eaab5f76d43bbfc816131315fac63223362c9008599b4c2` |
 | Correctness [35] | `698235a55dcb67dc7db339da1a07a5cdafb9b9f35531b1b96e324fa89e4e7e39` |
 | Physical relevance [36] | `8c1c6f60af3d6176290628a61fe16376a10f21df5065e2853e8ede66933a3662` |
+| [R21 v8](https://github.com/benbromhead/alcubierre_metric/blob/dc8537a9c0754a6eb188a0e3c7d9fe8cf676eb85/research/papers/positive-pulse-realization.md) | `bddbaf85d87ff993d898a6a8776b5c884763ac9110a776b2adef9bc2df9b9535` |
+| Correctness [40] | `cc615afd2bc50f23dd206a6e5be31d59d63a6dd4304ff7d400ea8ff6a664b450` |
+| Physical relevance [41] | `c2c46491662c4498c811555e43ff2f40b9708f35ade377d625cd051a5740e7d0` |
 
 Both v1 reports requested revision. V2 separated launch, response and rider, added the axial and sufficient curvature bounds, and distinguished slab matter from continued metrics. Its reports [13, 14] accepted the scoped claims but retained the release hold. V3 incorporated the aperture and common loading estimates, including the selector taper not assessed by the v2 physics report [15]. On v3, [16] requested a projection qualifier and [17] a substantive prior-art revision. Both separately examined the weighted estimate and independent loadings in [18], not then in the manuscript. Their checks do not cover the full later sharpenings [19, 20] or constitute peer review of this revision.
 
@@ -910,7 +1033,11 @@ The [v7 commit](https://github.com/benbromhead/alcubierre_metric/commit/bb2b9a66
 
 Both v7 agent reports independently support (5a) and the restricted return bound, include coordinate reductions [35, §5; 36, §7] and question the attribution of attempt types. V8 separates that history from receipt evidence, makes the return restriction explicit and adds the analytical target tests (21a–b) from [36–38]. Neither root changes.
 
-**Submission remains on hold.** Public static inputs through v7 are not independent replay. The failed check's source and full diagnostic, historical build and checker logs, actual dependency checkouts, overrides and caches are internal-only or unavailable, not replayable from these exports. No new proof job or publication of this candidate is claimed. Require public byte and history checks through the release candidate, separate correctness and physical-relevance assessments with independent calculations on the same revised digest including the target tests, and a separately authorized clean replay of both exact roots recording dependency checkouts, overrides, checker versions, configurations, logs, exit records and warning reconciliation. A clean run cannot by itself identify historical imports. **Human QFT-on-curved-spacetime specialist review of the exact candidate before submission**, including the physical status of (21b), a dated decision and disposition of objections remain required.
+The [v8 commit](https://github.com/benbromhead/alcubierre_metric/commit/dc8537a9c0754a6eb188a0e3c7d9fe8cf676eb85) added reports 13 and 14 [40, 41] with the manuscript. Their publication checks stopped at v7. The [immediate parent](https://github.com/benbromhead/alcubierre_metric/blob/782528a42855c2e7e72e91f0e4a707d64f8c51e2/research/papers/positive-pulse-realization.md) still has v7. The pinned path history [46] gives the eight revisions above in order; from v2 onward each parent carries the preceding digest. The public v8 manuscript and all fourteen reports match the table. At the [v8 proof snapshot](https://github.com/benbromhead/alcubierre_metric/tree/dc8537a9c0754a6eb188a0e3c7d9fe8cf676eb85/research/proofs) both nine-file exports match the local files, each seven-input set agrees with its checksum and receipt maps, and all nine resolved revisions match public commit metadata [6, 8, 43]. This establishes availability and static agreement, not the historical build environment.
+
+Both v8 agent reports supported the two sampled tests and the restricted return claim but held submission. They separately identified the failure away from the sampled shell and derived the constrained point limit [40, §3; 41, §3]. V9 adds the analytical all-plane reduction, sufficient scales and constrained optimization in §5.5. The shrinking-margin and crossing analyses [42–44] go beyond those reports. Neither root nor either receipt changes. No result on two-stream collection or spectral optimization is presumed.
+
+**Submission remains on hold.** Public static inputs through v8 are not independent replay. The failed check's source and full diagnostic, historical build and checker logs, actual dependency checkouts, overrides and caches are internal-only or unavailable, not replayable from these exports. No new proof job or publication of this candidate is claimed. Require public byte and history checks through the release candidate, separate correctness and physical-relevance assessments with independently run, attached calculations on the same revised digest including (21c–h), and a separately authorized clean replay of both exact roots recording dependency checkouts, overrides, checker versions, configurations, logs, exit records and warning reconciliation. A clean run cannot by itself identify historical imports. **Human QFT-on-curved-spacetime specialist review of the exact candidate before submission**, including the physical status of the launch tests, a dated decision and disposition of objections remain required.
 
 ## References
 
@@ -953,3 +1080,10 @@ Both v7 agent reports independently support (5a) and the restricted return bound
 37. Internal record, 31 December 2026, 16:00:03 UTC: [target-space calculation](../../logs/20261231T160003Z.md#L100-L110), [operation evidence for the pulse](../../logs/20261231T160003Z.md#L209-L219) and [v7 decision](../../logs/20261231T160003Z.md#L232-L278).
 38. [Pulse rechecks, 31 December 2026, 17:00:03 UTC](../../logs/20261231T170003Z.md#L75-L90), public v7 and parent comparison, spatial and mixed target planes.
 39. [Public manuscript revisions and immediate parents through v7](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?sha=bb2b9a669f047d98537fd69a1c664a0b3a091d0c&path=research/papers/positive-pulse-realization.md).
+40. [Correctness report on v8](positive-pulse-realization.review13.md), §§3, 6–7: sampled planes, separate constrained limit, public history and [coordinate calculation](positive-pulse-realization.review13.md#7-independent-runnable-calculation).
+41. [Physical relevance report on v8](positive-pulse-realization.review14.md), §§3, 5–6: target wedges, sufficient replacement scales, fixed radius and [coordinate calculation](positive-pulse-realization.review14.md#6-independent-runnable-calculation).
+42. [All target planes over the packet](../../logs/20270101T080003Z.md#all-target-planes-over-the-packet), P12t.30b–c; [constrained loading](../../logs/20270101T080003Z.md#the-optimal-loading-with-a-radius-constraint), P12t.31–31b; [attempt trail](../../logs/20270101T080003Z.md#publication-and-attempt-trail) and [v8 disposition](../../logs/20270101T080003Z.md#pulse-review).
+43. [Public v8 comparison and receipt limits](../../logs/20270101T090003Z.md#L12-L20); [pulse radius and loading](../../logs/20270101T090003Z.md#pulse-radius-and-loading), P12t.30b–31c, including the moving-budget check.
+44. [Pulse crossover](../../logs/20270101T100003Z.md#pulse-crossover), P12t.31c, second-order budget check.
+45. A. Helset, E. E. Jenkins and A. V. Manohar, [Geometry in Scattering Amplitudes](https://arxiv.org/pdf/2210.08000v2#page=1), v2 p. 1 (1), [p. 3 (22)–(23)](https://arxiv.org/pdf/2210.08000v2#page=3).
+46. [Public manuscript revisions and immediate parents through v8](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?sha=dc8537a9c0754a6eb188a0e3c7d9fe8cf676eb85&path=research/papers/positive-pulse-realization.md).
