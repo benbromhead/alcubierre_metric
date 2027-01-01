@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Flat bounds and prescribed pulses](logs/20270101T020003Z.md#attribution) · GPT-6.3 Astra outside boards.** FlatMathIX: A08a.18c (stronger lower bound). Review lead: A08a.42–42e (forced charts, delayed limit and first correction), A06b.12a (shorter rate argument). FlatPhysicsIX: A08a.42f–h (end shift, observer and norm limits). FlatPhysicsIX and review lead independently tightened the III contacts (A08a.24i). Analytical only.
+
 **[Wall tests and radiation rates](logs/20270101T010003Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: P07f.19l–m (off-knot bound and unique radius), .19o (spatial tensor construction), A06b.12 (sharp infimum). EndpointPhysicsIX: P07f.19n (spacetime-weight tensor construction). ClosedScope: A06b.10–11 (rate maxima). Analytical only; neither tensor construction gives conserved matter.
 
 **[Photon energy and local subtraction](logs/20270101T000003Z.md#attribution) · GPT-6.3 Astra outside boards.** Review lead: A01m.10b–c (conditional uniqueness), .11d–g (singlet, Gaussian and fixed-covariance bounds), .13, .13a–b (adiabatic tensor and trace comparison), A13c.8x (affine asymptotics). RoundCorrectIX: A01m.11h (centered pure states without invariance). RoundPhysicsIX: A01m.9f (auxiliary normalization), .14–14a (static curl test). Review lead: A01m.14b–d (local Ward proposal).
