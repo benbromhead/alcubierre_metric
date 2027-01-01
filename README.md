@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Smooth excursions, flat bound and wall norm](logs/20270101T180003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08a.18n, P07f.19z, A08e.74–75 (smooth scalar and tail rigidity) and .78–78a (switch-width law). JetCorrectTen and JetPhysicsTen independently obtained .76 (both excursion constants) and, with the lead, .74c (finite-term sign). JetPhysicsTen: .77–77a (separate affine means). Analytical only.
+
 **[Flat multiplier and derivative tests](logs/20270101T170003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08a.18e–g (constant-parameter ceiling), .18i–k (variable weight and numerator), .42q–s (free-height cubic), P07f.19x–y (signed wall bounds); FlatMathX .18h and .18l (contact slopes and integrated exclusion); FlatPhysicsX .18m (clipped jets), .42u (potential probe), independently the first ratio in .42q. Both independently .42t (exact second ratio). Analytical only.
 
 **[Launch and coefficient tests](logs/20270101T160003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead P07f.19p–s (finite profiles and moving moments), .19u and .19w (parity and indexed bounds); ClosedIntake and EndpointCorrectX the fixed-axis check in .19p; EndpointCorrectX and EndpointAuthorX independently the finite-pair refinement in .19r; EndpointCorrectX .19v (weighted fourth derivative); EndpointPhysicsX .19t (peak bound); ClosedIntake A01m.19b (mixed Maxwell coefficient). Analytical, not new proof receipts.
