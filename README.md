@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[FRW bounds and finite resolution](logs/20270101T210003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08a.18q, A01l.5, A07m.5, A07k.7b, A15.13f, A15.17ao–aq and P07f.19ac. SynthesisCorrectX A08a.24k and off-domain clarification; SynthesisPhysicsX A03h.22–24, A15.13e, A15.17ar and A08a.34p.1 comparison. Both caught the symbol reuse. SynthesisAuthorX integrated v10; earlier results keep their original credit.
+
 **[Open-bounce species tests and sharper bounds](logs/20270101T200003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A15.17ak–al, A08a.18p and P07f.19ab. BouncePhysicsX A15.17am; BounceMathX and BouncePhysicsX independently A15.17an (all species counts). BounceAuthorX integrated the v10 revision, not the origin of the earlier covariance results.
 
 **[Separate means, curvature tests and extensions](logs/20270101T190003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A02n (preflight correction), A08a.18o, A08e.78b–81 and P07f.19aa. TrackBPhysicsFinal: A07i.4w.17, A07i.4e.20 (bag, not the earlier throat), A02c.5 (continuous obstruction after FlatMathVIII’s timelike argument) and A08e.81-P18. TrackBMathFinal: R24v10.1M1 index-placement test. Analytical only.
