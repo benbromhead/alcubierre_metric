@@ -6,7 +6,7 @@ For every $a<0$, $b>3|a|/4$ and $c>0$ we construct a globally hyperbolic conform
 
 On the pinched graphs of §4 the complete null lines fill only a three-dimensional sheet. Another globally hyperbolic cut is foliated by tilted complete achronal lines with negative averages, **one direction per event**. Both cuts are extendible and incomplete; the natural full extension violates residual null positivity. On these two cuts absolute curvature derivatives through any fixed order can be made uniformly small in frames parallel transported **along future causal paths** with bounded initial boost. Arbitrary loops defeat this estimate. A third cut attaining all sharp fibre widths has unbounded Cartesian Ricci curvature even at zero boost. On all three cuts $|a|\,|g^{-1}(dR,dR)|/R^2$ and $|a|\,|\Box_gR|/|R|$ approach one on a transverse tail at every positive amplitude. A timelike observer crossing the exit sees an unbounded relative time derivative.
 
-A separate two-null-coordinate construction gives a dominant residual for either sign of each nonzero coefficient. This includes the unshifted scalar assignment $a=b=N_s\ell_{\rm P}^2/(360\pi)>0$: at cap $0.01$ one sufficient amplitude is $10^{-65}$ with transverse half-width $10^{-47}$ in coefficient units. Despite $1-aR/3>1-1.28\times10^{-46}$, an incident-unit-energy null contraction of Ricci is about $-3.63\times10^{33}/N_s$ in Planck units at one event. At another, $R=0$ with spacelike gradient, excluding **every finite** bound of the form $|a|\,|g^{-1}(dR,dR)|\le\kappa^2R^2$. The recuts, stronger energy conditions, derivative tests and two-null construction are analytical, not part of either formal theorem.
+For the oscillatory mirror at $a>0,\ b=-2a$, amplitude $10^{-18}$ suffices for a dominant residual and both curvature costs below $2.3\times10^{-18}$; the longitudinal scale is only $\sqrt a/12800$. A separate two-null-coordinate construction gives a dominant residual for either sign of each nonzero coefficient. This includes the unshifted scalar assignment $a=b=N_s\ell_{\rm P}^2/(360\pi)>0$: at cap $0.01$ one sufficient amplitude is $10^{-65}$ with transverse half-width $10^{-47}$ in coefficient units. Despite $1-aR/3>1-1.28\times10^{-46}$, an incident-unit-energy null contraction of Ricci is about $-3.63\times10^{33}/N_s$ in Planck units at one event. At **every** positive amplitude the two-null profile has an interior zero of $R$ with both non-null gradient and nonzero $\Box_gR$ in any open neighborhood of the active axis. Neither relative bound can hold there with any finite cutoff. The mirror benchmark, recuts, stronger energy conditions, derivative tests and two-null construction are analytical, not part of either formal theorem.
 
 The choice of tensor matters. At $b/|a|=31/6-10^{-4}$, amplitude $0.0008$ and cap $0.01$, assigning the point-splitting vector coefficients to the field and a finite $R^2$ term to gravity gives **opposite signs** of the residual-plus-field average at different transverse offsets on one sheet. Changing the vector prescription with compensation at fixed net law removes the sign change. On the tilted cut a pair of opposite signs is lost for a reassignment of only about $7.12\times10^{-8}$ in the field coefficient divided by $|a|$. Both the field term alone and the Einstein total average negatively on every such generator in either vector prescription. These are local-law calculations, not a realization of a renormalized quantum source or a refutation of semiclassical achronal ANEC.
 
@@ -58,11 +58,15 @@ Coordinates of the normalized metric are dimensionless. We use the same tensor n
 | $\mathcal W_v,\mathcal A_v,\mathcal L_v$ | incident Einstein integrand, assigned-sum integral and its split derivative in units $1/\sqrt m$ at slope $v=v_c$ |
 | $N_{v,0},k_D$ | initial vector count and number of Dirac fields replacing part of one vector's Euler weight |
 | $\lambda_{\rm len},\lambda_{\rm in},e_{\hat t}$ | length-scaled and incident-unit-energy affine parameters, Cartesian unit observer |
-| $d_{\rm mir},\sigma_{\rm mir},\theta_m$ | mirror ratio $-b/a$, wave number and phase (§7.6) |
+| $d_{\rm mir},\sigma_{\rm mir},\theta_m,z_m$ | mirror ratio $-b/a$, wave number, phase and local amplitude $\varepsilon f(s)$ (§7.6) |
+| $s_m,u_m,y_m;\ c_m,q_m$ | dilated mirror coordinates $\sigma_{\rm mir}(s,u,y)$; cosine and sine of $\theta_m$ |
+| $P_m,L_m;\ M_m,T_m$ | first and second $s_m$ derivatives of $\log z_m$; mirror residual divided by $z_m^2$ modulo $\eta$, and its metric coefficient |
+| $\rho_m,p_m$ | nondust density and pressure along the spacelike dyad, in Einstein units |
 | $\hat a,\hat b,v_J,z_J,\Phi_J$ | $a/m,b/m$, two coefficients of the alternative exponent and $(1+\hat a\Box_\eta)z_J$ |
 | $D_J,U_J,t_J,J_J$ | frozen boost scale, reduced null coordinate, jet amplitude and transverse weight (§7.6.1) |
 | $K_J,C_u,C_x$ | two-null mode parameter and positive longitudinal and transverse quadratic coefficients |
 | $\theta_J,F_J,\mathcal B_J,s_*$ | $\varepsilon/e$, $ef$, $\Box_\eta w+dw\cdot dw$ and the nearby axis scalar zero in pre-boost coordinates |
+| $\xi_J,g_f,H_J,\mathcal W_J$ | $\theta_J F_J$, $F_J'/F_J$, flat Hessian of $w$ and the wave polynomial at scalar zeros (§7.6.1) |
 | $p_b,D_b,l_b,C_b,E_b,J_b$ | $w_u,w_{uu},w_{xx}$ and $\mathcal B_J$ at $x=0$; crest values of $w_{su}$ and the quadratic coefficient of $w_{ss}$ in $u$ |
 | $Z_J,M_J,T_J,Y_J,V_J$ | divided residual, representative modulo $\eta$, metric coefficient, positive matrix and potential coefficient (§7.6.1) |
 | $M_0,T_0,d_h,\lambda_h$ | historical divided quadratic representative and metric coefficient, box half-width and algebraic shift (§7.6.1) |
@@ -692,7 +696,7 @@ Indeed if the ratio is at least $1/2$, at the minimizing slice take $x=X_c\sqrt{
 
 Take $B_c=X_c-k_c\log(1/h_c)$ near the ends, interpolating to $X_c$ with $B_c>4$ wherever changed. It is outward increasing there. The new minimizer differs from $h_*$ by $O(h_*^2\log(1/h_*))$ by the same stationarity equation. The ratio of the minima lies between $(B_c/X_c)^2$ at the two minimizers, both giving the displayed leading loss. The central width is unchanged (modified costs exceed eight). For all fixed orders on a single cut, $B_c=X_c-\max(0,\sqrt{X_c}-2)$ keeps this central width and both end ratios tend to one by uniform comparison on the shrinking intervals. Neither choice attains the sharp end costs.
 
-**Relative bounds.** The two-null profile of §7.6.1 fails even the first undivided test for every finite $\kappa$ at every positive amplitude on an open neighborhood of its central active axis. The obstruction is inside the pulse, not just in an edge limit.
+**Relative bounds.** For the two-null profile of §7.6.1, every open neighborhood of its active axis contains a scalar zero at which **both** undivided tests fail for every finite $\kappa$, at every fixed positive amplitude. The event can move off the complete line. This is an obstruction inside that pulse, not a general implication of the amplitude cap.
 
 For the exponential pulse the same left tail survives in both recuts of §7.3. Also, for **any** smooth timelike crossing of an interior exit event at proper time $\tau_*$, put $v_*=\dot s(\tau_*)>0$ in the future orientation. Since $1-s\sim v_*(\tau_*-\tau)$ and $\dot x$ stays bounded,
 $$
@@ -834,7 +838,7 @@ For an analytic exponential profile $W=F+\gamma F^2+\tau_3 F^3+\cdots$ with $a<0
 |---|---|---|---|
 | $a<0,\ b>3\lvert a\rvert/4$ | §2 declaration | Yes, analytically even DEC | Fails on this pulse |
 | $a>0,\ b<-3a/2$ | Mirror declaration (§8) | Yes, analytical for small pulses | Fails on mirror |
-| All $ab\ne0$, including the two boundaries | Separate analytical construction (§7.6.1), not a comparator result | Yes, even DEC on its cut | First inequality fails for every finite $\kappa$ at sufficiently small amplitude; fixed-order absolute bounds possible |
+| All $ab\ne0$, including the two boundaries | Separate analytical construction (§7.6.1), not a comparator result | Yes, even DEC on its cut | Both inequalities fail at one zero for every positive amplitude; fixed-order absolute bounds possible |
 | $b=0,\ c<3$ | Impossible even without Cauchy time by the line argument below | Same obstruction | Same obstruction |
 | $a=0,\ b<0$ | Impossible for $c\le3/4$ (§7.6.2) | Impossible for $c\le3/2$ under WEC; $\mathcal F=1$ | No small-cap witness; $m$ tests vacuous |
 | $a=0,\ b>0$ | Impossible for $c<1/2$ with one wholly real-spectrum point; everywhere IV open | Same restriction for WEC; DEC excludes IV at sufficiently small cap; $\mathcal F=1$ | $m$ tests add nothing; separate $\lvert b\rvert$ tests open on IV |
@@ -856,6 +860,49 @@ $$
  \end{aligned}
 $$
 where $y_m=\sigma_{\rm mir}y$. These remainders are uniform in angle by periodicity at fixed $d_{\rm mir}$; no singular $s$ derivatives enter (§8.1). The difference is strictly positive on the active narrow band for small amplitude. After removing the metric term the $(ds,d\theta_m)$ block is positive semidefinite by residual NEC: all pairs with nonzero $ds$ occur on null vectors, then use continuity. Completing the square leaves a spacelike dyad and nonnegative null dust. In the dyad frame the nondust density is $\rho_m=-US_{{\rm res},y_my_m}/a$ and the pressures are $(p_m,-\rho_m,-\rho_m)$ with $p_m=US_{{\rm res},\theta_m\theta_m}/a$. Thus $-\rho_m<p_m<0$ in the pulse. A boost orthogonal to the dyad toward the dust generator suppresses the dust and leaves $(p_m-\rho_m)/2<0$ in the trace-reversed contraction. Residual NEC/WEC/DEC hold but SEC fails, without inferring an integrable scalar gradient.
+
+**A controlled mirror pulse** [49, §6; 50, A02c.3; 51]. Take $d_{\rm mir}=2$, $\sigma_{\rm mir}=1/12800$, $\varepsilon=10^{-18}$. This is a sufficient analytical choice, not an optimum or an evaluation of the existential radius in the proof export. In the dilated coordinates $(s_m,u_m,\theta_m,y_m)$ put $c_m=\cos\theta_m,\ q_m=\sin\theta_m$, $P_m=p_s/\sigma_{\rm mir},\ L_m=L/\sigma_{\rm mir}^2<0$. Write
+$$
+ S_{\rm res}/z_m^2=M_m+T_m\eta,\qquad T_m=S_{{\rm res},y_my_m}/z_m^2 .
+$$
+Only the $(s_m,\theta_m)$ block of $M_m$ survives. Its entries have the exact forms $\alpha_m P_m^2+\beta_m L_m,\ \gamma_m P_m,\ \delta_m$, respectively. Indeed in §3.2 the scalar and all fully contracted terms depend on transverse derivatives only; a contracted longitudinal derivative would need a missing $u_m$ derivative. Each free $s_m$ index off the metric term contributes one derivative, so the chain rule gives precisely these combinations.
+
+The limits as $z_m\to0$ at fixed angle are
+$$
+ (\alpha_m,\beta_m,\gamma_m,\delta_m,T_m)
+ \longrightarrow
+ (1+18q_m^2,-1/2+14q_m^2,18c_mq_m,6-18q_m^2,-9+18q_m^2).
+$$
+For reproduction use the quadratic tensor in §7.6.1 with $(\hat a,\hat b)=(1,-2)$, linear mode $z_mc_m$ and transformed quadratic term $(1+\partial_{\theta_m}^2)(w-z_mc_m)=z_m^2[-29/8+3\cos(2\theta_m)/4]$. The gradient and Hessian squares of the linear mode are $z_m^2q_m^2,z_m^2c_m^2$; its linear residual vanishes. The $y_my_m$ row is essential: the **full** divided transverse entry tends to $-3$, not $6-18q_m^2$.
+
+To bound the tails without bounding $P_m,L_m$, extract the coefficients on synthetic local jets $(P_m,L_m)=(1,0),(0,1)$. In a displacement $h_m$ replace $z_m$ by $z_m\exp(P_m h_m+L_m h_m^2/2)$. On the complex circle $|z_m|=.001$ all mixed jets of $w$ through order four cost at most $10|z_m|+4\cdot76|z_m|^2<1$: the first four derivatives and value of the exponential and its square at zero cost at most 10 and 76, and the quadratic angular factor through four costs at most four. The full-component estimate of §7.6.1 gives $40+10900e^2<90000$. Cauchy's bound summed from degree three gives, after division, at most
+$$
+ 2(90000)10^9 z_m<.000067\qquad(0<z_m\le10^{-18}/e)
+$$
+per full entry on either synthetic jet. Allow twice this after metric subtraction. Thus on the active band $|q_m|<1/6400$ we have $\alpha_m>.99,\ \beta_m<-.49,\ |\gamma_m|<.004,\ \delta_m>5.99$. The determinant is greater than $5.92 P_m^2+.49(5.99)|L_m|$, including at $P_m=0$. This proves the null test for the actual, unbounded log jets.
+
+For the pressure frame let $\omega_m=\gamma_m P_m/\delta_m$. Completing the square gives the spacelike covector $d\theta_m+\omega_m ds_m$ and a positive $ds_m^2$ remainder. Use $ds_m$ and $du_m+\omega_m d\theta_m+\omega_m^2 ds_m/2$ as the null pair with that covector and $dy_m$; multiplying the coframe by $\sqrt a\,e^w$ gives physical normalization. In this frame the **nondust** quantities obey
+$$
+ \left|a\rho_m/z_m^2-9\right|<.0001,\qquad
+ \left|ap_m/z_m^2+3\right|<.0001 .
+$$
+Indeed apply the single-entry error to $T_m$ and to $\delta_m+T_m$ separately, with $|U-1|<3z_m$. This verifies the preceding DEC and SEC conclusions quantitatively. No scalar or dust field equations are inferred. On the exterior the whole residual vanishes.
+
+**Cap, coupling and observer scale.** In the same coordinates the mixed Ricci matrix is triangular in the order $s_m,\theta_m,y_m,u_m$; its eigenvalues times $a$ are $-3UB_m$ and $-U(B_m+2A_m^2)$ (triple). Since $|w|,|A_m|,|B_m|<1.001z_m$ inside, both $|aR|$ and $|b\lambda_{\rm Ric}|$ are below $6.1z_m<2.3\cdot10^{-18}$. For the exact minimum put $z_{m0}=10^{-18}/e$. Then
+$$
+ \min\mathcal F
+ =1-2z_{m0}(1-z_{m0})\exp(-2z_{m0}+31z_{m0}^2/4)
+ >1-7.7\cdot10^{-19}.
+$$
+Indeed $aR=6Uz_m[c_m-z_mc_m^2+z_m^2 c_m(1-c_m^2)(2-z_mc_m)]$. On $.99\le c_m\le1$ the bracket exceeds $.98$, its $c_m$ derivative exceeds $.99$ and its $z_m$ derivative has magnitude below two. With $w=z_mc_m-z_m^2(27/8+c_m^2/2)$ this makes $aR$ increasing in both variables inside; the joint maximum occurs at $s=x=0$.
+
+In the **original** coordinates $\lambda_{\rm in}=\sqrt a\,\sigma_{\rm mir}\lambda/2$ and $k_{\rm in}=2U\partial_s/(\sqrt a\,\sigma_{\rm mir})$ on the axis. There at $s=0$,
+$$
+ a\,\operatorname{Ric}(k_{\rm in},k_{\rm in})
+ =16U^2z_{m0}(1-31z_{m0}/4)/\sigma_{\rm mir}^2
+ \simeq9.64\cdot10^{-10}.
+$$
+This positive sample is not a maximum or the integral: $w$ is nonconstant along every complete generator of the cut since $\partial_{z_m}w>0$ there, so §6 gives a strictly negative average. The angular length per radian is $\sqrt a$ in the flat tail, while the incident longitudinal length scale $\sqrt a\,\sigma_{\rm mir}$ reaches $\ell_{\rm P}$ only at $a/\ell_{\rm P}^2\ge163840000$. The negative $b$ rules out the §2 field lists even with their finite box shift. Fixed-order absolute derivatives can be made small on this fixed cut by §7.4 (bounded active time and smooth bounded jets); longitudinal differentiation in coefficient units costs $\sigma_{\rm mir}^{-1}$ per derivative. This does not suppress relative derivatives.
 
 At $\theta_m=\pi/2$ in the natural full extension the difference is negative, defeating NEC by the large-slope test, hence all four residual tests fail there. The bounded periodic exponent gives null completeness; timelike completeness follows from the §7.3 momenta since $w,w_x$ are now bounded, hence the same smooth inextendibility argument applies. Achronality persists. On either domain $G,T^Q$ each fail all four tests by the axis argument. Moreover $aR=6z_m\cos\theta_m+O(z_m^2)$, so at fixed angle in the lens the gradient ratio tends to $\tan^2\theta_m$ as the pulse edge is approached, while $a\Box_gR/R\to-1$ at the crest (only transverse derivatives survive). The mirror also fails joint slow variation despite $\mathcal F\ge1-c/3$.
 
@@ -1037,7 +1084,11 @@ $$
 $$
 using the limiting parameters ($-3078$ on the tuned curve). Indeed put $v_\theta=ev_J$, $z_\theta=e^2z_J$, $S_\theta=dv_\theta\cdot dv_\theta$, and write $r=\theta_J r_{*1}+\theta_J^2r_{*2}+\cdots$ with the scalar coefficients above for $v_\theta,z_\theta$. Since $(\Box_\eta+\hat a)r_{*1}=0$ and $r(s_*)=0$, the limit is $(\Box_\eta+\hat a)r_{*2}+2dv_\theta\cdot dr_{*1}$ at the crest. There $v_\theta$ and its flat Hessian vanish, $S_\theta=-2K_J$, $\Box_\eta S_\theta=-2\hat a S_\theta$ and $(\Box_\eta+\hat a)\Box_\eta z_\theta=-\hat a C_x$. This gives the limit. The final $C_x>2(|a_x|+|b_x|)$ ensures noncancellation: for $K_J<0$, $|a_x|\ge|K_J|$ except possibly at $\hat a=1,-5/2<K_J<-3/2$, where $|b_x|=4|K_J|(3+K_J)>|K_J|$. This is not a uniform smallness range over coefficients.
 
-**A zero for every amplitude** [42–45]. On any open domain containing the active axis, let $u$ vary with $x=y=0$. Only the form of $v_J,z_J$ is needed, with finite parameters, $C_u>0$ and $\varepsilon>0$; no radius or energy hypothesis. Then
+**Simultaneous obstruction for every amplitude** [42–45; 49, §4; 50, A02e.14j–k; 51, A02e.14l]. Work before the boost, at $x=y=0$. Fix finite profile parameters, $C_u>0$ and **any** $\varepsilon>0$. In every open domain containing the active axis $u=0,\ -1<s<1$, there is an interval about $u=0$ such that, except for finitely many offsets $u$, at least one scalar zero occurs in the domain inside the pulse. At **every** such interior zero for those offsets,
+$$
+ g^{-1}(dR,dR)\ne0,\qquad \Box_gR\ne0 .
+$$
+The offsets need not give complete lines. No residual sign, cap or common offset interval over amplitudes is asserted. We need only the form of $v_J,z_J$ and the two linear wave identities, not the rule for $K_J$. In particular,
 $$
  \mathcal B_J=-\hat a\theta_J(F_J'-K_JuF_J/2)
  +\theta_J^2(\bar q_J-4\hat a\bar p_J''-2u\bar p_J')-2w_s w_u
@@ -1060,7 +1111,42 @@ $$
 $$
 Even at $C_u=27/128$ cancellation of the fourth-order pole inside the bracket leaves a third-order pole.
 
-Analyticity leaves finitely many exceptional $s$ on the compact interval (include zero), hence only finitely many $u$ roots there. On a remaining open $u$ interval every zero has $r_u\ne0$. Choose a sign-changing root of minimum odd order $n$ in $s$ in this rectangle. Locally $\partial_s^n r$ stays nonzero and the sign change persists. On each nearby slice the odd root must have order exactly $n$, so is the unique local zero of $\partial_s^{n-1}r$, a smooth graph by implicit differentiation. If $n>1$ differentiating its zero identity for $r$ gives $r_u=0$, impossible. Thus some zero has $-2e^{-2w}r_s r_u\ne0$. It need not be the central zero or have a prescribed causal type.
+**Wave at the roots.** Set $H_J=\partial^2w$ and form the following polynomial in $u$ (flat contractions, degree at most four):
+$$
+ \mathcal W_J=\hat a(dw\cdot dw+\varepsilon^2\Box_\eta\Phi_J)
+ +2(H_J)_{ij}(H_J)^{ij}-4H_J(dw^\sharp,dw^\sharp).
+$$
+At $\mathcal B_J=0$ this equals $-e^{4w}m^2\Box_gR/6$. Indeed the conformal wave acting on $e^{-2w}\mathcal B_J$ leaves $\Box_\eta\mathcal B_J-2dw\cdot d\mathcal B_J$ after removing the exponential factors at a zero. The terms with $d\Box_\eta w$ cancel, leaving $\Box_\eta^2w$ and the two Hessian terms. Use $(1+\hat a\Box_\eta)w=\varepsilon^2\Phi_J$ and $\Box_\eta w=-dw\cdot dw$ there. In particular **at a root** the first term of $\mathcal W_J$ simplifies to
+$$
+ \hat a\varepsilon^2\Box_\eta(\Phi_J-z_J)+\varepsilon v_J
+ =(g_f-K_Ju/2)\xi_J+4\varepsilon^2p_J'' .
+$$
+
+To exclude an identically common root, first regard $\xi_J$ as an indeterminate with $s$ generic and fixed, $g_f\ne0$. Form derivatives **before** this step, using $\xi_J'=g_f\xi_J$. For reproduction,
+$$
+\begin{aligned}
+ w_u&=-K_J\xi_J/2-C_u\xi_J^2(u+4\hat a g_f),\\
+ w_s&=(g_f'+g_f^2-K_Jg_fu/2)\xi_J+
+ \big[(\partial_s+2g_f)(z_J(s,0,0)/f^2)-4\hat a C_u(g_f'+2g_f^2)u-C_ug_fu^2\big]\xi_J^2,\\
+ w_{xx}&=[-(\hat a+K_J)g_f+\hat a K_Ju/2]\xi_J-C_x(1+g_f^2)\xi_J^2,\\
+ \varepsilon^2\Box_\eta\Phi_J&=[-C_x(1+g_f^2)+4C_ug_fu]\xi_J^2 .
+\end{aligned}
+$$
+All first and mixed derivatives with a single transverse index vanish on this plane. Compute $\operatorname{Res}_u(\mathcal B_J,\mathcal W_J)$ with degrees three and four, padding if necessary: multiply $(-2C_u^2g_f\xi_J^4)^4$ by the three values of $\mathcal W_J$ at the complex roots with multiplicity.
+
+* For $K_J=0$, dividing $\mathcal B_J$ by $g_f\xi_J$ in the variable $v_0=\xi_Ju$ gives the limiting cubic $-\hat a+4C_uv_0-2C_u^2v_0^3$. All $v_0$ stay bounded even at a repeated root. The sizes of $w_{ss},w_{su},w_{uu},w_{xx}$ are respectively $O(1),O(\xi_J),O(\xi_J^2),O(\xi_J)$; $w_s,w_u$ cost $O(1),O(\xi_J)$. Null raising pairs $ss$ with $uu$, so both Hessian contractions cost $O(\xi_J^2)$. The root identity gives $\mathcal W_J\sim g_f\xi_J$ on all three branches. The resultant starts with $16C_u^8g_f^7\xi_J^{19}$.
+* For $K_J\ne0$, put $v_1=\xi_J^{3/2}u$. Then $\xi_J^{1/2}\mathcal B_J$ tends coefficientwise to $\hat a K_Jv_1/2-2C_u^2g_fv_1^3$. At the two nonzero limiting roots only $2w_{xx}^2$ contributes at order $\xi_J^{-1}$: $w_{ss},w_{su},w_{uu}$ cost $O(\xi_J^{-1}),O(\xi_J^{1/2}),O(\xi_J^2)$ and $w_s,w_u$ cost $O(\xi_J^{-1}),O(\xi_J^{1/2})$. The root identity costs $O(\xi_J^{-1/2})$. Thus $\mathcal W_J\sim\hat a K_J^3/(8C_u^2g_f\xi_J)$. The third root is $u=2g_f/K_J+O(\xi_J)$ by the simple finite root of $\mathcal B_J/\xi_J$. There $w_s,w_u,w_{su},w_{xx}$ have linear coefficients $g_f',-K_J/2,-K_Jg_f/2,-K_Jg_f$. The order-two coefficient of $\mathcal W_J$ gives the bracket in the leading resultant term
+$$
+ \tfrac14 C_u^4g_f^2 K_J^6
+ [\hat a K_Jg_f'+(3K_J^2-\hat a C_x+8\hat a C_u/K_J)g_f^2-\hat a C_x]\,\xi_J^{16}.
+$$
+The bracket is not identically zero: cancelling the fourth-order pole leaves the third-order pole of $g_f'$. These are algebraic root tests, not events required to lie in the cut.
+
+**Exceptional offsets.** Restore $\xi_J=\varepsilon f(s)$. The discriminant and wave resultant are finite sums of powers of $\xi_J$ with rational coefficients regular on $(-1,1)$. At **either** edge the first nonzero coefficient times its power dominates all higher powers, even if the coefficient tends to zero. Thus neither expression vanishes identically or has zeros accumulating at the edges.
+
+Also take $\operatorname{Res}_u(\mathcal B_J,\partial_s\mathcal B_J)$, with the derivative of the actual profile. If identically zero, on a small interval away from the crest and discriminant the three simple complex roots are analytic in $s$. The product formula forces $\partial_s\mathcal B_J$ to vanish identically on one branch. Implicit differentiation makes that branch constant. This is impossible: for any fixed complex $u$ the linear term $-\hat a(g_f-K_Ju/2)\xi_J$ dominates near an edge, contradicting analytic continuation of the zero identity. This third expression has the same finite power form and hence also no edge accumulation.
+
+Interior analyticity now leaves only finitely many exceptional $s$ in the **whole open support**, including the crest. Each excludes only finitely many real $u$ since no slice is the zero polynomial. For every other offset, every interior root has $\partial_s\mathcal B_J\,\partial_u\mathcal B_J\,\mathcal W_J\ne0$. By parity and translation $r_x=r_y=0$, so $m^3g^{-1}(dR,dR)=-2e^{-2w}r_s r_u\ne0$ there. The compact sign-changing rectangle chosen above ensures existence for the retained small offsets, proving both failures together. This does not prescribe the causal type or preclude a tuned null gradient on the central line.
 
 In contrast, the absolute parallel-frame estimate of §7.4 applies on a **fixed** dilated cut as $\varepsilon$ decreases [37, A02h.4]. Here the active Cartesian time span is at most $3\delta_J$ and all fixed jets of the two coefficients of $w^\delta$ are bounded on the active box, independently of $y$. The constants can grow rapidly as $\delta_J$ decreases. The incident sample above therefore need not stay large at smaller amplitudes on the same cut. The odd axis term preserves strict negativity, not a uniform negative margin.
 
@@ -1228,7 +1314,8 @@ Recorded order (UTC): 12 December 2026, full comparator finishes 04:21 and 04:27
 4. `9ec42c65e46e51008f327f719444a80cdfe88b2a48da01e4344e8438a8c32892` ([fourth manuscript and reports](https://github.com/benbromhead/alcubierre_metric/tree/b61cee2ee83984f7163654d558a892397d8de1ba/research/papers), 29 December 2026, 01:27 UTC). [Correctness 6](small-curvature.review6.md) `7ee6c0d7443b6814a074c813e8c088698bbade42b81b7dc6671e5ee38f6e7451` and [physics 7](small-curvature.review7.md) `962f8d40022024955ac725b81aa9575e14bdd2618564ec80f9aeb2795e107225` held release.
 5. `ba5c5f3b816f23e73e37353eaac2a55ad6199222d2c013e55fd92731ce13ad7a` ([fifth manuscript](https://github.com/benbromhead/alcubierre_metric/blob/b379879eb97870efe5d61dbbcf0d58bdbc009f44/research/papers/small-curvature.md), 29 December 2026, 21:25 UTC). [Correctness 8](small-curvature.review8.md) `2f8a80b61f6db15591199ef1089816bfa94cc463a058d3692d3ae32c06b02a5d` and [physics 9](small-curvature.review9.md) `cb663bf17ce092cac6b6c3c56c85c056b7f9e092c58c94534d6c6741ae8c89a9` assessed the component radius and pure-Euler comparison.
 6. `4b04cd0f03f0b47df5b05e333d7455c499409555f59197bf7996b1dbed21165d` ([sixth manuscript](https://github.com/benbromhead/alcubierre_metric/blob/1520b9051f561fcc73e4d23cef61645d09ea581f/research/papers/small-curvature.md), 30 December, 12:26 UTC). [Correctness 10](small-curvature.review10.md) `3c18a0b88934cde1a5a2d28596d532dc111540494f52759173ae1d27dcbea71f` and [physics 11](small-curvature.review11.md) `b4570004224954ea85e00bed738020b5751df6759774684215a49c2affbc8719` concern that revision.
-7. `852acfa7821ea77281db4f1db0f01ee20a7940c3c4448129525004b9e5a3faa0` ([seventh manuscript and reports](https://github.com/benbromhead/alcubierre_metric/tree/d1e9625b53fe7fa72f54e428a84e1256e0a23a9e/research/papers), 31 December, 03:27 UTC; [immediate parent](https://github.com/benbromhead/alcubierre_metric/blob/c4791a83208c4a302c9ba37fe87ac5a61f93d8fe/research/papers/small-curvature.md) still sixth). Public SHA-256 for [42] `536d07e5ace98be88ba32ef240683fdd4001c125da9f397fa176d0f034878ff6` and [43] `f624fdde3aed57ca23d442f2471c52a8881a6f145c957e196d0ef19913eff527`. Their separate journal checks concern only [44, lines 1–74], not all subsequent claims. **External submission remains on hold.**
+7. `852acfa7821ea77281db4f1db0f01ee20a7940c3c4448129525004b9e5a3faa0` ([seventh manuscript and reports](https://github.com/benbromhead/alcubierre_metric/tree/d1e9625b53fe7fa72f54e428a84e1256e0a23a9e/research/papers), 31 December, 03:27 UTC; [immediate parent](https://github.com/benbromhead/alcubierre_metric/blob/c4791a83208c4a302c9ba37fe87ac5a61f93d8fe/research/papers/small-curvature.md) still sixth). Public SHA-256 for [42] `536d07e5ace98be88ba32ef240683fdd4001c125da9f397fa176d0f034878ff6` and [43] `f624fdde3aed57ca23d442f2471c52a8881a6f145c957e196d0ef19913eff527`. Their separate journal checks concern only [44, lines 1–74], not all subsequent claims.
+8. `9cdd61fdbdec4ea04838c0a36b60e340badde99bf5afb82b65b8037114e5db9f` ([eighth manuscript and correctness report](https://github.com/benbromhead/alcubierre_metric/tree/d7af7017230b3853bf8b12c3f1529dedd15433d2/research/papers), 31 December, 18:47 UTC; [immediate parent](https://github.com/benbromhead/alcubierre_metric/blob/257141fcadddf86098e14b18228a30fce1552a31/research/papers/small-curvature.md) still seventh). Public SHA-256 for [49] `90db8702b5ece79c6f07b95daf69f63ca585ee32c3ab3fe0b147e28d851737a9`. No matching physics assessment was available for that revision. The mirror estimate and common-zero argument were proposals in [49,50], extended to the offset statement in [51]. They enter the manuscript as analytical calculations in revision 9, not as reviewed results of revision 8. **External submission remains on hold.**
 
 The public check was byte comparison of all 18 files with the exports, including all seven hashed inputs in each receipt and checksum list, **not** execution. `Challenge.lean:273` is a specification stub, not the solution. All four Challenge/Main definition prefixes through line 260 agree. The mirror angular guard at Main 2126–2134, cut at 2622, transverse map at 2952–2959 and coefficient rescaling at 4435–4459 explain the separate chart. Both receipts per project report nanoda and lean-default; paranoid additionally reports leanchecker-paranoid, lean4lean, con-leche and con-ron. The nine resolved `rev` values agree across manifests (prefixes besides Mathlib: plausible `dfa4f381`, LeanSearchClient `d6b4c7be`, importGraph `a41f0e9a`, proofwidgets `df72b022`, aesop `4a174c49`, Qq `dce0ad79`, batteries `66e46918`, Cli `c24fe607`). A matched export sidecar does not authenticate historical binaries. Historical runs are internal-only, **not replayable as historical environments** from these inputs. Independent comparison needs observed full dependency revisions, checker builds, outputs and exit codes for both modes on each project.
 
@@ -1377,3 +1464,6 @@ for a,b,k,cU,cX in [(1,-2/(K+1),K,Cu,Cx),(-1,-2/(K-1),K,Cu,Cx),
 46. [Width and transport](../../logs/20261231T050002Z.md#width-and-transport), A02i.15–16. Use the outward minimum as in §7.4.
 47. [Shifted floor and nonreal spectrum](../../logs/20261231T130002Z.md#what-a-shifted-floor-needs), A02g.13–13d. Local tests, not complete-line witnesses.
 48. J. Wen, [Negative Averaged Null Energy on Self-Consistent Null Lines](https://www.alphaxiv.org/abs/2612.negative-energy-self-consistent-null-lines.pdf), provisional text marked version 1.2.0, 31 December 2026, pp. 1–5. The link is not a standard arXiv identifier.
+49. [Correctness calculation on revision 8](small-curvature.review14.md), §4 (common scalar zero) and §6 (mirror estimate R11v8M1).
+50. [Mirror benchmark and wave resultant](../../logs/20261231T180003Z.md#two-new-calculations-from-the-correctness-review), A02c.3 and A02e.14j–k, lines 250–280.
+51. [Scalar zeros at varying offsets](../../logs/20261231T200004Z.md#what-changes-at-a-field-zero), A02c.3 and A02e.14j–l, lines 74–92.
