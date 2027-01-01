@@ -1,6 +1,6 @@
 # Negative achronal null averages with positive effective coupling in a conformal-anomaly model
 
-Version 10 · Track A · R12
+Version 11 · Track A · R12
 
 ## Abstract
 
@@ -10,7 +10,9 @@ On these three profiles $0.006575\le\inf F<0.040$, $1.069<\sup 2\beta(H^2+a^{-2}
 
 On the five finite interpolated families the largest additional radiation fraction compatible with residual dominant energy is about $0.887534\%$ of $\beta$. A smooth unforced homogeneous canonical scalar can approach but not attain it **allowing the potential to vary**. The enlarged model term first obeys null energy at a much larger fraction, between $47.2\%$ and $64.2\%$. Separately, with no added radiation and a fixed Maxwell assignment, changing the rate on one shape at $r=10$ reverses the **residual-plus-field** average, not the Einstein average. This keeps the effective coefficients fixed, not necessarily the reconstructed potential; it is not a state change in one matter theory.
 
-On the explicit rate segment the gravity-only multiplier exceeds $.515$. The unweighted matter sign changes while the inverse and inverse-square weighted integrals stay negative. With the entire Euler term assigned to the field, some finite nonnegative radiation transfer gives field dominant energy exactly for field box coefficient $a_q\le\beta$ on the six fixed shapes and $a_q\ge\beta$ on the varying family. The residual then fails null energy. At fixed reconstructed potential per strict unloaded example, the short-strip violation persists under small constrained homogeneous FRW perturbations on the fixed rows; the varying family instead has a growing linearized direction at its expanding end. For conformal scalars we give a smooth number-state two-point increment conditional on the reference and subtraction on a full-sphere conformal strip. We establish no autonomous hemisphere quantization, vector or mirror state, or controlled semiclassical violation.
+On the explicit rate segment the gravity-only multiplier exceeds $.515$. The unweighted matter sign changes while the inverse and inverse-square weighted integrals stay negative. With the entire Euler term assigned to the field, some finite nonnegative radiation transfer gives field dominant energy exactly for constant field box coefficient $a_q\le\beta$ on the five-shape convex hull (including the extra shape 667) and $a_q\ge\beta$ on the varying family. On these profiles no matched transfer gives both field and residual null energy: on the hull the field needs more than $.08347115\beta$ and the two required loads differ by more than $.01998343/c^2$ whenever both tests are feasible separately.
+
+At fixed reconstructed potential the strict unloaded short-strip violations on the five recipes and the two 667 segments persist under small constrained homogeneous perturbations. Finite field repair generally does not: a nonzero oscillatory tail obstructs it except at $a_q/\beta=2|\alpha|c^2/(1-2\beta c^2)$. The varying family instead has a growing linearized direction at its expanding end. For conformal scalars we give a smooth number-state two-point increment conditional on the reference and subtraction on a full-sphere conformal strip. We establish no autonomous hemisphere quantization, vector or mirror state, or controlled semiclassical violation.
 
 Reversing both signs gives static anti-de Sitter slices for $-\beta/\alpha\ge7$, $\alpha>0$, with residual null but not weak energy and the opposite Euler sign to ordinary free fields. On both branches the examples retain $F\ge1/500$ through a ratio between $455.016$ and $455.017$. The incomplete Poincaré chart extends to a complete, non-globally-hyperbolic spacetime. The recorded Lean conclusions concern chart negations on $[7,28]$ with pointwise positivity and residual weak energy (null for the mirror), not the varying family, quantitative bounds, rigidity comparison, scalar reconstruction or extensions.
 
@@ -23,6 +25,8 @@ Graham and Olum [1, Condition 1 and following discussion] ask about the **full**
 This is a technical companion to the [FRW synthesis, v8](https://github.com/benbromhead/alcubierre_metric/blob/a5dc24e933f1fd7d1f7a4741b2fef9f8d53a348a/research/papers/frw-anec-classification.md) (SHA-256 `dc0da7d800c5387e2a4bcbc645ca560edd12b947db093a6e75e4d6fb396ea96a`), not a second classification. Its Appendix B and reverse citations refer to [our v8](https://github.com/benbromhead/alcubierre_metric/blob/a5dc24e933f1fd7d1f7a4741b2fef9f8d53a348a/research/papers/positive-coupling.md), not this revision. Its $U,D$ correspond to our $W,S_{\rm cl}$. We use its §4.3 full-round half-floor comparison **only for $C_\star>0$** and compare its §5.1 finite recipes, varying floor (38), §6.1 field assignment and Appendix A mirror. Its wider phase map is not a premise.
 
 The [synthesis v9, §6.1](https://github.com/benbromhead/alcubierre_metric/blob/195652f24136149165b9e400955b2a03a3108381/research/papers/frw-anec-classification.md#L1036-L1047) (SHA-256 `68c3dd8a117480827c1e2430670a3feacbfbb1691529266425d2a681e07d03cd`) also cites our v8. It gives two unloaded field tests on a convex hull of shapes; §6.6 below quantifies the separation of radiation transfers there. Here we give the rational certificates, distinguish the residual ceiling from the field threshold and test scalar realizability at contact. Sections 6.6–6.7 separate the assigned matter average from the Einstein average, including a rate test at fixed shape. Appendix A reverses **both** curvature coefficients in a test of the cosmology/domain-wall correspondence [6]. Appendix B isolates a general line comparison outside the FRW hypotheses.
+
+The [synthesis v10, §6.1](https://github.com/benbromhead/alcubierre_metric/blob/70530f5f034e10a4570a34b3ba37b8c0a50705e2/research/papers/frw-anec-classification.md#L1080-L1097) (SHA-256 `a7f81d166be31ac018728535757980ee09623545ade3f9910b605ed7576ce682`) gives the $.01,.40$ transfer test, still with a reverse pin to our v8. Its $\sigma_0,b_*,C_Q,C_D$ there are our $c,B,C_{r,Q},C_{r,D}$, **not** our model onset $C_Q$. We sharpen the necessary tests and give separate sufficiency and perturbation arguments.
 
 ## 2. Model and statements
 
@@ -56,9 +60,13 @@ The [synthesis v9, §6.1](https://github.com/benbromhead/alcubierre_metric/blob/
 | $\omega_g,\tau_g,\psi_g;\ g_{667}$ | Positive integral weight, its negative logarithmic slope, screen factor; allowed ratio loss on 667 |
 | $\mathbf c,\mathbf h,\mathbf y,\mathbf j,\mathbf r;\ n_M$ | Cleared probe columns for unity, box response, Einstein deficit, Euler response and radiation profile; Majorana count |
 | $\delta_r,J_a,d_a,n_a,d_{\Box},j_Q$ | $C_r/\beta$, $(ca)^{-4}$, unloaded field density and null sum in units $Bc^2$, box density and Euler null responses (§6.6) |
-| $\delta_N,\delta_D,y_e;\ \ell_Q,\ell_D$ | Field NEC and DEC thresholds in fractions of $\beta$, tail coefficient of $\bar Y$; dimensionless field and residual trial transfers $c^2 C_r$ |
+| $\delta_N,\delta_D,y_e$ | Field NEC and DEC thresholds in fractions of $\beta$; tail coefficient of $\bar Y$ |
+| $C_{r,Q},C_{r,D};\ \ell_Q,\ell_D$ | Trial field addition and residual subtraction constants; their products with $c^2$ |
+| $D^{\rm pr}_0,D^{\rm pr}_1;\ \Phi,\Phi_0$ | Cleared field pressure-margin intercept and slope; local NEC load objective and scalar optimum on the hull |
+| $s_e,t_e,A_s,D_s,U_2$ | Outward rate time from entry, $e^{-s_e}$, slow and fast scalar amplitudes, leading scaled spatial curvature on a nonoscillatory end |
 | $\mathcal J_a,\mathcal G_a;\ \pi_\varphi,g_H$ | Cleared scalar-assignment deficit and its divided polynomial; scalar velocity and dimensionless metric-mode coefficient |
-| $\kappa_b,B_b,P_b,A_b,\psi_b,\gamma_b$ | Appendix B curvature coefficient, prescribed line multiplier, axial conformal factor, transverse amplitude and shape, power exponent |
+| $\xi_i,x_{10};\ \xi_A,\zeta_A;\ \xi_b,\zeta_b,X_b,Y_b$ | Nested hemisphere coordinates, stationary probe at ten; Cartesian wall-sector pair; null pair and transverse pair of Appendix B |
+| $\kappa_b,B_b,P_b,A_b,\psi_b,\gamma_b;\ k_b,m_b$ | Appendix B curvature coefficient, prescribed line multiplier, axial conformal factor, transverse amplitude and shape, power exponent; positive frequency and Gaussian width ratio |
 
 Use signature $(-+++)$, units $8\pi G_{\rm N}=1$, and the convention
 
@@ -376,6 +384,8 @@ The next two rows use (5)–(9) with $q$ of degree seven, **not** the 876 compar
 
 The internal Feff3 search record (task 115, Claude Opus 5.5, 12 December 2026, 00:00:41 UTC) reports a separate degree-seven whole-vector continuation $[10,14]\to[8.5,10.5]\to[8.5,10]\to[7,8.5]$. The last two fitted margins were approximately $.01531849,.00601803$. Rounding the normalized shape coefficients and $K$ after scaling by $1000$, and the negated signed box endpoints after scaling by $10^5$, gives the 20 integers above in order 615 then 616. These are search data, not certified margins or a publicly replayable optimizer history.
 
+The [recovered bridge seed](../../logs/20270101T070003Z.md#recovering-the-low-ratio-search) used $q(0)=1$, remaining coefficients $(-.36,.08,-.06,0,0,0,0)$, $K=5/6$, signed endpoints $-1/67,-1/77$ and zero margin. The first two fits were waypoints, not certified alternatives. In what follows **finite rows** or **five recipes** mean only the three Table 1 interpolations and these two bridge interpolations. The **six fixed shapes** add §6.7's 667. Its pair $(K,q)$ is four parts 680 to one part 615, hence belongs to their shape hull, but its coefficient segments are neither row interpolations nor included in the five-recipe optimization.
+
 Here and below **rational checks** mean finite polynomial calculations outside the formal conclusions. Here is a common reproducible test for the supplementary bounds. For each paired endpoint separately, clear positive denominators and expand in $x$ after removing any indicated factors. For a polynomial $\sum a_jx^j$ of degree $m_0$, use normalized coefficients on $[0,1]$:
 
 ```text
@@ -593,7 +603,7 @@ Thus $h_c+w_c/2$ satisfies the homogeneous quadratic; curvature adds a $-2$ mode
 * On the five rows and strict interiors of the two 667 segments, all five outward eigenvalues have negative real part. Each end attracts a neighborhood: if the linear propagator is bounded by $M_c e^{-b_c t}$ for $t\ge0$, $b_c>0$, bound the smooth remainder by $\epsilon$ times displacement on a small ball. Variation of constants and Grönwall give decay at rate $b_c-M_c\epsilon>0$ until first exit, precluding exit for sufficiently small data. Choose both entry times far out, then use finite-time continuous dependence through the middle in the **undivided** system. A relatively open set of constrained data about the given solution reaches both neighborhoods. Positive $U$ persists. Keep outward expansion above $c/2$ there: the remaining conformal width costs at most $2\sqrt{U_{\rm entry}}/c$ per end. Hence $L<\pi$ persists, as do $f,F,V>0$ by compact and end margins. The scalar obeys DEC, the scale has a positive floor and the curvature is bounded. Recenter conformal time on the strip, not necessarily at the minimum; §5 gives the same line, strict total sign and complete full sphere. The strict amplitude and derivative failures persist on shrinking the neighborhood: central probes vary continuously and the tail $Y$ is uniformly small. This does not place two chosen rates in one fixed theory.
 * On §6.1 the expanding **orbit**, not just the equilibrium, has a growing constrained linear solution. In $ct$ the reduced variational matrix differs from its limit by $O(e^{-ct})$ by the analytic endpoint expansions. Factor out the exponential of the positive root. The shifted constant propagator is bounded forward, with a simple zero mode and exponentially decaying complement. Start on its unit zero eigenvector sufficiently late: the propagator bound times the tail integral of the matrix error can be made arbitrarily small. The integral equation then bounds the rescaled solution by twice the propagator bound and its zero-mode projection stays within $1/2$ of the initial vector; the stable convolution tends to zero. The mode has nonzero metric component and continues to any finite earlier slice by the undivided variation. This proves neither boundedness at past infinity nor nonlinear blowup.
 
-Neither assertion treats weak scalar contacts, spatial perturbations, state response or reduction of order.
+Neither assertion treats weak scalar contacts, spatial perturbations, state response or reduction of order. The attracting case preserves the geometry and scalar inequalities, **not** the exact profiles' field-transfer criterion; see §6.6. In particular the following table concerns the profiles, not their perturbations.
 
 **Table 3.** Global pointwise conditions on the five finite rows and §6.1 family, including their natural extensions. “No” means fails somewhere. Transfers are finite, nonnegative and closed only; equality does not imply scalar realizability (§§6.5, 6.7). The closed residual and assignment tests include §6.7's two weak 667 segments. Assign the entire Euler term to the field with **any constant** $a_q$; §6.6 defines the inclusive thresholds $\delta_N,\delta_D$ for $\delta_r=C_r/\beta$. A reconstructed scalar has the signs of the residual it realizes.
 
@@ -610,6 +620,7 @@ Neither assertion treats weak scalar contacts, spatial perturbations, state resp
 | Enlarged model, finite rows, $0\le C_r<C_Q$ | no | no | no | no |
 | Enlarged model, finite rows, $C_r\ge C_Q$ | yes | yes | yes | no |
 | Enlarged model, §6.1, any finite $C_r\ge0$ | no | no | no | no |
+| Enlarged model, 667, below / from $\beta\delta_N$ at $a_q=\alpha$ | no / yes | no / yes | no / yes | no / no |
 | Closed $Q_q,\mathcal M$ and nonzero $T^Q-Q_q$ separately, no transfer | no | no | no | no |
 | Matched sum $\mathcal M$ at any load | no | no | no | no |
 | $Q_q+T_{\rm rad}$, $\delta_r<\delta_N$ (includes the whole residual budget) | no | no | no | no |
@@ -788,7 +799,7 @@ No fixed $C^2$ potential on a neighborhood of a common compact field range can s
 
 ### 6.6. Separating a field contribution at fixed coefficients
 
-Here **no radiation is moved**. At each fixed geometry and net pair assign $Q_q=T^Q[a_q,\beta]$ to the field, leaving $T^Q-Q_q$ as a local curvature term. The residual plus field is $\mathcal M=S_{\rm cl}+Q_q$, generally not $G$. For an isotropic tensor write its null coefficient as its contraction divided by $(k^t)^2$. Define
+Start with the **unloaded baseline** $C_r=0$; only the transfer tests below change it. At each fixed closed geometry and net pair assign $Q_q=T^Q[a_q,\beta]$ to the field, with the full $\beta>0$ and constant $a_q$. This leaves $T^Q-Q_q$ as a local curvature term. The residual plus field is $\mathcal M=S_{\rm cl}+Q_q$, generally not $G$. For an isotropic tensor write its null coefficient as its contraction divided by $(k^t)^2$. Define
 $$
  \mathcal H=4WY+2(\ddot W-H\dot W),\qquad
  N=-2Y+4\beta XY+\alpha\mathcal H .
@@ -809,7 +820,7 @@ $$
  p_m=\frac1r+\frac{m_Y}{2B m_{WY}},\qquad
  p_f=\frac{m_{XY}}{m_{WY}}.
 $$
-Then $1/r<p_m<p_f<1/2$, since $p_f-p_m=I_{S_{\rm cl}}/(4Bm_{WY})>0$ by strict residual NEC. Both averages increase in $p_q$, vanishing at $p_m$ for matter and $p_f$ for the field. In particular $a_q\ge\alpha$ gives $I_{\mathcal M}\le I_G<0$ and $I_{Q_q}<0$. Positive matter and negative field averages can coexist, not the reverse. A positive average alone gives no pointwise energy test.
+On the five recipes, §6.1 and the two weak 667 segments, $1/r<p_m<p_f<1/2$: $p_f-p_m=I_{S_{\rm cl}}/(4Bm_{WY})>0$ since $N\ge0$ and is positive on an open interval even at contact. Both unloaded averages increase in $p_q$, vanishing at $p_m$ for matter and $p_f$ for the field. In particular $a_q\ge\alpha$ gives $I_{\mathcal M}\le I_G<0$ and $I_{Q_q}<0$. Positive matter and negative field averages can coexist, not the reverse. A positive average alone gives no pointwise energy test.
 
 **Finite rows.** At a fixed positive Euler total, $p_q$ for an unshifted nonempty list in §6.3 is an Euler-weighted mean of individual ratios. The maximum $9/31$ is the $-18$ Maxwell assignment when admissible, not a bound for arbitrary finite field-side subtractions. Here are [the five comparisons](../../logs/20261229T130002Z.md#a-sign-change-without-changing-shape) at that assignment, in Table 4 order. Each displayed value has error below $10^{-8}$; the entries are at the two **coefficient endpoints**, not fitted extrema over geometries.
 
@@ -836,7 +847,20 @@ $$
  \delta_N=\max\{0,\tfrac34\sup(-n_a/J_a)\},\qquad
  \delta_D=\max\{\delta_N,\tfrac32\sup((n_a-2d_a)/J_a)\}.
 $$
-The first tests NEC, the second also tests density minus pressure. NEC suffices for WEC here: $H/c=T(q-2\mathsf z q_x)/q>0$ on the expanding half, so by conservation the loaded density decreases weakly to 3; use evenness on the other half. The vacuum limit excludes SEC. In particular finite onset is inclusive even if a supremum is only approached at infinity. On every example with initial residual NEC, $\delta_N>\delta_*$ by the matched-sum obstruction, allowing $+\infty$.
+The first tests NEC, the second also tests density minus pressure. NEC suffices for WEC on the exact shapes below: $H/c=T(q-2\mathsf z q_x)/q>0$ on the expanding half, so by conservation the loaded density decreases weakly to 3; use evenness on the other half. The vacuum limit excludes SEC. Finite onset is inclusive even if a supremum is only approached at infinity.
+
+**Strict separation and its hypothesis.** On the five recipes, both weak segments of 667 and each §6.1 profile,
+$$
+ 0\le\delta_*<\delta_N\le\delta_D\le+\infty .
+$$
+Indeed choose a finite probe where the **sum** deficit $2\bar Y-\Delta h_Q$ is positive, as above. At this same point the field's required fraction minus the residual's allowed fraction is
+$$
+ \frac{3}{4J_a}\left(-n_a-\frac{N}{Bc^2}\right)
+ =\frac{3(2\bar Y-\Delta h_Q)}{4B J_a}>0 .
+$$
+Taking a supremum on the field side and an infimum on the residual side can only widen the gap. This also covers zero residual budgets. A negative **total** average alone is not the probe argument for an arbitrary split.
+
+Initial residual NEC alone is insufficient. On closed de Sitter $a=c^{-1}\cosh(ct)$, $X=c^2$, $Y=h_Q=j_Q=N=0$, $L=\pi$. Take $0<B<1$, so the residual density is $3X(1-B)>0$ (even $F>0$ holds for $\alpha<0$, $B<1/2$). Both field and residual are positive vacua at zero load; $\delta_N=\delta_D=\delta_*=0$. Every positive matched transfer breaks residual NEC. There is no strict deficit of the sum, and the Einstein integral is zero. This uses the geometry of [11, (2.27)–(2.28)], not their particular vacuum normalization.
 
 To decide finiteness, put $y_e=1+4q_x(1)/q(1)-q(1)^2/K^2$. Differentiation gives $\bar Y=y_e\mathsf z+O(\mathsf z^2)$; $\dot X=2HY$ gives $\bar X=1-y_e\mathsf z+O(\mathsf z^2)$ and likewise $\bar W=2-y_e\mathsf z+O(\mathsf z^2)$. Since $\mathscr D\mathsf z=-2T\mathsf z$, $h_Q=-4y_e\mathsf z+O(\mathsf z^2)$. Hence
 $$
@@ -847,11 +871,7 @@ A negative linear term cannot be repaired at order $\mathsf z^2$. Otherwise the 
 * On all six fixed shapes and the five-pair hull below, $y_e<0$, requiring $a_q\le\beta$. In order 680, 760, 821, 616, 615, 667 the minima of the degree-matched controls of $q-2\mathsf z q_x$ are $379,522,639,269,262,1778/5$. At one, $q+4q_x<0$ by substitution. These two signs persist under mixing.
 * On §6.1, $y_e>0$ by §6.4's end test, requiring $a_q\ge\beta$. Unsplit $(2,4)$ controls of $q-2\mathsf z q_x$ exceed $.6262$. Among nonempty unshifted lists only pure scalars pass this existence test here, whereas all pass on the fixed shapes, by the Euler-weighted means in §6.3's dictionary.
 
-**When NEC implies DEC (rational checks).** On the six individual fixed shapes $\delta_D=\delta_N$. To reproduce, field NEC at $x_b$ implies $4\delta_r/3\ge-n_a(x_b)/J_a(x_b)$. Test
-$$
- K^4q^4\left[2d_a-n_a-\frac{J_a n_a(x_b)}{2J_a(x_b)}\right]>0 .
-$$
-Use $(x_b,p_q)$ ranges $(.95,[-1,-2/3]),(0,[-2/3,0]),(.30,[0,\infty))$. Test both endpoint polynomials on bounded intervals, and the intercept and slope divided by $\mathsf z$ (slope only) on the last. At actual degrees §4.4 passes unsplit except the first test at $p_q=-1$ on 616 and 615, taking two and three leaves. This proves the implication by affinity, **not** on the hull. On §6.1 at $u=37/2000$, $p_q=-1000$, $\delta_r=6000$, the cleared $q^4(n_a+4\delta_rJ_a/3)/\mathsf z$ passes strictly in four leaves, but $2d_a-n_a+2\delta_r J_a/3$ at $173/200$ lies in $(-6.734,-6.733)$. This gives the middle field row of Table 3, not a physical state.
+**The varying family can separate field NEC and DEC.** On §6.1 at $u=37/2000$, $p_q=-1000$, $\delta_r=6000$, the cleared $q^4(n_a+4\delta_rJ_a/3)/\mathsf z$ passes strictly in four leaves, but $2d_a-n_a+2\delta_r J_a/3$ at $173/200$ lies in $(-6.734,-6.733)$. This gives the middle field row of Table 3, not a physical state. The five-pair hull behaves differently, as proved below.
 
 **All-scalar assignment on §6.1 (computer-assisted).** For $p_q=-1$ define $\mathcal J_a=q^4(j_Q+h_Q)$ using (8), $\mathcal G_a=\mathcal J_a/(u\mathsf z^2)$, and subscript $e$ for evaluation at $x=1$. The division is exact by the tail cancellation and the $u=0$ cosine. The NEC cost at each point is $3u\mathcal G_a/(4q^8)$. Here is a certificate for the supremum, the pressure margin and monotonicity. Use §6.1's transform without splitting, at the indicated degrees, **after** division and differentiation. Each last entry bounds the least control below as a fraction of the positive constant term.
 
@@ -880,14 +900,96 @@ $$
 $$
 are positive ([expansion and coefficient ratios](../../logs/20261231T140003Z.md#independent-synthesis-checks)). Weight the two probes by $-h_Q(x_2),h_Q(x_1)$ and normalize. This cancels the box response: the mean matter deficit is $[\mathbf h,\mathbf y]/[\mathbf h,\mathbf c]$, the mean unloaded field deficit $B[\mathbf h,\mathbf j]/[\mathbf h,\mathbf c]$. Thus at least one deficit exceeds $.04828$ for matter and one exceeds $.203B$ for the field, possibly at different points, without assuming residual NEC. Both tensors and the nonzero difference fail all four conditions. The [separate hull optimization](../../logs/20261231T010002Z.md#optimizing-contact) concerns residual NEC **alone**: its reported 821 contact near $r=55.33536$, $B=.34005052$ gives $F(1/4)\simeq-.01131$ by (4). It is not an upper optimum or a witness for the positive-coupling problem here.
 
-**A gap on the five-pair hull.** Compare two trial loads in the same geometry at the same $B>0$: add $\ell_Q=c^2 C_r$ in the field test and subtract $\ell_D=c^2 C_r$ in the residual test, allowing the two $C_r$ values to differ. Put $\mathbf r_i=\mathbf c_i J_a(x_i)=(1-x_i)^2q(x_i)^8$. The field deficit before loading is $a_q c^2 h_Q+B j_Q$ and the residual deficit is $2\bar Y-\alpha c^2h_Q-Bj_Q$. Cancel the box terms separately as above. Field NEC requires the first inequality; adding residual NEC at its own load also requires the second:
+**Two trial loads on the five-pair hull.** At fixed geometry, rate and $B>0$, add radiation with constant $C_{r,Q}\ge0$ to the field and subtract radiation with constant $C_{r,D}\ge0$ from the residual in separate tests. Write $\ell_Q=c^2 C_{r,Q}$, $\ell_D=c^2 C_{r,D}$. Only $C_{r,Q}=C_{r,D}=C_r$ is a matched transfer. Put $\mathbf r_i=\mathbf c_i J_a(x_i)=(1-x_i)^2q(x_i)^8$. The two deficits in $c^2$ units are
 $$
- \ell_Q\ge\frac{3B[\mathbf h,\mathbf j]}{4[\mathbf h,\mathbf r]}>.08316189 B,\qquad
- \ell_Q-\ell_D\ge\frac{3[\mathbf h,\mathbf y]}{4[\mathbf h,\mathbf r]}>.01956942 .
+ a_q c^2 h_Q+B j_Q-\tfrac43\ell_Q J_a,\qquad
+ 2\bar Y-\alpha c^2 h_Q-Bj_Q+\tfrac43\ell_D J_a .
 $$
-For reproduction form the full polynomials in $x$ with weighted $q,K$ before evaluating at $.01,.40$. All 4845 coefficients of $[\mathbf h,\mathbf r]$ are positive. Divide corresponding coefficients of $3[\mathbf h,\mathbf j]$ and $3[\mathbf h,\mathbf y]$ by those of $4[\mathbf h,\mathbf r]$; the minima floored in trillionths are $83161898867,19569424897$, both at powers $(0,0,3,13,0)$ in Table 4 order. This compares coefficients, not optimizing mixtures. The second gap is **absolute**, not a fraction of $B$. It precludes a common transfer even without a premise about unloaded residual signs. It does not test the 667 or varying shapes.
+Cancel the constant box terms separately by the positive weighting above. Field NEC requires the first inequality; adding residual NEC at its own trial load requires the second. Unloaded residual NEC alone gives the third:
+$$
+ \frac{\ell_Q}B\ge\frac{3[\mathbf h,\mathbf j]}{4[\mathbf h,\mathbf r]},\qquad
+ \ell_Q-\ell_D\ge\frac{3[\mathbf h,\mathbf y]}{4[\mathbf h,\mathbf r]},\qquad
+ B\ge\frac{[\mathbf h,\mathbf y]}{[\mathbf h,\mathbf j]} .
+$$
+Keep $x_1=.01$ and vary $x_2$. For each pair expand (8) with the five weights in Table 4 order and multiply out the determinants. Check the 495 signs of $\mathbf h_1,-\mathbf h_2$ as above and positivity of all 4845 coefficients of each denominator. Divide corresponding monomial coefficients and take the least ratio, rounded down at twelve places:
+
+| $x_2$ | Field fraction bound | Absolute gap bound | Unloaded $B$ bound |
+|:--|--:|--:|--:|
+| $.40$ | $.083161898867$ | $.019569424897$ | $.198298208375$ |
+| $.39$ | $.083471153301$ | $.019876870036$ | $.198521589187$ |
+| $.38$ | $.082912159286$ | $.019983438042$ | $.198687882247$ |
+
+Each ratio of polynomials is a positive-denominator weighted mean of its coefficient ratios. Thus $C_{r,Q}/\beta>.08347115$, $c^2(C_{r,Q}-C_{r,D})>.01998343$ and $B>.19868788$ under the respective hypotheses. The improved radiation bounds use powers $(0,0,3,13,0)$ and the improved $B$ bound $(0,0,0,0,16)$; these are **not** optimizing mixtures. The [additional probes](../../logs/20270101T210003Z.md#L288-L297) are necessary tests only. The gap excludes a common load on the hull, **including 667**, without assuming unloaded residual NEC. For an untested mixture all four residual signs remain unknown absent further tests; at a successful matched field load all four fail. No interpolation of the changing shape in §6.1 is involved.
+
+**Why field NEC buys DEC on this hull (computer-assisted).** This needs a mixed-coefficient calculation, not just six shapes. Use the same cleared columns as functions of $x$, without probe subscripts. Set
+$$
+ D^{\rm pr}_0+p_q D^{\rm pr}_1=\mathbf c(2d_a-n_a),\qquad
+ D^{\rm pr}_0=6\mathbf c\bar X^2+\mathbf j,\quad D^{\rm pr}_1=2\mathbf c d_{\Box}-\mathbf h .
+$$
+The loaded pressure margin adds $2\delta_r\mathbf r/3$. For each of the 495 monomials in the weights, §4.4 at degree 58 in $x$ gives strictly positive unsplit controls of $3D^{\rm pr}_0-2D^{\rm pr}_1$ and nonnegative controls of $D^{\rm pr}_1$. This covers $p_q\ge-2/3$. For $-1\le p_q\le-2/3$, substitute the NEC lower bound for $\delta_r$ from $x_b=19/20$. It suffices to test
+$$
+ 2(D^{\rm pr}_0+p_q D^{\rm pr}_1)(x)\mathbf r(x_b)
+ +\mathbf r(x)(\mathbf j-p_q\mathbf h)(x_b)>0 .
+$$
+Convolve weight powers **before** testing. At $-2/3$ all 4845 degree-58 lists pass strictly unsplit; at $-1$ the numbers passing with one, two or three leaves by midpoint bisection are $4638,198,9$. Interpolate in $p_q$. Below $-1$ no finite load works by the tail. Hence $\delta_D=\delta_N$; for any finite load the field passes NEC/WEC/DEC but not SEC from finite onset inclusive and fails all four below it.
+
+**Size of the field requirement.** For perspective, minimize $\delta_N$ over this hull and nonempty unshifted field lists of §6.3, with one vector prescription per list. There is no residual or coupling constraint, no fixed Euler count and no restriction on separate gravitational compensation. These are fractions of $\beta$, **not percentages**:
+
+| List class | Minimum | Unique shape and ratio $p_q$ | Controlling point |
+|:--|:--|:--|:--|
+| $-18$ | $8481195135888357/24800000000000000$ | 615, $9/31$ | waist |
+| $+12$ | $156869317169759487/242187500000000000$ | 821, $-6/31$ | waist |
+| scalars alone | $8538734011822152152/22692580995753387$ | 821, $-1$ | end limit |
+
+Here is a [rational certificate](positive-coupling.review17.md#4-transfers-contacts-and-the-667-distinction). For a proposed minimum $d_{\min}$ form $3(\mathbf j-p_q\mathbf h)-4d_{\min}\mathbf r$. At the two vector ratios and $x=0$ all 495 coefficients in the weights are positive except the winning pure power, zero. For $-18$ all are positive at $p_q=-1$ with the same proposed minimum. For $+12$ use the waist down to $-1/3$ (all positive there), then $.05$ from $-1/3$ to $-1$ (all positive at both ends). Affinity covers the Euler-weighted means; only pure vectors reach the respective vector ratios. For the scalar row divide by $\mathsf z^2$ before evaluating at one; again only the winning coefficient vanishes. For attainment negate the test polynomial at the winning shape and divide by $x\mathsf z$ for vectors or $\mathsf z^3$ for scalars. At actual degree all remaining controls are strictly positive without subdivision. Thus the scalar load works globally although no finite point maximizes its objective.
+
+The scalar minimum is sensitive to the assignment. Put $p_q=-1+\epsilon_q$, $\epsilon_q\downarrow0$, $\Phi=3(\mathbf j-p_q\mathbf h)/(4\mathbf r)$ and denote the scalar minimum by $\Phi_0$. On 821 Taylor division at $\mathsf z=0$ gives
+$$
+ \Phi=\Phi_0-a_z\mathsf z-b_z\epsilon_q/\mathsf z+O(\mathsf z^2+\epsilon_q),\quad
+ a_z=\frac{8680032973014105681380}{1611173250698490477},\qquad
+ b_z=\frac{645193037388352}{35512646315733}.
+$$
+The strict scalar gap away from this end and a trial at $\mathsf z=\sqrt{\epsilon_q}$ force the maximum into the tail. Multiplying the derivative by $\mathsf z^2$ gives $-a_z\mathsf z^2+b_z\epsilon_q+O(\mathsf z^3+\epsilon_q\mathsf z^2)$, strictly decreasing there by analyticity after pole removal. Thus $\mathsf z=\sqrt{b_z\epsilon_q/a_z}+O(\epsilon_q)$ and the hull minimum is $\Phi_0-2\sqrt{a_z b_z\epsilon_q}+O(\epsilon_q)$. Indeed test every shape at this same 821 maximizer, taking its value for $d_{\min}$ and dividing by $\mathsf z^2$. Since $\epsilon_q/\mathsf z\to0$, the 494 strict coefficient gaps persist and the pure 821 coefficient stays zero. This is a one-sided limit, not a continuous change of occupation in a fixed list.
 
 On the disjoint varying family use $0,.60$ instead, dividing $\mathbf h,\mathbf y,\mathbf j$ by $u$ before taking brackets, leaving $\mathbf c$ unchanged. The ratios with numerators $[\mathbf h,\mathbf y],[\mathbf h,\mathbf j]$ now bound deficits in units $u,uB$ respectively. They are also the minima over the free box split of the maximum deficit at these two points, since equalizing the opposite-slope deficits attains their weighted mean **for each tensor separately**. For reproduction in $2000u/37$, the denominator has degree 23 and is positive by unsplit controls. For the two degree-26 numerators subtract respectively $2.1433460348,4.2870891628$ times that denominator and apply §4.4 at degree 30, depth 14 (15 leaves each). Evaluation at $.058652982448,.056394980405$ respectively bounds the infima above by the same decimals plus $10^{-10}$ ([independent contact brackets](../../logs/20261231T010002Z.md#optimizing-contact)). These are scaled two-probe bounds, not whole-profile optima or a uniform unscaled loss as $u\to0$.
+
+**What persists under constrained perturbations?** Fix one strict unloaded background on a finite row or in the interior of either 667 segment, and the same potential extension and coefficients as in §6.2. Test radiation algebraically **after** solving that system, not as a new dynamical source. Use the threshold formulas with suprema over all proper times, without assuming reflection. The opposite signs of $h_Q$ and the strict two-probe sum deficit at the split $\Delta=1/8$ persist at the same two finite times by continuity. Thus no constant split permits a matched repair there either. This does not preserve the field threshold itself.
+
+At either end let $s_e$ increase outwards in rate units from a late entry, $t_e=e^{-s_e}$, $\bar H=d\log a/ds_e$, $\bar U=U/c^2$, $\bar N=N/c^2=(d\varphi/ds_e)^2$. The remaining barred curvatures are unchanged by reflection. Here $g_H=(1-2B)/u>9/4$ by the endpoint bounds (equivalently $2B+9u/4<1$). The metric pair has exponents $-3/2\pm i\sqrt{g_H-9/4}$. Underdamped attraction itself is familiar [27, (54)–(57); 30, §IV (19)–(21), flat barotropic case]. The issue is whether its oscillation survives the field assignment.
+
+For clarity, the following end coordinates are local to **one end**. Diagonalize the five-variable linearization over $\mathbb C$, pairing conjugate coordinates. The repeated $-2$ is semisimple by §6.2. The only possible quadratic resonance is slow scalar squared into a $-2$ mode. It is absent: the curvature equation contains $\bar U$ as a factor, the slow eigenvector has zero metric components and $V_{,\varphi\varphi\varphi}=0$ at the end. Indeed the endpoint field displacement is odd in $h_{\rm end}$ and the potential even there by §6.2. Remove a nonresonant monomial of coefficient $a_{\rm mon}$ in component $k$ by adding that monomial times $-a_{\rm mon}/(\sum\lambda_i-\lambda_k)$ to the coordinate, where the sum counts its input exponents. Do this at degrees two then three; cubic sums have real part at most $-3$. In the resulting variables $y'=L_e y+R_e(y)$ with $R_e=O(|y|^4)$, primes in $s_e$. For $3/4<b_e<1$, the §6.2 estimate applied also to the variational equation gives $|y|\le C_e|y(0)|e^{-b_e s_e}$, $\|\partial_{y(0)}y\|\le C_e e^{-b_e s_e}$. Consequently
+$$
+ y_\infty=y(0)+\int_0^\infty e^{-L_e s_e}R_e(y(s_e))\,ds_e
+$$
+is $C^1$ with derivative identity at zero: the inverse linear flow costs at most $O(e^{2s_e})$ against $O(e^{-4b_e s_e})$ even after differentiation. These are independent local coordinates. The integral tail componentwise gives $y=e^{L_e s_e}y_\infty+O(t_e^{4b_e})$, hence $y=O(t_e)$ and then remainder $O(t_e^4)$, also under the time derivatives used below by the smooth equation. Positive curvature at entry is open; finite-time flow transports this description through the constrained middle. We do **not** prescribe the two ends independently.
+
+The exact backgrounds have zero conjugate amplitude ($\bar H-1,\bar U=O(t_e^2)$) and nonzero slow scalar amplitude at both ends. The latter stays nonzero nearby. Vanishing of the former costs two real conditions at one end. With nonzero amplitude, $\bar Y=\bar H'-\bar U$ has a nonzero sinusoid of order $t_e^{3/2}$ since differentiation multiplies the metric amplitude by its nonzero exponent. From (4)
+$$
+ u h_Q=(-2+4B\bar X)\bar Y-\bar N,\qquad
+ n_a=-(2g_H p_q+4)\bar Y+o(t_e^{3/2}).
+$$
+Neither $\bar N=O(t_e^2)$ nor $J_a=\bar U^2=O(t_e^4)$ controls negative lobes at this order. **Every finite transfer fails field NEC** if even one end oscillates, except at $p_q=-2/g_H$. At that ratio exactly
+$$
+ n_a=\frac{2[\bar N-2(\bar X-1)\bar Y]}{1-2B}.
+$$
+The positive leading scalar square of order $t_e^2$ dominates the product $O(t_e^3)$ at both ends. Also $2d_a-n_a\to6$. Thus some finite load gives field DEC: the remaining interval is compact with $J_a>0$. This exceptional repair holds throughout a sufficiently small constrained neighborhood, unlike the exact shapes' general scalar repair.
+
+On a nonoscillatory end write $\varphi-\varphi_e=A_s t_e+D_s t_e^2+O(t_e^3)$, $A_s\ne0$. The two scalar coefficients can vary independently there since no resonant quadratic was introduced. Also $\bar U=U_2 t_e^2(1+O(t_e^2))$, $U_2>0$ by integrating $\bar U'=-2\bar H\bar U$. Write $Y_{e,j}=[t_e^j]\bar Y$. For $j=2,3$, $\bar X'=2\bar H\bar Y$ gives $[t_e^j]\bar W=(1-4/j)Y_{e,j}$ and $[t_e^j]h_Q=[8+2j(j+1)(1-4/j)]Y_{e,j}$. Thus (4) gives
+$$
+ Y_{e,2}=-\frac{A_s^2}{2u(g_H-2)},\qquad Y_{e,3}=-\frac{2A_sD_s}{ug_H},\qquad
+ n_a=-4(1+p_q)Y_{e,2}t_e^2+\frac{8A_sD_s}{ug_H}t_e^3+O(t_e^4).
+$$
+A finite field DEC load exists on this tail exactly for $p_q>-1$, or $p_q=-1$ with $A_sD_s\ge0$: at double cancellation radiation controls the quartic remainder. Exact profiles have $D_s=0$ by odd inversion. Either sign occurs arbitrarily close at one end. For a global load both ends must pass their respective tests; the compact middle then costs only a finite amount. No equality of NEC and DEC thresholds for perturbed data is inferred.
+
+In particular for fixed $A_sD_s<0$ put $b_s=-8A_sD_s/(ug_H)$ and $q_s=-4Y_{e,2}$. As $p_q=-1+\epsilon_q$ approaches $-1$ from above, the one-end NEC and DEC costs in units of $\beta$ are both
+$$
+ \frac{3b_s^2}{16 q_s U_2^2\epsilon_q}+O(1).
+$$
+Indeed $-n_a/J_a=(b_s/t_e-q_s\epsilon_q/t_e^2)/U_2^2+O(1)$ uniformly by affinity. The quadratic in $1/t_e$ peaks at $t_e=2q_s\epsilon_q/b_s$; the pressure test costs only a bounded amount. This is not a two-end estimate.
+
+The exception is not restricted to arbitrary real assignments. On 667 at ten, $18.84<g_H<19.80$ by §6.7. Thus $+12$ lists miss it ($-p_q\ge6/31$). In $-18$ units set $A_{\rm list}=n_s+3n_M-18n_v$ counting Diracs as two Majoranas. Equality requires $A_{\rm list}>0$, $u=A_{\rm list}/(2E_{\rm list}+20A_{\rm list})$. With $E_{\rm list}\le89$ a vector is necessary by the ratios and only one fits. Any Majorana then gives $A_{\rm list}\le6$; without one, at most 26 scalars give ratio at most $8/88$. Thus the least Euler weight is 89 (27 scalars and one vector, $u=9/358$). Counting a Dirac as one species, five species with a vector give at most six box units, below $.1E_{\rm list}$; five Diracs and one vector achieve the exception at $u=2/79$. Both rates are strict interior points. The respective compensations $\alpha-a_q$ are $-17.9,-23.7$ in §6.3 units. Neither is an uncompensated list or a state construction.
+
+**Return to the unloaded exact profiles.** The remaining moment and floor comparisons use $C_r=0$.
 
 **Which multiplier?** The gravity side of this particular assignment has
 $$
@@ -1006,10 +1108,10 @@ with $x$ derivatives (the chain rule contributes $3\ddot x/\dot x$, the prefacto
 **Fix ten instead of imposing the matter zero.** Keep the Maxwell assignment initially. Put $B=10u$ on 667 and write $A_{10},B_{10}$ for the intercept and slope of $P_N$ on this ray. The [weak admissible rates](../../logs/20261230T090002Z.md#a03l13--rate-interval) are exactly
 $$
  u_{\rm lo}=-A_{10}(0)/B_{10}(0)=608435491691322500/24210138101454250911,\qquad
- u_{\rm lo}\le u\le u_{\rm hi}=-A_{10}(\xi)/B_{10}(\xi),
- \quad .80180<\xi<.80181 .
+ u_{\rm lo}\le u\le u_{\rm hi}=-A_{10}(x_{10})/B_{10}(x_{10}),
+ \quad .80180<x_{10}<.80181 .
 $$
-Here $\xi$ is the unique stationary point of $-A_{10}/B_{10}$ on the last quarter. For replication:
+Here $x_{10}$ is the unique stationary point of $-A_{10}/B_{10}$ on the last quarter. For replication:
 
 * $A_{10}(0)<0<B_{10}(0)$ and all 57 controls after division of the lower-contact polynomial by $x$ are positive. At $.025742$ the first three quarters pass strictly. On the last quarter all 58 controls of $B_{10}$ are negative; the stationary numerator as in step 3 now has degree **98**, 21 negative then 78 positive controls and signs $-,+$ at the bracket ends. At $.02574166506898$ strict bisection gives 20 leaves; at $.02574166506899$ evaluation at $.8018077$ is negative. These enclose $u_{\rm hi}$; affinity proves the segment and the contacts exclude its exterior.
 * At $.025,.026$ both $P_F-q^2/500$ and $P_\rho-\mathsf z P_N$ pass unsplit. On the upper contact bracket at both enclosing rates the same $M''$ and scalar compatibility tests give 56 and 64 positive controls respectively. Thus DEC and the floor retain both endpoints, the scalar only the lower one, **opposite** to §6.5's one-unit interval. The central normal product exceeds $2.065$ and using $B\ge.25$ in the derivative tests gives $D_1>1.29,D_2>3.94$.
@@ -1083,7 +1185,9 @@ The original equations in [Fischetti–Hartle–Hu](https://doi.org/10.1103/Phys
 
 [Correctness 13](positive-coupling.review13.md#8-standalone-independent-calculation) and [physics 14](positive-coupling.review14.md#7-self-contained-independent-calculation) concern v8 `be56af70e3856b158054116a3579d439e9fe5b2e0f1d7e493212eb14eed4db5a`. The [public path history](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?path=research/papers/positive-coupling.md) gives the subsequent manuscript snapshots after `1a361122` in order: v4–v8 at `1e9312c8`, `adfb82e9`, `eab1c140`, `47f542b5`, `9865df7e`. Their existence does not restore the development history. The new [contact, mode and weight arguments](../../logs/20261231T000002Z.md#contact-and-assignment-findings) and [assignment comparisons](../../logs/20261231T010002Z.md#rechecking-the-incoming-coupling-evidence) are analytical, including computer-assisted bounds; earlier reviews do not cover this revision.
 
-[Correctness 15](positive-coupling.review15.md) and [physics 16](positive-coupling.review16.md) concern [v9](https://github.com/benbromhead/alcubierre_metric/blob/44bd26099894b88a2b0318a426ccbf10363cf4ce/research/papers/positive-coupling.md) `8434816b555f46919ac970d08affb7be584c73cbbfadc0950b8c9b1f542e477a`. The [contact correction, transfer and weight comparisons](../../logs/20261231T150003Z.md#current-objections-and-rechecks), [constrained analysis](../../logs/20261231T160003Z.md#L133-L145) and [hull transfer gap](../../logs/20270101T060003Z.md#L69-L94) inform this revision. These arguments are analytical or rational checks, not additions to the receipts. No prior report reviews v10.
+[Correctness 15](positive-coupling.review15.md) and [physics 16](positive-coupling.review16.md) concern [v9](https://github.com/benbromhead/alcubierre_metric/blob/44bd26099894b88a2b0318a426ccbf10363cf4ce/research/papers/positive-coupling.md) `8434816b555f46919ac970d08affb7be584c73cbbfadc0950b8c9b1f542e477a`. See the [contact correction and weight comparisons](../../logs/20261231T150003Z.md#current-objections-and-rechecks), [constrained analysis](../../logs/20261231T160003Z.md#L133-L145) and [hull transfer gap](../../logs/20270101T060003Z.md#L69-L94).
+
+[Correctness 17](positive-coupling.review17.md) and [physics 18](positive-coupling.review18.md) apply to [v10](https://github.com/benbromhead/alcubierre_metric/blob/782528a42855c2e7e72e91f0e4a707d64f8c51e2/research/papers/positive-coupling.md) `171bab2beec67e8cee81f162ae972f486b553e09facddf90727e769f9f8b0cd5`, not v11. Their independent calculations concern the exact law. The [de Sitter countertest and mixed-shape comparisons](../../logs/20270101T070003Z.md#current-objections-and-actions), [end-mode analysis](../../logs/20270101T080003Z.md#field-repair-on-a-perturbed-end) and [one-end cost](../../logs/20270101T090003Z.md#L142) delimit §6.6. These arguments are analytical or rational checks, not additions to the receipts. The submission hold and missing evidence above remain.
 
 ## Appendix A. The static mirror
 
@@ -1137,10 +1241,10 @@ The ratios denote slice multipliers, not division by off-diagonal entries. The n
 
 ### A.2. The null line in the static chart
 
-Let $\eta(s)=\int_0^s dv/b(v)$. With $y=e^\omega$ and $(\xi,\zeta)=(y\cos\eta,y\sin\eta)$, direct differentiation gives
+Let $\eta(s)=\int_0^s dv/b(v)$. With $y=e^\omega$ and $(\xi_A,\zeta_A)=(y\cos\eta,y\sin\eta)$, direct differentiation gives
 
 $$
-g_s=\frac{b^2}{y^2}(-d\tau^2+d\xi^2+d\zeta^2+dz^2).
+g_s=\frac{b^2}{y^2}(-d\tau^2+d\xi_A^2+d\zeta_A^2+dz^2).
 $$
 
 This is a smooth conformal representation on the whole chart, mapping to the open spatial sector $|\eta|<L/2$. Take
@@ -1149,7 +1253,7 @@ $$
 \tau=\tan\eta(s),\qquad \omega=-\log\cos\eta(s),\qquad z=0.
 $$
 
-Its image is the straight Minkowski null segment $\xi=1$, $\zeta=\tau$, $z=0$. Any future-directed timelike competitor would map to a Minkowski timelike curve between null-separated points, impossible by integrating the strict spatial speed bound. The affine parameter after conformal rescaling satisfies
+Its image is the straight Minkowski null segment $\xi_A=1$, $\zeta_A=\tau$, $z=0$. Any future-directed timelike competitor would map to a Minkowski timelike curve between null-separated points, impossible by integrating the strict spatial speed bound. The affine parameter after conformal rescaling satisfies
 
 $$
 d\ell=(b/y)^2 d\tau=b^2 d\eta=b\,ds.
@@ -1157,7 +1261,7 @@ $$
 
 It ranges over $\mathbb R$ and $k^s=1/b$. Thus $G_{kk}=-2Y/b^2$, giving exactly the absolutely convergent negative integral (13) with $b,s$ in place of $a,t$. This proves Theorem 2.
 
-The sector is not globally hyperbolic. For instance, in the flat coordinates the causal diamond between $(\tau,\xi,\zeta,z)=(-2,1,0,0)$ and $(2,1,0,0)$ contains $(0,1/n,0,0)$ for every positive integer $n$, with no convergent subsequence in the sector. No boundary condition at an anti-de Sitter boundary is part of the matter law.
+The sector is not globally hyperbolic. For instance, in the flat coordinates the causal diamond between $(\tau,\xi_A,\zeta_A,z)=(-2,1,0,0)$ and $(2,1,0,0)$ contains $(0,1/n,0,0)$ for every positive integer $n$, with no convergent subsequence in the sector. No boundary condition at an anti-de Sitter boundary is part of the matter law.
 
 The chart is also incomplete: at $s=0,z=0$ the null fiber geodesic $\tau=y$ reaches the Poincaré horizon $y=\infty$ in affine length proportional to $\int_1^\infty dy/y^2$. This is distinct from the missing $y=0$ boundary in the diamond example.
 
@@ -1175,7 +1279,7 @@ For an arbitrary affine geodesic the fiber path in parameter $d\sigma=d\ell/b^2$
 
 For the general line estimate of §6.6 take a fixed $\kappa_b=(\alpha-a_q)/3\ne0$, $f_g=1-\kappa_b R$, and a smooth positive weight on $(0,\infty)$. The slope interval there is necessary as well as sufficient for **universal nonpositivity** under the stated line bounds, with no Schouten restriction or residual sign. The following [external comparison](../../logs/20261231T150003Z.md#sharp-weights-when-the-multiplier-is-curvature) is analytical.
 
-In null coordinates $(\xi,\zeta,X_b,Y_b)$ on all of Minkowski space take $g=\Omega^2(-2d\xi\,d\zeta+dX_b^2+dY_b^2)$. Choose $B_b(\xi)>0$ constant off a compact interval, with values entirely in an interval where the bracket in §6.6 is positive, and nonconstant inside. Put
+In coordinates $(\xi_b,\zeta_b,X_b,Y_b)$ on all of Minkowski space take $g=\Omega^2(-2d\xi_b\,d\zeta_b+dX_b^2+dY_b^2)$. Choose $B_b(\xi_b)>0$ constant off a compact interval, with values entirely in an interval where the bracket in §6.6 is positive, and nonconstant inside. Put
 $$
  P_b=\sqrt{B_b\omega_g(B_b)},\quad A_b=(B_b-1)P_b^2/(6\kappa_b),\qquad
  \Omega=P_b(1+A_b\psi_b(X_b)).
@@ -1184,20 +1288,26 @@ Require $\psi_b(0)=\psi_b'(0)=0$, $\psi_b''(0)=1$ (transverse derivatives only h
 $$
  \psi_b''(X_b)=\frac{e^{-k_b^2 X_b^2}-m_b^{-1}e^{-k_b^2 X_b^2/m_b^2}}{1-m_b^{-1}} .
 $$
-For $m_b>1$ the second Gaussian is at least the first, so $-1/(m_b-1)\le\psi_b''\le1$. Its half-line integral vanishes and its absolute first moment is finite, so $\|\psi_b\|_\infty=O(k_b^{-2})$ for fixed $m_b$. Choose $m_b$ large compared with $\sup B_b$, then $k_b$ large. The metric has Minkowski cones, hence global hyperbolicity and achronality of the axis $\zeta=X_b=Y_b=0$. Every geodesic continues: its covariant momentum has affine derivative equal to its constant signed squared speed times $\partial_i\log\Omega$, bounded in these coordinates. The bounded inverse metric then bounds velocities on finite intervals. Thus [14, Theorem 1] applies.
+Take $k_b>0$, $m_b>1$. The **unweighted** wider exponential dominates the narrower, and both are at most one. Thus $-1/(m_b-1)\le\psi_b''\le1$; the weighted wide term itself is only $1/m_b$ at zero. Scaling gives zero half-line integral of $\psi_b''$. For $X_b\ge0$ the primitive is $-\int_0^\infty\min(X_b,v_b)\psi_b''(v_b)\,dv_b$, so by evenness
+$$
+ \|\psi_b\|_\infty\le\frac{1+m_b}{2k_b^2(1-1/m_b)} .
+$$
+First choose $m_b$ so $(\sup B_b-1)/(m_b-1)<1$. At denominator one the multiplier is bounded below by the minimum of $1,\inf B_b,1-(\sup B_b-1)/(m_b-1)$, strictly positive. Now choose $k_b$ large: $A_b\psi_b$ is uniformly small, preserving positive floors for both $\Omega$ and $f_g$. The metric has Minkowski cones, hence global hyperbolicity and achronality of the axis $\zeta_b=X_b=Y_b=0$. Every geodesic continues: its covariant momentum has affine derivative equal to its constant signed squared speed times $\partial_i\log\Omega$, bounded in these coordinates. The bounded inverse metric then bounds velocities on finite intervals. Thus this smooth time-oriented spacetime is $C^0$-inextendible by [14, Theorem 1].
 
-On the axis $d\ell=P_b^2d\xi$. Direct conformal contraction gives $R_{kk}=-2P_b''/P_b$ with **affine** primes (the original null contraction gains $P_b^{-4}$; compare [29, (3.1)]). Consequently $\int P_b^2R_{kk}=2\int(P_b')^2$ in affine measure. This attains the upper estimate, giving a positive weighted integral whenever the bracket is positive on the excursion. All line derivatives vanish outside the compact transition. At either endpoint power the same construction gives equality. This is an assigned sum, not a state; compare [2, (2)–(3), (37)–(42)] for the additional anomalous term and a localized perturbative transverse profile.
+On the axis $d\ell=P_b^2d\xi_b$. Direct conformal contraction gives $R_{kk}=-2P_b''/P_b$ with **affine** primes (the original null contraction gains $P_b^{-4}$; compare [29, (3.1)]). Consequently $\int P_b^2R_{kk}=2\int(P_b')^2$ in affine measure. This attains the upper estimate, giving a positive weighted integral whenever the bracket is positive on the excursion. All line derivatives vanish outside the compact transition. At either endpoint power the same construction gives equality. This is an assigned sum, not a state; compare [2, (2)–(3), (37)–(42)] for the additional anomalous term and a localized perturbative transverse profile.
 
-**Why a good contraction on the line is not a residual hypothesis.** For a concrete variant take $0<\gamma_b<1$, $\kappa_b>0$, $P_b=B_b^{\gamma_b}$, $\psi_b=(1-\cos(k_b X_b))/k_b^2$, $B_b=1-\epsilon b_0(\xi)$ with $b_0$ a nonnegative smooth bump having a nondegenerate maximum at zero. Set $\alpha=-6\gamma_b\kappa_b$, $\beta=3(1+2\gamma_b)\kappa_b$, $a_q=-\beta$. For small $\epsilon>0$ the preceding completeness and floor arguments still apply. On the axis the mixed Ricci tensor is $R/6$ times the identity plus $R/3$ times the transverse $X_b$ projector and a null $d\xi^2$ part with one index raised. Its square thus contributes $(R/3)R_{kk}$, so $H^{(3)}_{kk}=-RR_{kk}/3$. Using (1) and $R=(1-B_b)/\kappa_b$ there gives
+For this general excursion $P_b$ varies since $1-\tau_g\ne0$. Thus $\int G_{kk}\,d\ell=-2\int(P_b'/P_b)^2d\ell<0$, and the inverse-weight identity of §6.6 gives $\int\mathcal M_{kk}/B_b\,d\ell<0$. Both tensors fail NEC, WEC, DEC and SEC. The four global tests for each of $S_{\rm cl},T^Q,Q_q,T^Q-Q_q$ separately are left **unknown** here. The following variant has additional structure.
+
+**Why a good contraction on the line is not a residual hypothesis.** For a concrete variant take $0<\gamma_b<1$, $\kappa_b>0$, $P_b=B_b^{\gamma_b}$, $\psi_b=(1-\cos(k_b X_b))/k_b^2$, $B_b=1-\epsilon b_0(\xi_b)$ with $b_0$ a nonnegative smooth bump having a nondegenerate maximum at zero. Set $\alpha=-6\gamma_b\kappa_b$, $\beta=3(1+2\gamma_b)\kappa_b$, $a_q=-\beta$. For small $\epsilon>0$ the preceding completeness and floor arguments still apply. On the axis the mixed Ricci tensor is $R/6$ times the identity plus $R/3$ times the transverse $X_b$ projector and a null $d\xi_b^2$ part with one index raised. Its square thus contributes $(R/3)R_{kk}$, so $H^{(3)}_{kk}=-RR_{kk}/3$. Using (1) and $R=(1-B_b)/\kappa_b$ there gives
 $$
  S_{{\rm cl},kk}=B_bR_{kk}+2\gamma_b B_b''
  =2\gamma_b(1-\gamma_b)(B_b')^2/B_b,\qquad Q_{q,kk}=-(1+2\gamma_b)B_b'' .
 $$
-The field integrates to zero, the assigned sum positively, the total negatively by $-2\int(P_b'/P_b)^2d\ell$. But at $\xi=0$ put $z_b^*=1-\cos(k_b X_b)$. To first order $\Omega-1=(B_b-1)(\gamma_b+z_b^*/(6\kappa_b k_b^2))$ and $R=-(B_b-1)(1-z_b^*)/\kappa_b$. Only $-2\Omega_{,\xi\xi}$ and $\alpha R_{,\xi\xi}/3$ contribute to the residual null component at this order. Thus
+The field integrates to zero, the assigned sum positively, the total negatively by $-2\int(P_b'/P_b)^2d\ell$. But at $\xi_b=0$ put $z_b^*=1-\cos(k_b X_b)$. To first order $\Omega-1=(B_b-1)(\gamma_b+z_b^*/(6\kappa_b k_b^2))$ and $R=-(B_b-1)(1-z_b^*)/\kappa_b$. Only $-2\partial_{\xi_b}^2\Omega$ and $\alpha\partial_{\xi_b}^2R/3$ contribute to the residual null component at this order. Thus
 $$
- S_{{\rm cl},\xi\xi}=-(2\gamma_b+1/(3\kappa_b k_b^2))z_b^* B_{b,\xi\xi}+O(\epsilon^2 z_b^*).
+ S_{{\rm cl},\xi_b\xi_b}=-(2\gamma_b+1/(3\kappa_b k_b^2))z_b^* \partial_{\xi_b}^2 B_b+O(\epsilon^2 z_b^*).
 $$
-The extra factor follows by differentiating the smooth remainder in $z_b^*$ (odd transverse derivatives pair) and using exact vanishing at the axis at this maximum. Since $B_{b,\xi\xi}>0$ is first order, **no open tube** obeys residual NEC. The rank restriction also fails where the null and transverse terms coexist. Globally the residual, total, model, assigned field, sum and nonzero compensation each fail all four pointwise tests: use this transverse failure, the total and model negative integrals, the sign change of $B_b''$, the negative inverse-weighted sum and the difference of total and sum, respectively. This comparison concerns neither a global matter realization nor a small-and-slow FRW witness.
+The extra factor follows by differentiating the smooth remainder in $z_b^*$ (odd transverse derivatives pair) and using exact vanishing at the axis at this maximum. Since $\partial_{\xi_b}^2 B_b>0$ is first order, **no open tube** obeys residual NEC. The rank restriction also fails where the null and transverse terms coexist. Globally the residual, total, model, assigned field, sum and nonzero compensation each fail all four pointwise tests: use this transverse failure, the total and model negative integrals, the sign change of $B_b''$, the negative inverse-weighted sum and the difference of total and sum, respectively. This comparison concerns neither a global matter realization nor a small-and-slow FRW witness.
 
 ## References
 
@@ -1230,3 +1340,4 @@ The extra factor follows by differentiating the smooth remainder in $z_b^*$ (odd
 27. J. F. Koksma and T. Prokopec, [Effect of the Trace Anomaly on the Cosmological Constant](https://arxiv.org/pdf/0803.4000v2), arXiv:0803.4000v2, pp. 3, 6, 13–14.
 28. W. Cesar e Silva, N. R. Bertini and I. L. Shapiro, [Low-energy limit in the anomaly-induced action and the semiclassical cosmological bounce](https://arxiv.org/pdf/2608.09720v1), arXiv:2608.09720v1, pp. 9–12.
 29. Á. Folkestad and S. Hernández-Cuenca, [Conformal Rigidity from Focusing](https://arxiv.org/pdf/2106.09037v1), arXiv:2106.09037v1, (3.1).
+30. J. F. Koksma, [Dynamics driven by the Trace Anomaly in FLRW Universes](https://arxiv.org/html/0911.2997v1#S4.E19), arXiv:0911.2997v1, §§II, IV, (3), (7)–(9), (19)–(21).

@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Coupling and radiation](logs/20270101T220003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A03h.25–26, A03l.41, A03o.4–8 (waist probes, residual optimum and positive-coupling bracket); CouplingMathXI A03o.9 (quarter-point condition) and R12v11M1; CouplingPhysicsXI A03k.11 (perturbed onset) and A03l.42 (Gaussian signs). CouplingAuthorXI integrated v11, not the earlier searches, proofs or transfer results.
+
 **[FRW bounds and finite resolution](logs/20270101T210003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08a.18q, A01l.5, A07m.5, A07k.7b, A15.13f, A15.17ao–aq and P07f.19ac. SynthesisCorrectX A08a.24k and off-domain clarification; SynthesisPhysicsX A03h.22–24, A15.13e, A15.17ar and A08a.34p.1 comparison. Both caught the symbol reuse. SynthesisAuthorX integrated v10; earlier results keep their original credit.
 
 **[Open-bounce species tests and sharper bounds](logs/20270101T200003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A15.17ak–al, A08a.18p and P07f.19ab. BouncePhysicsX A15.17am; BounceMathX and BouncePhysicsX independently A15.17an (all species counts). BounceAuthorX integrated the v10 revision, not the origin of the earlier covariance results.
