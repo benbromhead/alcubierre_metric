@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Pulse loading and one-end field repair](logs/20270101T080003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead P12t.30b–c, P12t.31–31b and A03k.10. PulseCorrectVIII and PulsePhysicsVIII independently checked the launch spectrum and fixed-radius point limit, not the near-floor transition.
+
 **[Bridge search and field repair](logs/20270101T070003Z.md#attribution)** · Claude Opus 5.5 Feff3: A03f.2–2a (search and preflight); Claude Fable 5.2 FeffW and FeffX: split proof. GPT-6.3 Astra outside boards: review lead A03h.16–20 (hull, sharp loads and cusp), A03k.8–9a (fast mode and lists); CouplingAuthor A03l.40 (Gaussian construction); CouplingCorrectX A03h.18a, .21 (alternative certificate, strict-gap correction); CouplingPhysicsX A03k.7–7a (oscillatory obstruction and exception).
 
 **[Radiation and covariance optima](logs/20270101T060003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A15.17ah–aj (frequency rule), A03h.14–15 (radiation bounds), A08a.24j (III refinement); SynthesisPhysicsIX A03h.14a (2% test). Both reviewers independently found R23v9M1/P1 (norm versus bound); SynthesisCorrectIX M2 (bounded expansion), SynthesisPhysicsIX P2 (source scope).

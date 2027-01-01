@@ -8,7 +8,7 @@ Analytically, every joint tuple requires $\mu<7.2\times10^{-8}$ and on-point mag
 
 For a fixed smooth operational-time average in $119.5<T<120.5$ within radius $0.1$ of the receiver, the on-minus-off difference is $O(\epsilon\mu^4)$. This order is sharp, but averaging can erase the setting difference without erasing polarity. For a window equal to $T+\sin(20\pi T)$ over both packets, one spatial probability measure cancelling along drifts tending to zero needs outer radius at least $0.05$. Equality requires exactly a boundary-sphere law with uniform longitudinal projection, not necessarily spherical symmetry. For one prescribed $0<\mu<7.2\times10^{-8}$ the minimum instead lies in $(0.0249978,0.024998)$. Only a forward point mass attains it; smooth densities approach it. A new reading at that point at the on packet center cannot return to the receiver by time 120. These refinements are analytical, not formal theorem outputs.
 
-At $\mu=5\times10^{-13}$ the separate bounds give a point magnitude between $3.43\times10^{-42}$ and $1.92\times10^{-41}$. At an operational mark a pulse duration of $3\times10^{17}$ Planck times gives a packet radius of 15 Planck lengths. The listed amplitude and central derivative tests pass at 1%, but uniform relative tests fail at the edges. The specified selector already shows the setting at the receiver by time 11, before the shift begins at 100. The Einstein-frame exterior has infinite integrated energy and the specified causally complete metric continuation loses null convergence. The earlier probe value is neither a detector output nor a passenger arrival.
+At $\mu=5\times10^{-13}$ the separate bounds give a point magnitude between $3.43\times10^{-42}$ and $1.92\times10^{-41}$. At an operational mark a pulse duration of $3\times10^{17}$ Planck times gives a packet radius of 15 Planck lengths. The listed amplitude and central derivative tests pass at 1%, but a separate test of intrinsic field-space curvature at the inverse packet radius fails. A spatial plane alone requires more than 28.94 Planck lengths. For the separate loadings, $6\times10^{34}$ Planck times suffice for both sampled planes and the original tests together. Uniform relative tests still fail at the edges. The specified selector already shows the setting at the receiver by time 11, before the shift begins at 100. The Einstein-frame exterior has infinite integrated energy and the specified causally complete metric continuation loses null convergence. The earlier probe value is neither a detector output nor a passenger arrival.
 
 ## 1. Statement and conventions
 
@@ -46,6 +46,8 @@ Use $(-+++)$, $R^k{}_{ij\iota}=\partial_j\Gamma^k_{i\iota}-\partial_\iota\Gamma^
 | $K,O,\theta,\omega$ | normal deformation, frame rotation, $\operatorname{tr}K$ and $\log\Omega$ |
 | $\mathcal H,\mathcal P,T_E,\mathcal B_E$ | full target matrix, kinetic pullback, Einstein-frame kinetic stress and specified Einstein residual |
 | $L,\ell_P,M_*,\mathscr L,\zeta,E_\psi$ | chart length unit, Planck length, reduced Planck mass, $L/\ell_P$, dimensionless tolerance and launch probe energy |
+| $v_{\rm h},v_{\rm h,x},D_{\rm h}$ | unsigned launch speed at the forward half-radius point, its axial derivative and the material time entry there |
+| $\mathcal K_{ij},\Xi_{ij}$ | sectional curvature of the material coordinate plane in the full dimensionless target and its absolute canonical test at inverse launch radius (§5.5) |
 
 A `Pulse` is a smooth nondecreasing $I$ equal to 0 for $t\le100$ and 1 for $t\ge101$, and a smooth $f$ on the real line valued in $[0,1]$ on nonnegative radii, equal to 1 for $0\le r\le17$ and 0 from 18. No monotonicity of $f$ is required. Put
 
@@ -538,7 +540,7 @@ For outward bounds use $1.7677<10^{22}\epsilon<1.7678$ in (20a), $e>2.718$, $e^{
 
 ### 5.5. Joint amplitude and derivative test
 
-Use the $j$-normal frame at launch, where $\Omega=1$, and physical coordinates $t_{\rm phys}=Lt$, $x_{\rm phys}=Lx$. At $A$ the dimensionless probe velocity has magnitude $\epsilon/(eL)$, and the second spatial derivative of that velocity has magnitude $2\epsilon/(e\rho^2L^3)$ by the Taylor expansion of (3). The local canonical field increment is $M_*\sqrt F$ times a probe increment. For the nonzero central velocity the relative test is
+Use the $j$-normal frame at launch, where $\Omega=1$, and physical coordinates $t_{\rm phys}=Lt$, $x_{\rm phys}=Lx$. At $A$ the physical time derivative of the dimensionless probe has magnitude $\epsilon/(eL)$, and the second spatial derivative of that velocity has magnitude $2\epsilon/(e\rho^2L^3)$ by the Taylor expansion of (3). The local canonical field increment is $M_*\sqrt F$ times a probe increment. For the nonzero central velocity the relative test is
 $$
 \ell_P^2\frac{|\partial_{x_{\rm phys}}^2\partial_{t_{\rm phys}}\psi|}
 {|\partial_{t_{\rm phys}}\psi|}=\frac{2}{(\rho\mathscr L)^2}.
@@ -555,7 +557,7 @@ $$
 $$
 The linear null term matters even when the quadratic density is tiny. For $\zeta=0.01$ the relative test alone needs $\mathscr L>1.96\times10^{12}$ for any joint witness and $>6.28\times10^{13}$ for the recipe; the explicit small drift above needs $\mathscr L\ge\sqrt{200}/(5\times10^{-17})$. At fixed witness all listed tests can hold together by rescaling $L$. At fixed $L$ decreasing $\mu$ can spoil resolution. The selector's outer taper is only $L/(190+\sqrt{190^2-1})$ wide.
 
-**One scale for all tests.** With $\mu=5\times10^{-13}$ and $\mathscr L=3\times10^{17}$, $\rho\mathscr L=15$ and the central ratio is $2/225<0.01$ for both (20a) and (20b). The off normal curvature is below $6\times10^{-41}$ throughout the slab and the two operational samples below $1.3\times10^{-48}$ in magnitude. The two absolute launch derivatives in (21) are below $2.2\times10^{-40}$ and $2\times10^{-42}$ for (20a), or $1.23\times10^{-23}$ and $1.10\times10^{-25}$ for (20b), in the indicated Planck units. The operational point gap is $150000$ Planck times. The radius $\rho/4$ in (10a) corresponds to $3.75$ Planck lengths in the local operational space-time coordinates with $c_{\rm light}=1$. Holding central resolution fixed as $\mu\downarrow0$ requires $\mathscr L$ at least of order $1/\mu$. None of this supplies a response mechanism.
+**One scale for (21).** With $\mu=5\times10^{-13}$ and $\mathscr L=3\times10^{17}$, $\rho\mathscr L=15$ and the central ratio is $2/225<0.01$ for both (20a) and (20b). The off normal curvature is below $6\times10^{-41}$ throughout the slab and the two operational samples below $1.3\times10^{-48}$ in magnitude. The two absolute launch derivatives in (21) are below $2.2\times10^{-40}$ and $2\times10^{-42}$ for (20a), or $1.23\times10^{-23}$ and $1.10\times10^{-25}$ for (20b), in the indicated Planck units. The operational point gap is $150000$ Planck times. The radius $\rho/4$ in (10a) corresponds to $3.75$ Planck lengths in the local operational space-time coordinates with $c_{\rm light}=1$. Holding central resolution fixed as $\mu\downarrow0$ requires $\mathscr L$ at least of order $1/\mu$. None of this supplies a response mechanism.
 
 **Launch energy of the probe alone [24, §2; 25].** At launch $F=\Omega=1$ and the probe has zero spatial gradient. Its normal density is $M_*^2\epsilon^2v(d_A)^2/(2L^2)$. Integrate against $4\pi L^3\rho^3 u^2du$ with $u=d_A/\rho$ to obtain
 
@@ -566,6 +568,55 @@ $$
 $$
 
 At the same scale for (20b) the ceiling is below $4.23\times10^{-44}$; midpoint sums with 1024 and 4096 equal cells give about $7.17\times10^{-45}$ in Planck energy units. This is not extra total energy: (11) subtracts the same probe square from the material block at launch. Nor is it a conserved charge, a particle count or a detection threshold.
+
+**Curvature of the kinetic law [36, §§3, 7; 37; 38].** Positive eigenvalues and small spacetime curvature need not make the target nearly flat. Evaluate $\mathcal H$ at the common launch value over $A+(\rho/2)e_1$, where $\chi=\psi=0$. Use the material coordinate directions $t,x,y,z$ at **fixed auxiliary fields**, not the tangent vectors of the loaded graph. In (7) the selector vanishes in a neighborhood because the seed vanishes for $|y|<10$. The two probes agree with $U$ there before loading and the shifts vanish. Thus (11) locally gives
+$$
+H=F\big[a^2\operatorname{diag}(3,1,1,1)-\epsilon^2dU^2\big].
+$$
+The constant-auxiliary slices are totally geodesic here: block diagonality and independence of $H$ from both auxiliary coordinates give zero auxiliary Christoffel components for two material indices. Consequently the following intrinsic calculation in $H$ gives the corresponding sectional curvatures of the full six-dimensional target.
+
+At launch $U$ and all purely spatial derivatives vanish; $U_{tt}=\Delta U=0$. By (3),
+$$
+U_t=v_{\rm h}=e^{-4/3},\qquad U_{tx}=v_{\rm h,x}=-16v_{\rm h}/(9\rho),
+\qquad H_{tt}=D_{\rm h}=3a^2-\epsilon^2v_{\rm h}^2>0 .
+$$
+The other mixed second derivatives vanish. Write $\Gamma^H_{ij}$ for the material connection vector and commas for partial derivatives. With §1 signs the sectional numerator for distinct $i,j$ (no summation) is
+$$
+H_{ij,ij}-\tfrac12(H_{ii,jj}+H_{jj,ii})
++H(\Gamma^H_{ij},\Gamma^H_{ij})-H(\Gamma^H_{ii},\Gamma^H_{jj}).
+$$
+For $t,x$ the derivative terms sum to $\epsilon^2v_{\rm h,x}^2-3a^4$: the $U_t U_{txx}$ terms cancel and $F''(0)=6a^2$. Since $F'(0)=2a$, in the material basis
+$$
+\Gamma^H_{tx}=(-\epsilon^2v_{\rm h}v_{\rm h,x}/D_{\rm h},a,0,0),\quad
+\Gamma^H_{tt}=(a,0,0,0),\quad
+\Gamma^H_{xx}=\Gamma^H_{yy}=\Gamma^H_{zz}=(-a^3/D_{\rm h},0,0,0).
+$$
+The connection terms therefore add $\epsilon^4v_{\rm h}^2v_{\rm h,x}^2/D_{\rm h}+2a^4$. For $y,z$ the derivative terms and $\Gamma^H_{yz}$ vanish, leaving $-a^6/D_{\rm h}$. Dividing by the respective squared areas $a^2D_{\rm h}$ and $a^4$ gives
+$$
+\mathcal K_{tx}=\frac{3\epsilon^2v_{\rm h,x}^2}{D_{\rm h}^2}-\frac{a^2}{D_{\rm h}},
+\qquad
+\mathcal K_{yz}=-\frac{a^2}{D_{\rm h}} .
+\tag{21a}
+$$
+
+The kinetic metric in physical field units is $M_*^2\mathcal H$, so its sectional curvature is $\mathcal K_{ij}/M_*^2$ in inverse mass squared. Choose the inverse physical launch radius $1/(\rho L)$ as a momentum scale. The **additional** dimensionless test, not part of (21), is
+$$
+\Xi_{ij}=\frac{|\mathcal K_{ij}|}{M_*^2(\rho L)^2}
+=\frac{8\pi|\mathcal K_{ij}|}{(\rho\mathscr L)^2}\le\zeta .
+\tag{21b}
+$$
+Even tuning the positive term in $\mathcal K_{tx}$ cannot remove the spatial obstruction: $|\mathcal K_{yz}|>1/3$ for every nonzero loading here. Testing both planes at 1% necessarily requires $\rho\mathscr L>\sqrt{800\pi/3}\simeq28.94405$, irrespective of $h$. This is not a sufficient radius for the mixed plane.
+
+For $\rho=5\times10^{-17}$ the first four columns of values below are rounded samples at $\mathscr L=3\times10^{17}$. The last column gives a sufficient replacement scale for (21) **and both** tests (21b) at 1%.
+
+| Law | $\mathcal K_{tx}$ | $\mathcal K_{yz}$ | $\Xi_{tx}$ | $\Xi_{yz}$ | Sufficient $\mathscr L$ |
+|---|---:|---:|---:|---:|---:|
+| (20a) | $0.581675$ | $-0.333333$ | $0.064974$ | $0.037234$ | $8\times10^{17}$ |
+| (20b) | $2.92804\times10^{33}$ | $-0.333334$ | $3.27065\times10^{32}$ | $0.037234$ | $6\times10^{34}$ |
+
+Indeed $0.26359<v_{\rm h}<0.26360$ by the exponential series through degree ten with the tail bound in §5.4. Substituting in (21a) gives $|\mathcal K_{yz}|<0.334$ for both and $|\mathcal K_{tx}|<0.583,\,2.94\times10^{33}$ respectively. The replacement radii are $40$ and $3\times10^{18}$ Planck lengths, so the larger test is below $0.0092$ and $0.0083$ respectively. Every ratio in (21) decreases with $\mathscr L$; $6\times10^{34}$ works for either law. The launch energy instead grows linearly with $\mathscr L$ at fixed tuple. For (20b) its ceiling at this larger scale is below $8.46\times10^{-27}$ Planck energies.
+
+At fixed $a,\epsilon$ in either sufficient family, $D_{\rm h}$ is constant and the first term of (21a) grows as $\rho^{-2}$. Thus as $\mu\downarrow0$, keeping (21b) on these planes requires $\mathscr L$ of order at least $\rho^{-2}$, not merely the $\rho^{-1}$ central resolution scale. These are two invariant plane samples at one target point, not an all-plane or whole-target bound, a scattering calculation, a derived cutoff or a test of quantum consistency.
 
 **Two edge failures [14, §2; 15].** For a uniform pointwise relative test assign no ratio at zeros. Even approaching the packet edge from inside, with $u=1-d_A^2/\rho^2\downarrow0$ along a diameter, $v''/v=(u')^2/u^4-2(u')^2/u^3+u''/u^2$ diverges (primes here differentiate in $d_A$). Thus neither setting survives this stronger requirement at any finite $L$.
 
@@ -791,11 +842,11 @@ $$
 
 strict throughout unless $\mathbf y=\mathsf R e_1$. Since $\mathfrak f'$ decreases there, (29) is at least (28), strictly greater away from that tip. It is the **normalized** slopes that compare: the two distance drops need not be equal. Below $\mathsf R_\mu$ every contrast is negative. At equality all are negative except the zero at the forward tip, forcing the stated point mass by nonnegativity. For every larger allowed bound choose a forward point strictly between contact and the lesser of that bound and $0.024998$. Its contrast is positive, while the center's is negative. Small smooth unit bumps about these points retain the signs and fit strictly inside the bound. Mixing as above proves the smooth infimum. The aperture may depend on $\mu$, unlike the single probability in (26).
 
-**Causal return [31, §4].** At the forward contact the on packet center occurs at $120-\mu+\mathsf R_\mu$. The shift has ended everywhere, so a new local result from that event needs at least another $\mathsf R_\mu$ to reach $B$ in either metric. The earliest null return is $120-\mu+2\mathsf R_\mu>120$. At the example drift, bisection of (28) gives $\mathsf R_\mu\simeq0.02499788958$, about $7.50\times10^{15}$ operational Planck lengths at the scale of §5.5, not the $3.75$ of (10a). For stable evaluation, multiply (28) by $(120+\mathsf R)(120+\mathsf R-\mu)$ and use the sine addition formulas. With $\vartheta_0=\mathsf k(\mathsf R-\mu/2)$ and $\vartheta_1=\mathsf k\mu/2$ the result is
+**Causal return [31, §4].** At the forward contact the on packet center occurs at $120-\mu+\mathsf R_\mu$. The shift has ended everywhere, so a new local result from that event needs at least another $\mathsf R_\mu$ to reach $B$ in either metric. The earliest null return is $120-\mu+2\mathsf R_\mu>120$. At the example drift, bisection of (28) gives $\mathsf R_\mu\simeq0.02499788958$, about $7.50\times10^{15}$ operational Planck lengths at $\mathscr L=3\times10^{17}$, not the $3.75$ of (10a). For stable evaluation, multiply (28) by $(120+\mathsf R)(120+\mathsf R-\mu)$ and use the sine addition formulas. With $\vartheta_0=\mathsf k(\mathsf R-\mu/2)$ and $\vartheta_1=\mathsf k\mu/2$ the result is
 $\mathsf k(120+\mathsf R-\mu/2)\cos\vartheta_0\operatorname{sinc}(\vartheta_1)-\sin\vartheta_0\cos\vartheta_1$.
 The decimal illustrates the proved bracket.
 
-This delay is not confined to the singular minimizer. Every cancelling probability within radius $0.024998$ must give positive mass to $d_->120.0249$ by (29). There $\|\mathbf y\|>0.0249$ and $d_+>120.0249-\mu$, so even a null return from the local on packet center takes until after $120.0498-\mu$. This bounds collection of **new** local readings, not precomputation from known data. A spatial average is not a detector or an earlier readout at its nominal center.
+This delay is not confined to the singular minimizer. Every cancelling probability within radius $0.024998$ must give positive mass to $d_->120.0249$ by (29). There $\|\mathbf y\|>0.0249$ and $d_+>120.0249-\mu$, so even a null return from the local on packet center takes until after $120.0498-\mu$. The radius restriction matters [35, §2; 36, §4]: a rear axial point $\mathbf y=-0.0255e_1$ and the center have opposite contrasts by (29)'s secant identity and the derivative signs, yet their on-center null returns both occur at $120-\mu$ (zero travel at the center). This bounds collection of **new** local readings in the stated small aperture, not precomputation from known data. A spatial average is not a detector or an earlier readout at its nominal center.
 
 ## 6. Formal scope and reproducibility
 
@@ -812,12 +863,14 @@ The locator map uses the numbered lines of [6]. The root is `Mission.positive_re
 
 The earlier [8, Challenge 266–310, Main 1842–1960] proves comparison independently but assumes `Inputs` and positive magnitudes for its mission part. The definitions from `Pulse` through `Loaded` agree modulo comments and whitespace. Its example of changing an arbitrary extension without changing the slab is not nonuniqueness on the slab. Its illustrative parameters are not the positivity witness. In [6] `PulseRoot.wave` constructs the cutoff wave, `complete` supplies the inputs, and `realized` chooses one small drift, trims the fields and fixes the pair before `positive_realized` invokes the conditional lemma. `PulseJoint.μ` (Main 4242–72) is a cap, not the final drift. `compact_inputs` (6520ff.) preserves slab germs, not a specified exterior profile in its conclusion. The general mixed bound is not re-exported by this root. Neither receipt certifies (10a), the early selector formula, (15)–(29) including numerical loadings, launch energy, clock reweighting, spatial cancellation and return limits, the sharp-order or upper bounds, the rider, metric extensions or a detector.
 
-| Project / root | Ordered evidence: attempt → plain receipt | SHA-256: frozen challenge, then submitted Main |
+| Project / root | Reported attempts [37] → exported plain receipt [8, 6] | SHA-256: frozen challenge, then submitted Main |
 |---|---|---|
 | `intrinsic-causal-mission` / `Mission.one` | 195 check error, 196 proved → 162 | `c02b3df80d7a41e55ea305e21cd23e7db7016d3e231bcd81bd5d20acd9f780a0`<br>`c2758a1f5813f5a7699038a3bce609daead784bb5ebfe5f960586756ad3bc22c` |
 | `positive-pulse-realization` / `Mission.positive_realized` | 208 proved → 177 | `8e6c30a2d229137e1b44aac159ca3d49a923ee7a1f81a3c417f38978f2407679`<br>`95b9f521d5d4aa88d3844cb137115a874fda5c8eae1c6b3cda4d51d6d79f1a66` |
 
-**Evidence boundary.** The attempt order is reported history [9, 10], not established by the exported receipts. The error at 195 belongs to a check, not a rejected submission or comparator verdict; 196 was the submission. Each exported plain receipt records accepted, exit 0, `nanoda` and `lean-default`. The corresponding `comparator.json` compares `Challenge` against `Main` for that root only, allowing `propext`, `Classical.choice`, `Quot.sound`. The `sorry` in a challenge is a specification hole, not its proof. Both toolchains are Lean `v4.35.0`. The two manifests have identical package records for Mathlib and eight transitive dependencies.
+**Internal attempt history.** The v1 reports [9, lines 120–123; 10, lines 95–100] give outcomes, not operation types [35, §4; 36, §6]. The 31 December 2026 internal reconciliation [37, lines 209–219] reports the following attempt records for **12 December 2026 UTC**: 195 at 07:18:23.223 was a check with one error, not a rejected submission or comparator verdict; 196 at 07:19:19.921 and 208 at 08:48:04.821 were lemma submissions recorded as proved, preceding verifications 162 and 177 respectively. These are reported attempt times, not comparator times. The hash given there for the lesson at 195 is not a hash of the failed source. Neither exported receipt lists attempts or independently establishes these labels.
+
+**Public verification records.** Each exported plain receipt records accepted, exit 0, `nanoda` and `lean-default`. The corresponding `comparator.json` compares `Challenge` against `Main` for that root only, allowing `propext`, `Classical.choice`, `Quot.sound`. The `sorry` in a challenge is a specification hole, not its proof. Both toolchains are Lean `v4.35.0`. The two manifests have identical package records for Mathlib and eight transitive dependencies.
 
 **Manifest warning [11, 32, 34].** Both Lake files request Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Both manifests give that resolved `rev` but `inputRev` is `v4.35.0`. The public Mathlib tag and both reported export heads agree with the commit. In Lean 4.35.0, Lake's `validateManifest` compares the request with **`inputRev`**, not `rev`; `materializeDeps` calls it before applying overrides. The different strings thus suffice to trigger the git-revision warning even with identical resolutions. This explains the warning mechanism, not which dependency trees or cached objects the original comparators used. Both receipts report matching build sidecars and run-file configurations, not a historical inventory of imported files.
 
@@ -841,6 +894,9 @@ The earlier [8, Challenge 266–310, Main 1842–1960] proves comparison indepen
 | [R21 v6](https://github.com/benbromhead/alcubierre_metric/blob/d0988fe5a26e1124ba2783f45167aae438bcd5f2/research/papers/positive-pulse-realization.md) | `0e823e30e2a19ec1fe6e65b4c645314400e27ff1da97424baa06f92625fe40e1` |
 | Correctness [30] | `0ff66c083e32e0073ff4ae0eeb1d1b160005298d0154a7b0d5ab687aa336f808` |
 | Physical relevance [31] | `e2cffd2d07691ebec89265da9f6f3d4f694f7ced841338953f2a07bf54eba409` |
+| [R21 v7](https://github.com/benbromhead/alcubierre_metric/blob/bb2b9a669f047d98537fd69a1c664a0b3a091d0c/research/papers/positive-pulse-realization.md) | `f0b4004bce5d8b263eaab5f76d43bbfc816131315fac63223362c9008599b4c2` |
+| Correctness [35] | `698235a55dcb67dc7db339da1a07a5cdafb9b9f35531b1b96e324fa89e4e7e39` |
+| Physical relevance [36] | `8c1c6f60af3d6176290628a61fe16376a10f21df5065e2853e8ede66933a3662` |
 
 Both v1 reports requested revision. V2 separated launch, response and rider, added the axial and sufficient curvature bounds, and distinguished slab matter from continued metrics. Its reports [13, 14] accepted the scoped claims but retained the release hold. V3 incorporated the aperture and common loading estimates, including the selector taper not assessed by the v2 physics report [15]. On v3, [16] requested a projection qualifier and [17] a substantive prior-art revision. Both separately examined the weighted estimate and independent loadings in [18], not then in the manuscript. Their checks do not cover the full later sharpenings [19, 20] or constitute peer review of this revision.
 
@@ -850,7 +906,11 @@ The [v5 commit](https://github.com/benbromhead/alcubierre_metric/commit/87deb285
 
 The [v6 commit](https://github.com/benbromhead/alcubierre_metric/commit/d0988fe5a26e1124ba2783f45167aae438bcd5f2) added reports 9 and 10 [30, 31] with the revision; its [immediate parent](https://github.com/benbromhead/alcubierre_metric/blob/9865df7e8861ef06a5f0b32b9e6d41a6251be8c8/research/papers/positive-pulse-realization.md) still carries v5. The public comparison [33] records matching v6 and all ten report hashes. At the [v6 proof snapshot](https://github.com/benbromhead/alcubierre_metric/tree/d0988fe5a26e1124ba2783f45167aae438bcd5f2/research/proofs) both public checksum lists and receipt maps agree with the respective seven local input hashes. The v6 reports include independent frame reductions [30, §5; 31, §7]. They supported the fixed-aperture result and separately examined the one-drift argument, not then part of v6. They disagreed on the signs of the active distances. V7 follows [30, §1] in (5a), correcting the interpretation in [31, §1] without altering either report. It adds the component estimate in §5.5 and the one-drift proof and return constraint in §5.9. Neither root changes.
 
-**Submission remains on hold.** Public static inputs through v6 are not independent replay. The failed check's full source, historical build and checker logs and dependency checkouts are internal-only or unavailable, not replayable from these exports. No new proof job or publication of this candidate is claimed. Require public byte and history checks through the release candidate, separate correctness and physical-relevance assessments with independent calculations on the same revised digest including the sign correction, and a separately authorized clean replay of both exact roots recording dependency checkouts, overrides, checker versions, configurations, logs, exit records and warning reconciliation. **Human QFT-on-curved-spacetime specialist review of the exact candidate before submission**, a dated decision and disposition of objections remain required.
+The [v7 commit](https://github.com/benbromhead/alcubierre_metric/commit/bb2b9a669f047d98537fd69a1c664a0b3a091d0c) contains reports 11 and 12 [35, 36]; its [immediate parent](https://github.com/benbromhead/alcubierre_metric/blob/44bd26099894b88a2b0318a426ccbf10363cf4ce/research/papers/positive-pulse-realization.md) has v6. The reports' public checks ended at v6. The later comparison [38] covers v7, its pair and parent. Public bytes at v7 match all twelve report hashes above. In the [v7 proof exports](https://github.com/benbromhead/alcubierre_metric/tree/bb2b9a669f047d98537fd69a1c664a0b3a091d0c/research/proofs), all seven inputs per project match both checksum and receipt maps, the two receipt hashes are unchanged, and all nine resolved revisions match public commit metadata. The path record [39] gives seven manuscript revisions; each immediate parent from v2 through v7 carries the preceding manuscript digest.
+
+Both v7 agent reports independently support (5a) and the restricted return bound, include coordinate reductions [35, §5; 36, §7] and question the attribution of attempt types. V8 separates that history from receipt evidence, makes the return restriction explicit and adds the analytical target tests (21a–b) from [36–38]. Neither root changes.
+
+**Submission remains on hold.** Public static inputs through v7 are not independent replay. The failed check's source and full diagnostic, historical build and checker logs, actual dependency checkouts, overrides and caches are internal-only or unavailable, not replayable from these exports. No new proof job or publication of this candidate is claimed. Require public byte and history checks through the release candidate, separate correctness and physical-relevance assessments with independent calculations on the same revised digest including the target tests, and a separately authorized clean replay of both exact roots recording dependency checkouts, overrides, checker versions, configurations, logs, exit records and warning reconciliation. A clean run cannot by itself identify historical imports. **Human QFT-on-curved-spacetime specialist review of the exact candidate before submission**, including the physical status of (21b), a dated decision and disposition of objections remain required.
 
 ## References
 
@@ -888,3 +948,8 @@ The [v6 commit](https://github.com/benbromhead/alcubierre_metric/commit/d0988fe5
 32. [One prescribed drift](../../logs/20261231T010002Z.md#one-prescribed-drift), P12t.24g–h; [return and release evidence](../../logs/20261231T010002Z.md#receiver-findings-and-handoff), P12t.24i; [overshoot signs](../../logs/20261231T010002Z.md#rechecks-on-v6), P12t.27.
 33. [Public pulse history and preceding sign and contact checks](../../logs/20261231T020002Z.md#L77-L83); [manuscript path history](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?path=research/papers/positive-pulse-realization.md).
 34. [Lean 4.35.0 tag](https://api.github.com/repos/leanprover/lean4/git/ref/tags/v4.35.0), [Lake, `Resolve.lean` lines 566–581, 599–613](https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/lake/Lake/Load/Resolve.lean#L566-L613); [Mathlib 4.35.0 tag](https://api.github.com/repos/leanprover-community/mathlib4/git/ref/tags/v4.35.0).
+35. [Correctness report on v7](positive-pulse-realization.review11.md), §§1–2, 4–5: overshoots, return restriction, attempt evidence and [coordinate reduction](positive-pulse-realization.review11.md#5-independent-runnable-calculation).
+36. [Physical relevance report on v7](positive-pulse-realization.review12.md), §§1, 3–4, 6–7: target plane, return restriction, attempt evidence and [coordinate reduction](positive-pulse-realization.review12.md#7-independent-calculation).
+37. Internal record, 31 December 2026, 16:00:03 UTC: [target-space calculation](../../logs/20261231T160003Z.md#L100-L110), [operation evidence for the pulse](../../logs/20261231T160003Z.md#L209-L219) and [v7 decision](../../logs/20261231T160003Z.md#L232-L278).
+38. [Pulse rechecks, 31 December 2026, 17:00:03 UTC](../../logs/20261231T170003Z.md#L75-L90), public v7 and parent comparison, spatial and mixed target planes.
+39. [Public manuscript revisions and immediate parents through v7](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?sha=bb2b9a669f047d98537fd69a1c664a0b3a091d0c&path=research/papers/positive-pulse-realization.md).
