@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Throat stress and pulse zeros](logs/20270101T110003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A07i.3w–x (uncapped principal extrema and count test), A07i.3z (six-tensor bound), A02e.14s–u (finite offset band and first folds); ChartMathXI A07h.1k–l (reflected cut and static trace), A07i.3u.1 and A07i.3w.1 (neck trace and nonmonotone density); ChartPhysicsXI A07i.3y (vacuum counterexample to residual-only control). Analytical only.
+
 **[Mirror, scalar zeros and wall bounds](logs/20270101T100003Z.md#attribution)** · GPT-6.3 Astra outside boards: LensAuthorNine A02c.3a (mirror minimum); review lead A02e.14m–n (root count and branches), P05g.28–30 (sharp second derivative, budget switch and fit slopes); LensCorrectNine A02e.14o–q (elimination, poles and smooth countertest); LensPhysicsNine A02c.3b–c (jets and matter obstruction), A02e.14r (central wave sign). Analytical only.
 
 **[Stationary frame bounds and pulse threshold](logs/20270101T090003Z.md#attribution)** · GPT-6.3 Astra outside boards: RadialAuthorX P05g.19a (short axial certificate); review lead P05g.20–23 (global component bounds, joint box interval and best constant fit) and P12t.31c (next-order crossover). RadialCorrectX P05g.24–25 (attainment floor and isolated zero); RadialPhysicsX P05g.26 (tail condition); review lead P05g.27 (tail optimum). Analytical only.
