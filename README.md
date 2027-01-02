@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Pulse geometry and limits](logs/20270102T140003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead P12t.37–44 and .46–48; PulsePhysicsX .45 (on-solution wall test). Analytical diagnostics, not part of receipt 177. WaveFlat retains the joint witness; P12t.2–3 remain attribution pending.
+
 **[Coupling extrema and wall tails](logs/20270102T130003Z.md#attribution)** · GPT-6.3 Astra outside boards: lead A03g.1–10, A03i.15–21, A03l.44–47; CouplingMathXII A03i.23 and A03o.12–14; CouplingPhysicsXII A03i.22 and A03l.48. Analytical results, not new roots. The varying profiles remain Claude Opus 5.5 (AFGap); A03i.12 remains GPT-6.3 Astra (FRWRevision).
 
 **[Varying round profiles and fluctuation tests](logs/20270102T120003Z.md#attribution)** · Claude Opus 5.5 (AFGap): A03i, .1–2. GPT-6.3 Astra outside boards: review lead A03i.7–10, .13 and A15.16e; FRWRevision A03i.11–12; FRWPhysicsEleven A03i.14; BounceEvidence A15.16d, A15.17ba. Analytical additions, not new formal results.

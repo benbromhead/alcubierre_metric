@@ -6,9 +6,9 @@ One positive six-scalar kinetic law admits two shift settings and both signs of 
 
 Analytically, every joint tuple requires $\mu<7.2\times10^{-8}$ and on-point magnitude below $5.05\times10^{-29}$ in these field units. The entrywise curvature budget requires $\mu<2.25\times10^{-9}$. With the specified selector extension and final trim, the common-bound recipe (12) limits the magnitude to below $4.72\times10^{-36}$ because of a derivative **outside** the slab. Separate bounds permit $h=10^{-22}$ and $\epsilon=10^{-5}$ for $0<\mu\le1.9\times10^{-12}$. At $\mu=5\times10^{-13}$ this gives a point magnitude between $3.43\times10^{-42}$ and $1.92\times10^{-41}$.
 
-For this drift, a pulse of $3\times10^{17}$ operational Planck times gives launch radius 15 Planck lengths. Both example laws pass the listed amplitude and central derivative tests at 1%, but fail an additional field-space curvature test at inverse launch radius. The exact maximum over target planes at each launch point is the larger of the absolute time–radial curvature and a tilted-plane magnitude. At $8\times10^{17}$ and $6\times10^{34}$ Planck times respectively the common and separate examples pass two sampled planes yet fail on another shell (about 3.65% and 2.37%). At $1.7\times10^{18}$ and $10^{35}$ respectively they pass on **every** target plane throughout the launch ball. This is not a whole-slab or quantum validity test. Uniform relative derivative tests still fail near the edges.
+For this drift, a pulse of $3\times10^{17}$ operational Planck times gives launch radius 15 Planck lengths. Both example laws pass the listed amplitude and central derivative tests at 1%, but fail an additional field-space curvature test at inverse launch radius. The maximum **absolute sectional curvature** over target planes at each point of the launch ball is the larger of the absolute time–radial curvature and a tilted-plane magnitude. At $8\times10^{17}$ and $6\times10^{34}$ Planck times respectively the common and separate examples pass two sampled planes yet fail on another shell (about 3.65% and 2.37%). At $1.7\times10^{18}$ and $10^{35}$ respectively they pass throughout the ball **at launch**, yet a spatial plane at its center gives about 19.46% and 17.89% at $t=\rho\sqrt{4/5}$. Increasing the durations to $8\times10^{18}$ and $4.4\times10^{35}$ suffices on every plane over the same ball for $|t|\le\rho$. This is not a whole-slab or quantum validity test. Uniform relative derivative tests still fail near the edges.
 
-Without a physical radius or target-curvature constraint the on-point supremum over joint laws at each drift has order $\mu^2$. Fixing the physical radius and imposing the 1% amplitude, central derivative and all-plane curvature tests instead gives sharp order $\mu^3$ for each fixed radius strictly above $\sqrt{800\pi/3}$ Planck lengths; at or below this floor no positive loading works. Both orders hold also for nonnegative normalized averages in a shrinking chart aperture of radius $\rho/4$. Tilted planes can further reduce the optimum if the radius approaches the floor.
+Without a physical radius or target-curvature constraint the on-point supremum over joint laws at each drift has order $\mu^2$. Imposing the 1% amplitude, central derivative and all-plane curvature tests gives sharp order $\mu^3$ at each fixed launch radius above $\sqrt{800\pi/3}$ Planck lengths; at or below this floor no positive loading works. The order holds for the launch and short-cylinder tests alike, but at radius 40 the limiting optimal $\epsilon/\rho$ falls from about $2.14\times10^{-6}$ to $2.58\times10^{-7}$. As the radius approaches the floor the cylinder optimum vanishes like the square root of the excess curvature budget. Its first relative correction changes sign if only $0\le t\le\rho$ is tested. The reading orders hold also for nonnegative normalized averages in a shrinking chart aperture of radius $\rho/4$.
 
 For a fixed smooth operational-time average in $119.5<T<120.5$ within radius $0.1$ of the receiver, the on-minus-off difference is $O(\epsilon\mu^4)$. This order is sharp, but averaging can erase the setting difference without erasing polarity. For a window equal to $T+\sin(20\pi T)$ over both packets, one spatial probability measure cancelling along drifts tending to zero needs outer radius at least $0.05$. Equality requires exactly a boundary-sphere law with uniform longitudinal projection, not necessarily spherical symmetry. For one prescribed $0<\mu<7.2\times10^{-8}$ the minimum instead lies in $(0.0249978,0.024998)$. Only a forward point mass attains it; smooth densities approach it. A new reading at that point at the on packet center cannot return to the receiver by time 120. These refinements are analytical, not formal theorem outputs.
 
@@ -57,6 +57,11 @@ Use $(-+++)$, $R^k{}_{ij\iota}=\partial_j\Gamma^k_{i\iota}-\partial_\iota\Gamma^
 | $D_{\rm L},b_{\rm L},c_{\rm L},d_{\rm L}$ | launch material time entry, spatial curvature magnitude, common normal curvature magnitude and mixed second fundamental form magnitude in (21c) |
 | $z_v,W_v,z_{\rm pk},W_{\rm pk},Z_v$ | reciprocal packet argument (§5.4), scaled launch gradient, its maximizing argument and maximum, and maximum of $vW_v$ |
 | $k_0,\lambda_{\rm K},\lambda_0,C_{\rm tilt},\nu_{\rm K},\vartheta_{\rm K}$ | limiting mixed-plane ratio at the floor, limiting scaled excess, crossover value, tilted correction, second-order budget coefficient and trial relative slope in (21g–h) |
+| $\theta_{\rm c},\mathbf r_{\rm c},\varsigma,\mathcal K_{\rm c}$ | packet-scaled time and offset from $A$, sign of the selected center time, maximum absolute sectional curvature on the tested cylinder |
+| $J_{\rm c},z_{\rm c},M_{\rm c},\theta_*,V_{\rm c}$ | scaled odd packet function, reciprocal argument, peak absolute second derivative, positive peak time and first derivative there |
+| $\mathbf l_{\rm c},\mathbf p_{\rm c},G_{\rm c},\alpha_{\rm g},B_{\rm c},\mathsf S_{\rm c}$ | angular vector, graph gradient, unscaled induced metric, normalizing factor, scaled Hessian and scaled shape matrix in (21i) |
+| $k_{\rm c},C_{\rm c},Q_{\rm c},b_{\rm c}$ | leading cylinder loading ratio, first correction magnitude, center gradient coefficient and its product with $k_{\rm c}^2$ |
+| $X_{\rm c},T_{\rm c}$ | normalized signed spatial and time eigenvalues at a center in (21m) |
 
 A `Pulse` is a smooth nondecreasing $I$ equal to 0 for $t\le100$ and 1 for $t\ge101$, and a smooth $f$ on the real line valued in $[0,1]$ on nonnegative radii, equal to 1 for $0\le r\le17$ and 0 from 18. No monotonicity of $f$ is required. Put
 
@@ -736,7 +741,113 @@ $$
 $$
 To see this, try $k_{\rm L}/k_0=1+\vartheta_{\rm K}\rho$ with fixed real slope. The maximum of $d_{\rm L}^2-b_{\rm L}$ is $1/3+(4\vartheta_{\rm K}/3)\rho+O(\rho^2)$ since the denominator changes only at second order and the leading positive term peaks at $2/3$. The maximum of the second left side of (21e), **divided by $\rho$**, is $\lambda_0+(2\vartheta_{\rm K}\lambda_0+C_{\rm tilt})\rho+o(\rho)$. In fact the leading term peaks uniquely at $z_v=3/2$, where $v^2=e^{-3}$. On the compact radius-fraction interval both expansions are uniform before taking maxima. Maximizers converge to the unique leading maximizer in each case; comparing the perturbed values there and at their own maximizers gives the stated first-order corrections. Every slope below the smaller threshold is feasible eventually; every slope above it fails. Larger ratios cannot restore feasibility, since both left sides of (21e) increase weakly and the first right side decreases as $k_{\rm L}$ increases while $D_{\rm L}>0$. This squeezes the supremum. At $\nu_{\rm K}=0$ the tilted slope is $-a/9$, not the positive mixed slope. Equality of slopes does not decide higher-order contact.
 
-These bounds apply only on the **launch ball at time zero**. The scale $1/(\rho L)$ and the tolerance are choices, not a derived cutoff or a bound on every wave number of a smooth compact packet. For comparison, [45, (1), (22)–(23)] uses a plus scalar kinetic term and the same curvature derivative order; the four-scalar amplitude pairs curvature components with momentum invariants for massless external particles. It does not give a 1% criterion on this time-dependent gravitational background. We compute no scattering amplitude or quantum consistency bound.
+The all-plane bounds (21d–h) test the **launch ball at time zero**. Both the scale $1/(\rho L)$ and the tolerance are choices, not a derived cutoff or a bound on every wave number of a smooth compact packet. For comparison, [45, pp. 2–3, (20)–(23)] uses a plus scalar kinetic term and the same curvature derivative order. With massless particles and linearly realized gauge symmetry, the four-scalar amplitude pairs two curvature components with different momentum invariants. It does not give a 1% criterion on this time-dependent gravitational background. We compute no scattering amplitude or quantum consistency bound.
+
+**The first packet time [47, §2; 48, §3; 49, 50].** Keep (21) and the **fixed inverse launch radius** in (21b), but require every target plane at the loaded values over $d_A\le\rho$ for $|t|\le\rho$, or just $0\le t\le\rho$. Denote the maximum absolute sectional curvature on the chosen cylinder by $\mathcal K_{\rm c}$; the test is $\mathcal K_{\rm c}\le\mathscr B$. It is the same for all four sign choices. Indeed $|y|+|t|\le2\rho<10$, so the flat uniqueness argument above gives $q=0$ and both unsigned probes equal to (8) on a neighborhood, even to the past. Thus the selector still splits off and the auxiliary graph applies. This does not follow just from knowing the metric at time zero.
+
+Put $\theta_{\rm c}=t/\rho$, $\mathbf r_{\rm c}=(\mathbf x-A)/\rho$, $J_{\rm c}(u)=uE(1-u^2)$. Use brackets for uniform probability on the unit sphere, with direction $\mathbf n_{\rm sph}$; inside them evaluate $J_{\rm c}$ and its derivatives at $\theta_{\rm c}+\mathbf n_{\rm sph}\cdot\mathbf r_{\rm c}$. By the uniform polar cosine in (8), $U=\rho\langle J_{\rm c}\rangle$. Use Euclidean base coordinates $(\sqrt3 at,a(\mathbf x-A),\psi)$ before graph subtraction. With $\mathrm{Id}$ the five-dimensional identity set
+$$
+\begin{aligned}
+\mathbf l_{\rm c}&=(1/\sqrt3,\mathbf n_{\rm sph},0),&
+\mathbf p_{\rm c}&=(\epsilon/a)\langle J_{\rm c}'\mathbf l_{\rm c}\rangle,\\
+G_{\rm c}&=\mathrm{Id}-\mathbf p_{\rm c}\mathbf p_{\rm c}^{\top},&
+\alpha_{\rm g}^2&=1-|\mathbf p_{\rm c}|^2,\quad \alpha_{\rm g}>0,\\
+B_{\rm c}&=3\langle J_{\rm c}''\mathbf l_{\rm c}\mathbf l_{\rm c}^{\top}\rangle,\\
+\mathsf S_{\rm c}&=\alpha_{\rm g}^{-1}\left[
+ (1-a\rho\theta_{\rm c})G_{\rm c}^{-1/2} B_{\rm c} G_{\rm c}^{-1/2}
+ +a\rho\langle J_{\rm c}'\rangle\mathrm{Id}\right].
+\end{aligned}\tag{21i}
+$$
+The actual principal coefficients are the eigenvalues of $-k_{\rm L}\mathsf S_{\rm c}/(3a^2)$. Indeed $\epsilon U$ has gradient $\mathbf p_{\rm c}$ and Hessian $k_{\rm L}B_{\rm c}/(3a^2)$ in these axes. Positivity gives $G_{\rm c}>0$. The flat normal is $(\mathbf p_{\rm c},1)/\alpha_{\rm g}$; multiply it by $\Omega$ and use tangent frame $\Omega G_{\rm c}^{-1/2}$ for the conformal metric. The flat Hessian then contributes with factor $-\Omega/\alpha_{\rm g}$. The normal derivative of $-\log\Omega$ is $\epsilon\langle J_{\rm c}'\rangle/(3a\alpha_{\rm g})$, subtracted on the diagonal. As at launch, subtract each pair product from $-1/3$ and include zero for the selector.
+
+At $\mathbf x=A$ the angular moments give three equal spatial principal coefficients
+$$
+-\frac{k_{\rm L}}{3a^2}
+\frac{(1-a\rho\theta_{\rm c})J_{\rm c}''(\theta_{\rm c})+a\rho J_{\rm c}'(\theta_{\rm c})}
+{\sqrt{1-\epsilon^2 J_{\rm c}'(\theta_{\rm c})^2/(3a^2)}} .
+\tag{21j}
+$$
+For $\theta_{\rm c}=\sqrt{4/5}$ the derivatives are $J_{\rm c}''=42\sqrt{500}\,e^{-5}>6.3$ and $J_{\rm c}'=-39e^{-5}$. The numerator of the fraction exceeds 6. Any spatial pair there therefore gives $|\mathcal K|>1/3+4k_{\rm L}^2/a^4$. All three launch passes fail already at this **future** event.
+
+| Law at $\rho=5\times10^{-17}$ | Launch pass $\mathscr L$ | Center $8\pi\lvert\mathcal K\rvert/P_{\rm L}^2$ (rounded) | Increased $\mathscr L$ | Upper bound for $8\pi\mathcal K_{\rm c}/P_{\rm L}^2$ there |
+|---|---:|---:|---:|---:|
+| (20a) | $1.7\times10^{18}$ | $0.19462$ | $8\times10^{18}$ | $0.0091$ |
+| (20b) | $10^{35}$ | $0.17891$ | $4.4\times10^{35}$ | $0.0095$ |
+| Rebuilt $k_{\rm L}=10^{-6}$ | $8\times10^{17}$ | $0.07512$ | $2.4\times10^{18}$ | $0.0086$ |
+
+The center entries are **samples**, not maxima. The simpler lower bound just proved gives ratios above $0.175,0.160,0.068$ respectively at $P_{\rm L}=85,5\times10^{18},40$. To reproduce the sufficient column, let $M_{\rm c}=\max|J_{\rm c}''|$. For $0<u<1$, $z_{\rm c}=(1-u^2)^{-1}$ gives
+$$
+J_{\rm c}''(u)=W_v(z_{\rm c})(2z_{\rm c}^2-6z_{\rm c}+1).
+$$
+Its stationary polynomial $-4z_{\rm c}^4+32z_{\rm c}^3-64z_{\rm c}^2+36z_{\rm c}-3$ changes sign in each of $(0,0.5),(0.5,1),(1.83780,1.83781),(5.2936002,5.2936003)$. Thus all roots are simple and just the last two enter. The first admissible magnitude is below $2.38$; the last gives $6.4107<M_{\rm c}<6.411$ at $\theta_*\simeq0.900607$, with $V_{\rm c}=J_{\rm c}'(\theta_*)\simeq-0.223337$. End values vanish; oddness gives the opposite extremum. For the brackets use endpoint bounds on each factor and the exponential series through degree 32 with twice term 33 for the upper tail allowance on $[0,5.294]$. The same procedure at $z_0$ of §5.4 gives $\max|J_{\rm c}'|=M_v<0.553$.
+
+Now $3\langle\mathbf l_{\rm c}\mathbf l_{\rm c}^{\top}\rangle=\operatorname{diag}(1,1,1,1,0)$. Hence $\|B_{\rm c}\|_{\rm op}\le M_{\rm c}$ by testing quadratic forms, and $|\mathbf p_{\rm c}|\le0.553\epsilon/(\sqrt3 a)$ by Cauchy–Schwarz. Since $G_{\rm c}\ge\alpha_{\rm g}^2\mathrm{Id}$, whenever $\alpha_0=\sqrt{1-0.553^2\epsilon^2/(3a^2)}>0$,
+$$
+\mathcal K_{\rm c}\le\frac13+
+\left(\frac{(1+a\rho)k_{\rm L}M_{\rm c}}{3a^2\alpha_0^3}
++\frac{0.553\epsilon}{3a\alpha_0}\right)^2 .
+\tag{21k}
+$$
+Use $1+a\rho<1.000001$, the exact loadings and the preceding bounds on $\pi$ at the increased radii $400,2.2\times10^{19},120$. This proves sufficiency on the **two-sided** cylinder; (21) only improves. No least duration or control beyond this cylinder follows from the table.
+
+**Optimal loading on the cylinders [49–52].** Take the same supremum over joint tuples as in (21f) with the stronger curvature test. Allow $0<\delta_{\rm K}\le\delta_{\max}$ for any fixed finite $\delta_{\max}$. At or below zero even launch fails. Uniformly as $\rho\downarrow0$,
+$$
+\sup k_{\rm L}=k_{\rm c}(1+O(\rho)),\qquad
+k_{\rm c}=\frac{3a^2\sqrt{\delta_{\rm K}}}{M_{\rm c}} .
+\tag{21l}
+$$
+Indeed (21e) first bounds $k_{\rm L}$ uniformly. Then $\alpha_0=1+O(\rho^2)$, and (21j) at $\theta_*$ and (21k) squeeze $\mathcal K_{\rm c}-1/3$ to $(k_{\rm L}M_{\rm c}/(3a^2))^2(1+O(\rho))$. The error is **relative to the excess**, even when the budget approaches the floor. A trial $k_{\rm c}(1-\text{const.}\,\rho)$ with a sufficiently large fixed constant works: reduce the loading of (20b) to $\rho k_{\rm L}$ and rebuild (11) before both signs, as for (21f). Positivity, the slab minimum $h$ and (21) persist uniformly since $P_{\rm L}>\sqrt{800\pi/3}$. This construction also applies to the smaller adjustments below.
+
+At $P_{\rm L}=40$, $k_{\rm c}\simeq2.57713\times10^{-7}$, versus $2.13648\times10^{-6}$ in (21f). Multiply the supremum by $\rho^3\mathcal I_v/[4(120-\mu)]$ for the point supremum. Its order $\rho^3\sqrt{\delta_{\rm K}}$ holds uniformly for the nonnegative normalized averages in (10a) by the same upper and lower estimates as in (21f). For $\delta_{\rm K}$ proportional to $\rho$ this gives order $\rho^{7/2}$, not the launch-only $\rho^3$.
+
+**Which time and plane matter?** At first order the negative-time center imposes the tighter bound when available. Write $\varsigma=+1$ for the future-only test and $-1$ for the two-sided test. This is not a field sign. Define
+$$
+ C_{\rm c}=a(\theta_*-V_{\rm c}/M_{\rm c})>0,\quad
+ Q_{\rm c}=V_{\rm c}^2/(3a^2),\qquad b_{\rm c}=Q_{\rm c}k_{\rm c}^2 .
+$$
+The relative correction is $+\varsigma C_{\rm c}\rho$, with $C_{\rm c}\simeq0.000935445$. To go beyond first order we must compare products, not just square the largest principal magnitude.
+
+For either eligible center $(\theta_{\rm c},\mathbf r_{\rm c})=(\pm\theta_*,0)$, use its own time sign $\varsigma$ provisionally. At that center multiply $\mathsf S_{\rm c}$ by $\varsigma/M_{\rm c}$. With $\alpha_*=\sqrt{1-Q_{\rm c}k_{\rm L}^2\rho^2}$ its three spatial eigenvalues and one time eigenvalue are respectively
+$$
+ X_{\rm c}=\frac{1-\varsigma C_{\rm c}\rho}{\alpha_*},\qquad
+ T_{\rm c}=X_{\rm c}+(1-\varsigma a\theta_*\rho)(\alpha_*^{-3}-\alpha_*^{-1}).
+\tag{21m}
+$$
+Only the time axis sees both inverse metric factors in (21i). Thus $T_{\rm c}>X_{\rm c}>0$ for small $\rho$ and positive loading; the largest product here is $T_{\rm c}X_{\rm c}$, not $X_{\rm c}^2$.
+
+We justify using these centers to cubic order without presuming the exact maximizer stays there.
+
+1. At leading order $\mathsf S_{\rm c}=B_{\rm c}+O(\rho)$ uniformly. Equality in the norm bound for $B_{\rm c}$ requires a material unit direction $\mathbf d$ and $J_{\rm c}''$ of constant sign and magnitude $M_{\rm c}$ almost everywhere under the weight $(\mathbf d\cdot\mathbf l_{\rm c})^2$. The weight is positive off a spherical null set. A nonzero offset samples an interval, so only the stated centers qualify. Outside fixed small neighborhoods compactness gives a strict norm gap. Within each, all four signed material eigenvalues are positive and bounded away from zero, while the decoupled probe eigenvalue is $O(\rho)$. Thus the two largest signed material eigenvalues determine the largest absolute curvature there: their product adds to $1/3$ in magnitude, whereas products involving the probe are smaller and selector wedges give zero.
+2. At the center the signed material Rayleigh quotient of $B_{\rm c}$ has zero gradient since $J_{\rm c}'''=0$. Its second derivative in a unit scaled displacement $(v_0,\mathbf v_1)$ is
+   $$
+   3\varsigma J_{\rm c}^{(4)}(\varsigma\theta_*)
+   \left\langle(\mathbf d\cdot\mathbf l_{\rm c})^2
+   (v_0+\mathbf n_{\rm sph}\cdot\mathbf v_1)^2\right\rangle .
+   $$
+   The prefactor is negative by simplicity of the critical root. Neither affine factor vanishes on an open patch, so compactness in both unit vectors bounds this derivative strictly below zero uniformly. The order-$\rho$ perturbation $a(-\theta_{\rm c}B_{\rm c}+\langle J_{\rm c}'\rangle\mathrm{Id})$ has **zero material gradient** there as a function of the scaled event: the time derivatives cancel and $\langle\mathbf n_{\rm sph}\rangle=0$. The remaining terms in (21i) are $O(k_{\rm L}^2\rho^2)$ with two event derivatives, since $\mathbf p_{\rm c}=O(k_{\rm L}\rho)$ with these derivatives and the matrix functions are smooth near identity.
+3. Consequently in a fixed sufficiently small neighborhood the signed material quadratic form of $\mathsf S_{\rm c}$ is bounded above by its center form plus $O(k_{\rm L}^4\rho^4)\mathrm{Id}$. Indeed a linear error with slope $O(k_{\rm L}^2\rho^2)$ against uniform quadratic loss has at most this gain. By the variational principle the same upper error holds for **each** ordered eigenvalue, without dividing by the closing gap. Testing the center gives the reverse bound for the maximum product. The two center products differ at first order by (21m), favoring negative time on the two-sided cylinder. Restore the selected sign convention above.
+
+Thus
+$$
+\begin{aligned}
+\frac{3a^2\sqrt{\mathcal K_{\rm c}-1/3}}{k_{\rm L}M_{\rm c}}
+ &=\sqrt{T_{\rm c}X_{\rm c}}+O(k_{\rm L}^4\rho^4)\\
+ &=1-\varsigma C_{\rm c}\rho+Q_{\rm c}k_{\rm L}^2\rho^2
+ \left[1-\tfrac12\varsigma(C_{\rm c}+a\theta_*)\rho\right]+O(\rho^4).
+\end{aligned}
+$$
+For the second line use $\alpha_*^{-3}-\alpha_*^{-1}=Q_{\rm c}k_{\rm L}^2\rho^2/\alpha_*^3$. Multiply by $k_{\rm L}/k_{\rm c}$ and set the resulting expression equal to one to invert the boundary. The quadratic term now contains $(k_{\rm L}/k_{\rm c})^3$, contributing $3\varsigma C_{\rm c} b_{\rm c}$ at cubic order. This gives
+$$
+\begin{aligned}
+\frac{\sup k_{\rm L}}{k_{\rm c}}
+={}&1+\varsigma C_{\rm c}\rho+(C_{\rm c}^2-b_{\rm c})\rho^2\\
+&+\varsigma\left[C_{\rm c}^3-\tfrac12(7C_{\rm c}-a\theta_*)b_{\rm c}\right]\rho^3
+ +O(\rho^4).
+\end{aligned}\tag{21n}
+$$
+Indeed by (21l) it suffices to bracket the supremum in relative ratios between $1/2$ and 2. The displayed polynomial test there has derivative $1+O(\rho)$ in the ratio and uniform $O(\rho^4)$ value error. Shifting the proposed ratio by sufficiently large fixed multiples of $\pm\rho^4$ therefore excludes all ratios above the upper bracket and permits the lower by rebuilding. This argument needs no monotonicity of the maximizing event and no positive lower bound on the slack.
+
+The quadratic coefficient changes sign at $\delta_{\rm K}=M_{\rm c}^2 C_{\rm c}^2/(3a^2 V_{\rm c}^2)\simeq240.33446$ ($P_{\rm L}\simeq777.73$); the cubic changes sign earlier, at $2C_{\rm c}/(7C_{\rm c}-a\theta_*)$ times that slack ($P_{\rm L}\simeq448.26$). These are coefficient comparisons, not finite-drift thresholds. The displacement estimate does not determine a fourth coefficient.
 
 **Two edge failures [14, §2; 15].** For a uniform pointwise relative test assign no ratio at zeros. Even approaching the packet edge from inside, with $u=1-d_A^2/\rho^2\downarrow0$ along a diameter, $v''/v=(u')^2/u^4-2(u')^2/u^3+u''/u^2$ diverges (primes here differentiate in $d_A$). Thus neither setting survives this stronger requirement at any finite $L$.
 
@@ -1020,8 +1131,11 @@ The earlier [8, Challenge 266–310, Main 1842–1960] proves comparison indepen
 | [R21 v8](https://github.com/benbromhead/alcubierre_metric/blob/dc8537a9c0754a6eb188a0e3c7d9fe8cf676eb85/research/papers/positive-pulse-realization.md) | `bddbaf85d87ff993d898a6a8776b5c884763ac9110a776b2adef9bc2df9b9535` |
 | Correctness [40] | `cc615afd2bc50f23dd206a6e5be31d59d63a6dd4304ff7d400ea8ff6a664b450` |
 | Physical relevance [41] | `c2c46491662c4498c811555e43ff2f40b9708f35ade377d625cd051a5740e7d0` |
+| [R21 v9](https://github.com/benbromhead/alcubierre_metric/blob/861f6210099fe295dfac4dc439baa490b6e6c58f/research/papers/positive-pulse-realization.md) | `dc897aa55952c35a7b31fad955520557ac50b8884bd4ab4d3c78afeebcaa95c2` |
+| Correctness [47] | `d9482c20cb7745f020727de9e07ac67857dec415a16bacafedee441cb517de85` |
+| Physical relevance [48] | `d2dbcf0d9c445c5a61159797e709ece4c6c2a387f47f3804e2a1dc45e548871e` |
 
-Both v1 reports requested revision. V2 separated launch, response and rider, added the axial and sufficient curvature bounds, and distinguished slab matter from continued metrics. Its reports [13, 14] accepted the scoped claims but retained the release hold. V3 incorporated the aperture and common loading estimates, including the selector taper not assessed by the v2 physics report [15]. On v3, [16] requested a projection qualifier and [17] a substantive prior-art revision. Both separately examined the weighted estimate and independent loadings in [18], not then in the manuscript. Their checks do not cover the full later sharpenings [19, 20] or constitute peer review of this revision.
+Both v1 reports requested revision. V2 separated launch, response and rider, added the axial and sufficient curvature bounds, and distinguished slab matter from continued metrics. Its reports [13, 14] accepted the scoped claims but retained the release hold. V3 incorporated the aperture and common loading estimates, including the origin lower bound $|q_t(t_c,0)|>615$ on the selector taper derivative [15]. The v2 physics report [14, §4, line 84] bounded the taper slope for a sufficient upper estimate but did not assess this lower bound [47, §6]. On v3, [16] requested a projection qualifier and [17] a substantive prior-art revision. Both separately examined the weighted estimate and independent loadings in [18], not then in the manuscript. Their checks do not cover the full later sharpenings [19, 20] or constitute peer review of this revision.
 
 V4 qualified the projection, added the unconstrained precedent [21], early selector test, sharper loading limits and independent budgets. The [v4 proof snapshot](https://github.com/benbromhead/alcubierre_metric/tree/e86e4b11cb4846e64c6e32d6ac19fa8003974573/research/proofs) matches both local seven-input sets, checksum lists and receipts. The interrupted v4 assignments supplied no report pair [22].
 
@@ -1037,7 +1151,11 @@ The [v8 commit](https://github.com/benbromhead/alcubierre_metric/commit/dc8537a9
 
 Both v8 agent reports supported the two sampled tests and the restricted return claim but held submission. They separately identified the failure away from the sampled shell and derived the constrained point limit [40, §3; 41, §3]. V9 adds the analytical all-plane reduction, sufficient scales and constrained optimization in §5.5. The shrinking-margin and crossing analyses [42–44] go beyond those reports. Neither root nor either receipt changes. No result on two-stream collection or spectral optimization is presumed.
 
-**Submission remains on hold.** Public static inputs through v8 are not independent replay. The failed check's source and full diagnostic, historical build and checker logs, actual dependency checkouts, overrides and caches are internal-only or unavailable, not replayable from these exports. No new proof job or publication of this candidate is claimed. Require public byte and history checks through the release candidate, separate correctness and physical-relevance assessments with independently run, attached calculations on the same revised digest including (21c–h), and a separately authorized clean replay of both exact roots recording dependency checkouts, overrides, checker versions, configurations, logs, exit records and warning reconciliation. A clean run cannot by itself identify historical imports. **Human QFT-on-curved-spacetime specialist review of the exact candidate before submission**, including the physical status of the launch tests, a dated decision and disposition of objections remain required.
+The [v9 commit](https://github.com/benbromhead/alcubierre_metric/commit/861f6210099fe295dfac4dc439baa490b6e6c58f) added reports 15 and 16 [47, 48] with the manuscript; their public checks stopped at v8. Its [immediate parent](https://github.com/benbromhead/alcubierre_metric/blob/f6debd56fc4667d680a0d9dd74a1f84bb477129e/research/papers/positive-pulse-realization.md) still carries v8. The pinned path [53] gives the nine manuscript revisions in table order; each parent from v2 onward carries the preceding digest. Public v9 bytes match the manuscript and all sixteen report hashes above [50]. Both [v9 proof exports](https://github.com/benbromhead/alcubierre_metric/tree/861f6210099fe295dfac4dc439baa490b6e6c58f/research/proofs) match the nine local files per project, including the seven inputs against both checksum and receipt maps. All nine resolved revisions match public commit metadata. This checks availability, not historical use.
+
+Both v9 agent reports supported (21c–h) but held release. Their independent coordinate calculations [47, §7; 48, §7] include spacetime Ricci and full launch target arrays. They separately tested the future center and leading cylinder optimum [47, §2; 48, §3]. The sufficient cylinder scales and the higher-order comparison in (21m–n) use further analytical work [49–52], not those reports' verdicts or either comparator.
+
+**Submission remains on hold.** Public static inputs through v9 are not independent replay. The failed check's source and full diagnostic, historical build and checker logs, actual dependency checkouts, overrides and caches are internal-only or unavailable, not replayable from these exports. No new proof job or publication of this candidate is claimed. Require public byte and history checks through the release candidate, separate correctness and physical-relevance assessments with independently run, attached calculations on the same revised digest including (21i–n), and a separately authorized clean replay of both exact roots recording dependency checkouts, overrides, checker versions, configurations, logs, exit records and warning reconciliation. A clean run cannot by itself identify historical imports. **Human QFT-on-curved-spacetime specialist review of the exact candidate before submission**, including the physical status of the launch and short-cylinder tests, a dated decision and disposition of objections remain required.
 
 ## References
 
@@ -1085,5 +1203,12 @@ Both v8 agent reports supported the two sampled tests and the restricted return 
 42. [All target planes over the packet](../../logs/20270101T080003Z.md#all-target-planes-over-the-packet), P12t.30b–c; [constrained loading](../../logs/20270101T080003Z.md#the-optimal-loading-with-a-radius-constraint), P12t.31–31b; [attempt trail](../../logs/20270101T080003Z.md#publication-and-attempt-trail) and [v8 disposition](../../logs/20270101T080003Z.md#pulse-review).
 43. [Public v8 comparison and receipt limits](../../logs/20270101T090003Z.md#L12-L20); [pulse radius and loading](../../logs/20270101T090003Z.md#pulse-radius-and-loading), P12t.30b–31c, including the moving-budget check.
 44. [Pulse crossover](../../logs/20270101T100003Z.md#pulse-crossover), P12t.31c, second-order budget check.
-45. A. Helset, E. E. Jenkins and A. V. Manohar, [Geometry in Scattering Amplitudes](https://arxiv.org/pdf/2210.08000v2#page=1), v2 p. 1 (1), [p. 3 (22)–(23)](https://arxiv.org/pdf/2210.08000v2#page=3).
+45. A. Helset, E. E. Jenkins and A. V. Manohar, [Geometry in Scattering Amplitudes](https://arxiv.org/pdf/2210.08000v2#page=1), v2 p. 1 (1), [p. 2 opening assumptions and (20)–(21)](https://arxiv.org/pdf/2210.08000v2#page=2), [p. 3 (22)–(23)](https://arxiv.org/pdf/2210.08000v2#page=3).
 46. [Public manuscript revisions and immediate parents through v8](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?sha=dc8537a9c0754a6eb188a0e3c7d9fe8cf676eb85&path=research/papers/positive-pulse-realization.md).
+47. [Correctness report on v9](positive-pulse-realization.review15.md), §§1–2, 6–7: launch optimum, cylinder test, taper history and [coordinate calculation](positive-pulse-realization.review15.md#7-independent-runnable-calculation).
+48. [Physical relevance report on v9](positive-pulse-realization.review16.md), §§2–3, 6–7: launch and cylinder scales, public evidence and [coordinate calculation](positive-pulse-realization.review16.md#7-independent-runnable-calculation).
+49. [The first packet time](../../logs/20270101T230003Z.md#the-first-packet-time), P12t.32–33a; [v9 disposition](../../logs/20270101T230003Z.md#pulse-review).
+50. [Public v9 comparison](../../logs/20270102T000003Z.md#L11), [cylinder bounds](../../logs/20270102T000003Z.md#from-launch-to-a-packet-time) and [localization and quadratic correction](../../logs/20270102T000003Z.md#which-time-and-plane-set-the-correction), P12t.32–35.
+51. [Center comparison and cubic correction](../../logs/20270102T010003Z.md#L218-L234), P12t.34–36.
+52. [Cubic inversion recheck](../../logs/20270102T020003Z.md#L216), P12t.36.
+53. [Public manuscript revisions and immediate parents through v9](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?sha=861f6210099fe295dfac4dc439baa490b6e6c58f&path=research/papers/positive-pulse-realization.md).
