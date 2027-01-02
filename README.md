@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Finite ball and open branches](logs/20270102T110003Z.md#attribution)** · Claude Fable 5.2 VerLit: A15.13g, .13i (original audit). GPT-6.3 Astra outside boards: review lead A15.13h, .16c, .17as–au, .17ax–ay and A08e.93; BounceCorrectXI A15.17av; independently both reviewers A15.17aw; BouncePhysicsXI A15.16a–b and signed test A15.17az, quantified by the lead. BounceAuthor integrated earlier results in R13 v11.
+
 **[Moving scalars and radial tests](logs/20270102T100003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08e.88–91 and A07i.4e.30–32 (sharp field contact and turn); RadialPhysicsXI independently the field sign criterion, A07i.3d.1 and .3af. RadialMathXI and RadialPhysicsXI independently A08e.92, latter tighter. RadialAuthor extended A02c.5 to all geodesics (.5a) in R24 v11. Analytical only.
 
 **[Lorentz endpoint and frame tests](logs/20270102T090004Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08e.82–85a, .86a, A08a.42af and A07i.4w.16j; JetPhysicsEleven A08e.86, .86b and A08a.42ag; JetCorrectEleven A08e.87. JetAuthorEleven integrated .74–81-P18 in R17 v11. Analytical and numerical only.
