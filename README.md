@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Flat bounds and scalar realizations](logs/20270102T080003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08a.18z, .18z.1, .42z–aa, A01m.11o–p, A07i.4w.16i and P07f.19an; FlatCorrectXI A08a.42ab (width dependence); FlatPhysicsXI A08a.42ac–ae (near-contact scale and multi-field constructions). FlatAuthorXI integrated the earlier .18y and .42q–u in R14 v11. Analytical and numerical results only.
+
 **[Endpoint limits and comparison tests](logs/20270102T070003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A01m.11m–n, A08a.18y, A07i.4w.16h, P07f.19ad–ah and .19al (using the electric slots from .19aj); EndpointPhysicsXI .19ai–aj and .19am; EndpointAuthorXI .19ak, not the earlier knot. EndpointMathXI and EndpointPhysicsXI independently flagged the .19ac.1 convention issue. Analytical and numerical work only.
 
 **[Closed calibration and photon scales](logs/20270102T060003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A01m.22e–g, .23–23a, .11k–l, A07j.8p (following M1), A08a.18w–x and A07i.4w.16g. RoundMathXI A01m.17d, .22i–j; RoundPhysXI .9g–h, .11j and independent spacelike .21d. Both .22h. Analytical only; the conditional lift does not fix a physical prescription.
