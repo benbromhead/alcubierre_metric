@@ -8,12 +8,14 @@ The geometric sign concerns the residual $E=G-T^Q$ for $T^Q=-(\alpha/6)H^{(1)}-\
 
 Under either pressure condition of cost four, **without a ceiling**, saturation along selected durations from a fixed start forces mean-square convergence of the oriented Ricci eigenvalues but need not control even the mean of the slope $U=pp'$. Saturation for **all** large durations controls the slope through power two. Even then the affine residual mean can converge to **any value in $[384,+\infty]$** in units $(8|\beta|)^{-2}$; only powers through $2/3$ of that contraction have automatic mean convergence. The sharpness examples are smooth complete metrics of unbounded curvature. Separate bounded examples of cost $16/3$ distinguish subsequential, full-mean and pointwise convergence.
 
-**Scope · A08e · v10.** Mathematical companion to [flat Friedmann rigidity v10](https://github.com/benbromhead/alcubierre_metric/blob/650302db608e8cbc4367c6bd7c6086d5d2a3084e/research/papers/flat-frw-rigidity.md) (A08a) and [Track B v9](https://github.com/benbromhead/alcubierre_metric/blob/f94a22c48ce5f30381ffa5f513979ed7e3b7fd0f/research/papers/non-frw-anec-counterexamples.md#L799-L930), §6. Only the two assertions in §1 are the target of the jet receipts. The larger ranges (§2), geometry, signed thresholds, mean saturation and excursions (§3) and extra end test (§4) are analytical. None establishes a quantum state, spacetime splitting or a general averaged-energy result.
+On the positive exterior, in units $8\beta=1$, suppose the full total and residual means are $-128$ and $384+e_f$ with finite $e_f\ge0$. For the compensated scalar split the possible **limits** of the separate $H^{(1)}_{kk}/48$ mean are exactly $[512+e_f/2,512+e_f]$. A limit need not exist. Even at zero excess, stopping inside smooth transitions can give both infinite extremes. The distinction comes from the endpoint derivative of scalar curvature.
+
+**Scope · A08e · v11.** Mathematical companion to [flat Friedmann rigidity v11](https://github.com/benbromhead/alcubierre_metric/blob/55918db1a2232774d016e153369fe652963c210c/research/papers/flat-frw-rigidity.md) (A08a) and [Track B v10.1](https://github.com/benbromhead/alcubierre_metric/blob/a002cb16961b6091ebfa913b5c3b1b710e6b715d/research/papers/non-frw-anec-counterexamples.md#L802-L942), §6. Only the two assertions in §1 are the target of the jet receipts. The larger ranges (§2), geometry, signed thresholds, means and excursions (§3) and extra end test (§4) are analytical. None establishes a quantum state, spacetime splitting or a general averaged-energy result.
 
 | Symbols here | Meaning |
 |---|---|
 | $q_{\rm phys},q,Q,\ell,s$ | Minkowski square, profile argument, its jet value, normalized affine variable, normalized straight parameter (all length squared); $q=q_{\rm phys}$ unless explicitly oriented |
-| $\varepsilon_E,\ell_{\rm phys}$ | Physical Euler sign and original affine variable; after (11) through §3.9 orient by $q=\varepsilon_E q_{\rm phys}$ and $\ell=\varepsilon_E\ell_{\rm phys}$ |
+| $\varepsilon_E,\ell_{\rm phys}$ | Physical Euler sign and original affine variable; after (11) through §3.10 orient by $q=\varepsilon_E q_{\rm phys}$ and $\ell=\varepsilon_E\ell_{\rm phys}$ |
 | $p,p_j,D$ | Dimensionless inverse conformal factor, jets of dimension length$^{-2j}$, $p^{-2}d/d\ell$ |
 | $m,X,R,u,v$ | Two combinations in (1), scalar and two mixed Ricci eigenvalues (inverse length squared) |
 | $\alpha,\beta,c$ | Coefficients of dimension length squared; dimensionless ceiling |
@@ -44,6 +46,10 @@ Under either pressure condition of cost four, **without a ceiling**, saturation 
 | $w_o,m_o,w_i,m_i$ | Values of $w_q,m$ after departure and at entry to the pressure-equality return |
 | $c_w,J_f,M_f,K_f,Y_f$ | $w_q(1-w_q)$, return invariant, peak $m$ and two functions of $m$ in (21) |
 | $b_f,L_j,e_f,P_f,s_{\rm fac}$ | Growth exponent on the central arc, product waiting time, target excess of the residual mean, accumulated excess over 384 and signed square of the rescaled factor velocity |
+| $P_g,z_w,g_w,\Delta_j$ | Algebraic part of the finite projection, twice the slope minus one, log slope odds and integrated residual excess of excursion group $j$ |
+| $\Pi,h_j,a_H,b_g,C_g$ | Unit step, shrinking departure time, constant-slope control, flight scale and flight cost coefficient |
+| $w_\infty,c_\infty,z_\infty,A_g,D_g,K_g$ | Limiting outward slope, its $c_w,z_w$, outward and return half-cost coefficients, full cost coefficient |
+| $d_g,\nu_g,H_g,L_g,W_g$ | Switch duration factor and exponent, rational curvature factor, limiting algebraic mean and critical half-width |
 | $r,P,\xi,\gamma,\Phi$ | Real argument, bounded profile, scalar correction, auxiliary coefficient and unmodified flux (§4) |
 | $g_s,\Psi_s,y_0,z_0,V_0,M_d,V_d$ | Slope weight, modified flux, $\beta(u,v,U)/c$ and $\beta(m,U)/f$ in the end test |
 
@@ -465,7 +471,8 @@ At the nilpotent point $dR=-144x_a\,dx^a\ne0$ violates the relative test, and bo
 | Pure Euler negative $\beta$ product at cost 2 (§3.7) | NNNN | NNNN | YYNY |
 | Pure Euler products at cost 4, either sign (§3.7) | NNNN | NNNN | YYYY |
 | Sparse departures (§3.8), exterior / cone | NNNN | NNNN | YYNY / YYYY |
-| Unbounded excursions (§3.9), exterior / cone | NNNN | NNNN | YNNY / YYYN |
+| Excursions including flights (§§3.9–3.10), exterior / cone | NNNN | NNNN | YNNY / YYYN |
+| Holds or fixed departures without flights (§3.10), exterior | NNNN | NNNN | YYNY |
 | Replacing the prescription by an unspecified state | metric dependent | ???? | ???? |
 
 At the nilpotent point $G=-8J$, $T^Q=-144g-128J$, $E=144g+120J$. Boosts make $J$ arbitrarily small on timelike unit vectors, defeating residual WEC. More generally, (8)–(9) and the trace give
@@ -494,7 +501,7 @@ $$
 $$
 No slope, spectral or integrability bound is used. This is an upper mean in the normalization (10), not a claim of convergence of the mean. In particular an ordinary finite integral on that end suffices for rigidity. We give the [barrier argument](../../logs/20261230T060002Z.md#a-sign-barrier-for-the-pure-euler-jets) because the case where the coefficient of $\kappa$ vanishes cannot be treated by division.
 
-**Orientation.** Let $\varepsilon_E=\operatorname{sgn}\beta$ for the physical coefficient in (11). Until the end of §3.9 use $q=\varepsilon_E q_{\rm phys}$ and $\ell=\varepsilon_E\ell_{\rm phys}$, with affine origins matched. For negative sign the jet transformation is $Q(\ell)=-Q_{\rm phys}(-\ell)$, $p_j(\ell)=(-1)^jp_{j,\rm phys}(-\ell)$ and both coefficients change sign. This negates $m,X,R,u,v,U,\lambda$ but preserves $N,\kappa,f,F,w_q$ and the bounds at corresponding arguments. It is not a spacetime isometry. The oriented Euler coefficient is $|\beta|$; sign conditions on $\beta$ always refer to the physical coefficient. At **positive oriented** $q$ the physical normal is spacelike for positive sign and timelike for negative sign: the product sign of §3.3 is $w=\varepsilon_E$, not the sign of oriented $q$.
+**Orientation.** Let $\varepsilon_E=\operatorname{sgn}\beta$ for the physical coefficient in (11). Until the end of §3.10 use $q=\varepsilon_E q_{\rm phys}$ and $\ell=\varepsilon_E\ell_{\rm phys}$, with affine origins matched. For negative sign the jet transformation is $Q(\ell)=-Q_{\rm phys}(-\ell)$, $p_j(\ell)=(-1)^jp_{j,\rm phys}(-\ell)$ and both coefficients change sign. This negates $m,X,R,u,v,U,\lambda$ but preserves $N,\kappa,f,F,w_q$ and the bounds at corresponding arguments. It is not a spacetime isometry. The oriented Euler coefficient is $|\beta|$; sign conditions on $\beta$ always refer to the physical coefficient. At **positive oriented** $q$ the physical normal is spacelike for positive sign and timelike for negative sign: the product sign of §3.3 is $w=\varepsilon_E$, not the sign of oriented $q$.
 
 Put $b_E=1/(8|\beta|)$; $H=p^2$, $U=pp'$, $w_q=qU/H$ as in §2. The increasing argument $q=Q$ has open interval image with $\int dq/H$ divergent at both ends. We have
 $$
@@ -536,7 +543,7 @@ For $c\le1$ use $\mu_E=b_E$. At any zero of $F$ the upper bound on $u$ gives $X\
 
 **Necessity.** If $Q$ is onto and $c<3/2$, at $q=0$ we have $X=0$ and $12m=u<12b_E$, so $F>0$. The barrier excludes any earlier $F\le0$. At a first zero to the right, $u<12b_E$ gives $X<0$, contrary to $p''\ge0$ from the positive-coupling side. Convexity now gives constancy. This argument uses the passage through zero that the cost-one product avoids.
 
-**Pressure dictionary.** From here through §3.9 measure lengths in $\sqrt{8|\beta|}$, so $b_E=1$, $f=1$ and $|\beta|=1/8$. Mixed curvature and stress entries are in units $b_E$, contractions (10) in units $b_E^2$. For $q\ne0$ the oriented radial Ricci eigenvalue is $v$, the triple tangential one $u$. By (8) the positive-sign radial entries of $G,H^{(3)}$ are $-12m,(v-3u)^2/12=48m^2$ respectively. Subtracting tangential from radial entries in $E$ gives $(v-u)F$, so the positive-sign mixed residual entries are
+**Pressure dictionary.** From here through §3.10 measure lengths in $\sqrt{8|\beta|}$, so $b_E=1$, $f=1$ and $|\beta|=1/8$. Mixed curvature and stress entries are in units $b_E$, contractions (10) in units $b_E^2$. For $q\ne0$ the oriented radial Ricci eigenvalue is $v$, the triple tangential one $u$. By (8) the positive-sign radial entries of $G,H^{(3)}$ are $-12m,(v-3u)^2/12=48m^2$ respectively. Subtracting tangential from radial entries in $E$ gives $(v-u)F$, so the positive-sign mixed residual entries are
 $$
  d_r=6m(m-2),\qquad d_t=d_r-8X(1-m).
  \tag{14}
@@ -859,9 +866,141 @@ $$
 
 Here $f=1$ and $\inf F=-\infty$. On the equality arc $R=12m(m+2)/(m-1)$, so $R\sim12M_f$ at the turn and $u/8$ is unbounded. For the positive compensated scalar prescription $|R_{\rm phys}|\ell_P^2=45\pi |R|/n_s$, unbounded at every fixed finite count. The adapted relative derivatives fail independently. Since $\partial_{r_\perp}m=2(1-2w_q)X/\sqrt\lambda$, at $w_q=3/4$ on return, $m/M_f\to27/64$, $\lambda M_f\to4/9$, and $|\partial_{r_\perp}R|/R\sim9\sqrt{M_f}/4$. At the turn $\partial_{r_\perp}^2m=-8X(m+X)\sim-6M_f^2$, so $\partial_{r_\perp}^2R/R\sim-6M_f$. Normal curves are geodesics, so these give component lower tests for §3.4 after multiplying the absolute ratios by $1/\sqrt8$ and $1/8$, respectively. They are not estimates of extrema. The examples therefore fail the simultaneous $10^{-2}$ test, not just a proposed transfer of moments.
 
+### 3.10. The separate finite term at arbitrary stopping times
+
+**Theorem (analytical).** Take the positive exterior, $\alpha=0$, $8\beta=1$, with the smooth profile, fixed subtraction (8), residual SEC and complete variable-argument chord of §3.7. Use a nonconstant solution and the fixed start and positive affine measure of §3.8. Suppose, **through all real durations** $S\to\infty$,
+$$
+ \langle B_E\rangle_S\longrightarrow64,\qquad
+ \langle T\rangle_S\longrightarrow384+e_f,\qquad 0\le e_f<\infty .
+$$
+Thus the total mean tends to $-128$. For the scalar allocation in §3.6, $Q_{\rm grav}=H^{(1)}/48$. Define $P_g=RB_E/12$. The following interval bounds the algebraic mean in the limit:
+$$
+ 512+e_f/2\ \le\ \liminf_{S\to\infty}\langle P_g\rangle_S
+ \ \le\ \limsup_{S\to\infty}\langle P_g\rangle_S\ \le\ 512+e_f .
+ \tag{23}
+$$
+The mean of $Q_{{\rm grav},kk}$ converges **if and only if** $\langle P_g\rangle_S$ converges and $\dot R(S)=o(S)$. Its possible limits are exactly the interval (23). That interval does **not** bound all its cluster values: for every such $e_f$, examples have both infinite extremes. No spectral or derivative ceiling is imposed.
+
+**The boundary.** The affine Hessian in (8) gives the exact identity
+$$
+ \langle Q_{{\rm grav},kk}\rangle_S
+ =\langle P_g\rangle_S+\frac{\dot R(S)-\dot R(0)}{24S}.
+ \tag{24}
+$$
+Here $T=2(m-1)B_E$, $R=24(m+\dot w_q)$, $\dot m=z_w B_E$ and $z_w=2w_q-1$. With $m\ge2$ and $-3m(m-2)/(2(m-1))\le X\le0$,
+$$
+ P_g-T/2=(3m+1+2X)B_E\ge(4+3/(m-1))B_E,\qquad
+ 0\le P_g\le4T .
+$$
+The bounded multiplier in the lower estimate tends to five in measure; by §3.8 the mean absolute error of $B_E$ from 64 vanishes. This gives the lower correction $320$ in (23).
+
+For the upper estimate put $g_w=\log(w_q/(1-w_q))$. Since $\dot g_w=\dot w_q/c_w$ and $B_E=m(m-\dot w_q)/c_w$,
+$$
+ P_g-T-2B_E=2\dot w_q B_E
+ =2\frac{d}{d\ell}(m^2g_w)-4mz_wB_Eg_w-2m\dot w_q^2/c_w .
+ \tag{25}
+$$
+The two subtracted terms are nonnegative since $z_wg_w\ge0$. But $m^2g_w$ need not be bounded by the pressure test. First integrate to stops where $(w_q,m)$ is in a small closed box about $(1/2,4)$ inside $(0,1)\times(2,\infty)$. There the endpoint error is bounded. For every large $S$ there is such a stop at $S+o(S)$ **at or after** $S$: by §3.8 the length outside the box up to $2S$ is $o(S)$. The integral of $P_g$ is nondecreasing, so the bound at the later stop implies (23) at every stop.
+
+In a slightly larger compact interior box the pressure inequalities bound both velocities. Hence a fixed positive length of time after each of these visits stays in that larger box. There $R$ is bounded, so the mean value theorem supplies a stop with bounded $\dot R$ in this interval. Moving from $S$ to that stop changes the integral of $P_g$ by $o(S)$: it costs at most four times the integral of $T$ over the difference, which is $o(S)$ by the **full finite** residual limit. Therefore every cluster value of the algebraic mean recurs for (24). This rules out a limit at either infinity. A single limit in (24) forces the same limit in (23), and then the boundary condition follows by subtraction. The converse is immediate. Neither selected saturating durations nor a zero derivative at the ends of whole excursions would justify this argument.
+
+**Attaining the upper endpoint.** We give the construction for $e_f>0$; the exact product already realizes $e_f=0$. Work with (20), keeping the product throughout the past. Write $\Pi$ for a fixed smooth nondecreasing step from zero to one, constant near both ends of $[0,1]$, evaluated at fractional time $\tau_f$ on each ramp. A blend from one control to another uses weights $1-\Pi,\Pi$. Start excursion $j$ at the product for all sufficiently large integers $j$. Define
+$$
+ h_j=j^{-1/4},\qquad a_H(m)=\frac{2(m-1)}{3(m-2)} .
+$$
+Blend $a_f$ from 1 to $2/3$ in time $h_j$, then from $2/3$ to $a_H(m)$ in another $h_j$. On the first ramp the displacement from the product is bounded by a constant times the integral of $1-a_f$, by local Lipschitz continuity and Grönwall. Monotonicity bounds this by $O(h_j)(1-a_f)$, so $\dot w_q=(4+O(h_j))(1-a_f)$ and $\dot m\ge0$. On the second ramp $\dot w_q=(1-\Pi)m/(m-1)$ exactly. Throughout, $w_q-1/2=O(h_j)$ and then $m-4=O(h_j^2)$ by $\dot m=z_w B_E$. Thus $2/3\le a_H(m)\le1$ and the two leading slope velocities $4\Pi/3,4(1-\Pi)/3$ give exit $z_w\sim8h_j/3$.
+
+Now use $a_H(m)$ to hold that slope until $m=j$, before the pole of $\dot m=z_w m^2/c_w$. This takes $O(1/h_j)$ time. On the hold $P_g=T+2B_E$, and with $m_{\rm exit}$ the ramp exit,
+$$
+ \int B_E\,d\ell=\frac{j-m_{\rm exit}}{z_w},\qquad
+ \int T\,d\ell=\frac{(j-1)^2-(m_{\rm exit}-1)^2}{z_w}.
+$$
+Blend the feedback to 1 in time $j^{-3/2}$. In a fixed interior slope box with $j/2\le m\le2j$, the velocities are $O(j),O(j^2)$, respectively. The changes are $O(j^{-1/2})=o(h_j)$ and $O(j^{1/2})=o(j)$, precluding first exit. Return at $a_f=1$ to half slope and reflect as in §3.9. The actual post-switch invariant $J_f\asymp1/j$ on the large root gives $m\asymp j$ and $-\dot w_q\asymp j$ down to the turn, a time $O(h_j/j)$. The high switches and central arc cost $O(j^{3/2}+h_jj^2)$ for $T$, and a factor $O(1/j)$ less for $B_E$.
+
+Let $\Delta_j$ denote $\int(T-384)\,d\ell$ over the whole excursion (or group of excursions below), **excluding** the wait. The two holds therefore give
+$$
+ \Delta_j\sim(3/4)j^{9/4},\qquad
+ \int(P_g-512)\,d\ell\sim\Delta_j,\qquad
+ \int |B_E-64|\,d\ell=O(j^{5/4}).
+ \tag{26}
+$$
+Here and below positivity and $P_g\le4T$ bound the absolute integrated errors for $T,P_g$ on any partial excursion by $O(\Delta_j)$, since excursion duration is $o(\Delta_j)$. For the boundary put
+$$
+ H_g(m)=m(m-2)/(m-1)=m-1-1/(m-1),\qquad R=48m-36a_f H_g(m).
+$$
+Thus $|\dot R|=O(j^{5/2})$ throughout: the high blend has step rate $O(j^{3/2})$, the feedback derivative in $m$ is $O(m^{-2})$, and $|\dot m|=O(j^2)$ or less. The two departure ramps only require $O(1/h_j)$.
+
+Precede each excursion by a product wait $L_j=\Delta_j/e_f$, computable from the same initial data before waiting. These waits are eventually positive. Time through cycle $j$ is of order $j^{13/4}$, including stops anywhere in the last cycle. Integrated absolute $B_E$ error is $O(j^{9/4})$ cumulatively. The wait contributes no excess, the total non-wait duration is negligible, and even one unfinished cycle changes each integrated excess and the elapsed time by at most $O(j^{9/4})$. Equations (24) and (26) now give both net limits and the separate limit $512+e_f$.
+
+**Lower endpoint and interpolation.** For the §3.9 flight with cutoff $\delta_f\to0$, the excursion excess is asymptotic to $1/(462J_f^2)$ by (22). The excess of $P_g$ is asymptotic to half that: on equality $P_g-T/2=(4+3/(m-1))B_E$, and elsewhere $m$ is bounded. Thus the error after subtracting half the excess is $O(1/J_f)$. Also $|\dot R|=O(J_f^{-2})$ throughout. On equality use $m\le c_w^3/J_f$, $B_E=O(c_w^5/J_f^2)$ and bounded $dR/dm$; on the short ramp use $|\dot a_f|=O(\delta_f^{-2})$ and $|\dot m|=O(\delta_f^{-1})$. In particular for the **original** $\delta_f=1/j$ schedule of §3.9 with fixed positive finite excess, the derivative is $O(j^6)$ against time of order $j^7$, and summing the $O(j^3)$ errors gives the separate limit $512+e_f/2$ even at partial stops.
+
+To combine costs of comparable size use $\delta_f=b_g j^{-3/8}$ with $b_g>0$. The post-ramp invariant is asymptotic to $(m_o-2)b_g^3 j^{-9/8}/m_o^2$. Hence the flight excursion has excess asymptotic to $C_g b_g^{-6}j^{9/4}$, $C_g=m_o^4/[462(m_o-2)^2]$, integrated $B_E$ cost $O(j^{9/8})$ and derivative bound $O(j^{9/4})$. Use one hold excursion and one flight excursion per cycle with $L_j=\Delta_j/e_f$ based on their **combined** excess. The same partial-cycle estimates apply. The separate limit is
+$$
+ 512+e_f\frac{3/4+C_g b_g^{-6}/2}{3/4+C_g b_g^{-6}} .
+$$
+Varying $b_g$ covers the open interval. The two constructions alone supply its endpoints.
+
+**Why there need not be a separate limit.** For a different family, take just the first departure ramp above with a **fixed** short duration. Its exit has $w_q>1/2,m>4$ by the positive slope and then positive $\dot m$ on a subinterval. Continue at $a_f=2/3$. Here $\dot w_q=m/(m-1)$ and $dm/dw_q=z_w m(m-2)/c_w$, so $(1-2/m)c_w^2$ is constant. The uncut leg would meet a pole in finite time at a slope $w_\infty$ strictly between the exit and one: $c_\infty=w_\infty(1-w_\infty)$ is the square root of the invariant. Cut instead at $m=j$, where $w_q=w_\infty+O(1/j)$ since $z_\infty=2w_\infty-1>0$.
+
+Switch to equality with $a_f=(2+\Pi)/3$ over time $d_g j^{-\nu_g}$, $d_g>0$, $\nu_g>1$ fixed. On a compact interior slope interval about $w_\infty$ with $j/2\le m\le2j$ the changes are $O(j^{1-\nu_g}),O(j^{2-\nu_g})$ by the same velocity bounds. This closes the box; the second estimate is small **relative to** $j$. On the equality return $jJ_f\to c_\infty^3$, and $m/j=c_w^3/c_\infty^3+o(1)$ uniformly down to half slope by the large root. Reflect as before. Each excursion has bounded duration.
+
+For the clock define
+$$
+ A_g=1/z_\infty,\qquad
+ D_g=\frac{6}{c_\infty^6}\int_{1/2}^{w_\infty}[r_w(1-r_w)]^5\,dr_w,\qquad
+ K_g=2(A_g+D_g).
+$$
+After the fixed ramp the outward integrals use $B_E\,d\ell=dm/z_w$, $T\,d\ell=d[(m-1)^2]/z_w$; their ratios to $j,j^2$ both tend to $A_g$ by convergence of the bounded weight. The switch costs $O(j^{2-\nu_g}),O(j^{3-\nu_g})$, respectively. On the return the densities in (21) give $O(j)$ for integrated $B_E$ and $D_gj^2+o(j^2)$ for integrated $T$ by uniform convergence after division by $j^2$. Outward $P_g=T+O(B_E)$, on return $P_g=T/2+O(B_E)$. Including the mirror,
+$$
+ \Delta_j\sim K_gj^2,\qquad
+ \int(P_g-512)\,d\ell\sim(2A_g+D_g)j^2,\qquad
+ \int|B_E-64|\,d\ell=O(j).
+ \tag{27}
+$$
+For positive $e_f$ use **recalibrated** waits $\Delta_j/e_f$ for the chosen switches. For zero use $j^3$. Summing (27), with $O(j^2)$ possible excess in any partial excursion, gives the required net means and
+$$
+ \langle P_g\rangle_S\to L_g=512+e_f(2A_g+D_g)/K_g,\qquad
+ S\sim
+ \begin{cases}
+ K_gj^3/(3e_f),&e_f>0,\\
+ j^4/4,&e_f=0
+ \end{cases}
+$$
+throughout excursion $j$. A partial wait adds no excess and has negligible relative duration in either case.
+
+Away from the switches $\dot R=O(j^2)$. On the first switch the uniform estimate is
+$$
+ \dot R=-\frac{12}{d_g}j^{\nu_g}H_g(j)\Pi'(\tau_f)+O(j^2).
+ \tag{28}
+$$
+Indeed the term $(48-36a_f H_g'(m))\dot m$ is $O(j^2)$, and replacing $H_g(m)$ by $H_g(j)$ costs $O(j^{\nu_g}j^{2-\nu_g})$. Replacing it instead by $j$ would lose order $j^{\nu_g}$ where $\Pi'>0$, **not** $O(j^2)$ for $\nu_g>2$. The reflected switch reverses the derivative.
+
+It follows from (24) that the critical exponent and critical half-width are
+$$
+ (\nu_{\rm crit},W_g)=
+ \begin{cases}
+ (2,\ 3e_f\max\Pi'/(2d_gK_g)),&e_f>0,\\
+ (3,\ 2\max\Pi'/d_g),&e_f=0 .
+ \end{cases}
+ \tag{29}
+$$
+Below the critical exponent the separate mean tends to $L_g$. At equality the cluster set is exactly $[L_g-W_g,L_g+W_g]$: the uniform remainder divided by $S$ vanishes, and the continuous derivative of the step ranges from zero to its maximum, with both signs supplied by reflection. Any positive half-width is possible. Above criticality a fixed fractional position with positive step derivative and its mirror give lower and upper limits $-\infty,+\infty$. In particular the zero-excess singleton in (23) does not preclude this behavior. This completes the proof.
+
+**What the allocation means.** When (24) has limit $L_g$ (or any other finite limit in place of $L_g$), the means of $\mathcal T_{kk}$ and $Q_{q,kk}$ tend to $-128-L_g$ and $-512-e_f-L_g$, respectively, by the exact split. With both infinite extremes in (24) each has both extremes as well. These are running means, not finite improper ANEC integrals. In Urban–Olum [15, (28)–(32)] the scalar constants are $-1/(5760\pi^2)$ and minus twice that, with tensors $-H^{(3)},H^{(1)}$ in our conventions. At zero initial flat stress, conversion by $8\pi G_{\rm N}$ with $\hbar$ restored gives the equal positive coefficients of the **assigned** $Q_q$, not the compensated net tensor. The Hessian discarded before [15, (33)] is an affine derivative after null projection. Their compact deformation and lower bound in (5)–(7) are not assumptions here; the boundary in (24) must be tested in this clock. This comparison neither selects a state nor proves transport of its renormalized stress.
+
+**Geometry, signs and scales of the constructions.** All controls join smoothly, with no finite accumulation. As in §3.9, $\dot{\log q}=1/\lambda\ge8$ gives one smooth profile on $(0,\infty)$ and the product past and infinite aggregate product waits preclude finite-parameter escape in the full warped metric. The uncut exterior is globally hyperbolic, the maximal null chords complete and achronal, and the spacetime geodesically complete and $C^2$ inextendible in the sense of §3.3. A finite positive argument cut instead loses a variable-chord end and extends back. This is not continuation of the uncut solution through a missing cone.
+
+For the schedules without flights $m\ge4$, $2/3\le a_f\le1$ and $d_t=(1-2a_f)d_r$ with $d_r>0$. The exterior residual is **YYNY**: density $(2a_f-1)d_r$ is less than radial pressure where $a_f<1$. With flights it is **YNNY**. The exact product alone gives **YYYY**. The scalar realization of §3.9 without flights has proper derivative bounded below by a positive constant and full field range, so inversion gives a smooth autonomous potential for each schedule, not a common potential. The flight joins retain only the $C^1$ guarantee. Neither realizes the field assignment.
+
+In all these examples $G,T^Q,Q_q,\mathcal T$ are **NNNN** already on the product. There $Q_{\rm grav}$ has density 32 and radial pressure 96, hence **YYNY** on the product alone. It is **NNNN** on every excursion schedule here: §3.9 covers flights. In the other switches $R$ falls by $12j+o(j)$ (from $24j+o(j)$ to $12j+o(j)$), starting with $|\dot R|=O(j^2)$. For duration $d_g j^{-\nu_g}$, or $j^{-3/2}$ after a hold, the initial linear change is $o(j)$. Taylor's theorem forces negative $\ddot R$ somewhere of magnitude at least a constant times $j$ divided by duration squared, dominating $RB_E=O(j^3)$. No general pointwise sign of this finite term is inferred from (23).
+
+The product has $f=1,F=-3$, cost four and parallel curvature. In all unbounded schedules $f=1,\inf F=-\infty$, while $\min f_{\rm shift}=5$ since $R\ge12m(m+2)/(m-1)\ge96$ for $m\ge4$, with equality on the waits. At the turns $u/8$ and $45\pi R/n_s$ diverge for every finite positive scalar count. On the equality return $|\partial_{r_\perp}R|/R$ has order $\sqrt j$ at fixed $1/2<w_q<w_\infty$ for (27), and order $j^{1/4}$ just after the high switch of (26), since $|\partial_{r_\perp}m|=2|z_w X|/\sqrt\lambda$ and there $z_w\asymp j^{-1/4}$ for the hold construction. The turn ratio $\partial_{r_\perp}^2 R/R\sim-6M_f$ of §3.9 applies to both. These are lower tests, not sampled maxima. With the same $1/\sqrt8,1/8$ factors both relative cuts fail as well as amplitude; none passes the joint test.
+
+**Adding exterior DEC.** If DEC also holds on a whole positive tail, it forces $d_r+d_t\le0$, hence equality by SEC. Then even subsequential total saturation forces the exact product **on that tail**. Indeed the equality evolution is smooth at $m=2$, where uniqueness would force $m=2,\dot w_q=2$ indefinitely until the slope leaves $(0,1)$, impossible. For $m>2$ the two factors of $J_f=(m-2)c_w^3/m^2$ vanish at their respective boundaries and each has one strict maximum. The joint maximum $1/512$ gives the product. Each smaller positive level is a compact oval: the two roots in $m$ join at $m=4$ at the two extreme slopes. The velocity is nonzero there and everywhere on the oval, so the motion is periodic. Over a period $\dot\lambda=1-2w_q$ and the inequality before (16) give mean $U\ge8$, with distinct $U=2m$ at the two half-slope crossings. Thus the mean of $B_E=U^2-\dot U$ is strictly above 64. This argument does not constrain an earlier smooth excursion, transfer exterior DEC to the reflected problem or classify the separate finite tensor on general equality cycles.
+
 ## 4. Comparisons and limits
 
-**Shared proof, different reduction.** [A08a v10](https://github.com/benbromhead/alcubierre_metric/blob/650302db608e8cbc4367c6bd7c6086d5d2a3084e/research/papers/flat-frw-rigidity.md#L57-L299) (1), (7)–(9) uses the same tensor signs but a cubic in the Hubble parameter and one coefficient in both quadratic terms. Its recorded $9/11$ test and strict positive-coupling test for $\beta\ge0$, and its analytical extension of the latter to all signs, concern the full flat Friedmann chart with global residual NEC and a two-sided complete null geodesic. Its §4.1 gives universal staticity under those chart premises alone exactly for $\alpha=0$ or $\beta+9\alpha\le0$. Even its zero-box conclusion **does not transfer**: §3.6 covers all arguments, not a full flat Friedmann slicing. The flat null Ricci coefficient uses the Hubble square, not our $8m$ correction. Here (5) depends explicitly on $Q$, with $h-e=-8\beta X/f$ generally nonzero. The specific step is cancellation with simultaneous bounds on $A,B$, not a new focusing principle. The [plane proof](../proofs/anec-small-plane/src/Main.lean) already contains `riccati_weight` and `comp_kernel` (lines 11 and 89; [receipts 88/95](../proofs/anec-small-plane/receipts.json)). Its lines 11–181 recur in the Lorentz proof at 22–192, not via an import. The formal specialization has weight one and kernel parameter $4m$, not the analytical reweightings (7a) or (7d).
+**Shared proof, different reduction.** [A08a v11](https://github.com/benbromhead/alcubierre_metric/blob/55918db1a2232774d016e153369fe652963c210c/research/papers/flat-frw-rigidity.md#L61-L303) (1), (7)–(9) uses the same tensor signs but a cubic in the Hubble parameter and one coefficient in both quadratic terms. Its recorded $9/11$ test and strict positive-coupling test for $\beta\ge0$, and its analytical extension of the latter to all signs, concern the full flat Friedmann chart with global residual NEC and a two-sided complete null geodesic. Its §4.1 gives universal staticity under those chart premises alone exactly for $\alpha=0$ or $\beta+9\alpha\le0$. Even its zero-box conclusion **does not transfer**: §3.6 covers all arguments, not a full flat Friedmann slicing. The flat null Ricci coefficient uses the Hubble square, not our $8m$ correction. Here (5) depends explicitly on $Q$, with $h-e=-8\beta X/f$ generally nonzero. The specific step is cancellation with simultaneous bounds on $A,B$, not a new focusing principle. The [plane proof](../proofs/anec-small-plane/src/Main.lean) already contains `riccati_weight` and `comp_kernel` (lines 11 and 89; [receipts 88/95](../proofs/anec-small-plane/receipts.json)). Its lines 11–181 recur in the Lorentz proof at 22–192, not via an import. The formal specialization has weight one and kernel parameter $4m$, not the analytical reweightings (7a) or (7d).
 
 **Focusing.** The same ansatz appears with opposite signature, argument $-q$ and a minimally coupled scalar in [4]. In [5] Lemma 1 the premise is a **two-sided complete background null geodesic** in a spacetime with zero null curvature. If the rescaling preserves null convergence, its Weyl factor is constant along that geodesic or decays at least as fast as the reciprocal affine parameter at one end. Lemma 2 uses bounds on the factor or its reciprocal to transfer completeness. Here only the rescaled chord has to be complete. For $\alpha=0$ the sign $T=F\kappa\ge0$ gives null convergence where $F>0$ (in particular throughout the range of §2), not on the nonpositive branch of §3.5. At $\beta=0$, $Z=2\theta+(\log f)^{\displaystyle\cdot}$ matches the horizon expansion plus entropy derivative of [6], with area expansion $2\theta$ and entropy factor $f$, not their horizon assumptions.
 
@@ -978,7 +1117,7 @@ The listed records say `accepted`, exit 0, with matching pairs. The [public snap
 
 V9 compared [flat v9](https://github.com/benbromhead/alcubierre_metric/blob/d0459c5da6a5ce618d99aa06524edab1b7606063/research/papers/flat-frw-rigidity.md) `ee15213f6569ebd22bd94722ece6c334e167de8147f81ce643208656ec7ede18`. [Correctness 16](lorentz-jet-rigidity.review16.md) and [physics 17](lorentz-jet-rigidity.review17.md) address [jet v9](https://github.com/benbromhead/alcubierre_metric/blob/2aa7f8c2388a49eafea437186ce1d9122a5cb8de/research/papers/lorentz-jet-rigidity.md) `35a534408d86ab62bcd6f7d0a3c802d5dbe7fbd6f9f079c02acfb629e7b7268e`. They separately considered the [endpoint and excursion argument](../../logs/20270101T030003Z.md#which-moments-of-the-slope-survive). The strict ramp exit is in report 16 §2; report 17 §3 distinguishes moving contractions and tests the stress split. The [power thresholds](../../logs/20270101T030003Z.md#stress-along-the-moving-null-vector), [slope-coordinate calculation and schedules](../../logs/20270101T040003Z.md#the-cost-of-returning-in-slope-coordinates) are additional analytical evidence. V10 uses a slower zero-excess wait than $j^7$ to control every partial cycle by the accumulated projection mass. No prior review or formal receipt covers this revision. The separate all-phase finite-term classification on pressure-equality cycles is not used.
 
-**V10 interfaces.** Section 4 uses [flat v10](https://github.com/benbromhead/alcubierre_metric/blob/650302db608e8cbc4367c6bd7c6086d5d2a3084e/research/papers/flat-frw-rigidity.md#L57-L299) `a401752f5d10dfa0b28bfa941556a519bd8c61428ca7c030a6cca7db41b91095`, §§1, 3, 4–4.1. [Track B v9](https://github.com/benbromhead/alcubierre_metric/blob/f94a22c48ce5f30381ffa5f513979ed7e3b7fd0f/research/papers/non-frw-anec-counterexamples.md#L47-L53) `874b93c3015d0fb91a7c6025b6142089c34cce49726b79bfd82dfa50d4699293` retains §3.6's split at lines 47–53. Its [§6.1 lines 857, 859, 889, 899](https://github.com/benbromhead/alcubierre_metric/blob/f94a22c48ce5f30381ffa5f513979ed7e3b7fd0f/research/papers/non-frw-anec-counterexamples.md#L857-L899) already pin [jet v8 at cbb01ab](https://github.com/benbromhead/alcubierre_metric/blob/cbb01ab84e8e33f82abcd5a20a2c6afbed65b414/research/papers/lorentz-jet-rigidity.md), identical in digest to the targets below.
+**V10 interfaces.** V10 §4 used [flat v10](https://github.com/benbromhead/alcubierre_metric/blob/650302db608e8cbc4367c6bd7c6086d5d2a3084e/research/papers/flat-frw-rigidity.md#L57-L299) `a401752f5d10dfa0b28bfa941556a519bd8c61428ca7c030a6cca7db41b91095`, §§1, 3, 4–4.1. [Track B v9](https://github.com/benbromhead/alcubierre_metric/blob/f94a22c48ce5f30381ffa5f513979ed7e3b7fd0f/research/papers/non-frw-anec-counterexamples.md#L47-L53) `874b93c3015d0fb91a7c6025b6142089c34cce49726b79bfd82dfa50d4699293` retains §3.6's split at lines 47–53. Its [§6.1 lines 857, 859, 889, 899](https://github.com/benbromhead/alcubierre_metric/blob/f94a22c48ce5f30381ffa5f513979ed7e3b7fd0f/research/papers/non-frw-anec-counterexamples.md#L857-L899) already pin [jet v8 at cbb01ab](https://github.com/benbromhead/alcubierre_metric/blob/cbb01ab84e8e33f82abcd5a20a2c6afbed65b414/research/papers/lorentz-jet-rigidity.md), identical in digest to the targets below.
 
 **Historical reverse mapping.** [Track B v8](https://github.com/benbromhead/alcubierre_metric/blob/cbb01ab84e8e33f82abcd5a20a2c6afbed65b414/research/papers/non-frw-anec-counterexamples.md) `5d399b55bdaee944b558333d437a7b5e3d8fa3c8afc6d3b798cd2f2a1929652a` is the source used by jet v9. Its [version row 1095](https://github.com/benbromhead/alcubierre_metric/blob/cbb01ab84e8e33f82abcd5a20a2c6afbed65b414/research/papers/non-frw-anec-counterexamples.md#L1095) and [§6.1 reverse links](https://github.com/benbromhead/alcubierre_metric/blob/cbb01ab84e8e33f82abcd5a20a2c6afbed65b414/research/papers/non-frw-anec-counterexamples.md#L813-L855) refer to **jet v8**, not the same line numbers here:
 
@@ -990,6 +1129,12 @@ V9 compared [flat v9](https://github.com/benbromhead/alcubierre_metric/blob/d045
 | 855 | [538–549](https://github.com/benbromhead/alcubierre_metric/blob/9374a5de45859da32f10fd788e8276fa37fa0a51/research/papers/lorentz-jet-rigidity.md#L538-L549) | Full-axis smoothing moments |
 
 Neither whole-line result needs the pressure sequel. Track B v8 [§6.2](https://github.com/benbromhead/alcubierre_metric/blob/cbb01ab84e8e33f82abcd5a20a2c6afbed65b414/research/papers/non-frw-anec-counterexamples.md#L884-L890) uses the same scalar component tolerance at both derivative orders, unlike §3.4. At scalar zeros both require vanishing scalar derivatives through order two for positive coefficient scale, without division. These are digest-specific comparisons, not approvals of either sibling.
+
+**V11 evidence boundary.** [Jet v10](https://github.com/benbromhead/alcubierre_metric/blob/100927b4a2e2f7e32cbd5838f62994e286e72677/research/papers/lorentz-jet-rigidity.md) `5e35d4ed3c2e4b91f640d1d06ae4c3e812a50dce7f1cbeeecc073041a74b4315` is the target of [correctness 18](lorentz-jet-rigidity.review18.md) and [physics 19](lorentz-jet-rigidity.review19.md). The [public path history](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?path=research/papers/lorentz-jet-rigidity.md&per_page=30) agrees in order and digest with the [v1–9 trail](../../logs/20270101T180003Z.md#revision-trail) followed by v10. At the [v10 proof snapshot](https://github.com/benbromhead/alcubierre_metric/tree/100927b4a2e2f7e32cbd5838f62994e286e72677/research/proofs) the same 27 files match the exports, including all 21 receipt input hashes. Compact JSON of the nine manifest-order `[name,rev]` pairs hashes to `0644754dbf3754cf5c97bdd8a3ea8557549ac64f2c8c3f7ba1cb51c42966096b` in each project. This checks the public documents, not the historical executions.
+
+Section 3.10 develops [the moving departure](../../logs/20270101T180003Z.md#smooth-residuals-without-a-resting-field), reports 18 §3 and 19 §4, the [corrected interval analysis](../../logs/20270101T190003Z.md#L1-L45) and [zero-excess countertest](../../logs/20270101T190003Z.md#separate-mean-disposition). Equation (28) supersedes the [earlier switch remainder](../../logs/20270101T180003Z.md#the-mean-of-the-finite-term). The separate journal checks in [Track B correctness §7](non-frw-anec-counterexamples.review17.md#L149-L159) and [physics §9](non-frw-anec-counterexamples.review18.md#L352-L378) are not reviews of this text. No receipt covers §3.10. The full classification of finite-term signs around equality cycles, state and transport questions, and any generalization to other allocations remain separate.
+
+**V11 interfaces.** [Flat v11](https://github.com/benbromhead/alcubierre_metric/blob/55918db1a2232774d016e153369fe652963c210c/research/papers/flat-frw-rigidity.md#L275-L303) `19b095d4fe382ff254f36e9454cac3b1197b28de111d770cdec373ac8148b5ee` distinguishes residual NEC from WEC or DEC in its coefficient theorem. [Track B v10.1](https://github.com/benbromhead/alcubierre_metric/blob/a002cb16961b6091ebfa913b5c3b1b710e6b715d/research/papers/non-frw-anec-counterexamples.md#L806-L833) `0f72a52ee50210d904814e2d20d933fe00130bd64375d153ac9ffaabdb556aee` (26)–(28) matches §1. Take its [lines 47–53](https://github.com/benbromhead/alcubierre_metric/blob/a002cb16961b6091ebfa913b5c3b1b710e6b715d/research/papers/non-frw-anec-counterexamples.md#L47-L53) with assigned box coefficient equal to $\beta$ and net $\alpha=0$ for (24); the integrated simplification there is conditional on a vanishing boundary. Its [lines 864, 866, 896, 906](https://github.com/benbromhead/alcubierre_metric/blob/a002cb16961b6091ebfa913b5c3b1b710e6b715d/research/papers/non-frw-anec-counterexamples.md#L864-L906) preserve the four **jet v8** targets in the table. The whole-line absolute-integrability test and [scalar component diagnostic](https://github.com/benbromhead/alcubierre_metric/blob/a002cb16961b6091ebfa913b5c3b1b710e6b715d/research/papers/non-frw-anec-counterexamples.md#L936-L942) are still distinct from our selected-end and simultaneous norm tests.
 
 **Math source.** Parse dollar-delimited TeX before Markdown escapes or emphasis, including in tables. The product estimates following (7) and (7a) use explicit multiplication. Equations (11) and (17) use named spacing commands and (16) needs no alignment row escape. A Markdown-only preview is not a mathematical rendering; final publication typesetting remains unchecked.
 
@@ -1052,3 +1197,4 @@ print("identities hold")
 12. J. Z. Simon, [Phys. Rev. D 45, 1953 (1992), author scan](http://cansl.isr.umd.edu/simonlab/pubs/SimonPhysRevD1992.pdf#page=2), pp. 1954, 1957–58, (6)–(9), (30)–(38).
 13. Unchecked full equations (publisher PDFs inaccessible): [Fischetti–Hartle–Hu](https://doi.org/10.1103/PhysRevD.20.1757), [Anderson 1983](https://doi.org/10.1103/PhysRevD.28.271) and [1984](https://doi.org/10.1103/PhysRevD.29.615), [Starobinsky 1980](https://doi.org/10.1016/0370-2693(80)90670-X).
 14. Li, Wu and Yu, [arXiv:2004.02080v2](https://arxiv.org/pdf/2004.02080v2#page=4), pp. 4–5, stress definition below (2.3), (2.7), (2.11)–(2.15), open static background.
+15. Urban and Olum, [arXiv:0910.5925v2](https://arxiv.org/pdf/0910.5925v2#page=7), pp. 4, 7–8, (5)–(7), (28)–(35), in particular the boundary step between (32) and (33).
