@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Closed calibration and photon scales](logs/20270102T060003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A01m.22e–g, .23–23a, .11k–l, A07j.8p (following M1), A08a.18w–x and A07i.4w.16g. RoundMathXI A01m.17d, .22i–j; RoundPhysXI .9g–h, .11j and independent spacelike .21d. Both .22h. Analytical only; the conditional lift does not fix a physical prescription.
+
 **[Wave normalization and flat bounds](logs/20270102T050003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A01m.19c, .20–20b, .21–21b, electric .21c, .22a–d, A08a.18v, .42y and A07i.4w.16f. ChartAuthorXII .42x; ChartCorrectXII magnetic .21c. Both ChartCorrectXII and ChartPhysicsXII flagged .22; ChartPhysicsXII also found the .22a sign issue and independently proposed the .22d causal jump. Analytical; normalized splice proof and physical prescription open.
 
 **[Whole-line action and cap crossing](logs/20270102T040003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08a.41j–l (exclusion, witness and minimum list), A08a.18s–u (contacts and six bands) and A07i.4w.16e (direct switching bracket). FRWMathXI A08a.18r and .42w; FRWPhysicsXI .41m and .42v; both .41n (six-field costs). Analytical only.
