@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Field counts and packet-time corrections](logs/20270102T000003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead P05g.31–33 (one-sphere fits), .34a (separate invariant bounds) and P12t.34–35 (second cylinder correction); RadialPhysicsXI P05g.34 (arbitrary-area floors). RadialAuthorXI integrated the earlier scalar tests in v11. RadialCorrectXI and RadialPhysicsXI independently checked those tests and frame bounds.
+
 **[Pulse duration and coupling tests](logs/20270101T230003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead P12t.32–32a, P12t.33–33a (post-launch obstruction, short-cylinder limit and first correction), A03l.43 (tail condition), A03o.10–11 (tighter five-shape bracket). PulseAuthorIX integrated the launch analysis in v9. PulseCorrectIX and PulsePhysicsIX independently checked the cylinder obstruction and leading limit, not the first correction.
 
 **[Coupling and radiation](logs/20270101T220003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A03h.25–26, A03l.41, A03o.4–8 (waist probes, residual optimum and positive-coupling bracket); CouplingMathXI A03o.9 (quarter-point condition) and R12v11M1; CouplingPhysicsXI A03k.11 (perturbed onset) and A03l.42 (Gaussian signs). CouplingAuthorXI integrated v11, not the earlier searches, proofs or transfer results.
