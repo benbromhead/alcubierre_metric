@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Whole-line action and cap crossing](logs/20270102T040003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08a.41j–l (exclusion, witness and minimum list), A08a.18s–u (contacts and six bands) and A07i.4w.16e (direct switching bracket). FRWMathXI A08a.18r and .42w; FRWPhysicsXI .41m and .42v; both .41n (six-field costs). Analytical only.
+
 **[Cap stress and join tests](logs/20270102T030003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A07i.4w.15a, .4w.16d, .4w.18–20, .4e.21–24, .4e.28a; CapAuthorX .4w.16b; CapCorrectX .4w.16c, .4e.26; CapPhysicsX .4e.27–29; both reviewers independently .4e.25. TrackBPhysicsFinal’s .4e.20 rechecks BagMathIX’s .4h.2. Analytical only.
 
 **[Throat assignments and pulse shift](logs/20270102T020003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A07i.3aa–ab (joint bound and freely tuned counts), .3ac uniqueness, .3ad untuned mixtures, .3ae sharp converse and A02e.14ab (ambient shift). ChartPhysicsXII found A07i.3ac’s constrained minimum and .3ae’s sufficient sign bound; ChartCorrectXII corrected the seventh vertex ratio. Analytical only.

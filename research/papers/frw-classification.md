@@ -6,9 +6,11 @@ For a four-dimensional Friedmann metric write $Y=\dot H-k/a^2$ and $D=G-T^Q$ for
 
 On full Euclidean slices with smooth positive scale on the whole axis, **global residual NEC** and one two-sided complete null geodesic, the chart test $A\le9/11$ forces staticity for any coefficients. Without an amplitude bound, a separate analytical argument forces staticity universally exactly for $\alpha=0$ or $\beta+9\alpha\le0$. With global residual WEC or DEC the universal region is instead $\alpha\le0$ or $\beta+9\alpha\le0$. No rate bound or integrability premise enters. Outside the respective regions there are nonstatic examples with a complete achronal line of finite negative total average.
 
-For every $\alpha,\beta>0$ one may take **zero residual** and strictly positive expansion (family A). Prescribing a nonzero, nonnegative integrable residual null sum from zero initial jets instead gives negative residual density after onset. On A, $A\ge3$ and both variation tests on $\sqrt\alpha$ fail separately: $D_1>.154$, $D_2\ge1/8$, improving to $D_1>.2845$, $D_2\ge1/2$ for $\beta/\alpha\ge100$. For one matched unshifted conformal scalar, $A=12$, $\inf F=-5$ and $.8<-\sqrt\alpha\,\mathcal I<1$ with unit comoving energy in the past limit. The prior interval state theorem does not imply small corrections. A compensated vector allocation has positive whole-line integral at both $\beta/\alpha=4,9$, yet passes every past-portion test only at the first of these two ratios (§5.3). This is a comparison of local terms, not a vector state.
+For every $\alpha,\beta>0$ one may take **zero residual** and strictly positive expansion (family A). On A, $A\ge3$ and both variation tests on $\sqrt\alpha$ fail separately: $D_1>.154$, $D_2\ge1/8$, improving to $D_1>.2845$, $D_2\ge1/2$ for $\beta/\alpha\ge100$. For one matched unshifted conformal scalar, $A=12$, $\inf F=-5$ and $.8<-\sqrt\alpha\,\mathcal I<1$ with unit comoving energy in the past limit. The prior interval state theorem does not imply small corrections. A compensated vector allocation has positive whole-line integral at both $\beta/\alpha=4,9$, yet passes every past-portion test only at the first of these two ratios. The remaining gravitational action derivative changes sign in **both** cases (§5.3). This is a comparison of local terms, not a vector state.
 
-Varying both coefficients and nonstatic flat NEC profiles, the analytical amplitude infimum satisfies $2356389/1185463<c_{\rm flat}<2.47975$. The upper witness III has limiting coupling $\inf F=-.76230742$ and $D_2>1.14429$. With $a(0)=1$, assigning positive radiation of density $C_r/a^4$ to the model destroys the original polynomial bounce's residual NEC, even after rescaling. The modified speed A08a.15 admits $C_r/h^2$ up to at least $80,30,2$ parts per million at coefficient scales $1,40000/40001,80000/80003$, respectively; these are sufficient, not optimal. The reconstructed scalar potential's endpoint curvature changes from $1.697951h^2$ on the original to $2h^2$ on these modified examples, where $h$ is the limiting expansion rate. The split comparison does not enter the infimum.
+Instead, from $H(0)=\dot H(0)=\ddot H(0)=0$ prescribe a **smooth**, nonzero, nonnegative integrable residual null sum, not a fixed matter law. The density is negative after onset on each active outward half-axis, and $A>3$. The separate derivative exclusions on A do not extend to these profiles: one example has $D_1\le.08,D_2\le.0016$ but $A=1.2\times10^{13}$. At vanishing drive mass the translated active end approaches A through two rate derivatives; narrow peaks can still change $D_2$.
+
+Varying both coefficients and nonstatic full flat profiles under the global residual NEC and completeness hypotheses above, the analytical amplitude infimum satisfies $261/127<c_{\rm flat}<2.47975$. The upper witness III has limiting coupling $\inf F=-.76230742$ and $D_2>1.14429$. With $a(0)=1$, assigning positive radiation of density $C_r/a^4$ to the model destroys the original polynomial bounce's residual NEC, even after rescaling. The modified speed A08a.15 admits $C_r/h^2$ up to at least $80,30,2$ parts per million at coefficient scales $1,40000/40001,80000/80003$, respectively; these are sufficient, not optimal. The reconstructed scalar potential's endpoint curvature changes from $1.697951h^2$ on the original to $2h^2$ on these modified examples, where $h$ is the limiting expansion rate. The split comparison does not enter the infimum.
 
 For each $\alpha<0$, $7\le\chi=\beta/|\alpha|\le28$, there exist closed examples and spatial mirrors with **reversed** coefficients $(-\alpha,-\beta)$, positive $F$, residual NEC and a complete achronal null line of strictly negative, absolutely convergent **total** average. Two chart projects cover $10$–$28$ separately; one covers both geometries on $7$–$10$. The hemisphere and wall charts extend. For the original profiles the closed calibration has $C\Xi(0)>27/5$, and $0.0065\le\inf F<0.04$, $1.8<A\le2.1$, $D_1>0.24$, $D_2>0.15$. For the widening the corresponding bounds are $>5$, $0.01\le\inf F<0.09$, $2<A\le2.3$, $D_1>0.30$, $D_2>0.37$. Here $A$ combines scalar and Ricci amplitudes; $D_j$ measures relative variation of $Y$ on the $\sqrt{|\alpha|}$ scale in proper time or proper normal distance. None meets $A\le9/11$ and $D_1,D_2\le0.1$. Conversely, for $\alpha<0$, $C=2\beta+4\alpha>0$, smooth positive scale on the whole cosmic axis, **global** residual NEC and a complete achronal null line on the full unit round model, $F\ge1/2$ everywhere forces de Sitter analytically. The sign is for the prescribed split, not for arbitrary traceless reassignments. Neither the extensions, bounds nor the canonical scalar realizations of the residual establish a quantum state or perturbative control.
 
@@ -64,10 +66,14 @@ Here $P=(\mathrm{Ric}-Rg/6)/2$: the corresponding mixed **Ricci** eigenvalue is 
 | $f,F,\rho,p,N$ | Scalar derivative $1-\alpha R/3$, null coupling, residual density, pressure and sum |
 | $P_0,r,E,w$ | $a^4Y$, $\dot U/a$, $U/2$, $Ha$ |
 | $b_{\rm bar},b$ | First comparison constant in §2, wall scale in §4.2 |
-| $c_{\rm flat},M_0,T_0,K_0,h_0,v_0,y_0$ | Infimum of flat $A$ over coefficients and nonstatic profiles; multiplier parameters and normalized jets (§3.2) |
-| $r_m,s_m,z_{\rm mult},\Delta_m$ | Cubic fraction, exponent, scaled cubic fraction $r_mM_0$, quadratic determinant |
-| $V_m,p_m,D_K,Z_m,J_m^{\rm det}$ | Multiplier, scaled linear factor, edge denominator, $K_0z_{\rm mult}$, join determinant times $K_0^2$ |
-| $p_N,d_N,E_N,h_N$ | Forced problem: $\dot H,-\rho/3$, energy primitive, positive outward limiting rate (§3.1) |
+| $c_{\rm flat},c,T_0,b_0,k_m,K_0$ | Flat amplitude infimum, trial bound, $c/(3-c)$, $1-c/3$, $\beta/(4\alpha)$ and its cap at one (§3.2) |
+| $h_0,v_0,y_0,n_m,q_m,t_m,Z_m$ | Normalized squared rate, rate derivative, $b_0/f$, $h_0/y_0$, $2K_0-1$, excess and upper speed factor |
+| $V_m,g_m,s_m,P_m,p_m,\mathcal J_m$ | Multiplier, integrating factor, logarithmic slope, cubic correction, its two band parameters |
+| $\sigma_m,\theta_m,B_m,L_m,W_m$ | Affine log derivative of $f$, $H/a$, speed coefficient, edge denominator and $T_0(1+q_m)$ |
+| $t_\pm,p_N,d_N,E_N,h_N,M_N,H_+$ | Outward onsets, $\dot H,-\rho/3$, energy, limiting rate, full drive mass and rate ceiling (§3.1) |
+| $x_N,L_N,y_N,u_N,P_N,z_N$ | Slow example: scaled time, width, scaled hyperbolic tangent, its squared fraction, forcing polynomial and angle |
+| $m_N,\lambda_N,C_N,h_*,s_N,\zeta_N$ | Active-side mass, growth exponent, weighted mass, reference rate, time shift and translated time |
+| $H_A,a_A,g_N,P_{\rm pk}$ | Phase-fixed A rate and scale, $\alpha H_A'''$ and limiting drive height |
 | $x,N_0,\Omega,Q$ | Positive inverse-scale variable up to normalization, flat residual sum and Part II quantities |
 | $\ell,l,\mathcal I,\ell_o,a_o$ | Chart affine parameter, tangent, geometric total integral, unit-energy parameter and observer's scale factor |
 | $\eta,L,v,u,T$ | Conformal time, strip length, $1/a$, $dv/d\eta$, $\tan\eta$ |
@@ -84,7 +90,7 @@ Here $P=(\mathrm{Ric}-Rg/6)/2$: the corresponding mixed **Ricci** eigenvalue is 
 | $\tau_A,\partial_A,y_A,p_A,u_A$ | $t/\sqrt\beta$, its derivative operator, signed rate $\sqrt\beta H$ on competitors, $\partial_A y_A$, positive square root of $y_A$ only on family A |
 | $\mathcal E_A,m_A,M_A,C_A,K_A,V_A,z_A,m_z,J_A,W_A,r_A$ | Orbit energy, speed bound, speed norm, first derivative bound, $\sqrt{\chi_b}$, squared speed envelope divided by $\chi_b$, peak argument and height of its square root, integral of that root, squared rising speed, $\beta\rho/3$ |
 | $\partial_\circ,h_\circ,g_\circ,v_\circ,m_\circ,d_\circ,Z_\circ,M_{\circ,j},J_\circ$ | On A: $\sqrt\alpha\,\partial_t$, scaled rate, speed, speed/rate, speed norm, comparison slope, log scale, weighted rate moments, $-\sqrt\alpha\,\mathcal I$ (§5.3) |
-| $Q_1,Q_3,\omega_\circ,c_\circ$ | Box and Euler terms, assigned box coefficient divided by $\beta$, assigned multiplier of $Q_1$ |
+| $Q_1,Q_3,\omega_\circ,c_\circ,f_g$ | Box and Euler terms, assigned box coefficient divided by $\beta$, assigned multiplier of $Q_1$, remaining gravitational action derivative |
 | $W_\circ,s_\circ,S_\circ,Y_\circ,L_\circ,B_{\rm past},R_*,R_{\rm line}$ | On A: reciprocal scale, $\partial_\circ y_A$, $s_\circ^2/y_A$, first terminal height, past total and Euler integrals in units $-2/\sqrt\beta$, maximal past and whole-line Euler shares |
 | $x_c,\delta_c,l_c,Z_c$ | Cosine squared, distortion, profile factor and derivative polynomial in the signed closed test |
 | $G_{\rm N},\ell_P,\kappa$ | Newton constant, Planck length, coefficient of the full matter-action addition |
@@ -290,7 +296,7 @@ $$
 \frac{\beta\rho}{3}=y_A^2(1-y_A^2)+\frac{p_A^2-6y_A^2p_A-2y_A\partial_Ap_A}{\chi_b}
 =u_A^4(1-u_A^4)-\frac{4u_A^3}{\chi_b}(\partial_A^2u_A+3u_A^2\partial_A u_A).
 $$
-Set the last expression to zero by solving
+The substitution and damped sextic equation are already in Mukherjee et al. [25, p. 4 (7), p. 6 (15)], not just their special solution of §5.1 below. With $K_3=\beta,-6K_1=\alpha>0$ in their notation, put $H=\varphi_A^2$ in cosmic time. Then $2H\ddot H-\dot H^2=4\varphi_A^3\ddot\varphi_A$. Division on $\varphi_A>0$ gives drag $3\varphi_A^2\dot\varphi_A$ and potential $-\varphi_A^2/(8\alpha)+\beta\varphi_A^6/(24\alpha)$, not a matter reconstruction of $D$. Rescale $u_A=\beta^{1/4}\varphi_A$ and solve the resulting equation for **all** positive ratios:
 $$
 \partial_A^2u_A+3u_A^2\partial_Au_A=\chi_b u_A(1-u_A^4)/4,\qquad
 \mathcal E_A=\tfrac12(\partial_Au_A)^2+\chi_b(u_A^6-3u_A^2)/24 .
@@ -307,12 +313,18 @@ This orbit argument does not identify a state producing $G=T^Q$; see the separat
 
 On full flat slices with $\alpha,\beta>0$, fix $a(0)=1$, $H(0)=\dot H(0)=\ddot H(0)=0$. Prescribe **the sum** $N(t)$, not $\rho$ or an equation of state. For smooth $N\ge0$ integrable in cosmic time, there is a unique global solution. If $N\equiv0$ it is Minkowski, with three zero null integrals, $A=D_1=D_2=0$ and $F=1$. Family A approaches zero jets only at infinite past time. In contrast, even an arbitrarily weak nonzero smooth compact pulse produces a nonstatic complete example with residual NEC **but not WEC**. Here is the [forced comparison A08a.42](../../logs/20270101T020003Z.md#prescribing-the-residual-null-sum), analytical and separate from the zero-residual orbit.
 
-Work outwards on either half-axis, using $-H(-t),N(-t)$ for the past. Put $p_N=\dot H$, $d_N=-\rho/3$. By (2),
+Restrict the drive to each **outward** half-axis first. Define
+$$
+ t_\pm=\inf\{r\ge0:N(\pm r)>0\},\qquad \inf\varnothing=+\infty .
+$$
+A side is active exactly when its onset is finite. Global support intersected with the half-axis would give a wrong answer: $N(t)=\exp(t-1/t^2)$ for $t<0$, zero otherwise, touches zero in global support but leaves the whole future static. Mere integrability would also allow a discontinuous step, impossible for the smooth law (2).
+
+Use increasing outward time on each side, replacing $H(t),N(t)$ by $-H(-t),N(-t)$ on the past side. Put $p_N=\dot H$, $d_N=-\rho/3$. By (2),
 $$
  \ddot p_N+3H\dot p_N+(6p_N-1/\alpha+2\beta H^2/\alpha)p_N=N/(2\alpha),
  \qquad \dot d_N=HN .
 $$
-The regular system gives local uniqueness and Minkowski evolution up to the infimum of the support on that side, forever if absent. Just after onset $p_N>0$: freeze the coefficients along the solution. The homogeneous kernel with zero displacement and unit velocity at the integration time has positive time derivative near the onset diagonal by continuity. Its integral against $N/(2\alpha)$ is strictly positive there, even for flat contact. Hence $H,d_N>0$ immediately, and while $H>0$, $d_N$ cannot decrease. Another zero of $H$ would give $d_N=-\alpha p_N^2\le0$, impossible.
+The regular system gives local uniqueness and Minkowski evolution up to $t_\pm$, forever on an inactive side. Just after a finite onset $p_N>0$: freeze the coefficients along the solution. The homogeneous kernel with zero displacement and unit velocity at the integration time has positive time derivative near the onset diagonal by continuity. Every interval immediately to the right of onset contains a subinterval of positive input. Thus convolution with $N/(2\alpha)$ is strictly positive there, even for flat contact. Hence $H,d_N>0$ immediately, and while $H>0$, $d_N$ cannot decrease. Another zero of $H$ would give $d_N=-\alpha p_N^2\le0$, impossible.
 
 For continuation use the first expression below also at onset. The second follows by eliminating $\ddot H$ from the density:
 $$
@@ -320,7 +332,12 @@ $$
  =\frac{\alpha p_N^2+d_N}{2H}-H/2+\beta H^3/6,\qquad
  \dot E_N=N/2-3\alpha p_N^2 .
 $$
-Thus $E_N\le\|N\|_1/2$ bounds $H$ above by the cubic and, after any active time, away from zero by the $d_N$ term. Both $p_N,\dot p_N$ are then bounded, ruling out finite escape. The cubic also bounds $E_N$ below, so $p_N\in L^2$, $E_N$ converges and $d_N\uparrow d_{N,\infty}\in(0,\infty)$. Bounded $\dot p_N$ gives $p_N\to0$. The second expression now confines the connected cluster set of $H$ to a finite level set, so $H\to h_N>0$. By the first expression $\dot p_N$ has a limit, necessarily zero. Consequently
+Let $M_N=\|N\|_1$ on the full axis and $H_+$ be the largest positive root of $\beta H_+^3-3H_+=3M_N$. Since $E_N\le M_N/2$, the cubic gives $H\le H_+$ outwards. Multiplying by $2H$ gives the [explicit bounds](frw-classification.review19.md#2-reduction-quantifiers-and-continuation)
+$$
+ \alpha p_N^2+d_N\le H(M_N+H),\qquad
+ F\ge 1-2\sqrt{\alpha H_+(M_N+H_+)}-(4\alpha+2\beta)H_+^2.
+$$
+After any active time $d_N$ thus bounds $H$ away from zero. Both $p_N,\dot p_N$ are bounded by the two energy formulas, ruling out finite escape. The cubic also bounds $E_N$ below, so $p_N\in L^2$, $E_N$ converges and $d_N\uparrow d_{N,\infty}\in(0,\infty)$. Bounded $\dot p_N$ gives $p_N\to0$. The second expression now confines the connected cluster set of $H$ to a finite level set, so $H\to h_N>0$. By the first expression $\dot p_N$ has a limit, necessarily zero. Consequently
 $$
  \beta h_N^4-h_N^2=d_{N,\infty},\qquad
  A\ge\max(12\alpha,3\beta)h_N^2>3,\qquad
@@ -330,6 +347,46 @@ These are tail tests, not extrema. For nonzero input $D_1=\sqrt\alpha\|\dot p_N\
 
 The scale floor one gives completeness, Cauchy slices, smooth inextendibility and straight achronal lines as in §4.2. Ends are static or grow at least exponentially outwards. For nonzero input, $H/a$ vanishes at both ends, so in unit frequency at zero the absolutely convergent total integral is $-2\int H^2dt/a<0$, the residual integral $\int Ndt/a>0$ and the model integral still more negative than the total. The initial rise violates total and model NEC; $\rho<0$ after onset but $3N-2\rho\ge0$. A delayed pulse is **not** a perturbation at fixed matter law: a smooth unforced canonical scalar at rest throughout the static interval would stay at its critical point by uniqueness. No state or stability conclusion follows.
 
+**Slow variation without small amplitude.** The separate failures of $D_1,D_2$ on A are not a theorem for forced data. In [this countertest](frw-classification.review20.md#2-forced-continuation-and-a-countertest-for-slowness) take $\alpha=\beta>0$, $x_N=t/\sqrt\alpha$, $L_N\ge6$, $y_N=L_N\tanh(x_N/L_N)$, $u_N=y_N^2/L_N^2$ and $\sqrt\alpha H=y_N^3$. The three zero initial data hold. Differentiating $y_N^3$ in $x_N$ gives successively
+$$
+ 3y_N^2(1-u_N),\quad 6y_N(1-u_N)(1-2u_N),\quad
+ 6(1-u_N)(1-9u_N+10u_N^2).
+$$
+Thus (2) prescribes a smooth integrable drive $\alpha N=6(1-u_N)P_N$ with
+$$
+ P_N=2(1-9u_N+10u_N^2)-y_N^2+6y_N^4(4-5u_N)+2y_N^8 .
+$$
+For $u_N\le1/2$ this is at least $2-1.5y_N^2+9y_N^4>0$; otherwise $y_N^2\ge18$ and $2y_N^8>3+y_N^2+6y_N^4$. This is **not** a delayed pulse. A canonical scalar is possible here: with $z_N=\arcsin(\tanh(x_N/L_N))$, extend $d\phi/dz_N=L_N\sqrt{6P_N}$ and $V=\rho-N/2<0$ analytically and periodically in $z_N$ by $y_N=L_N\sin z_N$. The primitive of the positive derivative is strictly increasing onto $\mathbb R$, not periodic; inversion and conservation give the scalar equation. The potential depends on the chosen profile.
+
+The first derivative has maximum $3L_N^2/4$, the next two absolute bounds $6L_N,12$. Also $3y_N^2(1-u_N)+y_N^6\le L_N^6$ by $3u_N(1-u_N)\le L_N^4(1-u_N^3)$. Substitution and the limiting ends give
+$$
+ D_1\le8/L_N,\qquad D_2\le16/L_N^2,\qquad A=12L_N^6,\qquad \inf F=1-6L_N^6 .
+$$
+At $L_N=100$ both variation cuts pass on both equal lengths while amplitude fails. Matching the coefficients of $n_s$ unshifted scalars in (11) gives $\ell_P^2\sup R=4320\pi L_N^6/n_s$, not a state realization.
+
+#### Which small drives approach family A?
+
+Fix $\alpha,\beta>0$. On **one active outward side**, let $m_N=\int_0^\infty N\,dt\downarrow0$, allowing the shape, support and peak to vary. The [small-mass argument](../../logs/20270101T130003Z.md#weak-forcing-without-a-fixed-shape) uses the growing mode, not just the total mass. For a fixed rate $h_*>0$ put
+$$
+ \lambda_N=1/\sqrt\alpha,\qquad C_N=\tfrac14\int_0^\infty e^{-\lambda_N r}N(r)\,dr,\qquad
+ s_N=\lambda_N^{-1}\log(h_*/C_N),\qquad \zeta_N=t-s_N .
+$$
+Then $s_N\to\infty$. In translated time the rate and its first two derivatives converge uniformly to those of A with $H_A(\zeta_N)\sim h_*e^{\lambda_N\zeta_N}$ at the past end (extend the initial zero jets by zero to $t<0$). The scale converges locally uniformly to $a_A$ with $a_A(-\infty)=1$.
+
+Indeed the linearized rate from rest is $\tfrac12\int_0^t[\cosh(\lambda_N(t-r))-1]N(r)\,dr$. Its jet through order two is $O(C_N e^{\lambda_N t})$ and differs from $C_N e^{\lambda_N t}(1,\lambda_N,\lambda_N^2)$ by $O(m_N)$ uniformly: even the omitted future integral has a bounded translated kernel. The regular first-order system for the triple has linear exponents $0,\pm\lambda_N$ and quadratic remainder near zero. Under the bound $B_N C_N e^{\lambda_N t}$ for the triple, convolution of that remainder with the linear propagator costs $O(B_N^2 C_N^2e^{2\lambda_N t})$. Taking $B_N$ large, then $C_Ne^{\lambda_N t}\le\delta_N$ for a sufficiently small **fixed** $\delta_N>0$, closes the bound by continuity independently of the drive shape.
+
+On compact translated intervals in this early region, subtract the forcing primitive from the last entry: its oscillation is at most $m_N/(2\alpha)$ and the remaining derivatives are bounded. Every subsequential limit therefore solves the unforced system with the specified growing term and $O(e^{2\lambda_N\zeta_N})$ remainder. A has that expansion by the smooth unstable arm at the saddle (or integrate its quadratic rate remainder from the past). Such a solution is unique: propagate a difference from $-L'$ to a fixed early time. The amplification is $O(e^{\lambda_N L'})$ by variation of constants and Grönwall, since the perturbation of the linearization is integrable there, while the initial difference is $O(e^{-2\lambda_N L'})$. Continuous dependence with $L^1$ forcing gives convergence on every later compact interval. The early envelope fixes the integration constant for $\log a$.
+
+For the late tail use $E_N(t)\le E_N(s_N+L')+m_N/2$ for $t\ge s_N+L'$, **not** monotonicity. First send $m_N\to0$, then $L'\to\infty$. The upper bound approaches the unique minimum of $-H/2+\beta H^3/6$ on $H\ge0$, at $1/\sqrt\beta$. The two nonnegative terms divided by $2H$ in the energy then confine $H,\dot H$ uniformly near $1/\sqrt\beta,0$; its regular expression does the same for $\ddot H$ near zero. Together with the early bound this proves the asserted uniform convergence, hence convergence of the side's $A,\inf F,D_1$. At unit frequency at zero its total integral tends to $-2\int_{\mathbb R}H_A^2\,dt/a_A$: the early tail through $s_N-L'$ costs $O(e^{-2\lambda_N L'})$, the late tail at most $2\sup H/a(s_N+L')$ by differentiating $1/a$ (use the cubic ceiling with the side mass). The residual integral lies in $(0,m_N]$. For two active sides tending to zero mass use separate shifts and add two copies; an inactive side contributes zero. Changing the observer or alternating the number of active sides need not preserve that limit.
+
+**Peak sensitivity.** In contrast, $\alpha H'''=g_N(\zeta_N)+N/2+o(1)$ uniformly on the side by the regular equation, where $g_N=\alpha H_A'''$. For $\|N\|_\infty\to P_{\rm pk}\in(0,\infty)$ the [range of possible limits](../../logs/20270101T140003Z.md#a-fixed-peak-at-a-moving-phase) of the side's $D_2$ is
+$$
+ \frac{1}{\|H_A'\|_\infty}
+ \left[\max(\|g_N\|_\infty,P_{\rm pk}/2+\min g_N),\
+       \max(\|g_N\|_\infty,P_{\rm pk}/2+\max g_N)\right].
+$$
+Indeed $g_N$ tends to zero at both ends and takes both signs since $H_A''$ is nonconstant with equal end limits. On any fixed translated interval near an extremum there are points of vanishingly small drive by the mass bound. This and near-peak points give the lower bound; nonnegativity gives the upper. For attainment, in fixed units start with a smooth bump of mass $\delta$ and height $O(\delta)$ inside $(1,2)$. Add a peak of height $P_{\rm pk}$ and width $\delta^2$ at its shift plus a fixed phase. The added weighted mass relative to the first is $O(\delta^2)$, so the shift changes by $o(1)$. On the peak the background tends uniformly to its phase value; the absolute maximum over added values in $[0,P_{\rm pk}/2]$ occurs at an endpoint. Vary the phase to fill the interval. For vanishing peak one recovers A's $D_2$; an unboundedly growing peak forces divergence. At $(\alpha,\beta)=(1,9/4)$, translating the prior orbit [25, (8)–(9)] gives $H_A'=\operatorname{sech}^2(t/2)/6$, $\min g_N=-1/12,\max g_N=1/36$. A unit limiting peak allows $[5/2,19/6]$, not A's $1/2$. These limits concern prescribed drives, not a fixed matter system.
+
 ### 3.2. How far the amplitude argument goes
 
 The following are analytical bounds from the [flat chart analysis](flat-frw-rigidity.md#41-two-end-arguments) and [joint estimate and method limit](flat-frw-rigidity.md#42-joint-bound-for-positive-coefficients), not changes to the $9/11$ statement. Keep the first sentence of §3.1, without assuming integrability.
@@ -337,45 +394,69 @@ The following are analytical bounds from the [flat chart analysis](flat-frw-rigi
 * For $\alpha\le0$, bounded $H$ and $\beta H^2\le3/2$ suffice. Put $P_H(y)=-2y+4\beta y^3/3$ and $\Psi=P_H(H)+2\alpha\ddot H+6\alpha H\dot H$. Then $\dot\Psi=N-6\alpha\dot H^2\ge0$. Averages against translates of a smooth nonnegative unit bump supported in $(0,1)$ are bounded by integrating derivatives off $H,H^2$. Preceding and following averages bound $\Psi$ itself. For $\alpha<0$, $\dot H\in L^2$, so on unit translates escaping to an end where the initial values converge to $h_c$, the profiles converge uniformly to $h_c$ by Cauchy–Schwarz. The limiting average is $P_H(h_c)$; at $\alpha=0$ this is immediate without averaging. Since $h_cP_H(h_c)\le0$, a positive future limit forces all future cluster values strictly negative and thus a finite affine tail; similarly a negative past limit is impossible. Both limits are zero. Thus $H$ is constant (at $\alpha=0$ use discreteness of the polynomial zeros), hence zero. Any finite $A$ works for $\beta\le0$, and $A\le9/2$ works for $\beta>0$: use the spatial bound above or $12|\alpha|H^2\le A$ by the same scalar comparison if $\alpha\ne0$. At the origin use $N=-2\dot H$.
 * For $\alpha>0,\beta\le0$, $A<3$ gives $F\ge f>0$, so I applies.
 
-**Joint exclusion for positive coefficients.** Write $c_{\rm flat}$ for the infimum of §5.1's $A$ over **both** real coefficients and nonstatic smooth positive full flat profiles on $\mathbb R$ with global residual NEC and one two-sided complete null geodesic. No $F$ or integrability premise. The two bullets leave only $\alpha,\beta>0$ near the lower bound. We give the stronger [A08a.18c comparison](../../logs/20270101T020003Z.md#improved-lower-test) directly.
+**Joint exclusion for positive coefficients.** Write $c_{\rm flat}$ for the infimum of §5.1's $A$ over **both** real coefficients and nonstatic smooth positive full flat profiles on $\mathbb R$ with global residual NEC and one two-sided complete null geodesic, for (2) without extra radiation. No $F$ or integrability premise. The two bullets leave only $\alpha,\beta>0$ near the lower bound. We give the [five-band comparison A08a.18q](../../logs/20270101T210003Z.md#a-variable-cubic-correction-on-five-bands) with the [domain qualification](../../logs/20270101T210003Z.md#journal-clarifications-and-independent-tests).
 
-Suppose $A\le c=9M_0/(4+3M_0)$ with $M_0=261821/100000$. Put $b_0=1-c/3$, $T_0=c/(3b_0)=3M_0/4$, $K_0=\min(1,\beta/(4\alpha))$ and
+Suppose $A\le c=3T_0/(1+T_0)$, $T_0=87/40$. Put $b_0=1-c/3$, $k_m=\beta/(4\alpha)$, $K_0=\min(k_m,1)$ and
 $$
  h_0=\frac{\beta H^2}{T_0 f},\qquad v_0=\frac{\beta\dot H}{T_0 f},\qquad y_0=\frac{b_0}{f}.
 $$
-Here $b_0\le f\le1+c/3$. The whole-axis bounds $12\alpha H^2,3\beta H^2\le c$ give $0\le h_0\le K_0$; the normal eigenvalue gives $|v_0+h_0|\le y_0\le1$. For constants $0\le r_m\le1$, $s_m>0$ depending only on coefficients and budget, take
+Here $b_0\le f\le1+c/3$. The whole-axis bounds $12\alpha H^2,3\beta H^2\le c$, the time eigenvalue and the definition of $f$ give respectively
 $$
- V_m=\frac{\dot f+2Hf-4r_m\beta H^3/3}{af^{s_m}},\qquad
- z_{\rm mult}=r_m M_0,\qquad p_m=s_m(2-z_{\rm mult}h_0).
+ 0\le h_0\le K_0y_0,\qquad |h_0+v_0|\le y_0\le1,\qquad
+ 2h_0+v_0=\frac{2k_m}{T_0}[(1+T_0)y_0-1].
 $$
-The numerator derivative is $-N+3H\dot f+4(1-r_m)\beta H^2\dot H$. Hence $-f^{s_m-1}dV_m/d\ell$ is $N/(a^2f)$ plus the form in $(\partial_\ell\log f,H/a)$ with matrix and determinant
+Write $n_m=h_0/y_0$, $q_m=2K_0-1$. Vary the cubic coefficient with $H^2$ and the denominator with $f$:
 $$
-\begin{pmatrix}s_m&p_m/2-1\\ p_m/2-1&2-z_{\rm mult}h_0-3(M_0-z_{\rm mult})v_0\end{pmatrix},\qquad
-\Delta_m=2p_m-1-p_m^2/4-3s_m(M_0-z_{\rm mult})v_0 .
+ V_m=\frac{\dot f+2Hf-\beta H^3(1-P_m)}{a g_m(f)},\qquad
+ P_m=p_m+\mathcal J_m(q_m-n_m),\qquad s_m=\frac{fg_m'(f)}{g_m(f)}.
 $$
-For $K_0\le2/3$ take $s_m=9/4,z_{\rm mult}=M_0$, so $.57<p_m\le9/2$ and $\Delta_m>0$. Otherwise put $D_K=1+T_0-T_0/(2K_0)>0$. For $v_0>0$,
+The constants $p_m,\mathcal J_m$ depend only on the band. Since $n_m=\beta H^2/(T_0 b_0)$, the numerator derivative is $-N+3H\dot f+\beta H^2\dot H B_m$, $B_m=1+3P_m-2\mathcal J_m n_m$, also at $H=0$. Thus $-(g_m/f)dV_m/d\ell$ is $N/(a^2 f)$ plus a quadratic form in $(\sigma_m,\theta_m)=(\partial_\ell\log f,H/a)$ with matrix
 $$
- v_0\le\min\left(2K_0-2h_0,\frac{1+(T_0/K_0-1-T_0)h_0}{D_K}\right).
+ \begin{pmatrix}
+ s_m & \tfrac12\{s_m[2-T_0h_0(1-P_m)]-2\}\\
+ \tfrac12\{s_m[2-T_0h_0(1-P_m)]-2\} & 2-T_0[h_0(1-P_m)+v_0B_m]
+ \end{pmatrix}.
 $$
-Indeed $(1+T_0)y_0=1+(2\alpha T_0/\beta)(v_0+2h_0)$. For $K_0<1$ use $v_0+h_0\le y_0\le1$ in this identity. At the clipped $K_0=1$ use $v_0+h_0\le1$ for the first line and $2\alpha T_0/\beta\le T_0/2$ for the second. Since $\Delta_m$ is nonincreasing in $v_0$ and concave on each upper edge, it suffices to test $(0,1/D_K)$, the join $(2K_0-1,2-2K_0)$ and $(K_0,0)$. Choose the exponent by band below and set
-$$
-z_{\rm mult}=M_0+10^{-6}-(4s_m-1-s_m^2)D_K/(3s_m),\qquad Z_m=K_0z_{\rm mult}.
-$$
-This is constant along the profile, not a variable exponent. At the left vertex $D_K\Delta_m=3s_m10^{-6}$. At the join define $p_J=s_m[2K_0-Z_m(2K_0-1)]$ and
-$$
-J_m^{\rm det}=2p_J K_0-K_0^2-p_J^2/4-3s_m K_0(M_0K_0-Z_m)(2-2K_0)=K_0^2\Delta_m.
-$$
-Here is the entire finite test, **one cell per band**. The third column gives the minima of $Z_m,M_0K_0-Z_m,s_m(2-Z_m)-67/125$ in millionths, rounded down (affine, so use endpoints). The last gives all five Bernstein controls of $J_m^{\rm det}$ multiplied by $10^{10}$ and rounded down. To reproduce, substitute $K_0=$ left endpoint plus band width times a unit variable, use the degree-four conversion in §5.1 and round only at the end. Either adjacent choice passes at a shared endpoint.
 
-| $K_0$ | $s_m$ | Three minima | Join controls in order |
-|---|---:|---|---|
-| $[2/3,.867]$ | $5/2$ | 1381028, 364445, 244384 | 599063929, 830145185, 1004568101, 897282682, 47110852 |
-| $[.867,.877]$ | $231/100$ | 1604705, 665282, 345336 | 1030747, 1565499, 1614570, 1148443, 136589 |
-| $[.877,1]$ | $9/4$ | 1592346, 703823, 13565 | 22407599, 162689899, 277186156, 322869023, 236261321 |
+For $k_m\le5/8$ use $p_m=-1/3,\mathcal J_m=0$, $g_m(f)=f^{7/2}$, so $B_m=0$. The determinant $2v_m-1-v_m^2/4$, $v_m=(7/2)(2-4T_0h_0/3)$, is concave in $h_0$ with values $3/4,839/4096$ at $0,5/8$.
 
-Thus $0<z_{\rm mult}<M_0$ on these bands. The inequality $4-2\sqrt3<67/125<p_m\le5<4+2\sqrt3$ controls the right vertex and all $v_0\le0$. The matrix has bounded entries and a uniform positive determinant floor. Since $f^{s_m-1}V_m=\partial_\ell\log f+(2-z_{\rm mult}h_0)H/a$, coercivity gives $dV_m/d\ell\le-\delta_0 V_m^2$ for some $\delta_0>0$. Reciprocal comparison on both affine tails forces $V_m=0$, then $H=0$. All strict margins persist on the finitely many compact branches under a common small increase in $M_0$, and the other coefficient signs have room up to $3$ or $9/2$. Hence $c_{\rm flat}>2356389/1185463$, not just exclusion of an attained minimum.
+For $k_m>5/8$ set
+$$
+ t_m=\max\{0,(2h_0+v_0)/y_0-1\},\quad Z_m=1+t_m-2n_m,\qquad
+ L_m=1+q_m+T_0(q_m-t_m).
+$$
+Then $0\le t_m\le q_m$, $t_m\le n_m\le K_0$, $v_0\le y_0 Z_m$ and $y_0\le(1+q_m)/L_m$. Indeed $t_m\le n_m$ by the time bound. For $k_m\le1$ the identity for $2h_0+v_0$ and $y_0\le1$ give $t_m\le q_m$; for $k_m>1$ use $n_m\le1=q_m$. For the last inequality use $2h_0+v_0\le y_0(1+t_m)$ and replace $k_m$ by $K_0$ in the identity when its bracket is nonnegative; otherwise $y_0<b_0$ suffices.
 
-This subsumes the analytical $9/7$, $144/73$ and [earlier band bound](../../logs/20261229T040002Z.md#a-narrower-analytical-bracket). At $189/95$ only a **method** fails: for $\beta=7\alpha/2>0$ test the form above for any constant $r_m\in[0,1],s_m>0$ at $(H^2,\dot H)=(0,c/(3\beta)),(c/(4\beta),c/(12\beta))$ with $c=189/95$. Writing $j_m=s_m(1-r_m)$, the determinants are $d_0=3-(s_m-2)^2-252j_m/59$ and $d_1=s_m/32-[(s_m+63j_m-64)/64]^2$. Then $4096d_1+472d_0+(s_m+63j_m-48)^2=8[-7+20(s_m-2)-59(s_m-2)^2]<0$. Strict failure persists on scaling the jets slightly inward and perturbing the zero speed; $\ddot H,\dddot H$ can then set the form direction and $N=0$. This is no continuation theorem for those jets.
+Choose the positive integrating factor $g_m$ by $g_m(1)=1$ and
+$$
+ s_m=[1-T_0 y_0t_m(1-p_m)/2]^{-1}.
+$$
+This means integrating $s_m(f)/f$ for $\log g_m$, **not** taking $f^{s_m(f)}$. For the definition away from attained values, use $y_0=b_0/f$ and replace $y_0t_m$ by
+$$
+ \min\{q_m,\max(0,2k_m[(1+T_0)y_0-1]/T_0-y_0)\}.
+$$
+This clips the **product**, agrees on the trajectory and gives a continuous slope on $f>0$ with positive reciprocal by the table. Only $[b_0,1+c/3]$ is needed. Clipping $t_m$ alone would not control the product for $y_0>1$.
+
+The mixed matrix entry becomes $-s_m T_0y_0[n_m(1-P_m)-t_m(1-p_m)]/2$. Since $B_m>0$, replacing $v_0$ by $y_0 Z_m$ decreases the last diagonal weakly. For fixed $q_m,t_m,n_m$ its Schur complement after eliminating $s_m$ is affine in $y_0$ minus a nonnegative multiple of $y_0^2/[1-T_0y_0t_m(1-p_m)/2]$, hence concave on $[0,(1+q_m)/L_m]$. At zero it is 2. At the other end multiply by $L_m^2/s_m$ and set $W_m=T_0(1+q_m)$. It suffices to prove positivity of
+$$
+ \big[2L_m-W_m\{n_m(1-P_m)+Z_m B_m\}\big]
+ \big[L_m-W_mt_m(1-p_m)/2\big]
+ -\tfrac14 W_m^2\big[n_m(1-P_m)-t_m(1-p_m)\big]^2 .
+$$
+
+**Exact finite check.** The next two bounds after the parameters use $y_0t_m\le q_m$ and $n_m\le(1+q_m)/2$, then band endpoints. For the last two columns let the first unit variable interpolate the $q_m$ band, put $t_m=q_m$ times the second and $n_m=t_m+(K_0-t_m)$ times the third (i.e. interpolate from $t_m$ to $K_0$). Expand the last display in ordinary powers on that cube. For degrees $d=(6,4,4)$ the Bernstein coefficient at index $i$ is the sum over monomials of multi-index $j\le i$ of their rational coefficients times $\prod_{r=1}^3\binom{i_r}{j_r}/\binom{d_r}{j_r}$. This gives the following minima over all 175 controls per band, **not** sampled values.
+
+| $100q_m$ | $100p_m$ | $100\mathcal J_m$ | Lower $1/s_m$ | Lower $B_m$ | Least control | Index |
+|---|---:|---:|---:|---:|---:|---|
+| 25–45 | $-3$ | 16 | $79351/160000$ | $53/100$ | $74307883493219/1024000000000000$ | $(6,4,4)$ |
+| 45–60 | 4 | 30 | $467/1250$ | $7/16$ | $400343/9765625$ | $(6,4,4)$ |
+| 60–75 | 6 | 26 | $3733/16000$ | $76/125$ | $7013831/390625000$ | $(0,4,0)$ |
+| 75–85 | 7 | 24 | $22453/160000$ | $7/10$ | $58433236457/6400000000000$ | $(6,4,0)$ |
+| 85–100 | 26 | 2 | $781/4000$ | $3477/2000$ | $862233175321/12800000000000$ | $(0,4,0)$ |
+
+Use either choice at a shared endpoint. On the compact ranges the form controls $\sigma_m^2+\theta_m^2$ uniformly. Since $g_m/f$ and its inverse are bounded and $(g_m/f)V_m=\sigma_m+[2-T_0 h_0(1-P_m)]\theta_m$, we have $dV_m/d\ell\le-\delta_0 V_m^2$ for some $\delta_0>0$. Reciprocal comparison on both complete affine tails forces $V_m=0$, then $H=0$. The strict margins on the finitely many compact bands persist for a common small increase of $T_0$. The other signs have room to $3$ or $9/2$. Thus **$c_{\rm flat}>261/127$**, not just exclusion of an attained minimum.
+
+**Why change the multiplier?** This subsumes the analytical $9/7$, $144/73$, [constant-parameter bands](frw-classification.review19.md#3-amplitude-attack) and [one-middle-band test](../../logs/20270101T200003Z.md#a-larger-explicit-flat-bound). At $189/95$ only the **constant** method fails: for $\beta=7\alpha/2>0$ test the form above with $P_m=1-4r_m/3$, constant $r_m\in[0,1],s_m>0$ and $\mathcal J_m=0$, at $(H^2,\dot H)=(0,c/(3\beta)),(c/(4\beta),c/(12\beta))$ with $c=189/95$. Writing $j_m=s_m(1-r_m)$, the determinants are $d_0=3-(s_m-2)^2-252j_m/59$ and $d_1=s_m/32-[(s_m+63j_m-64)/64]^2$. Then $4096d_1+472d_0+(s_m+63j_m-48)^2=8[-7+20(s_m-2)-59(s_m-2)^2]<0$. Strict failure persists on scaling the jets slightly inward and perturbing the zero speed; $\ddot H,\dddot H$ can then set the form direction and $N=0$. This is no continuation theorem for those jets.
 
 **Strictness.** Take $a=\sqrt{\cosh(2ht)}$, $h>0$, $4\alpha h^2=1$, $\beta=0$. Here $H=h\tanh(2ht)$, $Y=2h^2\operatorname{sech}^2(2ht)>0$, $R=12h^2$, $F=f=0$, $D=-3h^2 g$. Straight conformal null lines are achronal and complete since $a\ge1$, and $-2\int Y\,dt/a$ is finite and negative. Thus replacing $F>0$ by $F\ge0$ fails.
 
@@ -422,7 +503,7 @@ For [speed III, A08a.24](../../logs/20261229T080002Z.md#new-quantitative-checks)
 
 Here $P_{b,0}(1)=2$. At $(\alpha h^2,\beta h^2)=(.20431,.47254)$, 64 cells certify $P_{b,0}>1.749$, $-2.321<g_b'<-1.600$, $w_b>.00000243$, $r_b-g_bw_b>1.58$ and the scalar product below $2.4798$. At $y_b=.878$ the scalar product exceeds $2.47977595$, greater than the largest time product $2.47975902642$. Instead of relying on a numerical optimum, take a nearby **distinct rational pair** $(.20430778,.47253815)$, not a common rescaling. The same density gap holds; on 1024 cells the least controls of $w_b$, $2P_{b,0}w_b$ and $2.47975-6(.20430778)(g_b+2y_b)$ exceed $3.86\cdot10^{-8},1.76\cdot10^{-7},5.10\cdot10^{-7}$ respectively. The time and spatial products are bounded by $3(.47253815)g_b(0)=2.47974931813245$ and $3(.47253815)$ by the slope tests. Both pairs thus give complete DEC witnesses as above, proving
 $$
-\boxed{2356389/1185463<c_{\rm flat}<2.47975.}
+\boxed{261/127<c_{\rm flat}<2.47975.}
 $$
 The [fixed-speed optimization](../../logs/20261229T080002Z.md#minimizing-the-three-products) minimizes $A$ over **both coefficients at fixed speed** with $w_b\ge0$. At fixed $h$ the geometric scalar and spectral suprema are separately finite and positive. Thus any feasible budget confines the coefficients to a compact rectangle; the constraints are closed and the minimum exists. It is positive since the zero pair gives $w_b=-1$. Strict slack on the compact $y_b$ interval would persist under a small common decrease of both products, contradicting minimality. Hence at a minimizing pair $w_b=0$ somewhere. Even contact only at $y_b=1$ excludes positive transfer by (13): for these $P_{b,0}(1)=2$ speeds $J_r$ has a finite positive limit (§5.3). This does not assert attainment or contact for $c_{\rm flat}$.
 
@@ -474,7 +555,7 @@ Unless explicitly conditional, the FRW tests use smooth positive profiles on the
 
 | Model | Additional conditions | Result |
 |---|---|---|
-| Full flat | Two-sided complete null geodesic; $\beta\ge0,F>0$ everywhere **or** $A\le9/11$ | Static (chart records). Analytically $F>0$ suffices for either sign of $\beta$ by I, the wedge below and the chart test. For amplitude alone §3.2 gives $2356389/1185463<c_{\rm flat}<2.47975$. |
+| Full flat | Two-sided complete null geodesic; $\beta\ge0,F>0$ everywhere **or** $A\le9/11$ | Static (chart records). Analytically $F>0$ suffices for either sign of $\beta$ by I, the wedge below and the chart test. For amplitude alone §3.2 gives $261/127<c_{\rm flat}<2.47975$. |
 | Full flat | Two-sided complete null geodesic; $\alpha=0$ or $\beta+9\alpha\le0$ | Static analytically (§3.1), including unbounded-rate candidates; no $F$ or integral premise. Outside this set there exist nonstatic powers with negative total average. |
 | Full flat, global residual WEC **or** DEC | Two-sided complete null geodesic | Universal staticity exactly for $\alpha\le0$ or $\beta+9\alpha\le0$ (§3.1). Outside: negative total average with DEC, including $D=0$ at every positive $\chi_b$ for $\alpha>0$. The $617/100$ endpoint concerns only one nonzero-density recipe. |
 | Flat transfer diagnostic, not a fixed-law premise | At fixed geometry assign $C_r/a^4$ to the model, $C_r\ge0$ | Original non-power: no positive allowance. A08a.15: sufficient $10^6 C_r/h^2$ ceilings $80,30,2,.2$ at scales $1,40000/40001,80000/80003,10^7/10000383$. Endpoint $V_{\phi\phi}/h^2$: original $1.697951$, modified $2$ (§5.3). |
@@ -1101,8 +1182,25 @@ Bound the weight throughout each accepted panel by its new lower and old upper b
 |---:|---:|---:|---|
 | 2 | 12471 | 12476 | $[.53309,.53490]$ |
 | 3 | 13880 | 13884 | $[.73988,.74161]$ |
+| 4 | 14955 | 14959 | $[.90117,.90291]$ |
+| 5 | 15754 | 15757 | $[1.02815,1.02968]$ |
 
-This [first-peak comparison](../../logs/20261231T220003Z.md#past-rays-on-the-expanding-flat-solution) changes the endpoint, not the net equation, observer convention or pointwise NEC failure. The two allocations are not claims about realized quantum stresses.
+This [first-peak comparison](../../logs/20261231T220003Z.md#past-rays-on-the-expanding-flat-solution) changes the endpoint, not the net equation, observer convention or pointwise NEC failure. The last two rows serve the following independent sign test.
+
+**What remains on the gravitational side?** If $Q_3+c_\circ Q_1$ is assigned to the source, the left side is $G-(1-c_\circ)Q_1$. By (9) its metric action in Einstein normalization has function $R-(1-c_\circ)\alpha R^2/6$. On A the [action derivative](frw-classification.review20.md#3-assigned-fractions-and-the-remaining-action) obeys
+$$
+ f_g=1-(1-c_\circ)\alpha R/3,\qquad
+ f_g(-\infty)=1,\qquad f_g(+\infty)=1-4(1-c_\circ)/\chi_b .
+$$
+This is neither the net $f$ nor the null coefficient $F$ in general. With the lower vector weight the late value is $-5/31-4/\chi_b$, namely **$-36/31$ at four and $-169/279$ at nine**. Thus even the vector comparison passing every past portion loses positivity.
+
+In fact **every constant allocation on A passing all past portions** has a sign change of $f_g$. Whole-line nonnegativity alone gives $f_g(+\infty)\le(\chi_b-14)(\chi_b+4)/[\chi_b(\chi_b+14)]$, strictly negative below $\chi_b=14$. Above or at 14 there is a finite first peak, where $\dot H=0$ and the past test gives
+$$
+ f_g\le1-\frac{4Y_\circ^2}{K_A^2(1-R_*)}.
+$$
+To compare peaks take $K_2>K_1>3/2$ as two values of $K_A$, and index the rising $S_\circ,s_\circ,W_\circ$ accordingly. In the common height variable $y_A$, the difference $S_2-S_1$ satisfies a linear equation with left coefficient $6y_A/[K_2(s_1+s_2)]$ and positive right side $6s_1(1/K_1-1/K_2)$. The coefficient is bounded at zero since $s_i/y_A\to1$; at a finite peak above one the squared speed has a simple zero, so the coefficient is integrable even for coincident peaks. Hence the difference stays strictly positive up to the first endpoint, and the higher ratio reaches a higher peak. Also $W_2/W_1$ increases strictly by the logarithmic derivative. Its positive covariance with $2y_A^2$ under the first weight increases the terminal mean on the common rise, and the extra height increases it further. Thus $R_*$ increases with $K_A$ here.
+
+For $\sqrt{14}\le K_A\le4$, the row at three gives $Y_\circ>1.15$ and $R_*>.739$, so $K_A^2(1-R_*)<16(.261)<4(1.15)^2$. From four to five use $25(.1)<4$ by the row at four; from five onwards $R_*>1$ precludes a pass. Continuity from the past proves the sign change in every passing case. This tests a specified action split, not stability, a connected vector window, or a realized Maxwell state.
 
 #### Perturbative scope
 
@@ -1164,7 +1262,7 @@ Their theorem places the line in a smooth closed achronal totally geodesic null 
 22. [Easson, v2](https://arxiv.org/pdf/2604.27103v2#page=13), Appendix B, pp. 13–14 (B22)–(B31): the smooth reversing branch of a quadratic Einstein–scalar example.
 23. [Kontou–Meda, v1](https://arxiv.org/pdf/2612.37425v1#page=19), (69a), pp. 19–22, Proposition 3.1 (90)–(96), (111)–(119), pp. 37–40 (186)–(210), Theorem 5.2: state reference versus the stellar half-line.
 24. [Ling–Ohanyan–Woolgar, v1](https://arxiv.org/pdf/2510.26675v1#page=9), pp. 2, 7 (1.1), (2.8); pp. 9–12, Theorem 3.1(i), Lemma 3.4(i), reversal before (3.4), (3.8)–(3.11): finite positive excess and ordinary affine completeness.
-25. [Mukherjee–Paul–Maharaj–Beesham](https://arxiv.org/pdf/gr-qc/0505103v1#page=3), pp. 3–4 (4), (7)–(9) and parameter choice following (9): the special flat expanding solution at $\chi_b=9/4$.
+25. [Mukherjee–Paul–Maharaj–Beesham, v1](https://arxiv.org/pdf/gr-qc/0505103v1#page=3), pp. 3–4 (4), (7)–(9) and parameter choice following (9); [p. 6 (15)](https://arxiv.org/pdf/gr-qc/0505103v1#page=6): flat Friedmann equation, special solution at $\chi_b=9/4$ and the squared-variable reduction with sextic potential.
 26. [Jalalzadeh, v1](https://arxiv.org/pdf/2612.15761v1#page=9), PDF pp. 9–12 (4.1)–(4.5), (4.9)–(4.15) and following paragraph: reduced canonical model, not a solution with the dynamical anomaly restored.
 27. [Gottschalk–Rothe–Siemssen, v2](https://arxiv.org/pdf/2112.15050v2#page=9), pp. 3–6 (1)–(3), (8)–(10); pp. 8–10 (18)–(23), Theorem 1(i)–(iii) and proof: flat massless scalar, zero moments, interval solution and Hadamard existence.
 
@@ -1198,7 +1296,9 @@ Their theorem places the line in a smooth closed achronal totally geodesic null 
 
 All eight specify Lean `v4.35.0`, `autoImplicit` and `relaxedAutoImplicit` false. The [manifest](../proofs/anec-frw-rigidity-kernels/lake-manifest.json) resolves the same nine package revisions across the eight exports; Mathlib `inputRev` is `v4.35.0` while [Lake](../proofs/anec-frw-rigidity-kernels/lakefile.toml) requests `56a005855ea17e0b0958f73ec801ae140b0a1679`, the resolved `rev`. This distinction is consistent with the recorded stale-manifest warning, not proof of historical checkout contents. [Comparator configuration](../proofs/anec-frw-rigidity-kernels/comparator.json) names `Challenge` and `Main`, `FRWRigid.frw_rigidity_kernels`, enables nanoda and permits only the three axioms above. A09b plain reports `nanoda`, `lean-default`; paranoid adds `leanchecker-paranoid`, `lean4lean`, `con-leche`, `con-ron`. See [replay procedure and limitations](../proofs.md): preserve `SHA256SUMS` and the frozen manifest, restore the pinned dependencies without re-resolution, and compare both modes, declaration, axioms and exit codes. Updating the manifest would be a different experiment. Raw historical logs, package and checker builds, complete ordered pre-export history and independent clean replay are not established by the summaries. Internal-only history is not publicly replayable.
 
-**Provenance and hold.** The public [target](https://github.com/benbromhead/alcubierre_metric/blob/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-frw-rigidity-kernels/Challenge.lean) and [solution](https://github.com/benbromhead/alcubierre_metric/blob/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-frw-rigidity-kernels/src/Main.lean) first appear together in the path histories through the pin (2026-12-12 09:11:40 UTC). This does not authenticate the earlier internal ordering. The [paper path](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?path=research/papers/frw-classification.md) and [revision ledger](../../logs/20261231T220003Z.md#previous-frw-evidence) distinguish the global-sign and action-normalization changes from the frozen proof. [Public v9](https://github.com/benbromhead/alcubierre_metric/blob/237a178c5a707ab50a92059f4ac4286401da2010/research/papers/frw-classification.md) (2026-12-31 22:22:06 UTC) has separate [correctness](frw-classification.review17.md#8-independent-executable-calculation) and [physics](frw-classification.review18.md#8-independent-executable-calculation) calculations on SHA-256 `fa63a0578c0a4b8cf35646f8182ca1685a084b8c49f7621f5cf8e9eed0b7afe4`, not reviews of **v10**. Its [closeout](../../logs/20261231T220003Z.md#current-pair-and-next-actions) and the [attribution register](../../DISCOVERIES.md#discovery-attribution) separate the analytical work from the scalar receipt. The end arguments, coefficient and transfer bounds, extensions, forced evolution, field tests and family A estimates including the first-peak enclosures are not comparator results. This is a supporting proof of the kernels and their limits, not another verification of the [broader synthesis](frw-anec-classification.md). Before submission require same-revision correctness and physics review, authenticated source and proof histories, independent clean replay and human specialist review in quantum field theory on curved spacetime. No agent assessment supplies the human review.
+**Chronology.** On 2026-12-12 UTC the recorded comparator finishes (06:14:28, 06:16:59) precede the [first manuscript's embedded statement](https://github.com/benbromhead/alcubierre_metric/blob/993b318494bd0dfc29cdbd22353eda5d8ad858e5/research/papers/frw-classification.md#L243) at 07:22:02. That fence already matches the target including final LF. The [target](https://github.com/benbromhead/alcubierre_metric/blob/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-frw-rigidity-kernels/Challenge.lean) and [solution](https://github.com/benbromhead/alcubierre_metric/blob/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/anec-frw-rigidity-kernels/src/Main.lean) first appear together **as separate files** in their path histories at 09:11:40. The ten [paper commits](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?path=research/papers/frw-classification.md) through [v10](https://github.com/benbromhead/alcubierre_metric/blob/8d01b5e1e2809037f814f32c28c4a936a0f4581f/research/papers/frw-classification.md) (2027-01-01 13:23:09 UTC) retain that same fence; see the [ordered first nine](frw-classification.review19.md#7-public-records-and-dispositions) and [revision ledger](../../logs/20261231T220003Z.md#previous-frw-evidence). Commit times establish neither actual public availability at those times nor a pre-proof freeze.
+
+**Review boundary.** The [correctness](frw-classification.review19.md#8-independent-executable-calculation) and [physics](frw-classification.review20.md#8-independent-executable-calculation) calculations concern v10 SHA-256 `cd46a5b3f3bac74bd42a29d4cf904eaa3c3749c0b1a60c25df002d3e795587ad`, not **v11**. See the [v10 closeout](../../logs/20270101T130003Z.md#current-pair-and-actions) and [attribution register](../../DISCOVERIES.md#discovery-attribution). The end arguments, five-band and transfer bounds, extensions, forced evolution and small-mass limits, field tests, peak enclosures and remaining-action test are analytical, not comparator results. This is a supporting proof of the kernels and their limits, not another verification of the [broader synthesis](frw-anec-classification.md). Before submission require same-revision correctness and physics review, authenticated source and proof histories, independent clean replay and human specialist review in quantum field theory on curved spacetime, including state continuation, subtraction, action split, branch choice and validity. No agent assessment supplies the human review.
 
 ## Frozen statement
 
