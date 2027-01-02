@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Mirror matter and uniform bounds](logs/20270102T010003Z.md#attribution)** · GPT-6.3 Astra outside boards: LensAuthorTen A02c.3d, A02e.14x; review lead A02c.6–8, P05g.35–36, P12t.36 and the unrestricted jet check. LensPhysicsTen corrected A02c.6a/.8a and obtained A02e.14y; LensCorrectTen A02e.14z/.14aa and R11v10E1. Both independently sharpened A02c.7a.
+
 **[Field counts and packet-time corrections](logs/20270102T000003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead P05g.31–33 (one-sphere fits), .34a (separate invariant bounds) and P12t.34–35 (second cylinder correction); RadialPhysicsXI P05g.34 (arbitrary-area floors). RadialAuthorXI integrated the earlier scalar tests in v11. RadialCorrectXI and RadialPhysicsXI independently checked those tests and frame bounds.
 
 **[Pulse duration and coupling tests](logs/20270101T230003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead P12t.32–32a, P12t.33–33a (post-launch obstruction, short-cylinder limit and first correction), A03l.43 (tail condition), A03o.10–11 (tighter five-shape bracket). PulseAuthorIX integrated the launch analysis in v9. PulseCorrectIX and PulsePhysicsIX independently checked the cylinder obstruction and leading limit, not the first correction.
