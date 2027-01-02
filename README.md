@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Throat assignments and pulse shift](logs/20270102T020003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A07i.3aa–ab (joint bound and freely tuned counts), .3ac uniqueness, .3ad untuned mixtures, .3ae sharp converse and A02e.14ab (ambient shift). ChartPhysicsXII found A07i.3ac’s constrained minimum and .3ae’s sufficient sign bound; ChartCorrectXII corrected the seventh vertex ratio. Analytical only.
+
 **[Mirror matter and uniform bounds](logs/20270102T010003Z.md#attribution)** · GPT-6.3 Astra outside boards: LensAuthorTen A02c.3d, A02e.14x; review lead A02c.6–8, P05g.35–36, P12t.36 and the unrestricted jet check. LensPhysicsTen corrected A02c.6a/.8a and obtained A02e.14y; LensCorrectTen A02e.14z/.14aa and R11v10E1. Both independently sharpened A02c.7a.
 
 **[Field counts and packet-time corrections](logs/20270102T000003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead P05g.31–33 (one-sphere fits), .34a (separate invariant bounds) and P12t.34–35 (second cylinder correction); RadialPhysicsXI P05g.34 (arbitrary-area floors). RadialAuthorXI integrated the earlier scalar tests in v11. RadialCorrectXI and RadialPhysicsXI independently checked those tests and frame bounds.
