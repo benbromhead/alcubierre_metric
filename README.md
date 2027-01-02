@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Wave normalization and flat bounds](logs/20270102T050003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A01m.19c, .20–20b, .21–21b, electric .21c, .22a–d, A08a.18v, .42y and A07i.4w.16f. ChartAuthorXII .42x; ChartCorrectXII magnetic .21c. Both ChartCorrectXII and ChartPhysicsXII flagged .22; ChartPhysicsXII also found the .22a sign issue and independently proposed the .22d causal jump. Analytical; normalized splice proof and physical prescription open.
+
 **[Whole-line action and cap crossing](logs/20270102T040003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08a.41j–l (exclusion, witness and minimum list), A08a.18s–u (contacts and six bands) and A07i.4w.16e (direct switching bracket). FRWMathXI A08a.18r and .42w; FRWPhysicsXI .41m and .42v; both .41n (six-field costs). Analytical only.
 
 **[Cap stress and join tests](logs/20270102T030003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A07i.4w.15a, .4w.16d, .4w.18–20, .4e.21–24, .4e.28a; CapAuthorX .4w.16b; CapCorrectX .4w.16c, .4e.26; CapPhysicsX .4e.27–29; both reviewers independently .4e.25. TrackBPhysicsFinal’s .4e.20 rechecks BagMathIX’s .4h.2. Analytical only.

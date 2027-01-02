@@ -6,7 +6,7 @@ On a conformally flat $\mathbb R^4$ chart, prescribe $T^Q=-(\alpha/6)H^{(1)}-\be
 
 Only the chosen line must be complete. Both curved charts are incomplete and not globally hyperbolic. The line remains achronal in each natural extension. The full round cosmology is globally hyperbolic; the complete static plane and the wall with unwrapped fibres are not, but both are $C^0$-inextendible. In (17), (20) and both homogeneous choices, $D_\star\sup|R|$ and $D_\star\sup|Y''/Y|$ each exceed one and the null-Ricci multiplier $J$ is negative somewhere. Here $D_\star=\max(|\alpha|,|\beta|)$ and $2Y$ is the Ricci eigenvalue splitting. In (20) at $\alpha=0$, $|\beta R|\in[27/2,18)$, $|\beta|\sup|Y''/Y|=6$ and $\inf J=-2$ despite $f_R=1$.
 
-Moving the first term to the gravitational side leaves a **positive** right-hand-side average on these profiles whenever $f_R<0$ throughout. At fixed equal positive coefficients, varying the flat cosmological rates **and hence the coupling profile** gives either sign. With separately tuned positive cosmological constants we compare a closed bounce to a spin-one formula and a flat bounce to a conformal scalar vacuum. Their respective curvature and derivative costs are $(7.44,2.48)$ and approximately $(2.791,3.070)$. A direct time split fixes the scalar stress on flat and round slices in a specified prescription. For Maxwell we derive a necessary nonstatic density test, not an absolute Lorentzian stress identification. Neither example establishes a controlled violation of semiclassical achronal ANEC.
+Moving the first term to the gravitational side leaves a **positive** right-hand-side average on these profiles whenever $f_R<0$ throughout. At fixed equal positive coefficients, varying the flat cosmological rates **and hence the coupling profile** gives either sign. With separately tuned positive cosmological constants we compare a closed bounce to a spin-one formula and a flat bounce to a conformal scalar vacuum. Their respective curvature and derivative costs are $(7.44,2.48)$ and approximately $(2.791,3.070)$. A time split fixes the scalar stress on flat and round slices in a specified prescription. For the transported Maxwell vacuum we test a fixed field-strength subtraction. The regular density in $8\pi^2$ physical units goes from $7/60$ on the unit cylinder to $-436C^2/1369$ at the round waist, where $C$ is the squared asymptotic rate. We give a conservation argument under explicit local Hadamard hypotheses, not an identification with an independently normalized gauge-fixed stress. Neither example establishes a controlled violation of semiclassical achronal ANEC.
 
 [Exact statement](../proofs/anec-m2-iff/Challenge.lean) · [Proof of the classification](#completion-of-the-proof-of-theorem-1) · [Evidence and replay limits](#7-formal-certificate-and-verification-boundaries)
 
@@ -51,9 +51,16 @@ Use Einstein units for stress (absorb $8\pi G_{\rm N}$) on $\mathbb R^4$ with co
 | $g_c,\delta_g,\mathcal A_g,\mathcal F_g$ | unit cylinder metric, codifferential, smeared Maxwell potential and field strength (subscript $c$ for cylinder) |
 | $\mathsf W_0,\mathsf W_1$ | auxiliary scalar and one-form pair functions in the compact-slice test, not the physical vacuum kernels |
 | $V^{\rm A}_{ab},v_{\rm aux},Q^{\rm geom}_{ab},\rho_{\rm curl}$ | vector and auxiliary scalar coefficients of [37], geometric correction and regular strength density, the last two in $8\pi^2$ times physical units |
+| $\mathscr H_{\rm A},\mathscr H_{\rm s},P_{ab'},\mathscr V^{\rm A},\mathscr V^{\rm s}$ | vector and minimal scalar singular kernels in scaled units, lowered parallel transport, full log coefficients |
+| $\mathscr K,\mathscr B,\mathscr C,\mathscr T$ | physical strength pair function, regular double curl, classical contraction and corrected expectation in the chosen convention |
+| $\mathscr P,\mathscr R,\mathscr D,\mathscr S,\mathfrak a_j$ | wave operators, radial derivative, paired divergence, paired distance contraction and transport coefficients |
+| $\mathscr A,\mathfrak b,\mathscr T_1,\mathscr M,\mathscr N$ | subleading log bitensors, vector coincidence trace and two contracted first jets |
+| $t_m,s,t_\pm,\chi,a,\mathfrak k,c_j$ | midpoint, positive time split, endpoints, spatial distance in the fixed reference metric, normalized warp, reference sectional curvature and $a^{(j)}/a$ |
+| $W_b,I_{b,q},B_r,B_4,U_b,D_r,Z_b,L_b$ | endpoint product, split integrals, spatial world-function coefficients, axial volume factor and its relative spatial correction, boost slope and axial pole |
+| $S_b,T_b,V_b,M_b$ | spatial, temporal, auxiliary scalar and mixed log amplitudes in the comoving calculation (second subscripts indicate series coefficients) |
 | $a_4,g_4,E_0$ | Euler and box weights in the $(4\pi)^2$ trace convention, cylinder vacuum energy (§6.5) |
 | $\rho_{\rm cyl},p_{\rm cyl},\omega_{\rm T}$ | density and pressure on the cylinder control, positive transverse mode frequency on the unit cylinder |
-| $k_1,\ldots,k_4,c_3,c_4$ | coefficients and finite stress parameters of the flat scalar comparison [34] |
+| $k_1,\ldots,k_4,c^{\rm fin}_3,c^{\rm fin}_4$ | coefficients and finite stress parameters (their $c_3,c_4$) of the flat scalar comparison [34] |
 | $\ell_{\rm P},\kappa,D_\star$ | Planck length, $8\pi G_{\rm N}$ and $\max(\lvert\alpha\rvert,\lvert\beta\rvert)$ |
 | $\theta,\lambda,k,\mathcal I$ | conformal base parameter, affine parameter (11), tangent $d\Gamma/d\lambda$ and integral (3), for $G$ when the tensor is omitted |
 | $U_o,e_o,\lambda_o,k_o$ | unit observer at one event, energy of $k$ there, unit-energy affine parameter and corresponding tangent (§3.2) |
@@ -751,6 +758,10 @@ Now $H(t_0)>0$ bounds $H$ below by $H(t_0)$ throughout the past, and $H(t_0)<0$ 
 
 The [FRW comparison, §§3.1, 3.3](frw-classification.md#33-comparison-map) gives the stronger analytical staticity region $\alpha=0$ **or** $\beta+9\alpha\le0$ under global residual NEC, full Euclidean slices, the whole cosmic axis and a two-sided complete null geodesic. No coupling or integral premise is needed for that row. Its WEC or DEC row instead uses $\alpha\le0$ **or** $\beta+9\alpha\le0$. Neither is a conclusion of Lemma 3, which tests only a particular family of powers.
 
+**Comparison of diagnostics.** The [v11 companion, §§3.1–3.3, 5.1](https://github.com/benbromhead/alcubierre_metric/blob/94c55fc2cbf28efdc62e7321406ec9a2420258dc/research/papers/frw-classification.md#33-comparison-map) bounds the full-flat infimum of $\sup\max(|\alpha R|,\max_i|\beta\lambda_i|)$, with $\lambda_i$ the mixed Ricci eigenvalues, between $261/127$ and $2.47975$ under those NEC and completeness hypotheses, varying both coefficients and nonstatic profiles. This is neither the cost nor the admissible set of our power optimization. Its expanding family A at positive coefficients has **zero residual**, not the positive $\Lambda$ in §6.5. Its forced solutions instead prescribe a smooth integrable $N\ge0$ starting at $H=H'=H''=0$. In the outward expanding direction $( -\Pi/3)'=HN$ makes the residual density negative after onset, so WEC and DEC fail despite NEC and SEC.
+
+For example, in its equal-positive-coefficient slow drive put $y=100\tanh(t/(100\sqrt\alpha))$, $\sqrt\alpha H=y^3$. The companion bounds the two scaled **ratios of suprema** by $.08,.0016$, but $\mathcal C_R=12\cdot100^6$ and $\inf J=1-6\cdot100^6$. Moreover $Y=3y^2(1-y^2/100^2)/\alpha$ has a double zero with $Y''(0)=6/\alpha^2$: our undivided second test fails there too. Small derivatives in one convention do not imply joint control in either. These comparisons use the companion's analytical results, not additional chart certificates.
+
 ### 6.3. Chart boundaries and natural extensions
 
 **Cosmologies.** The round chart cuts the spatial sphere at the equator. A point sufficiently close to that face can reach it along an outward null ray during a compact cosmic-time interval, hence in finite affine time. A small causal diamond between two events at the same nearby spatial point can contain a sequence approaching the omitted equator: choose half the conformal time separation larger than the distance to the face. Thus the chart is incomplete and not globally hyperbolic despite (12).
@@ -938,7 +949,7 @@ To check the potential Hadamard condition, smoothly splice the factor to one in 
 
 **What remains conditional.** Aros et al. [33, pp. 3, 5, (7), (13)–(17)] compare a Euclidean cylinder to flat space with zero vacuum energy. In their conformally flat convention $(4\pi)^2\langle T\rangle=-a_4 E_4+g_4\nabla^2R$, the unit-radius energy scales to $wE_0=3(a_4+g_4/2)/4$. Inserting [12, p. 7, (2.3)–(2.8) and following text] gives $a_4=31/180$, $g_4=v_{\rm vec}/180$, hence $wE_0=37/240$ or $11/120$. Dividing by $2\pi^2w^3$ and absorbing $\kappa$ reproduces $222$ or $132$ above. This is a conformal field theory calibration, **not** a derivation of the absolute Lorentzian stress of the transported state. Nor does extending a conformal net given a representation and invariant cyclic vector [28, pp. 11–13, (1.6), Lemma 1.9 and Proposition 1.10] supply that identification.
 
-**Missing observable.** For the cylinder argument one needs a single conserved Lorentzian stress prescription for the physical field-strength state, covariant under isometries and local in the metric and state: agreement on an open neighbourhood must give the same stress there. In that prescription one must establish the absolute cylinder value for this vacuum and the indicated trace on every splice, holding the gravitational finite terms fixed. Gauge fixing with ghosts also requires the Ward identity and cancellation [27, p. 8, remark (d)]. Invariance of a two-point kernel alone does not supply these properties.
+**Two distinct questions.** We can **choose** a subtraction on physical strengths and ask what expectation it gives. To infer the same answer from an independently specified gauge-fixed theory requires its state Ward identity and cancellation of the gauge-breaking and ghost terms [27, p. 8, remark (d)], as well as matching finite terms. Invariance of the state alone answers neither question. For the first, the cylinder argument needs a conserved Lorentzian expectation, covariant under isometries and local in the metric and state: agreement on an open neighbourhood must give the same expectation there. It also needs the absolute cylinder value for this vacuum and the indicated trace on every splice with fixed gravitational terms.
 
 Given those hypotheses, spatial symmetry makes the difference from (1) isotropic. Its vanishing trace and conservation give $\partial_\theta(w^4\Delta\rho)=0$. The cylinder past fixes zero, and agreement on the later interval transfers the result to the target. Alternatively, if the same physical reference on a full de Sitter strip is de Sitter invariant, a time-translated de Sitter collar can replace the cylinder past: on de Sitter the difference is proportional to $g$ by isotropy under the Lorentz group, hence zero by trace. Stationarity of the cylinder kernel permits the translation; locality transfers the value to the collar. This removes a separate cylinder input **only under the stated symmetry and stress hypotheses**. Assigning (1) to a reference and adding the classical polarization of smooth strength differences, as in the [closed comparison, §4.2 (8a)](closed-frw-rigidity.md#42-state-and-coefficient-restrictions), does not derive its curvature coefficients.
 
@@ -976,23 +987,191 @@ $$
 &=-\frac7{40}(F''-HF')-\frac{13}{60}XY-\frac1{10}Y^2 .
 \end{aligned}
 $$
-The first line is the target from (10) minus the correction, **not** an evaluation of the state. This would require $7/60$ on the unit static cylinder but **$-436C^2/1369$** at the waist of the proposed bounce: there $X=K$, $Y=C-K$, $F''=2C(C-K)$ and $K/C=13/37$. Neither part separately is being used as a conserved source. Even a successful static subtraction would not test this change of sign.
+This is a **target**, not a calculation from the state. We next specify the operation and compute it without using that target.
 
-To compare with the $+12$ formula one must then add $-H^{(1)}/(576\pi^2)$ per vector in physical units, equivalently $\eta=-1/(1152\pi^2)$ per vector in §1.1. This changes the assigned stress, not the vacuum occupations. It adds $90d_0/w^4$ after absorption on the cylinder but need not be traceless on a splice. It remains to establish the regular strength limit independently of splitting direction, conservation with this correction and the physical Ward and state-difference laws with a common normalization on the interpolating geometries. The $+12$ solution remains a match to [5], not a verified Maxwell backreaction solution.
+#### A fixed subtraction on physical strengths
+
+Use $\sigma_g$ equal to half the signed squared distance, negative timelike. In a convex normal neighbourhood put
+$$
+\mathscr H_{\rm A}=\frac{\Delta^{1/2}P}{\sigma_g}
+ +\mathscr V^{\rm A}\log(M_{\rm H}^2|\sigma_g|),\qquad
+\mathscr V^{\rm A}=\sum_{j=0}^n \sigma_g^j\mathscr V^{\rm A}_j .
+$$
+Here $P$ transports from the primed point with the first index lowered, $\Delta$ is the van Vleck determinant and $M_{\rm H}$ is a fixed inverse length. Use the real symmetric Hadamard boundary value, not a pointwise inverse on the cone. For $\mathscr H_{\rm s}$ replace $P$ by 1 and use the minimal scalar log. These are $8\pi^2$ times the singular halves of the anticommutators [37, pp. 5–8, (35)–(39), (43), (59), (68), (70)]. Take $n\ge4$ sufficiently high for a $C^3$ potential remainder. No smooth term is included.
+
+Let $\mathscr K$ denote the ordered physical strength two-point distribution in ordinary units. Our convention is
+$$
+\begin{aligned}
+\mathscr B&=8\pi^2\operatorname{Re}\mathscr K-d_xd_{x'}\mathscr H_{\rm A},\\
+\mathscr T_{ab}&=\mathscr C_{ab}[\mathscr B]+Q^{\rm geom}_{ab},\\
+\mathscr C_{ab}[\mathscr B]&=
+ \tfrac12 g^{ij}\big([\mathscr B_{ai\,b'j'}]+[\mathscr B_{bi\,a'j'}]\big)
+ -\tfrac14g_{ab}g^{ik}g^{jl}[\mathscr B_{ij\,k'l'}].
+\end{aligned}
+$$
+Brackets identify primed indices **after** taking derivatives and restricting the regular tensor to the diagonal. In particular $\rho_{\rm curl}=\mathscr C_{tt}[\mathscr B]$. The correction is added **once**, not to (129) again. Fix the Einstein and cosmological terms and set the optional finite tensors of [37, (133)] to zero.
+
+**Ordering test.** For any potential kernel $L_{ij'}$ our double curl is
+$$
+\partial_a\partial_{b'}L_{ij'}-\partial_a\partial_{j'}L_{ib'}
+-\partial_i\partial_{b'}L_{aj'}+\partial_i\partial_{j'}L_{ab'} .
+$$
+Keep both crossed terms, or symmetrize the free stress indices when using twice one ordering at coincidence on an exchange-symmetric kernel. Compare the parentheses in [37, p. 11, (93a)] with (103a)–(104a) on p. 12. Exchange of the two fields alone is **not** symmetrization in $a,b$ of a single ordered term. On a flat diamond take a spatial potential $A_i=(M_z)_{ij}x^j$, $A_t=0$, with $M_{12}=M_{23}=1$ the only nonzero entries of $M$ and $M_z=(M-M^T+z(M+M^T))/2$. The parameter adds a gradient of a harmonic quadratic. All these are divergence-free waves with identical strength. On the smooth product $A\otimes A$, using $-2M_z^2$ instead of $-M_z^2-(M_z^T)^2$ for the crossed pair gives stress entries $13,31$ equal to $-1-z,-1+z$ instead of $-1,-1$. This distinguishes readings of an operator, not author intent. It is invisible in the energy component. We use the symmetric operation throughout, including the comparison of (114a) and (129).
+
+**Domain of this calculation.** Require a local one-form wave-bisolution representative on co-closed data with the above Hadamard singularity, and source-free physical strengths in **both** slots. These are not positivity or Ward assumptions on an auxiliary scalar. Equation (38) of [27] tests the representative on two codifferentials; hence its double curl is the physical distribution, independent of the lift. Subtraction then leaves a $C^1$ double curl with a direction-independent limit. Smooth physical differences at fixed prescription give exactly the polarized classical stress, by linearity. Local agreement of metric and strength kernels suffices; the singular coefficients are local and isometry covariant.
+
+For the round pullback the reason to expect this domain is stronger than a wavefront inclusion. In [27, pp. 10–12, Theorem IV.1 (44), (67)–(69)] the minus in the indefinite mode sum cancels the negative spatial pseudo-norm, leaving positive transverse weight $1/(2\omega_{\rm T})$; the zero-frequency time mode is omitted. In our signature the leading spatial pole is positive spacelike. Its normalization can also be tested by the leading strength singularity below. With this pole, wave transport fixes the log coefficients. On a cylinder past one may propagate the representing Cauchy data of both slots, using the null wavefront (34) to restrict to spacelike surfaces. The de Rham wave intertwines with $d$; the transported strengths are themselves wave bisolutions by the middle-degree Maxwell equations. Agreement on the early collar squared propagates by uniqueness, first smearing one variable in the collar and then the other. For propagation of **form** see [27, Theorem A.1] and [40, pp. 21–25, Definition 5.1, Theorem 5.5]: a wave bisolution modulo smooth terms with Hadamard form on a causal normal neighbourhood of a Cauchy surface, not a lift inferred from a strength wavefront bound. We use this propagation statement, not an independent numerical normalization from [40]. The comparison below explicitly requires the common normalized local form on each splice.
+
+#### Conservation in this convention
+
+Here is a local divergence check that does not assume a state Ward substitution. Write $\mathscr P=\Box-\mathrm{Ric}$ on one-forms, $\Box$ on scalars, $\mathscr R=\sigma_g^{;i}\nabla_i$ and, on pairs $L=(L^{\rm A},L^{\rm s})$,
+$$
+(\mathscr D L)_{c'}=\nabla^i L^{\rm A}_{ic'}+\nabla_{c'}L^{\rm s},\qquad
+(\mathscr S L)_{c'}=\sigma_g^{;i}L^{\rm A}_{ic'}+\sigma_{g;c'}L^{\rm s}.
+$$
+Use paired transport coefficients $\mathfrak a_0=\Delta^{1/2}(P,1)$,
+$\mathfrak a_{j+1}=(-2)^{j+1}j!(\mathscr V^{\rm A}_j,\mathscr V^{\rm s}_j)$. By [37, (39), (43); 39, pp. 12–14, (96)–(98), (118)–(120)] at zero mass in Feynman gauge,
+$$
+(\mathscr R+(\Box\sigma_g-4)/2+j)\mathfrak a_j=\mathscr P\mathfrak a_{j-1}\qquad(j\ge1).
+$$
+Use reciprocity **before differentiation**: [38, pp. 1–2, Theorem 1; p. 5, (4.13)–(4.16)] applies after factoring out volume and transport, with real metric connection and self-adjoint endomorphism $-\mathrm{Ric}$ or zero. The fibre metric need not be positive.
+
+In fact $\mathscr D\mathfrak a_j=\mathscr S\mathfrak a_{j+1}/2$. Apply $\mathscr D$ to the formal series $q^{-2}e^{-\sigma_g/(2q)}\sum q^j\mathfrak a_j$. The extra leading term vanishes since $\mathscr S\mathfrak a_0=0$. Divergence intertwines the unprimed waves and the primed scalar gradient commutes with the unprimed scalar wave. Thus the difference coefficients satisfy the same scalar transport recursion, with homogeneous leading transport and zero initial coincidence by the vanishing first jets of volume and transport. Radial uniqueness gives zero successively. This is formal coefficient algebra, not a Lorentzian heat evolution or a state identity; compare the **supported inverse** identity [39, p. 4, (20)–(23)].
+
+Put $\mathscr A=\mathscr V^{\rm A}_1$, $\mathfrak b=\mathscr V^{\rm s}_1$, still bitensors. Cancelling poles and telescoping the logs gives the following jets:
+$$
+\mathscr D(\mathscr H_{\rm A},\mathscr H_{\rm s})\ \sim_2\ \mathscr S(\mathscr A,\mathfrak b),\qquad
+\mathscr P\mathscr H_{\rm A}\ \sim_1\ 6\mathscr A+2\mathscr R\mathscr A .
+$$
+Here $\sim_j$ retains derivatives through order $j$ at coincidence. Indeed $\mathscr D\mathfrak a_0=-\mathscr S(\mathscr V^{\rm A}_0,\mathscr V^{\rm s}_0)$, and applying the wave to the log gives $(\Box\sigma_g-2+2\mathscr R)\mathscr V^{\rm A}/\sigma_g$ besides the undifferentiated log. Use $\Box\sigma_g=4+O(|x-x'|^2)$. The remaining smooth terms start in degrees three and two respectively; log errors have factors $\sigma_g^n\log|\sigma_g|$ with smooth coefficients. Differentiate these expressions off the cone in a timelike subcone with $|\sigma_g|$ bounded below by a positive multiple of squared coordinate separation. The indicated derivatives of the errors vanish there. We take the actual limit on the regular kernel, not by differentiating an unspecified radial error across the cone.
+
+By closure and exchange the derivative on the second slot of the quadratic contraction cancels the trace derivative: the divergence is $[\nabla^a\mathscr B_{ai\,j'}{}^{i'}]$ contracting $i,i'$. Thus take $[\nabla_{j'}Z_i{}^{i'}-\nabla^{i'}Z_{ij'}]$ with
+$$
+Z_{ic'}=-(\mathscr P\mathscr H_{\rm A})_{ic'}+\nabla_i\mathscr D(\mathscr H_{\rm A},\mathscr H_{\rm s})_{c'} .
+$$
+Only **inside this primed curl** may we discard the full source-free strength term and add the primed scalar gradient. Define $\mathscr T_1=\operatorname{tr}[\mathscr A]$, $\mathscr M_j=[\nabla^i\mathscr A_{ij'}]$, $\mathscr N_j=[\nabla^i\mathscr A_{ji'}]$. Reciprocity and the $j=2$ transport identity give
+$\mathscr M+\mathscr N=\operatorname{div}[\mathscr A]$, $\mathscr M=-dv_{\rm aux}/2$.
+The negative wave term contributes $-2d\mathscr T_1+6\mathscr N-2\mathscr M$ using $[\nabla_{j'}\sigma_g^{;k}]=-\delta_j^k$. For the gradient term the mixed derivative of the radial pair is
+$$
+[\nabla_{j'}\mathscr A_{ic'}]-[\nabla_i\mathscr A_{jc'}]
+ -g_{ic}\partial_j v_{\rm aux}/2+g_{jc}\partial_i v_{\rm aux}/2 .
+$$
+The two contractions give $d\mathscr T_1/2-\mathscr N-3dv_{\rm aux}/2$ and $\mathscr N-\mathscr M$. Subtracting the latter and adding the wave term gives
+$$
+\operatorname{div}\mathscr C[\mathscr B]=4\operatorname{div}[\mathscr A]
+ -3d\mathscr T_1/2+dv_{\rm aux}=-\operatorname{div}Q^{\rm geom}.
+$$
+This proves conservation **under the local hypotheses above**. Neither summand is separately assumed conserved. No positivity, commutator or two-point function for a ghost has been used.
+
+#### Direct comoving tests
+
+Use a fixed spatial reference of sectional curvature $\mathfrak k$ and normalize $a(t)=w(t)/w(t_m)$ to one at the event under study, so $\mathfrak k=1/w(t_m)^2$ on the round slice. Hold that normalization and the reference fixed while varying both endpoints $t_\pm=t_m\pm s/2$. Write $a_\pm=a(t_\pm)$, $W_b=a_+a_-$, $I_{b,q}=\int_{t_-}^{t_+}a^{-q}dt$ and $\partial_\pm=\tfrac12\partial_{t_m}\pm\partial_s$. For a single electric and complementary magnetic component **sum**, take both coordinate curls before converting to orthonormal frames. Multiply the result by $3/2$ for energy. The full pair, before subtraction, is
+$$
+\frac{16}{[\sqrt{W_b}\,2\sin(\sqrt{\mathfrak k}I_{b,1}/2)/\sqrt{\mathfrak k}]^4}.
+$$
+Indeed [27, pp. 19–21, (116)–(122), (135)] gives two transverse families, frequency $n$ on the unit sphere, multiplicity $n^2-1$ each for $n\ge2$. In energy units here the damped sum is $4\sum(n^3-n)z^n=24z^2/(1-z)^4$ with $z=\exp(-i\sqrt{\mathfrak k}I_{b,1}-\epsilon)$. Take its real boundary value away from coincidence, scale by $\mathfrak k^2/W_b^2$ and divide by $3/2$. The flat expression is the continuous limit. This is a physical strength sum, not a sum over three polarizations.
+
+**Static check.** For the unit sphere put $d_s=\chi/\sin\chi$, with $\chi$ the spatial distance. The pole is $d_sP/\sigma_g$. In spatial frames identified by parallel transport with radial unit $n_r$, [37, (39b)] gives
+$$
+\mathscr V^{\rm A}_{0,tt'}=d_s/2,\qquad
+\mathscr V^{\rm A}_{0,\rm space}P^{-1}
+=\frac{I}{1+\cos\chi}+\left(\frac1{1+\cos\chi}-\frac{d_s}{2}\right)n_r\otimes n_r.
+$$
+For unit positions $x,y$, transport sends $v$ at $y$ to $v-(x+y)(x\cdot v)/(1+x\cdot y)$. Its radial derivative is zero and each transverse derivative is a rotation generator of magnitude $\tan(\chi/2)$ in that radial plane. Summing squares gives $-\tan^2(\chi/2)(I+n_r\otimes n_r)$ for the rough Laplacian times inverse transport (the skew part vanishes by transverse symmetry). Since $\Delta_{S^3}d_s=d_s$, twice the radial derivative of $\chi\mathscr V^{\rm A}_{0,\rm space}P^{-1}/d_s$ is $I+\tan^2(\chi/2)(I+n_r\otimes n_r)$. Integration gives the displayed regular solution.
+
+In independent spatial normal coordinates the mixed transport derivative is
+$[\partial_i\partial_{j'}P_{kl'}]=(\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk})/2$ by differentiating the chord formula. In particular the magnetic crossed entry $\partial_j\partial_{k'}P_{kj'}$ for distinct $j,k$ is **$-1/2$**. With $24V^{\rm A}=\operatorname{diag}(-3,1,1,1)$ and $v_{\rm aux}=1/8$, each pole curl gives $8/s^4-2/(3s^2)$. The spatial leading log in identified frames is $I/2+\chi^2(I/8+n_r\otimes n_r/24)+O(\chi^4)$. Including $\sigma_g\mathscr A$, the undifferentiated magnetic log cancels between equal diagonal and crossed coefficients $-1/4-1/24$; the electric combination is $1/24-1/6+1/8=0$. Derivatives **of** the log add $2/s^2$ each with constants $1/4,-1/12$ respectively for electric, magnetic. The energy subtraction therefore has constant $1/4$. The full energy has constant $11/30$, leaving $7/60$. Restoring $Q^{\rm geom}_{tt}=1/4$ gives $11/30$, i.e. integrated physical energy $11/120$.
+
+**Why the undifferentiated log drops out locally.** On a causally convex conformal normal patch use arbitrary compact two-form tests. A supported potential sourced by the codifferential has zero divergence by uniqueness. The transported strengths solve the same sourced Maxwell equations because the codifferentials of both two-forms scale alike. In flat four-space the supported wave kernel and its derivatives have only cone support. Thus for strictly timelike separated test supports the two-curl kernel of the supported inverse vanishes. By [37, p. 7, (54)] this kills the double curl of the smooth **tail** there and hence its coincidence limit by continuity. Equivalently, for a finite Hadamard expansion only the corresponding diagonal jets are needed: a nonzero constant multiplying $\log|\sigma_g|$ on the time axis is incompatible with a continuous remainder and the log-free full pair above. This argument neither removes the potential tail nor drops derivatives acting on the logarithm, nor extends through caustics.
+
+**Moving endpoints.** The following formulas allow a nonstatic check without assuming conservation. For momentum $b_p$ per unit proper time the geodesic has $\chi=b_p I_{b,2}-b_p^3 I_{b,4}/2+\cdots$ and $\partial_\chi\sigma_g=b_p(s-b_p^2 I_{b,2}/2+\cdots)$. Inverting,
+$$
+\begin{aligned}
+\sigma_g&=-s^2/2+B_r\chi^2/2+B_4\chi^4/4+\cdots,\quad
+ B_r=s/I_{b,2},\quad B_4=(sI_{b,4}-I_{b,2}^2)/(2I_{b,2}^4),\\
+\Delta^{1/2}&=U_b(1+D_r\chi^2+\cdots),\quad U_b=(B_r/W_b)^{3/2},\\
+D_r&=5B_4/(2B_r)+\partial_+\partial_- B_r/4
+ -(\partial_+ B_r)(\partial_- B_r)/(2B_r)+\mathfrak k/6 .
+\end{aligned}
+$$
+In the mixed determinant [31, (24)] the radial and two transverse factors start with $B_r+3B_4\chi^2$ and $B_r+(B_4+\mathfrak k B_r/6)\chi^2$ respectively. The two time-derivative terms come from the time–radial block. The boost transporting the tangent has rapidity $\operatorname{arsinh}(b_p/a_+)-\operatorname{arsinh}(b_p/a_-)$. Put $Z_b=(1/a_+-1/a_-)/I_{b,2}$, $L_b=-2U_b/s^2$. For displacement $\chi_i$ from minus to plus the lowered mixed transports start with $a_+ Z_b\chi_i,-a_- Z_b\chi_i$. Thus the pole contribution to the pair is
+$$
+\frac{\partial_+\partial_-(W_bL_b)+\partial_+(a_+ Z_b L_b)+\partial_-(a_- Z_b L_b)
+ +L_b(\mathfrak k-2D_r-2B_r/s^2+2Z_b^2)}{W_b}.
+$$
+Both mixed derivatives **add**. For $a=\cosh(\sqrt C t)$ at midpoint zero, $Z_b=0$ but $\partial_{t_m}Z_b=-C/\cosh(\sqrt C s/2)$, so the two mixed terms contribute $-CL_b$ to the numerator.
+
+For the full log coefficients use axial orthonormal spatial and temporal entries $S_b,T_b$, minimal scalar $V_b$ and mixed coordinate entries $a_+ M_b(s)\chi_i,-a_-M_b(-s)\chi_i$ to first order in displacement. Product differentiation gives the log-derivative contribution
+$$
+\frac{2W_bS_b-4s\partial_s(W_bS_b)+B_r(2T_b+4S_b)}{W_b s^2}
++\frac{2(a_+M_b(s)-a_-M_b(-s))}{W_b s}.
+$$
+For reproduction put $c_j=a^{(j)}/a$, so $c_2=X+Y$. The axial entries are even at fixed midpoint, with constants $(X/2,X/2-c_2,-F/2)$. For any one of them, say $E_b$, [37, (71)–(74)] gives
+$$
+ E_{b,2}=\tfrac12(\text{same-slot quadratic jet}-\text{subleading coincidence})-E_{b,0}''/8 .
+$$
+Here the jet is the coefficient **before** $1/2$ in (71a) or (73a), with two time directions. The last term shifts the expansion from the later endpoint to the midpoint, including the linear Taylor term. Explicitly, with $G_b$ the $tt$ coefficient of (74b),
+$$
+\begin{aligned}
+G_b&=-3F''/20-(\Box\mathrm{Ric})_{tt}/120+Fc_2/4-c_2^2/15+c_2(2X+c_2)/60,\\
+\text{jets}_{S,T,V}&=\left((c_2''+2X'')/6-c_2(2X+c_2)/4-c_2^2/12+G_b,\ 
+ c_2^2-c_2''/2-G_b,\ G_b\right).
+\end{aligned}
+$$
+Subtract $V^{\rm A}_{ii},V^{\rm A}_{tt},v_{\rm aux}$ respectively in the half-difference. No sum on $i$.
+
+**Mixed-slot check.** The geometric divergence relation [37, (84)], not the state relation (85), gives $-\partial_+T_b+3M_b/a_+-3H_+T_b+\partial_-V_b=0$ on the axis to the orders used. Thus
+$$
+ M_{b,0}=H T_{b,0}+(X'-c_2'/2)/6,\qquad
+ M_{b,1}=2(T_{b,2}+V_{b,2})/3+H'T_{b,0}/2+HM_{b,0}/2 .
+$$
+One can check the slot signs directly at the later endpoint. In (71a) the first spatial coefficient before the minus sign is $L_m=HY/2+F'/12$, from $\nabla_i R_{it}=2HY$ and (72b). The spatial separation gradient there is $\chi_i(1-Hs/2)+O(s^2\chi)$ to linear order; the boost has no $s\chi$ term. The symmetrized mixed second derivative of Ricci is $H'Y+2HY'-H^2Y$ (differentiate $2HY$ along time and include the connection on the derivative index in the reverse order). The symmetrized Riemann product in (72c) is $-c_2 X$. Including the derivative of the antisymmetric coefficient gives
+$$
+\begin{aligned}
+M_{b,0}&=-HX/2-L_m=-HX/2-(c_2'+4X')/12,\\
+M_{b,1}&=(-L_m'+HL_m)/2+(H'Y+2HY'-H^2Y)/6-c_2X/12+(F''-HF')/24\\
+ &= (Hc_2'-c_2^2)/12 .
+\end{aligned}
+$$
+These agree since $X'=2HY$, $H'=c_2-H^2$ and $T_{b,2}+V_{b,2}=c_2^2+(3Hc_2'-4H^2Y-6Fc_2)/16$. This checks geometric jets, **not** the existence of a Ward-compatible physical lift.
+
+**Results of the split.** At a cosh waist $\mathfrak k=K$ the quadratic axial coefficients are $-(C^2+6CK+K^2)/48,(3C-K)^2/16,(C^2-K^2)/16$ and $M_{b,1}=-C^2/12$. Expanding in $s$ gives the following coefficients before multiplying by $3/2$:
+$$
+\begin{array}{c|ccc}
+ &s^{-4}&s^{-2}&s^0\\ \hline
+\text{full}&16&(-16C+8K)/3&(10C^2-10CK)/9+11K^2/45\\
+\text{pole}&16&-(10C+4K)/3&11C^2/45+2CK/3\\
+\text{log derivatives}&0&4K-2C&7C^2/6-2CK+K^2/6
+\end{array}
+$$
+For instance $B_r/W_b=\sqrt C s/\sinh(\sqrt C s)$ and $D_r=C/12+K/6+C^2s^2/240+\cdots$. In the full term $2\sin(\sqrt K I_{b,1}/2)/(\sqrt K s)$ starts with $1-(C+K)s^2/24+(5C^2+10CK+K^2)s^4/1920$. Subtracting cancels both poles and yields
+$$
+\rho_{\rm curl}=-9C^2/20+CK/3+7K^2/60 .
+$$
+It vanishes at $K=C$. At $K/C=13/37$ this is $-436C^2/1369$; adding $42199C^2/82140$ gives **positive** $16039C^2/82140$ in the $-18$ convention.
+
+Two controls distinguish cancellations special to a cosh from transport identities.
+
+* At a reflection point with $c_2=C$ the regular density gains $-7(c_4-C^2)/40$. Indeed the finite series coefficients are polynomials of weight four in the normalized jets ($c_j$ of weight $j$, $\mathfrak k$ of weight two), so the change is linear in $c_4$. Isolate it at $a=1+t^4/24$, $\mathfrak k=0$, midpoint zero: the quartic coefficients of $B_r,W_b,U_b$ are $1/960,1/192,-1/160$ and the quadratic ones of $D_r,\partial_{t_m}Z_b$ are $1/480,-1/24$. The full and pole pair constants are $-2/15,-1/60$, the log constant zero by the jets above. The geometric term changes oppositely.
+* For a moving test take $(H,c_2,c_3,c_4,\mathfrak k)=(1,2,-1,5,1)$ in fixed units. Then $X=2,Y=0,c_2'=-3,X'=0$, $M_{b,0}=-3/4$, $M_{b,1}=-7/12$. The quadratic axial entries are $-2/3,5/8,-3/16$. Here $W_b=1+s^2/4+7s^4/64+\cdots$, $B_r=1-s^2/12+43s^4/576+\cdots$, $D_r=1/2-3s^2/32+\cdots$. The full, pole and log pair constants are $-16/45,145/36,-47/12$. Thus $\rho_{\rm curl}=-7/10$ and $\mathscr T_{tt}=-7/10+11/3=89/30$. Freezing $M_{b,0}$ at $-HX/2$ and using it in the divergence recursion shifts the answer by $+3/2$. This is a local check, not an all-direction computation or a bound.
+
+**What follows.** Under the normalized representative hypotheses on the time splices, the conservation calculation, trace and static normalization now give the $-18$ expectation for the transported transverse vacuum by the collar argument above. The other splits test that conclusion independently in one direction. None of this derives the correction from physical Ward identities, proves equivalence with a full gauge/ghost prescription or fixes the admissible finite ambiguity from occupations. To reach $+12$ add $-H^{(1)}/(576\pi^2)$ per vector in physical units, equivalently $\eta=-1/(1152\pi^2)$ per vector. It adds $90d_0/w^4$ after absorption on the cylinder but changes the scaled waist density by $-(C^2-K^2)/4$, giving **negative** $-53C^2/2220$. The $+12$ bounce is a match to [5] and to this conditional assignment, not an independently verified Maxwell backreaction solution. No separate energy conditions are assigned to the subtraction pieces.
 
 **A compact-slice limitation, not a Maxwell no-go.** Finster and Strohmaier [35, pp. 5–6, Appendix B pp. 24–25] work with real tests; Assumption B.1 includes **infinite** spatial volume. Their displayed scalar diagonal inequality on real tests must be distinguished from the stronger positive type supplied by a Hilbert-space pairing: for every finite list of real scalar tests $b_i$, the matrix $(\mathsf W_0(b_i,b_j))$ must be positive semidefinite for **complex** coefficients. For example, the Hermitian matrix with diagonal $(0,1)$ and off-diagonal entries $i/2,-i/2$ is nonnegative on real vectors but has determinant $-1/4$.
 
 We use the pairing in [35] only to distinguish notions of positivity. With ordinary Hilbert conjugacy, property (iii) and the final scalar pairing on p. 25 give $\omega^0(f,g)-\omega^0(g,f)=2iG^0(f,g)$ in their symbols, whereas p. 24 lists $-iG^0(f,g)$. Exchanging slots alone cannot supply the missing factor of two. We do not assume a reconciliation or import this normalization.
 
-On the full cylinder or round strip that stronger condition cannot coexist with the full massless scalar commutator, a one-form bisolution and the mixed identity below. Write $P_0=\delta_g d$, $P_1=d\delta_g+\delta_g d$. Choose a smooth time step $\chi$ from zero to one between two interior Cauchy spheres. The tests $b_1^{\rm form}=d\chi$ and $b=\delta_g b_1^{\rm form}$ are compact, although $\chi$ is not. Since $db=P_1 b_1^{\rm form}$, either relative sign in
+On the full cylinder or round strip that stronger condition cannot coexist with the full massless scalar commutator, a one-form bisolution and the mixed identity below. Write $P_0=\delta_g d$, $P_1=d\delta_g+\delta_g d$. Choose a smooth time step $\chi_{\rm step}$ from zero to one between two interior Cauchy spheres. The tests $b_1^{\rm form}=d\chi_{\rm step}$ and $b=\delta_g b_1^{\rm form}$ are compact, although $\chi_{\rm step}$ is not. Since $db=P_1 b_1^{\rm form}$, either relative sign in
 $$
 \mathsf W_0(\delta_g f,b)=\pm\mathsf W_1(f,db)
 $$
-forces $\mathsf W_0(b,b)=0$ at $f=b_1^{\rm form}$. We do not transfer a relative propagator sign between degrees from [35]. The retarded and advanced solutions of $P_0 u=b$ are $\chi$ and $\chi-1$ by uniqueness, so their difference is the constant one. For a real compact scalar test $b'$ of spacetime integral one the scalar commutator therefore has magnitude one. Hermiticity and the positive-type determinant bound give
+forces $\mathsf W_0(b,b)=0$ at $f=b_1^{\rm form}$. We do not transfer a relative propagator sign between degrees from [35]. The retarded and advanced solutions of $P_0 u=b$ are $\chi_{\rm step}$ and $\chi_{\rm step}-1$ by uniqueness, so their difference is the constant one. For a real compact scalar test $b'$ of spacetime integral one the scalar commutator therefore has magnitude one. Hermiticity and the positive-type determinant bound give
 $$
 \mathsf W_0(b,b)\,\mathsf W_0(b',b')\ \ge\ |\mathsf W_0(b,b')|^2\ \ge\ 1/4 ,
 $$
 a contradiction. Dropping the constant mode would change the commutator. This argument does not apply to positivity only on physical co-closed tests [27, p. 8, (36), remark (d)]; compare the vector restriction to the kernel of the adjoint gauge generator in [36, pp. 18–20, (3.23), Proposition 3.4 (3.27)–(3.28)]. Neither the obstruction nor avoiding it determines an absolute stress.
+
+#### Scalar kernels and their absolute stress
 
 **Flat slices: scalar kernel versus renormalized stress.** In conformal time the entire flat cosmology is $g=w^2m$ on the open strip $|\theta|<\int_0^\infty dr/w(r)<\infty$. Minkowski time is monotone on future causal curves, so the strip is causally convex. Its constant-time slices are Cauchy for both metrics by the spatial speed bound in §6.3. The identity from the flat strip to its rescaling preserves orientation and time orientation, with smooth positive $w$ in the interior. These are the hypotheses of Pinamonti [24, pp. 3–4, Definitions 1.1–1.2 and CLoc]. No smooth extension of $w$ to the strip ends is required.
 
@@ -1096,12 +1275,12 @@ After multiplication of the physical density by $\kappa$ this is precisely $3X-\
 
 **Why no radiation constant on this strip?** Around any interior conformal time cut off $\log w$ smoothly in time alone, keeping it unchanged on a neighbourhood and zero outside a compact subinterval of the strip. Exponentiate on all Minkowski space to get $w_{\rm aux}$ and transport the same vacuum kernel. The auxiliary spacetime is globally hyperbolic and retains spatial homogeneity and isotropy. Use (70) of [31] with the **same** scale and finite choices on both backgrounds. After absorption, the difference from (1) with $\alpha=\beta=d_0$ is conserved and traceless on the auxiliary metric by the preceding calculation and §2. Thus $\partial_\theta(w_{\rm aux}^4\Delta\rho)=0$; the flat past fixes zero. On the unchanged interval the metrics and two-point distributions agree locally, so the geometric subtraction, coincidence derivatives and correction agree there as well. This proves the full tensor match for that prescription, consistent with the zero mixed-index state term in [3, p. 7, (28)–(32)]. A spatial cutoff would not preserve the argument. No endpoint bound or analogous vacuum on the non-globally-hyperbolic walls is used.
 
-**Prior flat state theorem and its boundary.** Gottschalk, Rothe and Siemssen [34, pp. 3–6, (1)–(3), (8)–(10); pp. 8–11, (19)–(23)] use our signature, the opposite box and, at unit field strength, gravitational coupling $\kappa$. For one massless conformal scalar on flat spatial slices with zero moment tower they have $k_1=12(3c_3+c_4)+1/(480\pi^2)$, $k_2=0$, $k_3=1/(240\pi^2)$, $k_4=6/\kappa$. Their cosmic-time dots are our primes. The bracket multiplying $k_1$ in their constraint (21), divided by $w^2$, is $HH''+3H^2H'-(H')^2/2$. Multiplying the constraint by $-2/(k_4w^2)$ therefore gives $\Pi/3=0$ in (10), with
+**Prior flat state theorem and its boundary.** Gottschalk, Rothe and Siemssen [34, pp. 3–6, (1)–(3), (8)–(10); pp. 8–11, (19)–(23)] use our signature, the opposite box and, at unit field strength, gravitational coupling $\kappa$. For one massless conformal scalar on flat spatial slices with zero moment tower they have $k_1=12(3c^{\rm fin}_3+c^{\rm fin}_4)+1/(480\pi^2)$, $k_2=0$, $k_3=1/(240\pi^2)$, $k_4=6/\kappa$. Their cosmic-time dots are our primes. The bracket multiplying $k_1$ in their constraint (21), divided by $w^2$, is $HH''+3H^2H'-(H')^2/2$. Multiplying the constraint by $-2/(k_4w^2)$ therefore gives $\Pi/3=0$ in (10), with
 $$
-\alpha=k_1/k_4=d_0+16\pi G_{\rm N}(3c_3+c_4),\qquad
+\alpha=k_1/k_4=d_0+16\pi G_{\rm N}(3c^{\rm fin}_3+c^{\rm fin}_4),\qquad
 \beta=k_3/(2k_4)=d_0 .
 $$
-Their (19) gives $F-\alpha(F''+3HF')-2\beta H^2(H'+H^2)=0$, the vanishing residual trace. The shift corresponds to $\eta=-(3c_3+c_4)/6$ in §1.1. This is the **zero residual** row of the [FRW comparison, §5.3](frw-classification.md#53-scheme-before-scale), not the positive $\Lambda$ saturation below.
+Their (19) gives $F-\alpha(F''+3HF')-2\beta H^2(H'+H^2)=0$, the vanishing residual trace. The shift corresponds to $\eta=-(3c^{\rm fin}_3+c^{\rm fin}_4)/6$ in §1.1. This is the **zero residual** row of the [FRW comparison, §5.3](frw-classification.md#53-scheme-before-scale), not the positive $\Lambda$ saturation below.
 
 For positive initial scale and three specified derivatives, [34, Theorem 1(i)–(iii), pp. 9–10] requires $k_2\log(\lambda_0 w(0))-k_1\ne0$, here $k_1\ne0$. It gives interval existence and uniqueness, propagation of (21) **if imposed initially**, and a massless Hadamard state with zero moments on the solution interval. The proof switches from a flat past; vacuum data must lie there (compare $t_i$ defining the flat region with $t_f$ in the next sentence on p. 10). For an infinite past use two finite earlier switch times. This is more than trace matching, but neither a whole-axis existence estimate nor an identification of every subtraction prescription. We use our own flat calculation above, not an extension of that theorem to nonzero $\Lambda$, round slices or spin one.
 
@@ -1168,7 +1347,11 @@ For [v8](https://github.com/benbromhead/alcubierre_metric/blob/1fd4175b485cc9c93
 
 For [v9](https://github.com/benbromhead/alcubierre_metric/blob/a5a6d5281c7703f93fdb845a95d96fad194870ba/research/papers/anomaly-classification.md) the [coordinate jets](anomaly-classification.review15.md#9-independent-runnable-calculation) and [mixed Ricci and Hessian calculation](anomaly-classification.review16.md#5-independent-runnable-calculation) (`node -` each) also test the flat brackets of [34]. For [v10](https://github.com/benbromhead/alcubierre_metric/blob/5d636a6c442a5023d2da3c0baafbe012d60d7f10/research/papers/anomaly-classification.md) see the [signed block identities](anomaly-classification.review17.md#8-independent-runnable-calculation) and [scalar time-split and ordering checks](anomaly-classification.review18.md#9-independent-runnable-calculation) (`node -` each). The [Maxwell correction and directed cylinder calculation](closed-frw-rigidity.review17.md#2-maxwell-findings-and-independent-normalization-test) concern the static test, not the nonstatic regular density required in §6.5.
 
-These checks do not certify this revision. The [version history](https://github.com/benbromhead/alcubierre_metric/commits/main/research/papers/anomaly-classification.md) and [report chronology](anomaly-classification.review15.md#7-formal-scope-changed-evidence-and-release-gates) distinguish recoverable v2–v10 from v1 known only by report. No previous verdict transfers to v11; separate correctness and physical assessments on matching bytes, independent clean replay and human QFT-on-curved-spacetime review remain necessary before submission.
+For [v11](https://github.com/benbromhead/alcubierre_metric/blob/bdc3f1ae4835bb4274e9be75928d8341f0170412/research/papers/anomaly-classification.md) (`77d8535576ff3e5aafd09ef9f05cd8d51670ff79384185f813cb35992300e558`), see the [rational signed and reflection jets](anomaly-classification.review19.md#8-independent-runnable-calculation) (`python3 -`) and [independent scalar, vector and cost checks](anomaly-classification.review20.md#9-independent-runnable-calculation) (`node -`). The reports test the directed subtraction separately from the v11 text. For the moving example see the [endpoint series and finite tests](closed-frw-rigidity.review19.md#4-independent-calculation-no-reflection-assumption) (`bun -`), using its $k,c_j$ for our $\mathfrak k,c_j$. These calculations test algebra, not the physical state hypotheses, general bounds or this revision as a whole.
+
+**Chronology.** The public histories of [statement](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?path=research/proofs/anec-m2-iff/Challenge.lean) and [solution](https://api.github.com/repos/benbromhead/alcubierre_metric/commits?path=research/proofs/anec-m2-iff/src/Main.lean) both begin on 12 December 2026 at 09:11:40 UTC. The exported receipts report finishes on 11 December at 21:57:51 and 22:05:24 UTC respectively for plain and paranoid; audit 84 and submission 85 are **not** in those receipts. The [public paper history through v11](https://github.com/benbromhead/alcubierre_metric/commits/bdc3f1ae4835bb4274e9be75928d8341f0170412/research/papers/anomaly-classification.md) starts at **v2**, not v1. In chronological order the SHA-256 prefixes for v2–v11 are `a0352f9f`, `fd5c12dc`, `b2d70111`, `c8a150b0`, `caa958eb`, `664596b2`, `c2f337d4`, `dcdfcf3b`, `260521d8`, `77d85355`; v3 was an inventory revision, not a fresh review pair. See the [report chronology](anomaly-classification.review15.md#7-formal-scope-changed-evidence-and-release-gates). A [separate account](../../logs/20270101T150003Z.md#changed-coefficient-paper) reports a **private reconstruction** from the archived initial write and edits of the 28,098-byte v1 matching `52415e1b2aded46346daefc804057b06c6f411ff9751f939bf32ac58a56b050a`. This is not a public v1 artifact or an independently replayable history.
+
+No earlier assessment transfers to v12. Separate correctness and physical assessments with independent calculations on matching bytes, reconciliation of the unchecked editions and historical build record, independent clean pinned replay and human QFT-on-curved-spacetime review of states, subtraction and regime remain necessary before submission.
 
 **Scope.** Only the biconditional is claimed here from the first conjunct. The unified signed reduction, strict pointwise negativity, evaluations (14) and (18), Lemma 3 necessity, homogeneous alternative and §6 (including both extensions) are analytical arguments, not additional receipt claims.
 
@@ -1210,4 +1393,7 @@ These checks do not certify this revision. The [version history](https://github.
 34. H. Gottschalk, N. Rothe and D. Siemssen, [Special Cosmological Models Derived from the Semiclassical Einstein Equation on Flat FLRW Space-Times](https://arxiv.org/pdf/2112.15050v2#page=8), v2, (1)–(3), (8)–(10), (19)–(23), Theorem 1.
 35. F. Finster and A. Strohmaier, [Gupta-Bleuler quantization of the Maxwell field in globally hyperbolic space-times](https://arxiv.org/pdf/1307.1632v6#page=24), v6, pp. 5–6 and Appendix B, pp. 24–25.
 36. M. Wrochna and J. Zahn, [Classical phase space and Hadamard states in the BRST formalism for gauge field theories on curved spacetime](https://arxiv.org/pdf/1407.8079v4#page=20), v4, (3.23), Proposition 3.4 (3.27)–(3.28).
-37. A. Belokogne and A. Folacci, [Stueckelberg massive electromagnetism in curved spacetime: Hadamard renormalization of the stress-energy tensor and the Casimir effect](https://arxiv.org/pdf/1512.06326v3#page=8), v3, (68), (72d), (74c), (80)–(81), (103a), (114a), (120), (123)–(130), (133).
+37. A. Belokogne and A. Folacci, [Stueckelberg massive electromagnetism in curved spacetime: Hadamard renormalization of the stress-energy tensor and the Casimir effect](https://arxiv.org/pdf/1512.06326v3#page=8), v3, (35)–(43), (54), (68)–(74), (80)–(85), (93a), (103a)–(104a), (114a), (120), (123)–(130), (133).
+38. W. Kamiński, [Elementary proof of symmetry of the off-diagonal Seeley-DeWitt (and related Hadamard) coefficients](https://arxiv.org/pdf/1904.03708v1#page=2), v1, Theorem 1 and (4.13)–(4.16).
+39. M. B. Fröb and M. Taslimi Tehrani, [Green's functions and Hadamard parametrices for vector and tensor fields in general linear covariant gauges](https://arxiv.org/pdf/1708.00444v2#page=14), v2, (20)–(23), (96)–(98), (118)–(120).
+40. H. Sahlmann and R. Verch, [Microlocal spectrum condition and Hadamard form for vector-valued quantum fields in curved spacetime](https://arxiv.org/pdf/math-ph/0008029v2#page=25), v2, Definition 5.1 and Theorem 5.5.
