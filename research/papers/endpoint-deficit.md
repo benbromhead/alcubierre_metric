@@ -4,7 +4,7 @@
 
 **Analytical application, outside receipt 149.** For a smooth compact flow on all of $\mathbb R^4$ we construct the screens using the full causal relation. In units of length $L_0$, $T=\delta=1$, $R=6$, $\delta/R=1/6$, displacement ceiling $M=2$, $r=13/12$. On a complete achronal null line with final affine time speed one, the screen estimate gives $L_0\mathcal I\le-1/180$ for $\mathcal I=\int\mathrm{Ric}(K,K)\,d\lambda$. Radial comparison sharpens this to $-1/12<L_0\mathcal I<-1/18$ and isolates the causal pair between transverse planes. At $L_0=10^{16}\ell_P$ the Eulerian curvature and first two covariant derivatives have simultaneous Planck-unit bounds $10^{-26},5\cdot10^{-39},2.5\cdot10^{-51}$. Yet no finite $C_*\ge0$ gives $|\mathcal P''|\le C_*|\mathcal P|$ pointwise for the affine contraction $\mathcal P=\mathrm{Ric}(K,K)$. With $\Lambda=0$ and constant coupling $8\pi\ell_P^2$, the required stress is locally Type IV and violates all four standard pointwise energy conditions.
 
-At the same scale, suppose the forward null component of the model $\mathcal Q$ consists only of the curvature products and second curvature derivatives of §4.5. For the residual $G-\mathcal Q$ to satisfy the null energy condition (NEC) at the peak equator of radius $73L_0/30$, the expanded absolute coefficient sum there must exceed $4.46448\cdot10^{20}$, even for variable coefficients. For a constant list, **no finite budget suffices globally**: at any fixed finite $L_0>0$ this same null contraction of the residual takes both signs on every sufficiently early active slice. Neither test gives a field count. No matter realization or quantum state is supplied.
+At the same scale, suppose the forward null component of the model $\mathcal Q$ consists only of the curvature products and second covariant derivatives of curvature in §4.5. For the residual $G-\mathcal Q$ to satisfy the null energy condition (NEC) at the peak event on axis 2 of radius $12L_0/5$, the expanded absolute coefficient sum there must exceed $4.018196763357\cdot10^{30}$, even for variable coefficients. This event gives a stronger test than radius $73L_0/30$ despite a smaller Einstein deficit. At any fixed finite $L_0>0$, **no finite constant list suffices globally**. Even for coefficients approaching spacetime constants uniformly at a positive power of the recent pulse-jet maximum, the forward residual takes both signs on every sufficiently early active slice. Neither test gives a field count. No matter realization or quantum state is supplied.
 
 ## 1. Statement
 
@@ -38,12 +38,14 @@ At the same scale, suppose the forward null component of the model $\mathcal Q$ 
 | $\mathcal T,\mathcal Q,\mathcal D$ | Total stress, model term in geometric units, residual |
 | $f_{\rm ax},p_\perp,\mathsf H,\mathsf g,\mathsf E$ | Axial covariant flux, transverse diagonal, mixed Einstein matrix, frame metric, covariant perturbation |
 | $v_*,z_*,\lambda_*,b_*$ | Euclidean-unit candidate eigenvector, axial-plane weight, real eigenvalue, required correction vector |
-| $B_{\rm loc},D_{\rm loc}$ | Uniform bound on the pointwise absolute coefficient sum for one expanded contraction, derivative bound factor |
+| $B_{\rm loc},D_{\rm loc},D_{\rm eq}$ | Cap on the expanded absolute coefficient sum for one contraction, spacetime monomial bound, actual peak-equator monomial maximum at a specified radius |
 | $\iota,c_\iota,\mathcal U_\iota$ | Term index, dimensionless coefficient and frame monomial in that expansion |
 | $m_{\rm ax},a_{\rm ax},J_{\rm en},E_{\rm en}$ | Fixed incoming slope magnitude, axial flux magnitude, residual energy current and slice integral |
 | $B_{\rm box},M^\psi_j,F_{\rm eq}$ | Four-box density, unit mollifier moments, negative scaled forward contraction on the peak equator |
-| $r^\psi_j,b^\psi_j,\xi_{\rm w}$ | Even moment ratio, backward upper estimate, inward kernel argument at the witness |
-| $s_{\rm on},M_{\rm on},a_{\rm on},h_{\rm on}$ | Time since launch, pulse jet maximum, leading derivative value, interpolation spacing |
+| $r^\psi_j,b^\psi_j,\xi_{\rm w},V_\psi$ | Even moment ratio, backward upper estimate, inward kernel argument, unit mollifier variate |
+| $\mathfrak b,\mathsf T^{[j]},\mathsf I$ | Scalar axial flow, all-lowered curvature arrays with $j$ derivative slots in cut units, ordered slot word |
+| $s_{\rm on},d_{\rm on},M_{\rm on},a_{\rm on},h_{\rm on}$ | Time since launch, fixed jet order, past pulse jet maximum, leading derivative value, interpolation spacing |
+| $c_\iota^0,\theta_{\rm on},\delta_{\rm on},N_{\rm on}$ | Constant coefficient limit, convergence power, capped power, interpolation node count |
 | $\Delta_\perp,P^{\rm on}_j,f^{\rm on}_j,j_*$ | Transverse Laplacian, spatial operators indexed by time order, linear profiles, highest surviving time order |
 | $\widehat{\mathbf x},\mathbf v,\mathcal N(\mathbf v),\gamma,\omega_n,\omega_r,\Delta_{\rm G}$ | Radial unit vector, unit spatial direction, time-one null vector, three direction cosines and Gram determinant |
 | $A_{\rm s},h_{\rm s},\mathbf a_{\rm s},\mathsf S$ | Central-sphere gradient magnitude, tangential Hessian magnitude, gradient and spatial Hessian of the scalar flow |
@@ -379,7 +381,7 @@ $$
 $$
 For $\mathcal R$ use $(j_0,j_1)=(4,1)$, giving $1600+4\cdot4\cdot2\cdot96=4672$. For $\nabla\mathcal R$ use $(5,0)$, giving $1600+5\cdot4\cdot1\cdot96=3520$. Both factors are below $5000$; the rank increases as the remaining order decreases.
 
-Restore $L_0$ by evaluating the same shift at $(\tau/L_0,\mathbf x/L_0)$ in physical coordinates. Lengths multiply by $L_0$, (10) scales by $L_0^{-1}$, and the order-$j$ bounds by $L_0^{-2-j}$. Thus for $L_0=10^{16}\ell_P$ the three Planck-normalized upper bounds are $10^{-26},5\cdot10^{-39},2.5\cdot10^{-51}$. Even $\ell_P^j\|\nabla^j\mathcal R\|_\infty/\|\mathcal R\|_\infty$ is at most $5\cdot10^{-7},2.5\cdot10^{-19}$ for $j=1,2$. At $L_0=\ell_P$ at least one component is Planckian. These statements use this frame, not all boosts.
+Restore $L_0$ by evaluating the same shift at $(\tau/L_0,\mathbf x/L_0)$ in physical coordinates. Lengths multiply by $L_0$, (10) scales by $L_0^{-1}$, and the order-$j$ bounds by $L_0^{-2-j}$. Thus for $L_0=10^{16}\ell_P$ the temporal and radial smoothing half-widths are $3.125\cdot10^{14}\ell_P$ and $10^{15}\ell_P$; the three Planck-normalized upper bounds are $10^{-26},5\cdot10^{-39},2.5\cdot10^{-51}$. Even $\ell_P^j\|\nabla^j\mathcal R\|_\infty/\|\mathcal R\|_\infty$ is at most $5\cdot10^{-7},2.5\cdot10^{-19}$ for $j=1,2$. At $L_0=\ell_P$ at least one component is Planckian. These statements use this frame, not all boosts.
 
 **Zeros matter.** For physical affine length $\ell$ between cuts put $D_*=1/(180L_0)$. Smooth flat joins and (10) require
 $$
@@ -479,6 +481,8 @@ $$
 $$
 Each term in this finite list is a product of two frame curvature components or one frame component of $\nabla^2\mathcal R$, in physical units $L_0^{-4}$. The coefficients are dimensionless and multiply the **already differentiated** components. No other terms are allowed in this contraction. A fixed list of real constants is a special case; the pointwise estimate also allows bounded spatial weights or dependence on time. It needs neither a derivative bound on the weights nor a bound for a different null direction. This is a test on an expansion, not a generally covariant prescription for varying counterterms.
 
+**What fits this list?** For comparison, Décanini and Folacci [21, §IV.A, (136a)–(142)] consider a scalar Hadamard renormalization **ambiguity** in four dimensions, discarding ambiguities divergent in the massless limit. Their three curvature-squared variations (related by (142)) have precisely the allowed derivative orders after expansion. A dimensionless coefficient multiplying such a tensor as a right-side physical stress acquires a factor $+8\pi$ before the slot expansion here, with $\ell_P^2$ already outside the sum. We compare tensor content, not signs of action coefficients. The mass-four metric term is null-invisible; a mass-squared Einstein term would need separate treatment or absorption into the coupling. This is not a representation of the full expectation value or a proof that order reduction is valid.
+
 For the specified pulse §4.4 and the triangle inequality give
 $$
  |\mathcal Q(N_+,N_+)|\le B_{\rm loc}D_{\rm loc}\ell_P^2/L_0^4,\qquad
@@ -489,7 +493,7 @@ $$
  B_{\rm loc}>\frac{2(32/26)\log(13/12)}{3D_{\rm loc}}10^{32}>5.32\cdot10^{17}.
 $$
 
-**Global test with the same $N_+$ [17].** Impose the same coefficient budget everywhere, still only on this one contraction. The strongest geometric test for that direction reduces to the transverse equator at peak time, not to the selected ray. In the wall write $\widehat{\mathbf x}=\mathbf x/\varrho$, $\gamma=n\cdot\widehat{\mathbf x}$. The radial Hessian has radial eigenvalue $\chi_{\rm rad}''$ and two tangential eigenvalues $\chi_{\rm rad}'/\varrho$. Thus (12) becomes
+**Where is the forward Einstein deficit largest? [17]** Keep $N_+$ fixed. We first optimize the negative Einstein contraction, **not** its ratio to a component bound. In the wall write $\widehat{\mathbf x}=\mathbf x/\varrho$, $\gamma=n\cdot\widehat{\mathbf x}$. The radial Hessian has radial eigenvalue $\chi_{\rm rad}''$ and two tangential eigenvalues $\chi_{\rm rad}'/\varrho$. Thus (12) becomes
 $$
  L_0^2G(N_+,N_+)=-w^2(1-\gamma^2)(\chi_{\rm rad}')^2
  +w\left[(1-\gamma^2)\chi_{\rm rad}''+(1+\gamma^2)\chi_{\rm rad}'/\varrho\right].
@@ -531,23 +535,107 @@ $$
  =400m_1^2-200m_1'+\frac{600}{73}m_1
  >\frac{65429057588674113076525}{1188892483511476961808}>55.03362 .
 $$
-Residual NEC requires $\mathcal Q(N_+,N_+)\le G(N_+,N_+)<0$ here. Thus the model itself would fail NEC, and comparison with the component estimate at this same event requires
-$$
- \boxed{\displaystyle B_{\rm loc}\ \ge\ \sum_\iota |c_\iota(\tau,\mathbf x)|
- >\frac{55.03362}{D_{\rm loc}}\left(\frac{L_0}{\ell_P}\right)^2},
- \qquad D_{\rm loc}=12326975569920 .
-$$
-The right side exceeds $4.46448\cdot10^{20}$ at $L_0=10^{16}\ell_P$. This is a lower bound without quadrature, not a maximizing-radius or optimal-budget claim.
+Using $D_{\rm loc}=12326975569920$ here gives the earlier necessary $B_{\rm loc}>4.46448\cdot10^{20}$ at $10^{16}\ell_P$. That denominator bounds components even away from the peak plateau.
 
-**Why constant lists fail at launch [20].** Now require the same finite list with **constant real coefficients** throughout a neighborhood of switch-on on all spatial slices. Fix any finite $L_0>0$. We show that $\mathcal D(N_+,N_+)$ takes both signs on every sufficiently early active slice, without assuming conservation or any expansion for another direction.
+**The component ratio at one event [22,23].** Fix the spatial basis with axis 1 along $n$. Compare points $(\tau,\mathbf x)=(1/2,(0,\varrho,0))$ in cut units, without rotating a supplied list. Write $\mathsf T^{[0]}_{\mathsf{abcd}}=g(\mathcal R(D_{\mathsf a},D_{\mathsf b})D_{\mathsf c},D_{\mathsf d})$ in these units, with the lowered output **last**. Prepend covariant derivative slots, outermost first, to obtain $\mathsf T^{[1]},\mathsf T^{[2]}$. Define at this point
+$$
+ D_{\rm eq}(\varrho)=\max\left\{
+ \left(\max_{\mathsf I}|\mathsf T^{[0]}_{\mathsf I}|\right)^2,\quad
+ \max_{\mathsf I}|\mathsf T^{[2]}_{\mathsf I}|\right\}.
+$$
+This is the maximum over **all** allowed absolute monomials after scaling by $L_0^4$, not a bound on a contracted tensor before expansion. Wherever $F_{\rm eq}>0$ and $D_{\rm eq}>0$, residual NEC requires $\mathcal Q(N_+,N_+)\le -F_{\rm eq}/L_0^2<0$. Thus the model would fail NEC, and the triangle inequality requires
+$$
+ B_{\rm loc}\ge\sum_\iota |c_\iota(\tau,\mathbf x)|
+ \ge \frac{F_{\rm eq}(\varrho)}{D_{\rm eq}(\varrho)}\left(\frac{L_0}{\ell_P}\right)^2.
+$$
+If one may choose any single signed component, equality in the second inequality suffices to cancel **this scalar at this point** by using a maximizing entry with the appropriate sign. A prescribed list may lack that entry. This says nothing about other directions or events.
 
-In cut units set $M_{\rm on}=\max_{0\le j\le3}|w^{(j)}(\tau)|$ and $\Delta_\perp=\partial_2^2+\partial_3^2$. Uniformly in space,
+Take $\varrho=12/5$, so $\xi_{\rm w}=1$. The scalar flow $\mathfrak b=b^1$ equals $2\chi$ on an **open** plateau since $5/32<1/4$. Let $V_\psi$ have density $\psi_1$; then $1-V_\psi\in[0,2]$. Integrate the central cubic from zero (the primitive vanishing there is odd), average at $1-V_\psi$, and differentiate with $d\xi_{\rm w}/d\varrho=-10$. The constant of integration for the four-box distribution is $1/2$. There is no endpoint atom: the density is twice continuously differentiable and the third derivative is piecewise bounded. Using $M^\psi_4=(8M^\psi_2-1)/5$ gives
+$$
+ \begin{aligned}
+ \mathfrak b&=1+\left[28-12M^\psi_2+\tfrac34(1+6M^\psi_2+M^\psi_4)\right]/48,\\
+ \mathfrak b'&=-20(23-3M^\psi_2)/96,\qquad
+ \mathfrak b''=-200(15-9M^\psi_2)/96,\qquad
+ \mathfrak b'''=125,\qquad \mathfrak b^{(4)}=3750 .
+ \end{aligned}
+$$
+Primes here are radial; numeric subscripts on $\mathfrak b$ are Cartesian partials. The following is an exact rational interval calculation, with decimals denoting rationals, not quadrature samples.
+
+1. Start both endpoints $0,1$ at ratio index $96$ and apply the increasing map above for $j=95,\ldots,0$. Rounding **out** gives $0.158113636263798<M^\psi_2<0.158113636263799$. Use this interval in the preceding formulas.
+2. Tabulate the spatial partials through order four. Pure 2 indices give radial derivatives. An odd count of either 1 or 3 gives zero. For $i=1,3$ use $\mathfrak b_{ii}=\mathfrak b'/\varrho$ and differentiate this expression once and twice radially for $\mathfrak b_{ii2},\mathfrak b_{ii22}$. Four transverse indices give $\mathfrak b''/\varrho^2-\mathfrak b'/\varrho^3$ per equal-index pairing (three for four identical indices, one for two distinct pairs). These rules follow by expanding the radius at $(0,\varrho,0)$. Do **not** differentiate an entry already set to zero by parity.
+3. Use the bracket, Koszul and curvature formulas of §4.4, lowering the output last for $\mathsf T^{[0]}$. Keep ordinary spatial derivatives through order three on brackets and connections, two on curvature, one on the first covariant derivative and zero on the second. On scalar entries use $D_0=\mathfrak b\,\partial_1$, **not zero**, and $D_i=\partial_i$. For $j=0,1$ and every word $\mathsf I$ of length $4+j$ over $0,1,2,3$, compute
+   $$
+    \mathsf T^{[j+1]}_{\mathsf a\mathsf I}
+    =D_{\mathsf a}\mathsf T^{[j]}_{\mathsf I}
+    -\sum_{\mathsf s=1}^{4+j}\sum_{\mathsf l=0}^3
+       \Gamma^{\mathsf l}_{\mathsf a\mathsf I_{\mathsf s}}
+       \mathsf T^{[j]}_{\mathsf I[\mathsf s\leftarrow\mathsf l]} .
+   $$
+   The substituted slot on the second pass includes the **inner derivative**. For every ordinary derivative of a product, sum over all subsets of its labeled derivative positions, sending the subset to the first factor and its complement to the second. Thus repeated indices count with multiplicity. Add interval endpoints for sums, negate by reversing endpoints, and take the minimum and maximum of the four endpoint products for multiplication. No dependence cancellation is needed.
+4. Taking the largest absolute endpoints gives the following strict upper bounds, with the large class separated. The semicolon separates derivative from curvature slots.
+
+| Array in cut units | Entries checked | Absolute upper bound |
+|---|---:|---:|
+| $\mathsf T^{[0]}$ | 256 | 17 |
+| $\mathsf T^{[1]}$ | 1024 | 266 |
+| $\mathsf T^{[2]}$, except the class below | 4088 | 1180 |
+| $\mathsf T^{[2]}_{20;2010}$ and its curvature symmetries | 8 | 1300.671046942 |
+
+For a check on signs and order, the last representative is **positive** in our output-last convention and reduces to
+$$
+ \mathsf T^{[2]}_{20;2010}
+ =\tfrac52\mathfrak b\,\mathfrak b_{112}\mathfrak b_2
+ +\tfrac12\mathfrak b^2\mathfrak b_{1122}
+ +\mathfrak b_{11}\mathfrak b_2^2
+ +\tfrac32\mathfrak b\,\mathfrak b_{11}\mathfrak b_{22}
+ -\tfrac32\mathfrak b_2^2\mathfrak b_{22}.
+$$
+The eight entries follow from antisymmetry within each curvature pair and exchange of the pairs, **not** exchange of derivative slots. Since $17^2<1180$, the same interval pass gives
+$$
+ \begin{aligned}
+ 1300.671046941&<D_{\rm eq}(12/5)<1300.671046942,\\
+ 52.26352191014&<F_{\rm eq}(12/5)=\mathfrak b_2^2-\mathfrak b_{22}-\mathfrak b_2/\varrho<52.26352191016 .
+ \end{aligned}
+$$
+Dividing the **unrounded** rational intervals gives $0.04018196763357<F_{\rm eq}/D_{\rm eq}<0.04018196763359$. In particular, at this event
+$$
+ \boxed{\displaystyle B_{\rm loc}\ge\sum_\iota|c_\iota(\tau,\mathbf x)|
+ >0.04018196763357\left(\frac{L_0}{\ell_P}\right)^2 .}
+$$
+At $L_0=10^{16}\ell_P$ this requires a sum strictly above $4.018196763357\cdot10^{30}$. The forward physical total there is $-F_{\rm eq}/(8\pi\ell_P^2 L_0^2)$ under the constant law.
+
+**Why the larger deficit gives a weaker ratio.** At either radius the same reduction gives
+$$
+ \mathsf T^{[2]}_{22;2020}
+ =2\mathfrak b_{22}^2+\tfrac52\mathfrak b_2\mathfrak b_{222}+\mathfrak b_2^4/2 .
+$$
+Indeed the base entries $2020,2120,2121$ are $3\mathfrak b_2^2/4,-\mathfrak b_{22}/2,\mathfrak b_2^2/4$; along $D_2$ the connection interchanges $D_0,D_1$ with factor $\mathfrak b_2/2$ and fixes $D_2$ by parallel transport. At $73/30$ put $\xi_{\rm w}=2/3$. The two earlier lower estimates for $m_1,-m_1'$ become equalities on adding, respectively,
+$$
+ \tfrac6{96}\mathbb E[(V_\psi-2/3)_+^3],\qquad
+ \tfrac{18}{96}\mathbb E[(V_\psi-2/3)_+^2].
+$$
+For $j=1,2,3$ these positive-part moments are at most $M^\psi_2/(2\cdot3^j)$ since $(V_\psi-2/3)_+\le (V_\psi)_+/3$ and, for $j=1$, $(V_\psi-2/3)_+\le (V_\psi)_+^2/3$. Thus $0.15<M^\psi_2<0.16$ gives $5.5<-\mathfrak b_2<5.6$, $0<-\mathfrak b_{22}<23$ and
+$$
+ \mathfrak b_{222}=500-375\mathbb E|2/3-V_\psi|
+ \ge 500-375(2/3+M^\psi_2/3)>230.
+$$
+Consequently $\mathsf T^{[2]}_{22;2020}<2(23)^2+5.6^4/2-(5/2)(5.5)(230)<-1600$, while $55.03362<F_{\rm eq}<57$. The ratio is below $57/1600$, strictly less than at $12/5$. This comparison is between two actual component ratios, not just two choices of loose denominator. Neither a wall maximum nor a minimum sufficient global budget is asserted.
+
+**Why even near-constant lists fail at launch [20,22].** Fix any finite $L_0>0$ and the specified pulse. Assume a fixed finite expansion throughout a neighborhood of switch-on on all spatial slices. For some fixed integer $d_{\rm on}\ge3$ and $\theta_{\rm on}>0$ require
+$$
+ M_{\rm on}(\tau)=\max_{0\le j\le d_{\rm on}}\sup_{t'\le\tau}|w^{(j)}(t')|,\qquad
+ \sup_{\|\mathbf x\|\le3}|c_\iota(\tau,\mathbf x)-c_\iota^0|
+ =O(M_{\rm on}^{\theta_{\rm on}}),
+$$
+with each $c_\iota^0$ a spacetime constant. This includes arbitrary finite constants and uniformly Hölder functions of finitely many flow jets with spatially constant flat values, taking $d_{\rm on}$ large enough. Smoothness in coordinates alone need not give this rate at a flat join. Outside the ball all the monomials vanish. No conservation or expansion in any other direction is needed.
+
+In cut units set $\delta_{\rm on}=\min(1,\theta_{\rm on})$ and $\Delta_\perp=\partial_2^2+\partial_3^2$. Uniformly in space,
 $$
  L_0^2\mathcal D(N_+,N_+)
- =\sum_{j=0}^3 w^{(j)}(\tau) f^{\rm on}_j(\mathbf x)+O(M_{\rm on}^2),\qquad
+ =\sum_{j=0}^3 w^{(j)}(\tau) f^{\rm on}_j(\mathbf x)+O(M_{\rm on}^{1+\delta_{\rm on}}),\qquad
  f^{\rm on}_j=P^{\rm on}_j(\partial)\chi+\mathbf1_{\{j=0\}}\Delta_\perp\chi .
 $$
-Here $P^{\rm on}_j$ is homogeneous of order $4-j$ with constant coefficients (possibly zero), including the subtraction sign and $\ell_P^2/L_0^2$. Indeed (12) gives the Einstein linear term. The §4.4 connection is linear in $w\partial_i\chi$. Curvature differentiates it once and the two covariant derivatives twice more; at linear order $D_0$ acts as $\partial_\tau$. At least one spatial derivative therefore remains. Advection, connection products and curvature products cost at least two pulse factors or their derivatives, with bounded spatial coefficients. Each profile integrates to zero by compact support, but integration by parts gives
+Here $P^{\rm on}_j$ is homogeneous of order $4-j$ with constant coefficients (possibly zero), using only the limits $c_\iota^0$, the subtraction sign and $\ell_P^2/L_0^2$. Indeed (12) gives the Einstein linear term. The §4.4 connection is linear in $w\partial_i\chi$. Curvature differentiates it once and the two covariant derivatives twice more; at linear order $D_0$ acts as $\partial_\tau$. At least one spatial derivative therefore remains. Advection, connection products and curvature products cost at least two pulse factors or their derivatives, with bounded spatial coefficients. A coefficient error times a finished component costs $O(M_{\rm on}^{1+\theta_{\rm on}})$. Each linear profile integrates to zero by compact support, but integration by parts gives
 $$
  \int_{\mathbb R^3} x_2^2 f^{\rm on}_0\,d^3\mathbf x
  =2\int_{\mathbb R^3}\chi\,d^3\mathbf x>0
@@ -561,9 +649,19 @@ $$
 $$
 Derivatives of orders zero through four are positive there. Hence $a_{\rm on}=w^{(j_*)}(\tau)>0$ tends to zero at launch and bounds that derivative throughout the past. Lower derivatives of order $i<j_*$ are bounded by $a_{\rm on}s_{\rm on}^{j_*-i}/(j_*-i)!$.
 
-Even if higher linear terms cancel, the quadratic error is negligible. Put $h_{\rm on}=a_{\rm on}^{1/7}$. Taylor expand $w^{(j_*)}$ through degree six at $\tau$ at the seven points $\tau-i h_{\rm on}$, $0\le i\le6$, allowing points in the flat past. All samples are bounded by $a_{\rm on}$ and the remainders by $O(h_{\rm on}^7)$ by smoothness. Inverting the fixed Vandermonde matrix on $-i$ gives $h_{\rm on}^m|w^{(j_*+m)}(\tau)|=O(a_{\rm on})$ for $0\le m\le3$. Thus $M_{\rm on}^2=O(a_{\rm on}^{8/7})=o(a_{\rm on})$. Dividing the expansion by $a_{\rm on}$ gives uniform convergence to $f^{\rm on}_{j_*}$, a nonzero continuous profile of zero integral. Its two signs persist on two fixed balls for all sufficiently small positive $s_{\rm on}$. The time window may depend on the list and scale; the events need not lie on the selected line.
+Even when every positive time order cancels, the error is negligible. Choose an integer $N_{\rm on}>d_{\rm on}$ so large that $(1-d_{\rm on}/N_{\rm on})(1+\delta_{\rm on})>1$. Put $h_{\rm on}=a_{\rm on}^{1/N_{\rm on}}$. At **each** $t'\le\tau$ Taylor expand $w$ about $t'$ through degree $N_{\rm on}-1$ at the points $t'-i h_{\rm on}$, $0\le i<N_{\rm on}$. The past bound on $w$ itself is at most $a_{\rm on}$ for small $s_{\rm on}$ by the lower-order estimate, including the case $j_*=0$. The samples may lie in the flat past. Bounded derivative of order $N_{\rm on}$ gives uniform remainders $O(h_{\rm on}^{N_{\rm on}})=O(a_{\rm on})$. Invert the fixed Vandermonde matrix on the nodes $-i$ to get $h_{\rm on}^j|w^{(j)}(t')|=O(a_{\rm on})$ through $d_{\rm on}$. Therefore
+$$
+ M_{\rm on}^{1+\delta_{\rm on}}
+ =O\!\left(a_{\rm on}^{(1-d_{\rm on}/N_{\rm on})(1+\delta_{\rm on})}\right)=o(a_{\rm on}).
+$$
+Dividing the expansion by $a_{\rm on}$ gives uniform convergence to $f^{\rm on}_{j_*}$, a nonzero continuous profile of zero integral. Its two signs persist on two fixed balls on **every sufficiently early active slice**. The window may depend on the list and scale; the events need not lie on the selected line. The simplex positivity, not mere flatness, made every such time a past maximum of the relevant derivative.
 
-**Limits.** A uniform budget alone gives no such cancellation: weighting $\Delta_\perp\chi$ by $\chi$ gives spatial integral $-\int[(\partial_2\chi)^2+(\partial_3\chi)^2]\,d^3\mathbf x$, not zero. Conversely, controlling one direction by varying weights would not establish all-direction NEC or conservation. Neither test supplies a sufficient budget, a species count or a constraint on additional lower-order, nonlocal or independent state terms.
+**Why bounded spatial weights are different [22].** Take the allowed component $\mathsf T^{[2]}_{22;2120}$ with weight $\chi$, outside the derivative. In cut units the base component $g(\mathcal R(D_2,D_1)D_2,D_0)$ has linear part $-w\partial_2^2\chi/2$ by §4.4. The extra two derivatives at linear order are ordinary spatial derivatives since all connection corrections cost an extra pulse factor. The weighted linear term now integrates to
+$$
+ -\tfrac12 w\int_{\mathbb R^3}\chi\,\partial_2^4\chi\,d^3\mathbf x
+ =-\tfrac12 w\int_{\mathbb R^3}(\partial_2^2\chi)^2\,d^3\mathbf x<0
+$$
+on active slices: a compact nonzero cutoff cannot be affine in $x_2$ on every parallel line. This breaks the zero-mean step **within** the fourth-order class, not the theorem with power-rate constant limits. The integral does not establish a pointwise repair. Prescribing all tensor entries to secure energy inequalities would be additional data, not a conservation law. No assertion here extends the every-slice proof to general moving or multi-profile flows, or either test to independent state, lower-order or nonlocal terms.
 
 **Changing direction versus changing position [7,17].** On the central sphere $\varrho=5/2$ at $\tau=1/2$ put $A_{\rm s}=20m_{\rm pk}$, $h_{\rm s}=8m_{\rm pk}$. For a spatial unit $\mathbf v$ write $\mathcal N(\mathbf v)=D_0+v^iD_i$, $\omega_n=n\cdot\mathbf v$, $\omega_r=\widehat{\mathbf x}\cdot\mathbf v$. On the incoming axis there $L_0^2(f_{\rm ax},p_\perp)=(-h_{\rm s},-A_{\rm s}^2)$ since $\dot w=\chi_{\rm rad}''=0$. The contraction $-2h_{\rm s}\omega_n-A_{\rm s}^2(1-\omega_n^2)$ in cut units is minimized at $\omega_n=h_{\rm s}/A_{\rm s}^2$, giving $-A_{\rm s}^2-4/25$. Using this **oblique** direction for a coefficient test would require an additional cap on its expansion. Moving to the equator keeps $N_+$ and gives the more negative $-A_{\rm s}^2-h_{\rm s}$.
 
@@ -597,9 +695,11 @@ DEC gives nonnegative density and $|\mathcal D_{ij}|\le\mathcal D_{00}$ by addin
 | Isolated left-side $\Lambda g$ in either metric | saturated | iff $\Lambda\le0$ | iff $\Lambda\le0$ | iff $\Lambda\ge0$ |
 | Compact shift $G$, $G+\Lambda g$ and zero-model residual | fails | fails | fails | fails |
 | Required compact-shift total $\mathcal T$ under the stated law | fails | fails | fails | fails |
-| Residual $\mathcal D$ under the witness ansatz with $B_{\rm loc}\le55.03362\,(L_0/\ell_P)^2/D_{\rm loc}$ | fails | fails | fails | fails |
-| Residual $\mathcal D$ with the constant list at launch, any finite budget | fails | fails | fails | fails |
-| Model $\mathcal Q$ if the residual passes NEC at the off-center witness | fails | fails | fails | fails |
+| Residual $\mathcal D$ under the $12/5$ event ansatz with $B_{\rm loc}\le0.04018196763357\,(L_0/\ell_P)^2$ | fails | fails | fails | fails |
+| Residual $\mathcal D$ with the power-rate constant limits at launch, including any finite constant list | fails | fails | fails | fails |
+| Model $\mathcal Q$ if the residual passes NEC at either deficit witness | fails | fails | fails | fails |
+| Pure-flux event only: result of axial diagonal correction | holds | holds | holds | holds |
+| Pure-flux event only: result of isotropic diagonal correction | holds | holds | fails | holds |
 | Unspecified model $\mathcal Q$ without that sign hypothesis (including a magnitude cap alone) | unknown | unknown | unknown | unknown |
 | Residual $\mathcal D$ outside the proved restrictions | unknown | unknown | unknown | unknown |
 | Physical stress without a sourcing law | unknown | unknown | unknown | unknown |
@@ -684,6 +784,7 @@ In the [project archive](../proofs/achronal-endpoint-deficit/), [Challenge](../p
 * Prior manuscript v7 SHA-256: `83f004d50b2b9bb3c2051a54f8664bb8a81b30179484fb194311917abcb9c110`
 * Prior manuscript v8 SHA-256: `23c1720c3737dcb2b5ee5ddd85dfd0b16c1d06b8be2c74ad19d89a0cb6835c1c`
 * Prior manuscript v9 SHA-256: `72fc34e6dbdf549cdc2945d0ecaee3d99ce2a9e093bc98d4feaa06b74767dd66`
+* Prior manuscript v10 SHA-256: `6c8dd7b9c99dcff1e4e072232cef0345f22c7a9a63a68ae80968ffeb63bb0bb0`
 * Receipt file SHA-256: `2364ea3e0b791efc999f1da8ee7b5a43f89309e699e3ff6e8201242a1db0df4e`
 
 **Order and access.** The [internal status comparison](endpoint-deficit.review14.md#6-formal-boundary-ordered-history-and-dispositions) and export give, on 12 December 2026 UTC, creation 05:56:51 → submission **186** 06:00:47 (zero errors/sorries; `propext`, `Classical.choice`, `Quot.sound`) → [receipt **149**](../proofs/achronal-endpoint-deficit/receipts.json) 06:00:52–06:01:52, `plain`, `accepted`, exit 0, reported `nanoda` and `lean-default`. The submitted root matches the archived Main. The `sorry` belongs to the frozen statement at line 66. In the [handoff record](../../logs/20261230T180002Z.md#L246-L248), Interacting (247/1209) reported at 06:01:38, **before** receipt completion; FreshVerify (248/1222) completed its check at 06:02:30, **after** it. Neither report dates the earlier control construction [8]. Public revision order by recorded UTC timestamps:
@@ -691,11 +792,12 @@ In the [project archive](../proofs/achronal-endpoint-deficit/), [Challenge](../p
 * 12 December [06:17:31 v1 `a7f5001c` and first report](https://github.com/benbromhead/alcubierre_metric/commit/6d93a11d64c2200623842ef7c4efa9b20094d338) → [08:25:07 reports 2–3 on v1](https://github.com/benbromhead/alcubierre_metric/commit/73387c733b9058afaade6408544d7c2d2ec32cac) → [09:11:40 joint statement/proof backfill](https://github.com/benbromhead/alcubierre_metric/tree/8c403a4e258fbed3b7d139e198120925b7c16d23/research/proofs/achronal-endpoint-deficit) → [11:11:33 revision `2241023`](https://github.com/benbromhead/alcubierre_metric/tree/224102343a2c39b59572ab8c65d300fd08bbb081/research/proofs/achronal-endpoint-deficit) → [19:14:16 v2 `8dc0118a`](https://github.com/benbromhead/alcubierre_metric/commit/fdf8f323260ff7f56a8db2a3943a09c16c9a701b), [missing both reviews](../../logs/029-draft-and-request-reconciliation.md#L13), [HOLD-EXCLUDE](../../logs/003-review-requests.md#L45).
 * [13 December 06:19:18 v3 `cdbfa91a`, reports 4–5](https://github.com/benbromhead/alcubierre_metric/commit/eb79c1fb37feda5a49d209203fc367d55c52df20), [application held](../../logs/049-review-endpoint-deficit.md) → [28 December 16:28:42 v4 `4727c47b`, reports 6–7](https://github.com/benbromhead/alcubierre_metric/commit/6fc3975a895d0803188042586b14d4a786ed36bb), [derivative estimate challenged](../../logs/20261228T160002Z.md#endpoint-review) → [29 December 07:23:17 v5 `8e0acb88`, reports 8–9](https://github.com/benbromhead/alcubierre_metric/commit/78c05c7447f9f5e2a3af2891193a6b5d389963e4), [projection and source questions open](../../logs/20261229T070002Z.md#endpoint-review).
 * [30 December 03:22:54 v6 `68517157`, reports 10–11](https://github.com/benbromhead/alcubierre_metric/commit/63f9dcbb3f2f5e30d6006ee4e5a8b92ddae38715), [correction required](../../logs/20261230T030002Z.md#endpoint-review) → [18:21:54 v7 `83f004d5`, reports 12–13](https://github.com/benbromhead/alcubierre_metric/commit/96f3658e37e1c76d792355f455d165795b8af754). [Report 10, §3](endpoint-deficit.review10.md) distinguishes tidal genericity from shear. [Report 11, §1](endpoint-deficit.review11.md) identifies the reverse acceleration sign error corrected in v7: the longitudinal term in §4.4 changes from $-(\partial_1 b^1)N_-$ to $+(\partial_1 b^1)N_-$. Its transverse pairing after differentiation vanishes, so (12) is unchanged. The [nine public archive files at v7](https://github.com/benbromhead/alcubierre_metric/tree/96f3658e37e1c76d792355f455d165795b8af754/research/proofs/achronal-endpoint-deficit) match the joint backfill byte for byte.
-* [31 December 09:46:33 v8 `23c1720c`, reports 14–15](https://github.com/benbromhead/alcubierre_metric/commit/9ae7cdae7fb7471a3133e78ca2d929cd4016fc45). [Report 12, §6](endpoint-deficit.review12.md) gives the conditional oblique test; [report 13, §§3,5](endpoint-deficit.review13.md) gives the central equator, conservation and timelike pressure tests. The subsequent sphere calculation by EndpointPhysicsVII and fixed-direction reduction and off-center estimate by the review lead are recorded in [17], not covered by those v7 reports. The [nine public archive files at v8](https://github.com/benbromhead/alcubierre_metric/tree/9ae7cdae7fb7471a3133e78ca2d929cd4016fc45/research/proofs/achronal-endpoint-deficit) retain the same digests.
-* [1 January 2027 v9 `72fc34e6`, reports 16–17](../../logs/20270101T010003Z.md#endpoint-review). [Report 14, §§3,6](endpoint-deficit.review14.md) and [report 15, §§4.5 discussion and provenance hold](endpoint-deficit.review15.md) flagged the transposition in v8 [8]; [18] records the header and body comparison. EndpointCorrectVIII supplied the sphere equality case and the second moment identity used to strengthen the v9 witness; the review lead independently checked both [18].
-* Present revision, v10. The review lead's off-knot witness [19] and constant-list launch test [20] were separate analytical results discussed in [report 16, §4](endpoint-deficit.review16.md) and [report 17, §§4,6](endpoint-deficit.review17.md) on v9, not reviews of these bytes. Here the latter test uses only the specified pulse and nonnegative spatial profile. Neither result belongs to receipt 149.
+* [31 December 09:46:33 v8 `23c1720c`, reports 14–15](https://github.com/benbromhead/alcubierre_metric/commit/9ae7cdae7fb7471a3133e78ca2d929cd4016fc45). [Report 12, §6](endpoint-deficit.review12.md) gives the conditional oblique test; [report 13, §§3,5](endpoint-deficit.review13.md) gives the central equator, conservation and timelike pressure tests. The subsequent sphere calculation, fixed-direction reduction and off-center estimate are recorded in [17], not covered by those v7 reports. The [nine public archive files at v8](https://github.com/benbromhead/alcubierre_metric/tree/9ae7cdae7fb7471a3133e78ca2d929cd4016fc45/research/proofs/achronal-endpoint-deficit) retain the same digests.
+* [1 January 2027 01:17:29 v9 `72fc34e6`, reports 16–17](https://github.com/benbromhead/alcubierre_metric/commit/e262a11d3c8870fc236d818aee5ec51428f147e3) ([record](../../logs/20270101T010003Z.md#endpoint-review)). [Report 14, §§3,6](endpoint-deficit.review14.md) and [report 15, §§4.5 discussion and provenance hold](endpoint-deficit.review15.md) flagged the transposition in v8 [8]; [18] records the header and body comparison, sphere equality case and second moment identity.
+* [1 January 16:21:54 v10 `6c8dd7b9`, reports 18–19](https://github.com/benbromhead/alcubierre_metric/commit/dee9ea41d3310da2230542741a08a92d63b90b10) ([record](../../logs/20270101T160003Z.md#endpoint-review)). The off-knot witness [19] and constant-list launch test [20] had been separate analytical results discussed in [report 16, §4](endpoint-deficit.review16.md) and [report 17, §§4,6](endpoint-deficit.review17.md) on v9. The [nine public archive files at v10](https://github.com/benbromhead/alcubierre_metric/tree/dee9ea41d3310da2230542741a08a92d63b90b10/research/proofs/achronal-endpoint-deficit) match the joint backfill.
+* Present revision, v11. [Report 18, §1](endpoint-deficit.review18.md) gives the in-class weighted example; [report 19, §§4–6](endpoint-deficit.review19.md) distinguishes the peak estimate, local ambiguity and regular limits. Neither reviewed the subsequent knot calculation [23]. Section 4.5 now compares two component ratios and proves the launch result for the specified pulse with a power-rate approach to constant coefficients. Further off-knot estimates [24], broader launch hypotheses [22] and separate tensor completions discussed in those reports are not premises or claims of this revision. None of these results belongs to receipt 149.
 
-The [first report](endpoint-deficit.review.md) records the equality family, [report 2](endpoint-deficit.review2.md) the tie argument and [report 3](endpoint-deficit.review3.md) the flat control; these records do not establish first authorship. [Report 4](endpoint-deficit.review4.md) gave the projection infimum; [report 5](endpoint-deficit.review5.md) tested the index sign and affine derivative bounds. Both flagged constant coupling. The earlier control route [8] precedes Interacting's Euclidean formalization and FreshVerify's check. The v4 pulse specialization by ShiftAuthor and the review lead's radial argument are recorded in [11]. [Report 6](endpoint-deficit.review6.md) and [report 7](endpoint-deficit.review7.md) identify the rank/order error in v4; report 7 also derives the directional, slice and conservation checks. [Report 8](endpoint-deficit.review8.md) gives the counterprojection, support and strictness checks; [report 9](endpoint-deficit.review9.md) gives the disks, mixed block and local model test. The review lead's two penalties, plane extension, distance and refined coefficient bounds are recorded in [12]. Both reports distinguish the two one-sided gaps. No analytical addition changes the receipt, and no prior review transfers.
+The [first report](endpoint-deficit.review.md) records the equality family, [report 2](endpoint-deficit.review2.md) the tie argument and [report 3](endpoint-deficit.review3.md) the flat control; these records do not establish first authorship. [Report 4](endpoint-deficit.review4.md) gave the projection infimum; [report 5](endpoint-deficit.review5.md) tested the index sign and affine derivative bounds. Both flagged constant coupling. The earlier control route [8] precedes Interacting's Euclidean formalization and FreshVerify's check. The v4 pulse specialization and radial argument are recorded in [11]. [Report 6](endpoint-deficit.review6.md) and [report 7](endpoint-deficit.review7.md) identify the rank/order error in v4; report 7 also derives the directional, slice and conservation checks. [Report 8](endpoint-deficit.review8.md) gives the counterprojection, support and strictness checks; [report 9](endpoint-deficit.review9.md) gives the disks, mixed block and local model test. The two penalties, plane extension, distance and refined coefficient bounds are recorded in [12]. Both reports distinguish the two one-sided gaps. No analytical addition changes the receipt, and no prior review transfers.
 
 All nine archive files matched public bytes at backfill, `2241023`, v3, v4 and [v5](https://github.com/benbromhead/alcubierre_metric/tree/78c05c7447f9f5e2a3af2891193a6b5d389963e4/research/proofs/achronal-endpoint-deficit). [Checksums](../proofs/achronal-endpoint-deficit/SHA256SUMS) and the receipt cover seven inputs including the Mathlib-only `src/Statements.lean`. The [comparator](../proofs/achronal-endpoint-deficit/comparator.json) targets only `Arrival.advance` in Challenge/Main with those three permitted axioms and nanoda enabled. The receipt reports run-file config and matched build sidecar. Lean is `leanprover/lean4:v4.35.0`; the [manifest](../proofs/achronal-endpoint-deficit/lake-manifest.json) resolves plausible `dfa4f381`, LeanSearchClient `d6b4c7be`, importGraph `a41f0e9a`, proofwidgets `df72b022`, aesop `4a174c49`, Qq `dce0ad79`, batteries `66e46918`, Cli `c24fe607`. Mathlib `inputRev` tag `v4.35.0` differs from the Lake request (historical warning), but resolved `rev`, Lake pin and export-time HEAD agree at `56a005855ea17e0b0958f73ec801ae140b0a1679`. Package configurations at all nine pins were publicly accessible.
 
@@ -741,4 +843,12 @@ Public inputs are not an authenticated challenge-first history. Original logs, e
 
 [19] [Moment recursion](../../logs/20261231T090003Z.md#bounding-the-witness-without-quadrature), P07f.19k; [witness between spline knots](../../logs/20270101T010003Z.md#a-witness-between-spline-knots), .19l. Internal analytical records.
 
-[20] [Leading spatial profile and record times](../../logs/20261231T090003Z.md#the-leading-spatial-profile), P07f.19f–h; [quadratic spatial test](../../logs/20261231T090003Z.md#separate-analytical-results-and-scope) from the correctness review. Internal analytical records.
+[20] [Leading spatial profile and record times](../../logs/20261231T090003Z.md#the-leading-spatial-profile), P07f.19f–h; [quadratic spatial test](../../logs/20261231T090003Z.md#separate-analytical-results-and-scope). Internal analytical records.
+
+[21] Y. Décanini and A. Folacci, [*Hadamard renormalization of the stress-energy tensor for a quantized scalar field in a general spacetime of arbitrary dimension*](https://arxiv.org/pdf/gr-qc/0512118v2), opening conventions; §IV.A, pp. 16–17, massless-limit restriction and four-dimensional ambiguity (136a)–(142).
+
+[22] [Flat limits and broader launch tests](../../logs/20270101T160003Z.md#a-launch-test-with-more-than-one-time-profile), P07f.19p–s; [peak estimates](../../logs/20270101T160003Z.md#how-much-does-the-local-bound-lose), .19t–u; [weighted example and indexed estimate](../../logs/20270101T160003Z.md#two-checks-on-the-coefficient-class), .19v–w. Analytical records only.
+
+[23] [Signed frame entries](../../logs/20270101T170003Z.md#checking-the-incoming-endpoint-calculation), P07f.19x–y; [knot calculation](../../logs/20270101T180003Z.md#a-stronger-wall-budget-at-a-smaller-deficit), .19z; [independent comparison](../../logs/20270101T190003Z.md#L72). Analytical records only.
+
+[24] [Beyond the knot](../../logs/20270101T190003Z.md#L72-L89), P07f.19aa; [tail comparison](../../logs/20270101T200003Z.md#off-knot-wall-check), .19ab; [short-interval calculation](../../logs/20270101T210003Z.md#an-off-knot-maximum-on-a-short-interval), .19ac; [subsequent check](../../logs/20270101T220003Z.md#local-wall-switch). Separate analytical records, not an optimization claim here.
