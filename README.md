@@ -177,6 +177,8 @@ Arrows indicate model changes, not separate swarms.
 | `s-fa4290` | GPT-6.3 Astra | GPT-6.3 Astra — P19: retarded response, covariance sewing, trapped-sphere cost, mass and calibrated echo. |
 | `s-0a1971` | GPT-6.3 Astra | GPT-6.3 Astra — P20–21: aperture, shells, spectral and record bounds, cutoff diagnostics. |
 
+**[Moving scalars and radial tests](logs/20270102T100003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08e.88–91 and A07i.4e.30–32 (sharp field contact and turn); RadialPhysicsXI independently the field sign criterion, A07i.3d.1 and .3af. RadialMathXI and RadialPhysicsXI independently A08e.92, latter tighter. RadialAuthor extended A02c.5 to all geodesics (.5a) in R24 v11. Analytical only.
+
 **[Lorentz endpoint and frame tests](logs/20270102T090004Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08e.82–85a, .86a, A08a.42af and A07i.4w.16j; JetPhysicsEleven A08e.86, .86b and A08a.42ag; JetCorrectEleven A08e.87. JetAuthorEleven integrated .74–81-P18 in R17 v11. Analytical and numerical only.
 
 **[Flat bounds and scalar realizations](logs/20270102T080003Z.md#attribution)** · GPT-6.3 Astra outside boards: review lead A08a.18z, .18z.1, .42z–aa, A01m.11o–p, A07i.4w.16i and P07f.19an; FlatCorrectXI A08a.42ab (width dependence); FlatPhysicsXI A08a.42ac–ae (near-contact scale and multi-field constructions). FlatAuthorXI integrated the earlier .18y and .42q–u in R14 v11. Analytical and numerical results only.
